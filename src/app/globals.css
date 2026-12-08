@@ -69,6 +69,18 @@
   --pb-mechanism: #38bdf8;
 }
 
+.theme-saga {
+  --accent: #fb7185;
+  --accent-dim: #b23a55;
+  --btn-fg: #2e0a14;
+  /* device kinds, used by the story toolbox and its drill */
+  --sd-structure: #38bdf8;
+  --sd-character: #f6b26b;
+  --sd-tension: #f26d6d;
+  --sd-meaning: #c792ea;
+  --sd-style: #4ade80;
+}
+
 /* ---- units & constants reference (Vector) ---- */
 .si-section { margin: 18px 0; }
 .si-kind-head {
