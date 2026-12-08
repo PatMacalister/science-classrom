@@ -189,7 +189,7 @@ export function RevisionOrderLab() {
       const info = PASS_INFO[p];
       D.card(ctx, x, CY, CW, CHH, info.color);
       D.label(ctx, `${i + 1} · ${translate(info.name)}`, x + CW / 2, CY + 20, { size: 13, bold: true, color: info.color });
-      D.wrapText(ctx, info.does, x + CW / 2, CY + 44, CW - 20, 14, { size: 11, color: D.COL.text });
+      D.wrapText(ctx, info.does, x + CW / 2, CY + 44, CW - 20, 14, { size: 11, color: D.COL.text, align: "center" });
       if (i < order.length - 1) D.arrow(ctx, x + CW + 8, CY + CHH / 2, x + CW + GAP - 8, CY + CHH / 2, D.COL.muted);
     });
     // hours: kept vs wasted

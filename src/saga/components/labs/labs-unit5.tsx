@@ -239,8 +239,8 @@ export function SceneChainLab() {
       const info = UNIT_INFO[u];
       D.card(ctx, x, CY, CW, CH, info.color, { dim: u === "aimless" });
       D.label(ctx, `${i + 1} · ${translate(info.name)}`, x + CW / 2, CY + 16, { size: 11, bold: true, color: info.color });
-      D.wrapText(ctx, info.sub, x + CW / 2, CY + 38, CW - 14, 14, { size: 10, color: D.COL.text });
-      D.wrapText(ctx, notes[i], x + CW / 2, CY + CH + 16, CW - 6, 13, { size: 9, color: D.COL.muted });
+      D.wrapText(ctx, info.sub, x + CW / 2, CY + 38, CW - 14, 14, { size: 10, color: D.COL.text, align: "center" });
+      D.wrapText(ctx, notes[i], x + CW / 2, CY + CH + 16, CW - 6, 13, { size: 9, color: D.COL.muted, align: "center" });
     });
     // momentum trace
     const GX = CX;
@@ -373,7 +373,7 @@ export function EscalationLab() {
       ctx.globalAlpha = 1;
       D.label(ctx, `${i + 1}`, x + BW / 2, BASE - h - 12, { size: 12, bold: true, color: col });
       const text = ATTEMPTS[i] === "MIDPOINT" ? (turn ? MID_TURN : MID_FLAT) : ATTEMPTS[i];
-      D.wrapText(ctx, text, x + BW / 2, BASE + 18, BW, 13, { size: 10, color: D.COL.text });
+      D.wrapText(ctx, text, x + BW / 2, BASE + 18, BW, 13, { size: 10, color: D.COL.text, align: "center" });
       if (i > 0 && !ok) D.label(ctx, "✕", x - GAP / 2, BASE - h / 2, { size: 14, bold: true, color: D.COL.bad });
     });
     D.label(ctx, translate("drag each bar's height · every attempt should cost more than the last"), 450, 18, { size: 10, color: D.COL.muted });
@@ -451,7 +451,7 @@ export function ExpositionLab() {
   const ptr = useRef({ x: -100, y: -100, held: false });
 
   const PAGES = 30;
-  const patienceAt = (p: number) => clamp(1 - (dose * DELIVERY_COST[delivery] * p) / (PAGES * 9) - (delivery === "dump" && dose > 5 && p < 6 ? 0.15 : 0), 0, 1);
+  const patienceAt = (p: number) => clamp(1 - (dose * DELIVERY_COST[delivery] * p) / (PAGES * 9), 0, 1);
   const orientAt = (p: number) => clamp(0.15 + (dose * DELIVERY_GAIN[delivery] * Math.min(p, 12)) / 40, 0, 1);
   const patience = patienceAt(PAGES);
   const orient = orientAt(PAGES);
@@ -506,7 +506,7 @@ export function ExpositionLab() {
 
     // the sample
     D.panel(ctx, 20, 206, 860, 82, "#10161f");
-    D.wrapText(ctx, sample, 450, 228, 820, 16, { size: 12, italic: true, color: D.COL.amber });
+    D.wrapText(ctx, sample, 450, 228, 820, 16, { size: 12, italic: true, color: D.COL.amber, align: "center" });
     D.pointer(ctx, ptr.current.x, ptr.current.y, ptr.current.held);
   };
 
