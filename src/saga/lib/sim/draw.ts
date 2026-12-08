@@ -1,0 +1,292 @@
+/**
+ * Canvas drawing primitives for the storytelling labs: labels, meters, panels,
+ * story cards, wrapped text and the keyboard pointer. Everything works in the
+ * SimCanvas logical coordinate space.
+ * All text funnels through label(), which translates via the exact-match
+ * lab dictionary (see labStrings.ts) — dynamic strings pass through.
+ */
+
+import { tl } from "@/saga/lib/labStrings";
+
+export const COL = {
+  accent: "#fb7185",
+  amber: "#f6b26b",
+  good: "#47c26b",
+  bad: "#f26d6d",
+  violet: "#c792ea",
+  sky: "#4cc9f0",
+  muted: "#8fa0b3",
+  text: "#dde6f0",
+  card: "#18202d",
+  line: "#33445e",
+};
+
+type Ctx = CanvasRenderingContext2D;
+
+const FONT = (size: number, bold = false) => `${bold ? "bold " : ""}${size}px 'Segoe UI', sans-serif`;
+
+export function label(
+  ctx: Ctx,
+  text: string,
+  x: number,
+  y: number,
+  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign; mono?: boolean } = {}
+) {
+  ctx.fillStyle = opts.color ?? COL.text;
+  ctx.font = opts.mono
+    ? `${opts.bold ? "bold " : ""}${opts.size ?? 13}px Consolas, monospace`
+    : FONT(opts.size ?? 13, opts.bold);
+  ctx.textAlign = opts.align ?? "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(tl(text), x, y);
+}
+
+export function dot(ctx: Ctx, x: number, y: number, r: number, color: string) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+export function ring(ctx: Ctx, x: number, y: number, r: number, color: string, width = 1.5) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
+export function wire(ctx: Ctx, pts: Array<[number, number]>, color = COL.muted, width = 2) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+  ctx.stroke();
+}
+
+export function arrow(
+  ctx: Ctx,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color = COL.accent,
+  width = 2,
+  head = 8
+) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+  ctx.closePath();
+  ctx.fill();
+}
+
+export function glow(ctx: Ctx, x: number, y: number, r: number, color: string, alpha: number) {
+  if (alpha <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, alpha);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Small digital meter box drawn on the canvas. */
+export function meter(
+  ctx: Ctx,
+  x: number,
+  y: number,
+  w: number,
+  title: string,
+  value: string,
+  color = COL.accent
+) {
+  const h = 40;
+  ctx.fillStyle = "#101825";
+  ctx.strokeStyle = "#33445e";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 6);
+  ctx.fill();
+  ctx.stroke();
+  label(ctx, title, x + w / 2, y + 11, { color: COL.muted, size: 10 });
+  label(ctx, value, x + w / 2, y + 27, { color, size: 14, bold: true, mono: true });
+}
+
+/** Flat panel with border — background for sub-diagrams. */
+export function panel(ctx: Ctx, x: number, y: number, w: number, h: number, fill = "#0b1119") {
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = "#243144";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 8);
+  ctx.fill();
+  ctx.stroke();
+}
+
+/** Horizontal bar gauge with a label — for progress/amount readouts on canvas. */
+export function barGauge(
+  ctx: Ctx,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  frac: number,
+  color: string,
+  text?: string
+) {
+  ctx.fillStyle = "#101825";
+  ctx.strokeStyle = "#33445e";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 4);
+  ctx.fill();
+  ctx.stroke();
+  const f = Math.max(0, Math.min(1, frac));
+  if (f > 0) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x + 1.5, y + 1.5, (w - 3) * f, h - 3, 3);
+    ctx.fill();
+  }
+  if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: 11, color: COL.text, bold: true });
+}
+
+/**
+ * Text wrapped to `maxW`, translated as a whole first (so the dictionary key
+ * is the full sentence), then broken on spaces. Returns the y after the last
+ * line, so callers can stack paragraphs.
+ */
+export function wrapText(
+  ctx: Ctx,
+  text: string,
+  x: number,
+  y: number,
+  maxW: number,
+  lineH: number,
+  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign; italic?: boolean } = {}
+): number {
+  const size = opts.size ?? 13;
+  ctx.fillStyle = opts.color ?? COL.text;
+  ctx.font = `${opts.italic ? "italic " : ""}${opts.bold ? "bold " : ""}${size}px 'Segoe UI', sans-serif`;
+  ctx.textAlign = opts.align ?? "left";
+  ctx.textBaseline = "middle";
+  const words = tl(text).split(" ");
+  let line = "";
+  let yy = y;
+  for (const w of words) {
+    const probe = line ? `${line} ${w}` : w;
+    if (ctx.measureText(probe).width > maxW && line) {
+      ctx.fillText(line, x, yy);
+      yy += lineH;
+      line = w;
+    } else {
+      line = probe;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, yy);
+    yy += lineH;
+  }
+  return yy;
+}
+
+/** A story card: rounded box with an accent edge, optionally highlighted. */
+export function card(
+  ctx: Ctx,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  edge: string,
+  opts: { fill?: string; glowing?: boolean; dim?: boolean } = {}
+) {
+  ctx.save();
+  if (opts.dim) ctx.globalAlpha = 0.45;
+  if (opts.glowing) {
+    ctx.shadowColor = edge;
+    ctx.shadowBlur = 14;
+  }
+  ctx.fillStyle = opts.fill ?? COL.card;
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = opts.glowing ? 2.5 : 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = edge;
+  ctx.beginPath();
+  ctx.roundRect(x, y, 5, h, [8, 0, 0, 8]);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * The pointer's position on the canvas — drawn so keyboard users can see the
+ * virtual pointer that arrow keys steer (mouse users see it under the cursor).
+ */
+export function pointer(ctx: Ctx, x: number, y: number, held: boolean) {
+  ctx.save();
+  ctx.strokeStyle = held ? COL.amber : "rgba(221,230,240,0.55)";
+  ctx.lineWidth = held ? 2.5 : 1.5;
+  ctx.beginPath();
+  ctx.arc(x, y, held ? 9 : 7, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x - 12, y);
+  ctx.lineTo(x - 4, y);
+  ctx.moveTo(x + 4, y);
+  ctx.lineTo(x + 12, y);
+  ctx.moveTo(x, y - 12);
+  ctx.lineTo(x, y - 4);
+  ctx.moveTo(x, y + 4);
+  ctx.lineTo(x, y + 12);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Axes for a time-series plot: baseline, left edge, optional caption. */
+export function axes(ctx: Ctx, x: number, y: number, w: number, h: number, xCaption?: string, yCaption?: string) {
+  wire(ctx, [[x, y], [x, y + h], [x + w, y + h]], COL.line, 1.5);
+  if (xCaption) label(ctx, xCaption, x + w / 2, y + h + 16, { size: 10, color: COL.muted });
+  if (yCaption) {
+    ctx.save();
+    ctx.translate(x - 16, y + h / 2);
+    ctx.rotate(-Math.PI / 2);
+    label(ctx, yCaption, 0, 0, { size: 10, color: COL.muted });
+    ctx.restore();
+  }
+}
+
+/** A polyline through (x, y) points with an optional soft fill below it. */
+export function curve(ctx: Ctx, pts: Array<[number, number]>, color: string, width = 2.5, fillTo?: number) {
+  if (pts.length < 2) return;
+  if (fillTo !== undefined) {
+    ctx.save();
+    ctx.globalAlpha = 0.12;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], fillTo);
+    for (const [px, py] of pts) ctx.lineTo(px, py);
+    ctx.lineTo(pts[pts.length - 1][0], fillTo);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  wire(ctx, pts, color, width);
+}
