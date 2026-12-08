@@ -81,6 +81,95 @@
   --sd-style: #4ade80;
 }
 
+/* ---- daily practice (Saga) ---- */
+.pr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0 14px;
+}
+.pr-stat, .pr-cal-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.pr-stat { min-width: 130px; }
+.pr-stat-label { font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pr-stat-val { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.pr-cal-wrap { flex: 1; min-width: 260px; }
+.pr-cal { display: flex; gap: 3px; }
+.pr-cal-col { display: flex; flex-direction: column; gap: 3px; }
+.pr-cell { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--panel2); vertical-align: middle; }
+.pr-cell.l0 { background: var(--panel2); }
+.pr-cell.l1 { background: var(--accent-dim); }
+.pr-cell.l2 { background: color-mix(in srgb, var(--accent) 70%, var(--accent-dim)); }
+.pr-cell.l3 { background: var(--accent); }
+.pr-cell.future { background: transparent; border: 1px dashed var(--line); }
+.pr-cell.today { outline: 1.5px solid var(--text); outline-offset: 1px; }
+.pr-cal-legend { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+.pr-nudge { margin: 0 0 4px; color: var(--text); }
+.pr-nudge.done { color: var(--good); }
+.pr-nudge.compact { margin-top: 14px; font-size: 0.92rem; }
+.pr-note { font-size: 0.85rem; color: var(--muted); margin: 4px 0 14px; }
+.pr-card {
+  background: var(--panel);
+  border: 1px solid var(--accent-dim);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 18px 0 26px;
+  scroll-margin-top: 80px;
+}
+.pr-card h2 { margin: 0; }
+.pr-card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.pr-glyph { font-size: 1.3rem; }
+.pr-glyph.big { font-size: 2rem; }
+.pr-prompt { background: var(--bg2); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.pr-prompt-text { font-size: 1.1rem; margin: 2px 0 10px; color: var(--text); }
+.pr-timer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.pr-clock { font-family: var(--mono); font-size: 1.4rem; min-width: 4.5ch; }
+.pr-clock.up { color: var(--amber); }
+.pr-timeup { color: var(--amber); font-size: 0.9rem; }
+.pr-scratch { display: block; }
+.pr-scratch textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.pr-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+.pr-words { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.pr-done-tag { color: var(--good); font-weight: 600; }
+.pr-list-head { margin-top: 8px; }
+.pr-count { font-size: 0.85rem; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.pr-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.pr-tile:hover { border-color: var(--accent-dim); }
+.pr-tile.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pr-tile.done .pr-tile-meta { color: var(--good); }
+.pr-tile-title { font-weight: 600; }
+.pr-tile-meta { font-size: 0.8rem; color: var(--muted); }
+
 /* ---- units & constants reference (Vector) ---- */
 .si-section { margin: 18px 0; }
 .si-kind-head {

@@ -27,6 +27,9 @@ export default function TopBar() {
         <Link className="topbar-link" href="/saga/devices">
           {t("toolboxLink")}
         </Link>
+        <Link className="topbar-link" href="/saga/practice">
+          {t("practiceLink")}
+        </Link>
         <div className="lang-switch" role="group" aria-label="Language">
           {(["en", "de"] as Lang[]).map((l) => (
             <button

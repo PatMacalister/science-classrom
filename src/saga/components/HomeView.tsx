@@ -10,6 +10,8 @@ import { useLang, useT, type UIKey } from "@/saga/lib/i18n";
 import { useProgress } from "@/shared/progress";
 import { DEVICE_ENTRIES } from "@/saga/lib/devices";
 import SyncPanel from "./SyncPanel";
+import { StreakNudge } from "./Practice";
+import { localDay } from "@/saga/lib/practice";
 
 const TIER_KEYS: Record<string, { name: UIKey; tag: UIKey }> = {
   core: { name: "tierCore", tag: "tierCoreTag" },
@@ -119,6 +121,9 @@ export default function HomeView() {
         <Link className="btn secondary" href="/saga/devices">
           {t("toolboxButton")}
         </Link>{" "}
+        <Link className="btn secondary" href="/saga/practice">
+          {t("practiceButton")}
+        </Link>{" "}
         <Link className="btn secondary" href="/saga/review" suppressHydrationWarning>
           {t("reviewDeck")}{reviewDue > 0 ? ` ${t("reviewDue", { n: reviewDue })}` : ""}
         </Link>{" "}
@@ -131,6 +136,7 @@ export default function HomeView() {
         <Link className="btn secondary" href="/saga/certificate">
           {t("certificate")}
         </Link>
+        {progress.ready ? <StreakNudge today={localDay(new Date(now))} compact /> : null}
       </section>
 
       {TIERS.map((tier) => {

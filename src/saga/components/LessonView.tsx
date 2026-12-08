@@ -11,6 +11,7 @@ import { useProgress } from "@/shared/progress";
 import Quiz from "./Quiz";
 import Checklist from "./Checklist";
 import Problems from "./Problems";
+import { exerciseForLesson } from "@/saga/lib/exercises";
 
 const BADGE_KEYS: Record<string, UIKey> = {
   advanced: "badgeAdvanced",
@@ -30,6 +31,7 @@ export default function LessonView({ lesson: lessonRaw }: { lesson: Lesson }) {
   const Theory = lesson.Theory;
   const Lab = lesson.lab.Component;
   const ExtraLab = lesson.extraLab?.Component;
+  const practice = exerciseForLesson(lessonRaw.slug);
   const untranslated = lang === "de" && !isFullyTranslated(lessonRaw.slug, lang);
 
   useEffect(() => {
@@ -124,6 +126,15 @@ export default function LessonView({ lesson: lessonRaw }: { lesson: Lesson }) {
       {lesson.problems ? <Problems lessonSlug={lessonRaw.slug} problems={lesson.problems} /> : null}
       {lesson.quiz ? <Quiz lessonSlug={lessonRaw.slug} questions={lesson.quiz} /> : null}
       {lesson.checklist ? <Checklist lessonSlug={lessonRaw.slug} items={lesson.checklist} /> : null}
+
+      {practice ? (
+        <p className="builds-on pr-backlink">
+          {t("prPractiseThis")}{" "}
+          <Link href={`/saga/practice#${practice.id}`}>
+            {practice.glyph} {lang === "de" ? practice.titleDe : practice.title}
+          </Link>
+        </p>
+      ) : null}
 
       <nav className="lesson-nav">
         {prev ? (
