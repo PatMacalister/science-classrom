@@ -128,24 +128,6 @@ export const COURSES: CourseInfo[] = [
     unitsTotal: 7,
   },
   {
-    id: "saga",
-    hidden: true,
-    name: "Saga Academy",
-    emoji: "🪶",
-    accent: "#fb7185",
-    field: { en: "Storytelling & Novel Writing", de: "Erzählen & Romanschreiben" },
-    tagline: {
-      en: "How stories work — want and obstacle, cause, character, tension and structure — then a whole branch on writing a novel, plus a toolbox of thirty story devices with a memory hook for each.",
-      de: "Wie Geschichten funktionieren — Wunsch und Hindernis, Ursache, Figur, Spannung und Struktur — dann ein ganzer Zweig übers Romanschreiben, plus ein Werkzeugkasten mit dreißig Erzählmitteln und einer Eselsbrücke für jedes.",
-    },
-    capstone: {
-      en: "Ends twice: with a story you tell aloud to a real listener, and with your own novel started — premise, outline, cast, a first chapter and a thirty-day plan.",
-      de: "Endet zweimal: mit einer Geschichte, die du einem echten Zuhörer laut erzählst, und mit deinem eigenen begonnenen Roman — Prämisse, Gliederung, Figuren, ein erstes Kapitel und ein Dreißig-Tage-Plan.",
-    },
-    lessonsTotal: 21,
-    unitsTotal: 7,
-  },
-  {
     id: "strata",
     name: "Strata Academy",
     emoji: "🪨",
