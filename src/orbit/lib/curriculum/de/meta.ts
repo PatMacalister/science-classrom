@@ -23,6 +23,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Warum sich die Planeten so bewegen, wie sie es tun. Kepler las drei Regeln aus jahrelangen Messungen heraus; Newton zeigte, dass alle drei aus einer einzigen Kraft folgen. Unterwegs stellt sich heraus: Eine Umlaufbahn ist nichts anderes als Fallen und Danebenfallen.",
   },
+  u3: {
+    title: "Licht und Teleskope",
+    blurb:
+      "Fast alles, was wir über das Universum wissen, kommt als Licht bei uns an. Lerne, aus dem Spektrum eines Sterns seine Temperatur, seine Zutaten und seine Bewegung abzulesen, finde heraus, was ein Teleskop wirklich leistet — und dann geh hinaus und benutze deine eigenen Augen.",
+  },
   /* @units */
 };
 
@@ -69,6 +74,22 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Newtons Kanonenkugel: Um die Welt fallen",
     subtitle:
       "Schieß eine Kugel schnell genug seitwärts, und der Boden krümmt sich unter ihr so schnell weg, wie sie fällt. Mehr ist eine Umlaufbahn nicht — und darum schweben Astronauten, obwohl die Schwerkraft sie fast so fest hält wie dich.",
+  },
+  /* ---- unit 3 ---- */
+  starlight: {
+    title: "Sternenlicht lesen: Farbe, Linien und Bewegung",
+    subtitle:
+      "Du wirst nie einen Stern berühren, und doch kannst du erfahren, wie heiß er ist, woraus er besteht und wie schnell er sich auf dich zu oder von dir weg bewegt. All das steht in seinem Licht.",
+  },
+  telescopes: {
+    title: "Teleskope: Größe zählt, Vergrößerung am wenigsten",
+    subtitle:
+      "Ein Teleskop erledigt drei Aufgaben: Es sammelt Licht, es schärft Details, und es vergrößert. Die ersten beiden hängen nur von der Breite seiner Hauptlinse oder seines Hauptspiegels ab. Die dritte, die Zahl auf billigen Kartons, zählt am wenigsten.",
+  },
+  "first-night-out": {
+    title: "Abschlussprojekt: Deine erste Nacht draußen",
+    subtitle:
+      "Setz den Grundkurs unter einem echten Himmel ein. Finde den Himmelspol, miss deine geografische Breite mit einem selbst gebauten Quadranten, lerne fünf Sternbilder, erwische einen Planeten und verfolge den Mond eine Woche lang.",
   },
   /* @lessons */
 };

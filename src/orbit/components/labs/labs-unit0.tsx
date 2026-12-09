@@ -4,15 +4,8 @@ import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider, Toggle, useTl } from "@/orbit/components/controls";
 import { DEG, clamp, rng } from "@/orbit/lib/sim/helpers";
-import { useLang } from "@/orbit/lib/i18n";
 import * as D from "@/orbit/lib/sim/draw";
-
-/** Compass letters: E is "O" (Ost) in German. Kept out of the lab dictionary
- *  on purpose, so a lone "E" elsewhere can never be turned into "O". */
-function useCompass() {
-  const { lang } = useLang();
-  return (d: "N" | "E" | "S" | "W") => (d === "E" && lang === "de" ? "O" : d);
-}
+import { useCompass } from "./compass";
 
 const fmtLat = (v: number) => (v === 0 ? "0°" : `${Math.abs(v).toFixed(1)}° ${v > 0 ? "N" : "S"}`);
 
