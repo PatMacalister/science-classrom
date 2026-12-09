@@ -465,7 +465,7 @@ export function SeasonsLab() {
     D.dot(ctx, mx, cy0 + ch - (hours / 24) * ch, 5, D.COL.accent);
 
     D.meter(ctx, 24, 392, 190, "date", dateText(dd, mm), D.COL.accent);
-    D.meter(ctx, 224, 392, 230, "distance to the Sun", `${dist.toFixed(3)} AU`, D.COL.sky);
+    D.meter(ctx, 224, 392, 230, "distance to the Sun", `${dist.toFixed(3)} ${tl("AU")}`, D.COL.sky);
   };
 
   return (
@@ -481,7 +481,7 @@ export function SeasonsLab() {
         <Readout label="Noon Sun altitude" value={noonAlt > 0 ? `${noonAlt.toFixed(1)}°` : tl("below the horizon all day")} />
         <Readout label="Daylight" value={`${Math.floor(Math.round(hours * 60) / 60)} h ${String(Math.round(hours * 60) % 60).padStart(2, "0")} min`} tone="good" />
         <Readout label="Noon sunlight per m², vs. overhead Sun" value={`${(perM2 * 100).toFixed(0)} %`} />
-        <Readout label="Distance to the Sun" value={`${dist.toFixed(3)} AU`} />
+        <Readout label="Distance to the Sun" value={`${dist.toFixed(3)} ${tl("AU")}`} />
       </Readouts>
     </>
   );
