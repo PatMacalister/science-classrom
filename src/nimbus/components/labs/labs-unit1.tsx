@@ -5,17 +5,8 @@ import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/nimbus/components/controls";
 import { clamp, rng } from "@/nimbus/lib/sim/helpers";
 import * as D from "@/nimbus/lib/sim/draw";
+import { dewPoint, moistLapse, satVap } from "./thermo";
 
-/** Magnus formula over water: saturation vapour pressure in hPa at T in °C. */
-export function satVap(T: number): number {
-  return 6.112 * Math.exp((17.62 * T) / (243.12 + T));
-}
-
-/** Dew point (°C) for a vapour pressure e in hPa (inverse Magnus). */
-export function dewPoint(e: number): number {
-  const g = Math.log(Math.max(e, 1e-4) / 6.112);
-  return (243.12 * g) / (17.62 - g);
-}
 
 /* =====================================================================
  * Lab 1.1 — An air sample on the temperature–vapour-pressure chart, with
@@ -213,17 +204,6 @@ const SY1 = 40;
 const sy = (km: number) => SY0 - (km / KM_TOP) * (SY0 - SY1);
 const skm = (y: number) => ((SY0 - clamp(y, SY1, SY0)) / (SY0 - SY1)) * KM_TOP;
 const SUMMIT = 2.6;
-
-/** Moist adiabatic lapse rate (°C per km) at temperature T (°C) and pressure p (hPa). */
-function moistLapse(T: number, p: number): number {
-  const Tk = T + 273.15;
-  const es = satVap(T);
-  const r = (0.622 * es) / (p - es);
-  const L = 2.5e6;
-  const Rd = 287;
-  const cp = 1004;
-  return (9.81 * (1 + (L * r) / (Rd * Tk))) / (cp + (L * L * r * 0.622) / (Rd * Tk * Tk)) * 1000;
-}
 
 interface ParcelPath {
   lcl: number;

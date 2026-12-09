@@ -299,11 +299,11 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Was ist im norwegischen Modell eines Tiefs der mittleren Breiten der „Warmsektor“?",
         choices: [
           "Das Gebiet absinkender Luft im Hoch hinter dem Tief",
-          "Der Keil warmer Luft zwischen Warmfront und Kaltfront",
           "Die warme Luft oberhalb der Tropopause",
+          "Der Keil warmer Luft zwischen Warmfront und Kaltfront",
           "Der Teil des Tiefs, der zum Äquator zeigt",
         ],
-        answer: 1,
+        answer: 2,
         explain:
           "Während sich die Welle öffnet, schiebt sich warme Luft zwischen die vorrückende Warmfront und die folgende Kaltfront. Holt die Kaltfront auf, wird der Warmsektor vom Boden abgehoben: die Okklusion.",
       },
@@ -335,8 +335,8 @@ export const unit3De: Record<string, LessonContentDe> = {
       },
       {
         q: "Eine Kaltfront liegt 300 km westlich von dir und zieht mit 40 km/h nach Osten. Wann solltest du sie erwarten?",
-        choices: ["In etwa 2 Stunden", "In etwa 7–8 Stunden", "In etwa einem Tag", "In etwa 12 Stunden"],
-        answer: 1,
+        choices: ["In etwa 7–8 Stunden", "In etwa 2 Stunden", "In etwa einem Tag", "In etwa 12 Stunden"],
+        answer: 0,
         explain: "300 km ÷ 40 km/h = 7,5 Stunden — die einfache Fortschreibung, die Meteorologen ein Jahrhundert lang gute Dienste leistete.",
       },
     ],

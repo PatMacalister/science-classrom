@@ -114,12 +114,12 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "An einem sonnigen Nachmittag an der Küste: In welche Richtung weht die Brise, und warum?",
         choices: [
-          "Vom Land aufs Meer, weil das Land höher liegt",
           "Vom Meer aufs Land, weil das wärmere Land tieferen Bodendruck hat",
+          "Vom Land aufs Meer, weil das Land höher liegt",
           "Entlang der Küste, wegen der Gezeiten",
           "Bei sonnigem Wetter gibt es keine Brise",
         ],
-        answer: 1,
+        answer: 0,
         explain:
           "Das Land erwärmt sich schneller als das Meer, darüber steigt Luft auf, der Bodendruck sinkt, und kühlere Meeresluft strömt nach: der Seewind.",
       },
@@ -149,8 +149,8 @@ export const unit2De: Record<string, LessonContentDe> = {
       },
       {
         q: "Ein Wind von 10 m/s sind wie viele km/h?",
-        choices: ["10 km/h", "36 km/h", "18,5 km/h", "100 km/h"],
-        answer: 1,
+        choices: ["10 km/h", "100 km/h", "18,5 km/h", "36 km/h"],
+        answer: 3,
         explain: "1 m/s = 3,6 km/h, also 10 m/s = 36 km/h — frischer Wind, Beaufort 5.",
       },
     ],
@@ -302,12 +302,12 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "In welche Richtung zirkuliert die Luft um ein Tief auf der Südhalbkugel?",
         choices: [
-          "Gegen den Uhrzeigersinn, wie im Norden",
           "Im Uhrzeigersinn",
+          "Gegen den Uhrzeigersinn, wie im Norden",
           "Gar nicht; sie strömt geradewegs hinein",
           "Das hängt von der Jahreszeit ab",
         ],
-        answer: 1,
+        answer: 0,
         explain:
           "Im Süden wird nach links abgelenkt, also dreht Luft, die in ein Tief spiralt, im Uhrzeigersinn — das Spiegelbild des Nordens.",
       },

@@ -128,12 +128,12 @@ export const unit2: UnitModule = {
         {
           q: "On a sunny afternoon at the coast, which way does the breeze blow and why?",
           choices: [
-            "From the land to the sea, because the land is higher",
             "From the sea to the land, because the warmer land has lower surface pressure",
+            "From the land to the sea, because the land is higher",
             "Along the coast, because of the tides",
             "There is no breeze in sunny weather",
           ],
-          answer: 1,
+          answer: 0,
           explain:
             "The land warms faster than the sea, air rises over it, surface pressure drops, and cooler sea air flows in: the sea breeze.",
         },
@@ -163,8 +163,8 @@ export const unit2: UnitModule = {
         },
         {
           q: "A wind of 10 m/s is how fast in km/h?",
-          choices: ["10 km/h", "36 km/h", "18.5 km/h", "100 km/h"],
-          answer: 1,
+          choices: ["10 km/h", "100 km/h", "18.5 km/h", "36 km/h"],
+          answer: 3,
           explain: "1 m/s = 3.6 km/h, so 10 m/s = 36 km/h — a fresh breeze, Beaufort 5.",
         },
       ],
@@ -321,12 +321,12 @@ export const unit2: UnitModule = {
         {
           q: "Which way does air circulate around a low in the southern hemisphere?",
           choices: [
-            "Counter-clockwise, as in the north",
             "Clockwise",
+            "Counter-clockwise, as in the north",
             "It does not circulate; it flows straight in",
             "It depends on the season",
           ],
-          answer: 1,
+          answer: 0,
           explain:
             "Deflection is to the left in the south, so air spiralling into a low turns clockwise — the mirror image of the north.",
         },

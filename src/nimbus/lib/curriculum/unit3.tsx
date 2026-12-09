@@ -320,11 +320,11 @@ export const unit3: UnitModule = {
           q: "In the Norwegian model of a mid-latitude low, what is the 'warm sector'?",
           choices: [
             "The area of sinking air in the high behind the low",
-            "The wedge of warm air between the warm front and the cold front",
             "The warm air above the tropopause",
+            "The wedge of warm air between the warm front and the cold front",
             "The part of the low that faces the equator",
           ],
-          answer: 1,
+          answer: 2,
           explain:
             "As the wave opens, warm air pushes in between the advancing warm front and the following cold front. When the cold front catches up, the warm sector is lifted off the ground: the occlusion.",
         },
@@ -356,8 +356,8 @@ export const unit3: UnitModule = {
         },
         {
           q: "A cold front lies 300 km west of you and moves east at 40 km/h. When should you expect it?",
-          choices: ["In about 2 hours", "In about 7–8 hours", "In about a day", "In about 12 hours"],
-          answer: 1,
+          choices: ["In about 7–8 hours", "In about 2 hours", "In about a day", "In about 12 hours"],
+          answer: 0,
           explain: "300 km ÷ 40 km/h = 7.5 hours — the simple extrapolation that served forecasters well for a century.",
         },
       ],
