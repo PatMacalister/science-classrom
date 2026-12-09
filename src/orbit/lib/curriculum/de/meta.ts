@@ -33,6 +33,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Wie weit ist ein Stern entfernt, wie hell ist er wirklich, und wie lange wird er leuchten? Miss Entfernungen mit der Parallaxe, ordne Sterne im Hertzsprung-Russell-Diagramm und folge einem Stern von seiner ersten Fusion bis zu seinem endgültigen Kollaps.",
   },
+  u5: {
+    title: "Galaxien und Kosmos",
+    blurb:
+      "Tritt einen Schritt zurück, von einzelnen Sternen zu der Insel aus 200 Milliarden, auf der wir leben, und dann zu den Milliarden Inseln jenseits davon. Wiege unsere Galaxis und finde sie schwerer als ihre Sterne, miss die Ausdehnung des Raums und dreh die Uhr des Universums bis zu seinen ersten Sekunden zurück.",
+  },
   /* @units */
 };
 
@@ -116,6 +121,22 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Wie Sterne sterben: Weiße Zwerge, Neutronensterne, Schwarze Löcher",
     subtitle:
       "Das Ende eines Sterns entscheidet seine Masse. Sonnenähnliche Sterne blasen eine leuchtende Hülle ab und hinterlassen eine heiße Glut; schwere Sterne stürzen in Sekundenbruchteilen zusammen und explodieren und hinterlassen etwas weit Seltsameres.",
+  },
+  /* ---- unit 5 ---- */
+  "milky-way": {
+    title: "Die Milchstraße und ihre fehlende Masse",
+    subtitle:
+      "Das blasse Band an einem dunklen Himmel ist unsere eigene Galaxis, von innen und von der Kante gesehen. Miss, wie schnell ihre Sterne kreisen, und du findest weit mehr Masse, als sie alle zusammen liefern könnten.",
+  },
+  "expanding-universe": {
+    title: "Rotverschiebung und das expandierende Universum",
+    subtitle:
+      "Fast jede Galaxie entfernt sich von uns, und je weiter weg sie ist, desto schneller. Das liegt nicht daran, dass wir irgendwo im Zentrum stünden. Es liegt daran, dass sich der Raum selbst dehnt.",
+  },
+  "big-bang": {
+    title: "Der Urknall: Beweise und Zeitleiste",
+    subtitle:
+      "Das Universum war einst heiß, dicht und fast gleichförmig, und es dehnt sich und kühlt seit 13,8 Milliarden Jahren ab. Drei unabhängige Beweise sagen das — und die ersten Minuten hallen bis heute nach.",
   },
   /* @lessons */
 };

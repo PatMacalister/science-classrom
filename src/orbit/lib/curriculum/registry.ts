@@ -4,6 +4,7 @@ import { unit1 } from "./unit1";
 import { unit2 } from "./unit2";
 import { unit3 } from "./unit3";
 import { unit4 } from "./unit4";
+import { unit5 } from "./unit5";
 
 /**
  * The curriculum, in teaching order. Units 0–3 are the core course — the
@@ -14,7 +15,7 @@ import { unit4 } from "./unit4";
  * a UnitModule and append it here — routing, navigation, numbering and
  * progress all pick it up automatically.
  */
-const MODULES: UnitModule[] = [unit0, unit1, unit2, unit3, unit4];
+const MODULES: UnitModule[] = [unit0, unit1, unit2, unit3, unit4, unit5];
 
 export const UNITS: Unit[] = MODULES.map((m) => m.unit);
 export const LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);
