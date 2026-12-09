@@ -6,23 +6,44 @@ import { useT } from "@/nimbus/lib/i18n";
 import { useProgress } from "@/shared/progress";
 
 /**
- * Parse a typed answer. Nimbus's numbers are pressures, heights, temperatures and rates,
- * often large, so thousands separators matter more than SI prefixes (a bare
- * "m" would be ambiguous between milli and metres): "4,600", "4.600",
- * "4 600" and "4.6k" all read as 4600; a lone comma is a decimal comma
- * ("1,5" = 1.5); "2.5e9" works for the very large. Trailing unit words are
- * ignored. Returns NaN when nothing parses.
+ * Parse one reading of a typed answer: a number with a decimal point or a
+ * decimal comma ("1,5" = 1.5), an optional exponent ("2.5e9") and an optional
+ * k or M ("4.6k" = 4600). A bare "m" is not a prefix here, since it would be
+ * ambiguous between milli and metres. Trailing unit words are ignored.
+ * Returns NaN when nothing parses. Thousands separators are handled by
+ * parseReadings below.
  */
 export function parseAnswer(input: string): number {
-  let s = input.trim().replace(/^[~≈]/, "");
-  const grouped = s.match(/^-?\d{1,3}(?:[.,\s'’]\d{3})+(?!\d)/);
-  if (grouped) s = grouped[0].replace(/[.,\s'’]/g, "") + s.slice(grouped[0].length);
-  s = s.replace(",", ".");
-  const m = s.match(/^(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*([kKM](?![a-zA-Z]))?/);
+  const m = input
+    .trim()
+    .replace(",", ".")
+    .match(/^(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*([kKM](?![a-zA-Z]))?/);
   if (!m) return NaN;
   const base = Number.parseFloat(m[1]);
   const mult = m[2] === "M" ? 1e6 : m[2] ? 1e3 : 1;
   return base * mult;
+}
+
+/**
+ * Every plausible reading of a typed answer. "4,600" may be four thousand six
+ * hundred (thousands separator) or 4.6 (decimal comma), and the same goes for
+ * "4.600" and "4 600" — which one is meant depends on the writer's locale, so
+ * the answer is checked against each reading rather than guessing one.
+ */
+export function parseReadings(input: string): number[] {
+  const s = input.trim().replace(/^[~≈]\s*/, "");
+  const out: number[] = [];
+  const add = (v: number) => {
+    if (Number.isFinite(v) && !out.includes(v)) out.push(v);
+  };
+  add(parseAnswer(s));
+  const grouped = s.match(/^-?[1-9]\d{0,2}([.,\s'’])\d{3}(?:\1\d{3})*(?!\d)/);
+  if (grouped) {
+    // a decimal part after the group: "4,600.5" or "4.600,5"
+    const rest = s.slice(grouped[0].length).replace(/^[.,](?=\d)/, ".");
+    add(parseAnswer(grouped[0].replace(/[.,\s'’]/g, "") + rest));
+  }
+  return out;
 }
 
 /** Plain number with grouping — "4,600 km", "0.0125 m/s". */
@@ -52,13 +73,13 @@ function ProblemRow({
   const [attempts, setAttempts] = useState(0);
 
   const check = () => {
-    const v = parseAnswer(input);
-    if (!Number.isFinite(v)) {
+    const readings = parseReadings(input);
+    if (readings.length === 0) {
       setVerdict("wrong");
       return;
     }
     const tol = (problem.tolerancePct ?? 2) / 100;
-    const ok = Math.abs(v - problem.answer) <= Math.abs(problem.answer) * tol + 1e-12;
+    const ok = readings.some((v) => Math.abs(v - problem.answer) <= Math.abs(problem.answer) * tol + 1e-12);
     setAttempts((a) => a + 1);
     if (ok) {
       setVerdict("solved");

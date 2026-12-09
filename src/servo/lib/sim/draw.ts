@@ -29,15 +29,24 @@ export function label(
   text: string,
   x: number,
   y: number,
-  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign; mono?: boolean } = {}
+  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign; mono?: boolean; maxW?: number } = {}
 ) {
+  const s = tl(text);
+  const font = (size: number) =>
+    opts.mono ? `${opts.bold ? "bold " : ""}${size}px Consolas, monospace` : FONT(size, opts.bold);
+  let size = opts.size ?? 13;
+  ctx.font = font(size);
+  // German runs longer than English: shrink a label that would overflow its box
+  if (opts.maxW) {
+    while (size > 7 && ctx.measureText(s).width > opts.maxW) {
+      size -= 0.5;
+      ctx.font = font(size);
+    }
+  }
   ctx.fillStyle = opts.color ?? COL.text;
-  ctx.font = opts.mono
-    ? `${opts.bold ? "bold " : ""}${opts.size ?? 13}px Consolas, monospace`
-    : FONT(opts.size ?? 13, opts.bold);
   ctx.textAlign = opts.align ?? "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(tl(text), x, y);
+  ctx.fillText(s, x, y);
 }
 
 export function dot(ctx: Ctx, x: number, y: number, r: number, color: string) {
@@ -122,8 +131,8 @@ export function meter(
   ctx.roundRect(x, y, w, h, 6);
   ctx.fill();
   ctx.stroke();
-  label(ctx, title, x + w / 2, y + 11, { color: COL.muted, size: 10 });
-  label(ctx, value, x + w / 2, y + 27, { color, size: 14, bold: true, mono: true });
+  label(ctx, title, x + w / 2, y + 11, { color: COL.muted, size: 10, maxW: w - 10 });
+  label(ctx, value, x + w / 2, y + 27, { color, size: 14, bold: true, mono: true, maxW: w - 10 });
 }
 
 /** Flat panel with border — background for sub-diagrams. */
@@ -266,7 +275,7 @@ export function barGauge(
     ctx.roundRect(x + 1.5, y + 1.5, (w - 3) * f, h - 3, 3);
     ctx.fill();
   }
-  if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: 11, color: COL.text, bold: true });
+  if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: 11, color: COL.text, bold: true, maxW: w - 6 });
 }
 
 /** Flame under a vessel — intensity 0..1. */
