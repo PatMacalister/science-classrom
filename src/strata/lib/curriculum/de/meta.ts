@@ -33,6 +33,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Gesteine führen Tagebuch, von unten nach oben geschrieben. Lerne die Regeln, mit denen man Ereignisse ordnet, die radioaktiven Uhren, die ihnen Zahlen geben, und die Fossilien, mit denen man eine Klippe in Wales einer in New York zuordnet.",
   },
+  u5: {
+    title: "Die Oberfläche formen",
+    blurb:
+      "Gebirge werden von unten aufgebaut und von oben abgetragen. Verfolge Gestein, wie es zu Boden verwittert, Flüsse hinabwandert und von Eis abgeschürft wird — und verfolge das Wasser, das in den Boden unter deinen Füßen sickert.",
+  },
   /* @@UNITS@@ */
 };
 
@@ -116,6 +121,27 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Fossilien und Korrelation: Die Seiten zuordnen",
     subtitle:
       "Ein Kanalbauer bemerkte, dass jede Gesteinsschicht ihre eigenen Fossilien enthielt, überall in derselben Reihenfolge. Diese eine Beobachtung ließ Geologen Gesteine quer durch ein Land zuordnen — und dann über Ozeane hinweg.",
+  },
+  /* ---- unit 5 ---- */
+  "weathering-and-soil": {
+    title: "Verwitterung und Boden: Gestein zerfällt",
+    subtitle:
+      "Jedes Sandkorn am Strand war einmal Teil eines festen Gesteins. Eis, Wasser, Säure und Wurzeln haben es zerlegt — und dabei den Boden geschaffen, der uns ernährt.",
+  },
+  "rivers": {
+    title: "Flüsse: Abtragen und Aufbauen",
+    subtitle:
+      "Ein Fluss ist ein Förderband, das Gebirge Korn für Korn ins Meer trägt. Unterwegs gräbt er Täler, schwingt in Schlingen und lässt sie als Seen zurück.",
+  },
+  "glaciers-and-ice-ages": {
+    title: "Gletscher und Eiszeiten",
+    subtitle:
+      "Vor zwanzigtausend Jahren bedeckte kilometerdickes Eis Skandinavien, Schottland und Kanada. Gletscher sind Eisströme, die Buch führen über Schnee, der kommt, und Schmelze, die geht — und dieses Buch folgt der Erdbahn.",
+  },
+  "groundwater": {
+    title: "Grundwasser: Das verborgene Reservoir",
+    subtitle:
+      "Im Boden steckt hundertmal mehr Süßwasser als in allen Flüssen und Seen der Welt. Es liegt nicht in unterirdischen Seen — es füllt die winzigen Räume zwischen den Körnern und bewegt sich langsam hindurch.",
   },
   /* @@LESSONS@@ */
 };
