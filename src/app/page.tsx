@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
-import { COURSES } from "@/shared/courses";
+import { VISIBLE_COURSES } from "@/shared/courses";
 
 /*
  * The landing page: one card per course from the manifest. Deliberately
@@ -59,7 +59,7 @@ export default function Landing() {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
       if (stored === "de" || stored === "en") setLang(stored);
     } catch {}
-    setDone(Object.fromEntries(COURSES.map((c) => [c.id, readDone(c.id)])));
+    setDone(Object.fromEntries(VISIBLE_COURSES.map((c) => [c.id, readDone(c.id)])));
   }, []);
 
   const pick = (l: Lang) => {
@@ -103,7 +103,7 @@ export default function Landing() {
         </section>
 
         <div className="course-grid">
-          {COURSES.map((c) => {
+          {VISIBLE_COURSES.map((c) => {
             const d = done[c.id] ?? 0;
             return (
               <Link

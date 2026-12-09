@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { SEARCH_INDEX, type SearchRow } from "@/shared/searchIndex.generated";
-import { COURSES } from "@/shared/courses";
+import { VISIBLE_COURSES } from "@/shared/courses";
 
 const LANG_KEY = "science-lang";
 
@@ -15,7 +15,10 @@ const LANG_KEY = "science-lang";
  * curriculum registries directly would pull every lab of every course into it.
  */
 
-const COURSE_BY_ID = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+const COURSE_BY_ID = Object.fromEntries(VISIBLE_COURSES.map((c) => [c.id, c]));
+
+/** The generated index covers every course folder; hidden courses are dropped here. */
+const ROWS = SEARCH_INDEX.filter((r) => r.course in COURSE_BY_ID);
 
 /** Score a row against the query; higher is better, 0 means "no match". */
 function score(row: SearchRow, q: string, de: boolean): number {
@@ -52,7 +55,7 @@ export default function SearchPage() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q.length < 2) return [];
-    return SEARCH_INDEX.filter((r) => course === "all" || r.course === course)
+    return ROWS.filter((r) => course === "all" || r.course === course)
       .map((r) => ({ r, s: score(r, q, de) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s || a.r.course.localeCompare(b.r.course) || a.r.unitNum - b.r.unitNum)
@@ -72,8 +75,8 @@ export default function SearchPage() {
         <h1>{de ? "Lektionen durchsuchen" : "Search the lessons"}</h1>
         <p className="subtitle">
           {de
-            ? `Alle ${SEARCH_INDEX.length} Lektionen aus jedem Kurs, in einem Feld.`
-            : `All ${SEARCH_INDEX.length} lessons across every course, in one box.`}
+            ? `Alle ${ROWS.length} Lektionen aus jedem Kurs, in einem Feld.`
+            : `All ${ROWS.length} lessons across every course, in one box.`}
         </p>
       </header>
 
@@ -95,7 +98,7 @@ export default function SearchPage() {
           >
             {de ? "Alle Kurse" : "All courses"}
           </button>
-          {COURSES.map((c) => (
+          {VISIBLE_COURSES.map((c) => (
             <button
               key={c.id}
               type="button"
