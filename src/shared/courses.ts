@@ -154,6 +154,23 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 22,
     unitsTotal: 7,
   },
+  {
+    id: "orbit",
+    name: "Orbit Academy",
+    emoji: "🔭",
+    accent: "#e879f9",
+    field: { en: "Astronomy", de: "Astronomie" },
+    tagline: {
+      en: "Astronomy from the turning sky up — the Moon and seasons, the Solar System, orbits, telescopes, the lives of stars, galaxies, the Big Bang and other worlds, plus a sky atlas with a memory hook for every object.",
+      de: "Astronomie vom drehenden Himmel aufwärts — Mond und Jahreszeiten, das Sonnensystem, Bahnen, Teleskope, Leben der Sterne, Galaxien, der Urknall und andere Welten, plus ein Himmelsatlas mit einer Eselsbrücke für jedes Objekt.",
+    },
+    capstone: {
+      en: "Ends under the real sky: your latitude measured from the pole star or the Southern Cross with a home-made quadrant, and the sidereal day and the Sun's diameter measured by hand — the Sun by projection only.",
+      de: "Endet unter dem echten Himmel: deine geografische Breite am Polarstern oder am Kreuz des Südens mit einem selbstgebauten Quadranten gemessen, dazu Sterntag und Sonnendurchmesser von Hand bestimmt — die Sonne nur per Projektion.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
 ];
 
 export function getCourse(id: string): CourseInfo | undefined {
