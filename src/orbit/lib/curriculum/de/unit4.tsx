@@ -25,7 +25,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Lichtjahre) entfernt. Die erste Sternparallaxe, die des Sterns 61 Cygni, maß Friedrich
           Wilhelm Bessel 1838: etwa 0,3″, die Breite einer Münze aus 15 km Entfernung. Heute hat das
           europäische Weltraumteleskop Gaia die Parallaxen von mehr als einer Milliarde Sterne
-          gemessen, manche auf wenige Millionstel Bogensekunden genau.
+          gemessen, die besten auf wenige Hunderttausendstel Bogensekunden genau.
         </p>
 
         <h2>Größenklassen: eine verkehrte Skala</h2>

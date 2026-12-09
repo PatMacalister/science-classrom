@@ -39,8 +39,8 @@ export const unit4: UnitModule = {
             the nearest, has p = 0.768″, so it lies 1.30 pc (4.24 light-years) away. The first
             stellar parallax, of the star 61 Cygni, was measured by Friedrich Wilhelm Bessel in
             1838: about 0.3″, the width of a coin seen from 15 km. Today the European space
-            telescope Gaia has measured parallaxes of more than a billion stars, some to a few
-            millionths of an arcsecond.
+            telescope Gaia has measured parallaxes of more than a billion stars, the best to a few
+            hundred-thousandths of an arcsecond.
           </p>
 
           <h2>Magnitudes: a backwards scale</h2>
