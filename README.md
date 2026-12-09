@@ -12,7 +12,7 @@ progress and language-aware interface:
 | 🧬 **Helix Academy** | `/helix` | Biology (23 lessons, 10 units, core + advanced through immunity, nerves and CRISPR) | Real DNA pulled out of a strawberry on a stick, and a balloon inflated by living yeast to a volume you predicted — plus the genetic code with a hook for every amino acid at `/helix/codons` |
 | 🪐 **Vector Academy** | `/vector` | Physics (18 lessons, 7 units, core + advanced) | g measured by hand with a string and a stopwatch, and the speed of sound clapped against a wall — plus every SI unit, prefix and constant with a memory hook at `/vector/units` |
 | 🤖 **Servo Academy** | `/servo` | Robotics (19 lessons, 7 units, core + advanced) | Two robots that answer to you: a line follower tuned from lurching to lapping, and an arm taught by demonstration to a measured 80% success rate — plus the whole parts bench with a memory hook each at `/servo/parts` |
-| 🪶 **Saga Academy** | `/saga` | Storytelling & novel writing (21 lessons, 7 units, core storytelling + novel-writing branch) | A story told aloud to a real listener, and your own novel started — premise, outline, cast, a first chapter and a 30-day plan — plus 30 story devices with a memory hook each at `/saga/devices` and repeatable writing exercises with a streak log at `/saga/practice` |
+| 🪶 **Saga Academy** *(hidden for now)* | `/saga` | Storytelling & novel writing (21 lessons, 7 units, core storytelling + novel-writing branch) | A story told aloud to a real listener, and your own novel started — premise, outline, cast, a first chapter and a 30-day plan — plus 30 story devices with a memory hook each at `/saga/devices` and repeatable writing exercises with a streak log at `/saga/practice` |
 | 🪨 **Strata Academy** | `/strata` | Geology (22 lessons, 7 units, core + advanced) | A rock hunt with nail, coin and vinegar, keyed out in a field notebook, and a real outcrop read in the field — mapped, measured for strike and dip with a phone, and its story written down — plus 38 rocks and minerals with a memory hook each at `/strata/cabinet` |
 | 🔭 **Orbit Academy** | `/orbit` | Astronomy (21 lessons, 7 units, core + advanced) | A first night under the real sky — the pole found, your latitude measured with a home-made quadrant — and the sky measured by hand: the sidereal day timed against a star and the Sun sized through a pinhole — plus 44 sky objects with a memory hook each at `/orbit/atlas` |
 
@@ -22,7 +22,12 @@ with numeric problems on quantitative lessons, a spaced-repetition review deck
 feed that deck, a progress dashboard (`/<course>/stats`) and a printable
 certificate (`/<course>/certificate`).
 
-Across courses: **`/search`** covers all 206 lessons in both languages, lessons
+Saga is currently flagged `hidden: true` in `src/shared/courses.ts`: it is left
+off the landing page and out of `/search` and is marked noindex, but stays
+built and reachable at `/saga`. Remove the flag (and the `robots` line in
+`src/app/saga/layout.tsx`) to publish it again.
+
+Across courses: **`/search`** covers all 206 lessons in both languages (185 while Saga is hidden), lessons
 can point at their counterpart in another field ("same idea, other course"),
 and every lab is keyboard-operable — the canvas takes focus, arrow keys steer a
 virtual pointer, Enter grabs and releases, and the readouts are a live region
