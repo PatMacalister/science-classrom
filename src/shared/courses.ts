@@ -179,6 +179,23 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "nimbus",
+    name: "Nimbus Academy",
+    emoji: "⛅",
+    accent: "#fde047",
+    field: { en: "Weather & Climate", de: "Wetter & Klima" },
+    tagline: {
+      en: "Meteorology from the air above your roof up — pressure, humidity and clouds, wind and fronts, thunderstorms and hurricanes, forecasting and the physics of climate, plus a cloud atlas with a memory hook for every cloud and sky sign.",
+      de: "Meteorologie von der Luft über deinem Dach aufwärts — Luftdruck, Feuchte und Wolken, Wind und Fronten, Gewitter und Hurrikane, Wettervorhersage und die Physik des Klimas, plus ein Wolkenatlas mit einer Eselsbrücke für jede Wolke und jedes Himmelszeichen.",
+    },
+    capstone: {
+      en: "Ends with your own instruments: a home-made weather station logged twice a day for two weeks, and ten days of your own forecasts scored against reality, persistence and the professionals.",
+      de: "Endet mit eigenen Instrumenten: eine selbstgebaute Wetterstation, zwei Wochen lang zweimal täglich abgelesen, und zehn Tage eigener Vorhersagen, bewertet gegen die Wirklichkeit, die Persistenz und die Profis.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
 ];
 
 /** The courses visitors are shown: everything not flagged `hidden`. */

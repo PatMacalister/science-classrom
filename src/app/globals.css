@@ -111,6 +111,21 @@
 .theme-orbit .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-orbit .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 
+.theme-nimbus {
+  --accent: #fde047;
+  --accent-dim: #a38a12;
+  --btn-fg: #2a2203;
+  /* entry kinds, used by the cloud atlas and its drill */
+  --nb-cloud: #93c5fd;
+  --nb-precipitation: #38bdf8;
+  --nb-optics: #f9a8d4;
+  --nb-system: #4ade80;
+}
+/* atlas tiles: WMO abbreviations, METAR codes ("FZRA") and map symbols are
+   wider than the single glyphs the shared tile styles were sized for */
+.theme-nimbus .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-nimbus .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+
 /* ---- daily practice (Saga) ---- */
 .pr-stats {
   display: flex;
