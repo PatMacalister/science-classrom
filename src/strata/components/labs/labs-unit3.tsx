@@ -680,7 +680,7 @@ export function VolcanoLab() {
       D.label(ctx, name, ax + 56, (ly(l0) + ly(l1)) / 2, { size: 10, align: "left", color: col, maxW: 80 });
     }
     D.wire(ctx, [[px + 14, ly(logEta)], [px + 242, ly(logEta)]], D.COL.accent, 2);
-    D.label(ctx, `${tl("this magma")}: ${pow10(logEta)} Pa·s`, px + 128, ly(logEta) - 11, { size: 11, bold: true, color: D.COL.accent, maxW: 230 });
+    D.label(ctx, `${tl("this magma")}: ${pow10(logEta)} Pa·s`, px + 16, ly(logEta) - 11, { size: 11, bold: true, align: "left", color: D.COL.accent, maxW: 136 });
   };
 
   return (

@@ -395,7 +395,8 @@ export function DecayLab() {
     D.panel(ctx, 450, 14, 436, 420);
     const X = (h: number) => gx + (h / 6) * gw;
     const Y = (f: number) => gy + gh - f * gh;
-    D.axes(ctx, gx, gy, gw, gh, "time, in half-lives");
+    D.axes(ctx, gx, gy, gw, gh);
+    D.label(ctx, "time, in half-lives", gx + gw / 2, gy + gh + 28, { size: 10, color: D.COL.muted, maxW: gw });
     D.label(ctx, "share of atoms", gx, gy - 18, { size: 10, align: "left", color: D.COL.muted });
     const pc: Array<[number, number]> = [];
     const dc: Array<[number, number]> = [];
