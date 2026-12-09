@@ -38,7 +38,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Gebirge werden von unten aufgebaut und von oben abgetragen. Verfolge Gestein, wie es zu Boden verwittert, Flüsse hinabwandert und von Eis abgeschürft wird — und verfolge das Wasser, das in den Boden unter deinen Füßen sickert.",
   },
-  /* @@UNITS@@ */
+  u6: {
+    title: "Strukturen und Karten",
+    blurb:
+      "Schichten, die flach abgelagert wurden, enden verbogen, zerbrochen und hochkant gestellt. Lerne Falten und Verwerfungen zu lesen, eine geologische Karte in einen Schnitt durch den Untergrund zu verwandeln — und lies dann selbst einen echten Aufschluss.",
+  },
 };
 
 export const lessonMetaDe: Record<string, Partial<Lesson>> = {
@@ -143,5 +147,20 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     subtitle:
       "Im Boden steckt hundertmal mehr Süßwasser als in allen Flüssen und Seen der Welt. Es liegt nicht in unterirdischen Seen — es füllt die winzigen Räume zwischen den Körnern und bewegt sich langsam hindurch.",
   },
-  /* @@LESSONS@@ */
+  /* ---- unit 6 ---- */
+  "folds-and-faults": {
+    title: "Falten und Verwerfungen: Gestein unter Spannung",
+    subtitle:
+      "Derselbe Druck, der Gestein einen Kilometer tief zu Falten staucht, lässt es nahe der Oberfläche an Verwerfungen brechen. Was geschieht, hängt von Hitze, Druck und Zeit ab.",
+  },
+  "geologic-maps": {
+    title: "Geologische Karten: In den Untergrund sehen",
+    subtitle:
+      "Eine geologische Karte zeigt überall, welches Gestein an der Oberfläche liegt. Mit ein paar Regeln und einigen Fallzeichen kannst du daraus zeichnen, was einen Kilometer tiefer liegt.",
+  },
+  "read-an-outcrop": {
+    title: "Feldaufgabe: Einen Aufschluss lesen",
+    subtitle:
+      "Finde die geologische Karte deines Wohnorts, besuche sicher und legal eine echte Felswand, miss sie ein, skizziere sie und schreib die Geschichte auf, die sie erzählt.",
+  },
 };

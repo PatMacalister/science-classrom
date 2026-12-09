@@ -8,6 +8,7 @@ import { unit2De } from "./de/unit2";
 import { unit3De } from "./de/unit3";
 import { unit4De } from "./de/unit4";
 import { unit5De } from "./de/unit5";
+import { unit6De } from "./de/unit6";
 
 /**
  * Per-lesson German content overrides. Anything omitted falls back to the
@@ -33,6 +34,7 @@ const CONTENT_DE: Record<string, LessonContentDe> = {
   ...unit3De,
   ...unit4De,
   ...unit5De,
+  ...unit6De,
 };
 
 export function localizeUnit(unit: Unit, lang: Lang): Unit {
