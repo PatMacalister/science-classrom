@@ -38,6 +38,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Tritt einen Schritt zurück, von einzelnen Sternen zu der Insel aus 200 Milliarden, auf der wir leben, und dann zu den Milliarden Inseln jenseits davon. Wiege unsere Galaxis und finde sie schwerer als ihre Sterne, miss die Ausdehnung des Raums und dreh die Uhr des Universums bis zu seinen ersten Sekunden zurück.",
   },
+  u6: {
+    title: "Andere Welten",
+    blurb:
+      "Vor dreißig Jahren kannten wir keinen einzigen Planeten um einen anderen sonnenähnlichen Stern; heute kennen wir Tausende. Lerne, wie man einen Planeten in Billionen Kilometern Entfernung findet und wiegt, was nötig ist, damit flüssiges Wasser auf ihm überdauert — und miss zum Schluss selbst den Himmel aus.",
+  },
   /* @units */
 };
 
@@ -137,6 +142,22 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Der Urknall: Beweise und Zeitleiste",
     subtitle:
       "Das Universum war einst heiß, dicht und fast gleichförmig, und es dehnt sich und kühlt seit 13,8 Milliarden Jahren ab. Drei unabhängige Beweise sagen das — und die ersten Minuten hallen bis heute nach.",
+  },
+  /* ---- unit 6 ---- */
+  exoplanets: {
+    title: "Exoplaneten finden: Schatten und Taumeln",
+    subtitle:
+      "Ein Planet neben seinem Stern ist wie ein Glühwürmchen neben einem Suchscheinwerfer, von einem anderen Kontinent aus gesehen. Darum sehen Astronomen den Planeten selten selbst. Sie beobachten, wie der Stern dunkler wird oder schwankt.",
+  },
+  "habitable-zones": {
+    title: "Habitable Zonen: Wo Wasser flüssig sein kann",
+    subtitle:
+      "Leben, wie wir es kennen, braucht flüssiges Wasser, und ein Planet hält flüssiges Wasser nur, wenn er seinem Stern weder zu nah noch zu fern ist. Doch der richtige Abstand ist der Anfang der Fragen, nicht ihr Ende.",
+  },
+  "measure-the-sky": {
+    title: "Abschlussprojekt: Miss den Himmel selbst",
+    subtitle:
+      "Zwei klassische Messungen mit selbst gebauten Werkzeugen: wie lange die Erde wirklich für eine Drehung braucht, gestoppt an einem Stern, und wie groß die Sonne ist, aus ihrem Bild durch ein Loch. Dann vergleiche deine Zahlen mit den anerkannten Werten.",
   },
   /* @lessons */
 };
