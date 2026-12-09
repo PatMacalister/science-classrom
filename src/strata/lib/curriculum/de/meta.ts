@@ -28,6 +28,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Der Boden unter dir bewegt sich, etwa so schnell, wie deine Fingernägel wachsen. Lerne, wie Platten Erdbeben und Vulkane antreiben, orte ein Erdbeben aus drei Seismogrammen — und geh dann hinaus und suche deine eigenen Gesteine.",
   },
+  u4: {
+    title: "Die Überlieferung lesen",
+    blurb:
+      "Gesteine führen Tagebuch, von unten nach oben geschrieben. Lerne die Regeln, mit denen man Ereignisse ordnet, die radioaktiven Uhren, die ihnen Zahlen geben, und die Fossilien, mit denen man eine Klippe in Wales einer in New York zuordnet.",
+  },
   /* @@UNITS@@ */
 };
 
@@ -95,6 +100,22 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Geländeaufgabe: die Gesteinssuche",
     subtitle:
       "Fünf Gesteine aus deiner Umgebung, ein Nagel, eine Münze und ein Schuss Essig. Teste sie, ordne sie ein und halte sie in einem Notizbuch fest — so, wie Geologen seit zwei Jahrhunderten arbeiten.",
+  },
+  /* ---- unit 4 ---- */
+  "stratigraphy": {
+    title: "Stratigraphie: Was kam zuerst?",
+    subtitle:
+      "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und um Seiten beraubt wurde.",
+  },
+  "radiometric-dating": {
+    title: "Radiometrische Datierung: Uhren im Gestein",
+    subtitle:
+      "Kein einzelnes Atom weiß, wann es zerfällt. Ein Kristall mit einer Milliarde davon geht genauer als jede Uhr — und läuft seit dem Tag, an dem er entstand.",
+  },
+  "fossils-and-correlation": {
+    title: "Fossilien und Korrelation: Die Seiten zuordnen",
+    subtitle:
+      "Ein Kanalbauer bemerkte, dass jede Gesteinsschicht ihre eigenen Fossilien enthielt, überall in derselben Reihenfolge. Diese eine Beobachtung ließ Geologen Gesteine quer durch ein Land zuordnen — und dann über Ozeane hinweg.",
   },
   /* @@LESSONS@@ */
 };
