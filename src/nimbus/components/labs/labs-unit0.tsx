@@ -101,8 +101,8 @@ export function AirColumnLab() {
       D.label(ctx, name, cx0 + cw + 18, (yOfKm(a) + yOfKm(b)) / 2, { size: 10, color: D.COL.muted, align: "left", maxW: 96 });
       if (a > 0) D.dashed(ctx, [[cx0 - 4, yOfKm(a)], [cx0 + cw + 12, yOfKm(a)]], "rgba(221,230,240,0.35)", 1, [3, 4]);
     }
-    D.label(ctx, "tropopause", cx0 + cw / 2, yOfKm(11) - 7, { size: 9, color: D.COL.muted });
-    D.label(ctx, "stratopause", cx0 + cw / 2, yOfKm(47) - 7, { size: 9, color: D.COL.muted });
+    D.label(ctx, "tropopause", cx0 + cw - 4, yOfKm(11) - 7, { size: 9, color: D.COL.muted, align: "right", maxW: 70 });
+    D.label(ctx, "stratopause", cx0 + cw - 4, yOfKm(47) - 7, { size: 9, color: D.COL.muted, align: "right", maxW: 70 });
     // height ticks
     for (const t of [0, 1, 2, 5, 10, 20, 30, 50, 80]) {
       const y = yOfKm(t);
@@ -129,7 +129,7 @@ export function AirColumnLab() {
     D.dot(ctx, bx, by, Math.min(br, 26), D.COL.accent);
     ctx.fillStyle = "#101825";
     ctx.fillRect(bx - 4, by + 24, 8, 6);
-    D.label(ctx, "drag", bx, by, { size: 9, color: "#2a2203", bold: true });
+    D.label(ctx, "drag", bx, by, { size: 8, color: "#2a2203", bold: true, maxW: Math.min(br, 26) * 2 - 2 });
 
     /* ---- temperature profile ---- */
     const gx = 400;
@@ -337,7 +337,7 @@ export function SunHeatLab() {
     ctx.fillStyle = surf.col;
     ctx.fillRect(11, gy, 418, 30);
     ctx.fillStyle = D.COL.soil;
-    ctx.fillRect(11, gy + 30, 418, 40);
+    ctx.fillRect(11, gy + 30, 418, 69);
     // beam one metre wide (60 px), coming in at elevation `elev` from the left
     const w = 60;
     const fp = w / Math.sin(elev * DEG); // footprint on the ground

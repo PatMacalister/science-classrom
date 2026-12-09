@@ -142,7 +142,7 @@ export function SoundingLab() {
       D.dashed(ctx, [[GX, Y(el)], [GX + GW, Y(el)]], "rgba(246,178,107,0.5)", 1);
       D.label(ctx, "cloud top (equilibrium level)", GX + GW - 4, Y(el) - 8, { size: 9, color: D.COL.amber, align: "right" });
     }
-    D.label(ctx, "environment", X(env[9]) + 8, Y(9), { size: 10, color: D.COL.warm, align: "left" });
+    D.label(ctx, "environment", X(env[9]) - 10, Y(9) + 2, { size: 10, color: D.COL.warm, align: "right" });
     D.label(ctx, "parcel", X(path.T[Math.round(7 / DZ)]) - 8, Y(7), { size: 10, color: D.COL.accent, align: "right" });
 
     // the parcel itself
@@ -151,7 +151,10 @@ export function SoundingLab() {
     D.glow(ctx, px, Y(pz), 16, D.COL.accent, 0.5);
     D.dot(ctx, px, Y(pz), 8, pz > path.lcl ? D.COL.cloud : D.COL.accent);
     D.ring(ctx, px, Y(pz), 8, "#2a2203", 1.5);
-    if (!pc.free && pc.trail.length === 0) D.label(ctx, "drag me up", px + 12, Y(pz) - 12, { size: 10, color: D.COL.accent, align: "left" });
+    if (!pc.free && pc.trail.length === 0) {
+      const right = px < 470;
+      D.label(ctx, "drag me up", px + (right ? 12 : -12), Y(pz) - 12, { size: 10, color: D.COL.accent, align: right ? "left" : "right" });
+    }
 
     /* ---- the column view ---- */
     D.panel(ctx, 620, 10, 270, 420);

@@ -114,7 +114,7 @@ export function FrontLab() {
     if (kind === "warm") D.label(ctx, "warm air glides up", lx(xf + 160), zy(9), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
     else D.label(ctx, "cold air pushes under", lx(xf - 150), zy(1.4), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
     D.label(ctx, "cold air", lx(kind === "warm" ? xf + 240 : xf - 150), zy(kind === "warm" ? 0.5 : 0.6), { size: 11, color: D.COL.cold, bold: true });
-    D.label(ctx, "warm air", lx(kind === "warm" ? xf - 120 : xf + 150), zy(kind === "warm" ? 1.2 : 0.6), { size: 11, color: D.COL.warm, bold: true });
+    D.label(ctx, "warm air", lx(kind === "warm" ? xf + 40 : xf + 150), zy(kind === "warm" ? 7.5 : 0.6), { size: 11, color: D.COL.warm, bold: true });
     // clouds along the frontal surface
     const r = rng(7);
     if (kind === "warm") {

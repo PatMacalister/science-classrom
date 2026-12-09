@@ -73,8 +73,8 @@ export function OneLayerPlanetLab() {
     // sunlight in and reflected
     D.arrow(ctx, 70, 30, 70, 352, D.COL.sun, W((S0 * sun) / 4), 12);
     D.label(ctx, `${tl("sunlight")} ${((S0 * sun) / 4).toFixed(0)}`, 82, 50, { size: 10, color: D.COL.sun, align: "left" });
-    D.arrow(ctx, 120, 352, 150, 30, "rgba(255,240,200,0.6)", W(reflected), 10);
-    D.label(ctx, `${tl("reflected")} ${reflected.toFixed(0)}`, 162, 80, { size: 10, color: "rgba(255,240,200,0.9)", align: "left" });
+    D.arrow(ctx, 150, 352, 195, 30, "rgba(255,240,200,0.6)", W(reflected), 10);
+    D.label(ctx, `${tl("reflected")} ${reflected.toFixed(0)}`, 202, 80, { size: 10, color: "rgba(255,240,200,0.9)", align: "left" });
     // surface infrared up, part absorbed by the layer
     D.arrow(ctx, 260, 355, 260, 245, D.COL.warm, W(surfUp), 12);
     D.label(ctx, `${tl("surface infrared")} ${surfUp.toFixed(0)}`, 272, 330, { size: 10, color: D.COL.warm, align: "left" });
@@ -275,7 +275,7 @@ export function ClimateGraphLab() {
     D.curve(ctx, cl.temps.map((c, m) => [gx + m * colW + colW / 2, TY(c)]), D.COL.warm, 2.6);
     cl.temps.forEach((c, m) => D.dot(ctx, gx + m * colW + colW / 2, TY(c), 3, D.COL.warm));
     MONTHS.forEach((mo, m) => D.label(ctx, mo, gx + m * colW + colW / 2, gy + gh + 10, { size: 10, color: D.COL.muted }));
-    D.label(ctx, `${tl("mean")} ${cl.mean.toFixed(1)} °C · ${tl("range")} ${cl.range.toFixed(1)} °C · ${Math.round(cl.P)} mm`, 290, 404, { size: 11, color: D.COL.text, maxW: 520 });
+    D.label(ctx, `${tl("mean")} ${cl.mean.toFixed(1)} °C · ${tl("annual range")} ${cl.range.toFixed(1)} °C · ${Math.round(cl.P)} mm`, 290, 404, { size: 11, color: D.COL.text, maxW: 520 });
 
     /* ---- the imaginary continent ---- */
     D.panel(ctx, 580, 10, 310, 420);
