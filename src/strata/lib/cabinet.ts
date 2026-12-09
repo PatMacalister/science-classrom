@@ -32,7 +32,7 @@ export interface SpecimenEntry {
   fact: string;
   factDe: string;
   kind: SpecimenKind;
-  /** English memory hook; `*stars*` mark the emphasised parts. */
+  /** English memory hook; `*stars*` mark the emphasised words. */
   hook: string;
   /** German Eselsbrücke, same convention. */
   esel: string;

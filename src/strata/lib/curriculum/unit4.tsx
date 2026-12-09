@@ -460,7 +460,7 @@ export const unit4: UnitModule = {
           <p>
             A fossil is any trace of ancient life preserved in rock: a shell, a bone, a leaf, a
             footprint, a burrow. Most living things rot away or are eaten. The best chance of
-            becoming a fossil goes to hard parts — shells, bones, teeth — buried quickly in fine
+            becoming a fossil goes to hard remains — shells, bones, teeth — buried quickly in fine
             sediment, away from oxygen and scavengers. That is why the record is full of sea
             creatures with shells and nearly empty of jellyfish and worms.
           </p>

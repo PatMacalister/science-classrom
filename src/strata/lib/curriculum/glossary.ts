@@ -57,11 +57,11 @@ function compile() {
     }
   }
   multi.sort((a, b) => b.length - a.length);
-  const parts = [
+  const alternatives = [
     ...multi.map(esc),
     ...single.map((c) => `(?<![\\w<&/₀-₉⁰-⁹])${esc(c)}(?![\\w>₀-₉⁰-⁹])`),
   ];
-  compiled = { regex: new RegExp(parts.join("|"), "g"), lookup };
+  compiled = { regex: new RegExp(alternatives.join("|"), "g"), lookup };
   return compiled;
 }
 

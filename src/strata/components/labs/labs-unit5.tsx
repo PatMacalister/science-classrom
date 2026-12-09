@@ -352,7 +352,7 @@ export function MeanderLab() {
           ];
         }
         let pts = resample(next);
-        // cutoff: two parts of the channel far apart along the river but close on the ground
+        // cutoff: two stretches of the channel far apart along the river but close on the ground
         outer: for (let i = 0; i < pts.length; i++) {
           for (let j = i + 12; j < pts.length; j++) {
             if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < 12) {

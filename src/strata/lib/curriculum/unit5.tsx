@@ -702,7 +702,7 @@ export const unit5: UnitModule = {
             <span className="co-title">A slow-filling account</span>
             <p>
               Deep aquifers can hold water that fell as rain thousands of years ago. Where pumping
-              takes out more than rain puts back, water tables fall year after year — in parts of
+              takes out more than rain puts back, water tables fall year after year — in regions of
               India, the American High Plains and the Middle East by a metre or more a year. Once
               compacted, a drained clay layer may never hold as much water again, and the ground
               above it sinks.
