@@ -4,6 +4,7 @@ import type { ChecklistItem, Lesson, NumericProblem, QuizQuestion, Unit } from "
 import { unitMetaDe, lessonMetaDe } from "./de/meta";
 import { unit0De } from "./de/unit0";
 import { unit1De } from "./de/unit1";
+import { unit2De } from "./de/unit2";
 
 /**
  * Per-lesson German content overrides. Anything omitted falls back to the
@@ -25,6 +26,7 @@ export interface LessonContentDe {
 const CONTENT_DE: Record<string, LessonContentDe> = {
   ...unit0De,
   ...unit1De,
+  ...unit2De,
 };
 
 export function localizeUnit(unit: Unit, lang: Lang): Unit {

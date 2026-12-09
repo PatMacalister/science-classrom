@@ -18,6 +18,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Ein Stern, acht Planeten und ein Schwarm Überbleibsel. Bring zuerst den Maßstab in Ordnung — Größen und Abstände weigern sich, auf eine Seite zu passen —, dann sieh, warum felsige Welten nahe der Sonne kreisen, Riesen weiter draußen, und warum Kometen vom kalten Rand kommen.",
   },
+  u2: {
+    title: "Schwerkraft und Umlaufbahnen",
+    blurb:
+      "Warum sich die Planeten so bewegen, wie sie es tun. Kepler las drei Regeln aus jahrelangen Messungen heraus; Newton zeigte, dass alle drei aus einer einzigen Kraft folgen. Unterwegs stellt sich heraus: Eine Umlaufbahn ist nichts anderes als Fallen und Danebenfallen.",
+  },
   /* @units */
 };
 
@@ -53,6 +58,17 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Asteroiden, Kometen und Sternschnuppen",
     subtitle:
       "Die Reste des Planetenbaus: Geröll, das nie ein Planet wurde, Schneebälle vom kalten Rand, die Schweife bekommen, wenn sie zur Sonne fallen, und der Staub, den sie verlieren und der über unseren Himmel zischt.",
+  },
+  /* ---- unit 2 ---- */
+  "keplers-laws": {
+    title: "Keplers Gesetze: Form und Takt der Umlaufbahnen",
+    subtitle:
+      "Planeten bewegen sich auf Ellipsen, werden nahe der Sonne schneller und fern von ihr langsamer, und ihre Jahre wachsen in einem strengen Verhältnis zu ihrem Abstand. Drei Regeln, gefunden in einem Berg von Zahlen über den Mars.",
+  },
+  "gravity-and-orbits": {
+    title: "Newtons Kanonenkugel: Um die Welt fallen",
+    subtitle:
+      "Schieß eine Kugel schnell genug seitwärts, und der Boden krümmt sich unter ihr so schnell weg, wie sie fällt. Mehr ist eine Umlaufbahn nicht — und darum schweben Astronauten, obwohl die Schwerkraft sie fast so fest hält wie dich.",
   },
   /* @lessons */
 };
