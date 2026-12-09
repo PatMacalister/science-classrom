@@ -18,6 +18,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Gesteine bestehen aus Mineralen, und Minerale aus Atomen in vollkommener Ordnung. Lerne, was etwas zu einem Mineral macht, warum Kristalle ebene Flächen bekommen — und wie man eines mit Fingernagel, Münze und einem Tropfen Säure bestimmt.",
   },
+  u2: {
+    title: "Der Kreislauf der Gesteine",
+    blurb:
+      "Jedes Gestein gehört zu einer von drei Gruppen — magmatisch, sedimentär oder metamorph —, und jede kann zu den anderen werden. Lerne an seinem Aussehen abzulesen, wie ein Gestein entstanden ist, und folge dann einem Sandkorn durch den ganzen Kreislauf.",
+  },
   /* @@UNITS@@ */
 };
 
@@ -43,6 +48,27 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Minerale bestimmen: Der Detektivkoffer",
     subtitle:
       "Die Farbe lügt. Härte, Strich, Glanz, Spaltbarkeit und Dichte nicht. Mit Fingernagel, Münze, Nagel und Küchenwaage bestimmst du die meisten häufigen Minerale in Minuten.",
+  },
+  /* ---- unit 2 ---- */
+  "igneous-rocks": {
+    title: "Magmatische Gesteine: erstarrtes Feuer",
+    subtitle:
+      "Granit und Basalt können aus derselben Art Schmelze wachsen. Ob große Kristalle entstehen, winzige oder Glas, hängt von einem einzigen Umstand ab: wie viel Zeit die Schmelze zum Abkühlen hatte.",
+  },
+  "sedimentary-rocks": {
+    title: "Sedimentgesteine: Seiten der Vergangenheit",
+    subtitle:
+      "Gebirge zerfallen, Flüsse tragen die Bruchstücke fort, und die Bruchstücke setzen sich in Schichten ab, die zu neuem Gestein werden. Die Korngröße verrät, wie schnell das Wasser floss.",
+  },
+  "metamorphic-rocks": {
+    title: "Metamorphe Gesteine: verwandelt, ohne zu schmelzen",
+    subtitle:
+      "Versenke einen Tonstein zehn Kilometer tief in einem wachsenden Gebirge, und er wird zu Tonschiefer, dann zu Glimmerschiefer, dann zu Gneis — neue Minerale wachsen im festen Gestein.",
+  },
+  "the-rock-cycle": {
+    title: "Der Gesteinskreislauf: keine Spur eines Anfangs",
+    subtitle:
+      "Jedes Atom im Gestein unter deinen Füßen war vermutlich schon Magma, Sand und Schiefer. Zwei Motoren — die Wärme der Erde und die der Sonne — halten das Material in Bewegung.",
   },
   /* @@LESSONS@@ */
 };
