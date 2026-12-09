@@ -65,10 +65,9 @@ export const unit3De: Record<string, LessonContentDe> = {
           Molekülen. Ordnet man Sterne nach ihren Linien, erhält man die{" "}
           <strong>Spektralklassen</strong>, von der heißesten zur kühlsten:
         </p>
-        <div className="formula">
-          O — B — A — F — G — K — M
-          <span className="note">von über 30.000 K bis hinab zu etwa 2.500 K; die Sonne ist ein G-Stern</span>
-        </div>
+        <p>
+          <strong>O — B — A — F — G — K — M</strong>: von über 30.000 K bis hinab zu etwa 2.500 K; die Sonne ist ein G-Stern.
+        </p>
 
         <h2>Linien, die wandern: die Dopplerverschiebung</h2>
         <p>

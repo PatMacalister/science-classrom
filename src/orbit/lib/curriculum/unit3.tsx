@@ -88,10 +88,9 @@ export const unit3: UnitModule = {
             Sorting stars by their lines gives the <strong>spectral classes</strong>, from hottest
             to coolest:
           </p>
-          <div className="formula">
-            O — B — A — F — G — K — M
-            <span className="note">above 30,000 K down to about 2,500 K; the Sun is a G star</span>
-          </div>
+          <p>
+            <strong>O — B — A — F — G — K — M</strong>: above 30,000 K down to about 2,500 K; the Sun is a G star.
+          </p>
 
           <h2>Lines that move: the Doppler shift</h2>
           <p>
