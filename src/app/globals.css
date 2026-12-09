@@ -96,6 +96,21 @@
 .theme-strata .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-strata .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 
+.theme-orbit {
+  --accent: #e879f9;
+  --accent-dim: #a23bb0;
+  --btn-fg: #2a0a2e;
+  /* object kinds, used by the sky atlas and its drill */
+  --sk-world: #38bdf8;
+  --sk-star: #f6b26b;
+  --sk-constellation: #4ade80;
+  --sk-deep-sky: #c792ea;
+}
+/* atlas tiles: magnitudes ("−1.46"), IAU abbreviations and catalogue numbers
+   are wider than the single glyphs the shared tile styles were sized for */
+.theme-orbit .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-orbit .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+
 /* ---- daily practice (Saga) ---- */
 .pr-stats {
   display: flex;
