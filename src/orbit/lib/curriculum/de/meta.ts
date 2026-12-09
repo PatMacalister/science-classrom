@@ -28,6 +28,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Fast alles, was wir über das Universum wissen, kommt als Licht bei uns an. Lerne, aus dem Spektrum eines Sterns seine Temperatur, seine Zutaten und seine Bewegung abzulesen, finde heraus, was ein Teleskop wirklich leistet — und dann geh hinaus und benutze deine eigenen Augen.",
   },
+  u4: {
+    title: "Sterne",
+    blurb:
+      "Wie weit ist ein Stern entfernt, wie hell ist er wirklich, und wie lange wird er leuchten? Miss Entfernungen mit der Parallaxe, ordne Sterne im Hertzsprung-Russell-Diagramm und folge einem Stern von seiner ersten Fusion bis zu seinem endgültigen Kollaps.",
+  },
   /* @units */
 };
 
@@ -90,6 +95,27 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Abschlussprojekt: Deine erste Nacht draußen",
     subtitle:
       "Setz den Grundkurs unter einem echten Himmel ein. Finde den Himmelspol, miss deine geografische Breite mit einem selbst gebauten Quadranten, lerne fünf Sternbilder, erwische einen Planeten und verfolge den Mond eine Woche lang.",
+  },
+  /* ---- unit 4 ---- */
+  "distance-and-brightness": {
+    title: "Parallaxe und Größenklasse: Wie weit, wie hell",
+    subtitle:
+      "Halt einen Finger hoch und blinzle abwechselnd links und rechts: Er springt vor dem Hintergrund. Die Erdbahn macht dasselbe mit nahen Sternen — und kennst du erst die Entfernung eines Sterns, weißt du, wie hell er wirklich ist.",
+  },
+  "hr-diagram": {
+    title: "Das Hertzsprung-Russell-Diagramm",
+    subtitle:
+      "Trägt man Sterne nach Temperatur und wahrer Helligkeit auf, verteilen sie sich nicht zufällig: Die meisten liegen auf einem Band, einige sammeln sich in zwei weiteren Gruppen. Das Muster ist der Schlüssel zum Leben der Sterne.",
+  },
+  "stellar-lives": {
+    title: "Wie Sterne leben: Gleichgewicht und Brennstoff",
+    subtitle:
+      "Ein Stern ist ein Ringkampf zwischen der Schwerkraft, die nach innen drückt, und heißem Gas, das nach außen drängt, im Gleichgewicht gehalten durch die Fusion im Kern. Je schwerer der Stern, desto härter der Kampf — und desto früher geht ihm der Brennstoff aus.",
+  },
+  "stellar-deaths": {
+    title: "Wie Sterne sterben: Weiße Zwerge, Neutronensterne, Schwarze Löcher",
+    subtitle:
+      "Das Ende eines Sterns entscheidet seine Masse. Sonnenähnliche Sterne blasen eine leuchtende Hülle ab und hinterlassen eine heiße Glut; schwere Sterne stürzen in Sekundenbruchteilen zusammen und explodieren und hinterlassen etwas weit Seltsameres.",
   },
   /* @lessons */
 };
