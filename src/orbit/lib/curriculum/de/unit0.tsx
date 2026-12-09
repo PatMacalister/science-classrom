@@ -9,7 +9,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <p>
           Schau in einer klaren Nacht nach oben, und die Sterne wirken, als wären sie an die
           Innenseite einer riesigen Kuppel geheftet. Das sind sie natürlich nicht: Der nächste ist
-          40 Billionen Kilometer entfernt, andere tausendmal weiter. Aber alle sind so weit weg,
+          40 Billionen Kilometer entfernt, andere Tausende Male weiter. Aber alle sind so weit weg,
           dass deine Augen die Entfernungen nicht unterscheiden können — und um sich am Himmel
           zurechtzufinden, spielt das keine Rolle. Darum behält die Astronomie das alte Bild mit
           Absicht bei und nennt es die <strong>Himmelskugel</strong>: eine gedachte, riesige Kugel
@@ -121,7 +121,7 @@ export const unit0De: Record<string, LessonContentDe> = {
             Tag auch etwa 1° auf ihrer Bahn weiterläuft und sich deshalb ein wenig mehr drehen
             muss, bis die Sonne wieder im Meridian steht. Die Folge: Jeder Stern geht etwa vier
             Minuten früher auf als in der Nacht davor, zwei Stunden früher pro Monat — darum gehören
-            die Winterabende dem Orion und die Sommerabende dem Skorpion. Im Abschlussprojekt des
+            die Abende um den Januar dem Orion und die um den Juli dem Skorpion. Im Abschlussprojekt des
             Aufbaukurses stoppst du diesen Unterschied selbst.
           </p>
         </div>
@@ -231,7 +231,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Die Erdrotation wird langsamer",
           "Die Sterne wandern nach Osten über den Himmel",
           "Die Uhren werden auf Sommerzeit umgestellt",
-          "Die Erde dreht sich relativ zu den Sternen in 23 h 56 min einmal, etwas schneller als ein Sonnentag",
+          "Die Erde dreht sich relativ zu den Sternen in 23 h 56 min einmal, etwas weniger als ein Sonnentag",
         ],
         answer: 3,
         explain:
@@ -497,7 +497,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           Die Linie durch die beiden Knoten behält ihre Richtung im Raum (sie dreht sich nur
           langsam, einmal in 18,6 Jahren), deshalb zeigt sie etwa zweimal im Jahr auf die Sonne.
           Diese Zeitfenster, rund 173 Tage auseinander, sind die{" "}
-          <strong>Finsternis-Jahreszeiten</strong>; jedes Jahr hat mindestens zwei
+          <strong>Finsternissaisons</strong>; jedes Jahr hat mindestens zwei
           Sonnenfinsternisse und insgesamt bis zu sieben Finsternisse, wobei jede Sonnenfinsternis
           nur entlang eines schmalen Streifens total ist.
         </p>
@@ -593,7 +593,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         ],
         answer: 0,
         explain:
-          "Eine Finsternis braucht einen Neumond nahe einem Knoten, wo sich die beiden Bahnebenen kreuzen. Das geschieht nur in den Finsternis-Jahreszeiten, etwa zweimal im Jahr.",
+          "Eine Finsternis braucht einen Neumond nahe einem Knoten, wo sich die beiden Bahnebenen kreuzen. Das geschieht nur in den Finsternissaisons, etwa zweimal im Jahr.",
       },
       {
         q: "Welches ist die einzige sichere Art, eine partielle Sonnenfinsternis zu beobachten, die dieser Kurs empfiehlt?",

@@ -17,7 +17,7 @@ export const unit6: UnitModule = {
       unitId: "u6",
       title: "Folds and Faults: Rock Under Stress",
       subtitle:
-        "The same squeeze that crumples rock into folds a kilometre down snaps it along faults near the surface. Which one happens depends on heat, pressure and time.",
+        "The same squeeze that crumples rock into folds kilometres down snaps it along faults near the surface. Which one happens depends on heat, pressure and time.",
       buildsOn: ["plate-tectonics", "earthquakes", "stratigraphy"],
       Theory: () => (
         <>

@@ -16,7 +16,7 @@ export const unit2: UnitModule = {
       unitId: "u2",
       title: "Igneous Rocks: Frozen Fire",
       subtitle:
-        "Granite and basalt can grow from the same kind of melt. Whether you get big crystals, tiny ones or glass depends on one thing: how much time the melt had to cool.",
+        "Granite and rhyolite can grow from the same kind of melt. Whether you get big crystals, tiny ones or glass depends on one thing: how much time the melt had to cool.",
       buildsOn: ["identifying-minerals"],
       Theory: () => (
         <>
@@ -481,8 +481,8 @@ export const unit2: UnitModule = {
             appears turns a geological map into a map of ancient temperatures.
           </p>
           <p>
-            Three of those minerals are the same compound, Al₂SiO₅, in different lattices:
-            andalusite is stable at low pressure, kyanite at high pressure, sillimanite at high
+            Two of those minerals, kyanite and sillimanite, and a third, andalusite, are the same
+            compound, Al₂SiO₅, in different lattices: andalusite is stable at low pressure, kyanite at high pressure, sillimanite at high
             temperature. Their three fields meet at a triple point near 500 °C and 0.4 GPa. A
             schist with kyanite was once deeper than one with andalusite.
           </p>

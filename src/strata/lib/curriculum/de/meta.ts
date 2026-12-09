@@ -72,7 +72,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "igneous-rocks": {
     title: "Magmatische Gesteine: erstarrtes Feuer",
     subtitle:
-      "Granit und Basalt können aus derselben Art Schmelze wachsen. Ob große Kristalle entstehen, winzige oder Glas, hängt von einem einzigen Umstand ab: wie viel Zeit die Schmelze zum Abkühlen hatte.",
+      "Granit und Rhyolith können aus derselben Art Schmelze wachsen. Ob große Kristalle entstehen, winzige oder Glas, hängt von einem einzigen Umstand ab: wie viel Zeit die Schmelze zum Abkühlen hatte.",
   },
   "sedimentary-rocks": {
     title: "Sedimentgesteine: Seiten der Vergangenheit",
@@ -114,7 +114,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "stratigraphy": {
     title: "Stratigraphie: Was kam zuerst?",
     subtitle:
-      "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und um Seiten beraubt wurde.",
+      "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde.",
   },
   "radiometric-dating": {
     title: "Radiometrische Datierung: Uhren im Gestein",
@@ -151,7 +151,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "folds-and-faults": {
     title: "Falten und Verwerfungen: Gestein unter Spannung",
     subtitle:
-      "Derselbe Druck, der Gestein einen Kilometer tief zu Falten staucht, lässt es nahe der Oberfläche an Verwerfungen brechen. Was geschieht, hängt von Hitze, Druck und Zeit ab.",
+      "Derselbe Druck, der Gestein kilometertief zu Falten staucht, lässt es nahe der Oberfläche an Verwerfungen brechen. Was geschieht, hängt von Hitze, Druck und Zeit ab.",
   },
   "geologic-maps": {
     title: "Geologische Karten: In den Untergrund sehen",
@@ -159,7 +159,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
       "Eine geologische Karte zeigt überall, welches Gestein an der Oberfläche liegt. Mit ein paar Regeln und einigen Fallzeichen kannst du daraus zeichnen, was einen Kilometer tiefer liegt.",
   },
   "read-an-outcrop": {
-    title: "Feldaufgabe: Einen Aufschluss lesen",
+    title: "Geländeaufgabe: Einen Aufschluss lesen",
     subtitle:
       "Finde die geologische Karte deines Wohnorts, besuche sicher und legal eine echte Felswand, miss sie ein, skizziere sie und schreib die Geschichte auf, die sie erzählt.",
   },

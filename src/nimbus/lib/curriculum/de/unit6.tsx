@@ -93,8 +93,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Wasserdampf: das stärkste Treibhausgas, aber nicht der Regler</span>
           <p>
-            Wasserdampf trägt den größten Anteil zum natürlichen Treibhauseffekt bei. Seine Menge aber legt die
-            Temperatur fest (Lektion 1.1): Überschüssiger Dampf regnet binnen Tagen aus. CO₂ bleibt Jahrhunderte
+            Wasserdampf trägt den größten Anteil zum natürlichen Treibhauseffekt bei. Seine Menge wird aber von der
+            Temperatur bestimmt (Lektion 1.1): Überschüssiger Dampf regnet binnen Tagen aus. CO₂ bleibt Jahrhunderte
             in der Atmosphäre, also bestimmt es die Temperatur, und der Wasserdampf folgt und verstärkt die
             Änderung — die Wasserdampf-Rückkopplung aus Lektion 6.3.
           </p>
@@ -108,8 +108,8 @@ export const unit6De: Record<string, LessonContentDe> = {
           <p>
             Ein Planet mit einer Oberfläche und einer einzigen Atmosphärenschicht. Stell die Albedo ein (wie viel
             Sonnenlicht er zurückwirft), die Treibhausstärke ε (wie viel vom Infrarot des Bodens die Schicht
-            schluckt) und das Sonnenlicht. Die Pfeile zeigen die Energieströme in W/m²; der Planet erwärmt oder
-            kühlt sich, bis das, was ins All geht, dem Geschluckten entspricht, mit einer Wärmekapazität, durch
+            schluckt) und das Sonnenlicht. Die Pfeile zeigen die Energieströme in W/m²; der Planet erwärmt sich oder
+            kühlt ab, bis das, was ins All geht, dem Geschluckten entspricht, mit einer Wärmekapazität, durch
             die die Anpassung einige simulierte Jahrzehnte dauert. Eine einzige Schicht ist das einfachste
             Modell, das den Treibhauseffekt zeigt; es kann nicht alles nachbilden (es endet bei etwa 303 K,
             während die dichte Atmosphäre der Venus 737 K erreicht).
@@ -197,7 +197,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Wasserdampf trägt am meisten zum natürlichen Treibhauseffekt bei. Warum nennt man trotzdem CO₂ den „Regler“?",
         choices: [
           "CO₂ schluckt pro Molekül stärker als alles andere",
-          "Die Menge des Wasserdampfs legt die Temperatur fest, und er regnet in Tagen aus, während CO₂ Jahrhunderte bleibt und die Temperatur bestimmt",
+          "Die Menge des Wasserdampfs wird von der Temperatur bestimmt, und er regnet in Tagen aus, während CO₂ Jahrhunderte bleibt und die Temperatur bestimmt",
           "Es gibt mehr CO₂ als Wasserdampf",
           "Wasserdampf schluckt kein Infrarot",
         ],
@@ -236,7 +236,7 @@ export const unit6De: Record<string, LessonContentDe> = {
             den subtropischen Hochs, wechselhaft in den Westwinden.
           </li>
           <li>
-            Die <strong>Entfernung zum Meer</strong> bestimmt die Schwankung. Wasser erwärmt sich und kühlt
+            Die <strong>Entfernung zum Meer</strong> bestimmt die Schwankung. Wasser erwärmt sich langsam und kühlt
             langsam ab, darum haben Küstenorte milde Winter und kühle Sommer (ein <em>maritimes</em> Klima),
             während das Innere der Kontinente stark schwankt. Brest in der Bretagne hat eine Jahresschwankung
             von nur etwa 10 °C zwischen kältestem und wärmstem Monat; Berlin etwa 19 °C; Jakutsk in Ostsibirien,
@@ -330,7 +330,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         ],
         answer: 2,
         explain:
-          "Land erwärmt sich und kühlt schnell ab, Wasser langsam. Fern vom Meer und mit Wind vom Land werden die Winter eisig und die Sommer heiß.",
+          "Land erwärmt sich schnell und kühlt schnell ab, Wasser langsam. Fern vom Meer und mit Wind vom Land werden die Winter eisig und die Sommer heiß.",
       },
       {
         q: "Warum liegen die Atacama und die Namib direkt an der Küste?",

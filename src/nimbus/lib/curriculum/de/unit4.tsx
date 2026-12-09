@@ -493,7 +493,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <table>
           <thead>
             <tr>
-              <th>Dauerwind (1-Minuten-Mittel)</th>
+              <th>Mittelwind (1-Minuten-Mittel)</th>
               <th>Bezeichnung (Atlantik, Saffir-Simpson-Skala)</th>
             </tr>
           </thead>
@@ -517,7 +517,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Schneide einen tropischen Wirbelsturm vom warmen Wasser ab, und er schwächt sich binnen Stunden bis
           Tagen ab: über Land, wo ihm der Treibstoff fehlt und die Reibung größer ist; über kühlerem Wasser;
-          oder in starker Scherung, die den Wirbel kippt und zerreißt. Mit dem Landgang endet die Gefahr aber
+          oder in starker Scherung, die den Wirbel kippt und zerreißt. Mit dem Landfall endet die Gefahr aber
           nicht: Der Regen kann tagelang weitergehen.
         </p>
         <div className="callout note">

@@ -52,7 +52,7 @@ export const unit1: UnitModule = {
               </tr>
             </thead>
             <tbody>
-              <tr><td>−10 °C</td><td>2.9 hPa</td><td>2.1 g</td></tr>
+              <tr><td>−10 °C</td><td>2.9 hPa</td><td>2.4 g</td></tr>
               <tr><td>0 °C</td><td>6.1 hPa</td><td>4.8 g</td></tr>
               <tr><td>10 °C</td><td>12.3 hPa</td><td>9.4 g</td></tr>
               <tr><td>20 °C</td><td>23.4 hPa</td><td>17.3 g</td></tr>
@@ -462,7 +462,7 @@ export const unit1: UnitModule = {
         <>
           <h2>Too small to fall</h2>
           <p>
-            A cloud droplet 10 µm across falls through still air at about one centimetre per second;
+            A cloud droplet 10 µm across falls through still air at about three millimetres per second;
             the faintest updraft holds it up, and if it does drift below the cloud it evaporates within
             metres. A raindrop is about 2 mm across and falls at about 6.5 m/s. Since volume grows with
             the cube of the diameter, one such raindrop holds the water of
@@ -578,7 +578,7 @@ export const unit1: UnitModule = {
           q: "Why don't cloud droplets fall as rain?",
           choices: [
             "They are lighter than air",
-            "They fall only about a centimetre per second, so updrafts hold them up and they evaporate if they leave the cloud",
+            "They fall only a few millimetres per second, so updrafts hold them up and they evaporate if they leave the cloud",
             "Electric charges hold them in place",
             "They are frozen",
           ],

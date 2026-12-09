@@ -227,8 +227,8 @@ export const unit4: UnitModule = {
             Once you know a star&rsquo;s distance, its apparent brightness gives its{" "}
             <strong>luminosity</strong> <em>L</em>, the total power it radiates, usually given in
             units of the Sun&rsquo;s (L☉ = 3.83 × 10²⁶ W). Its spectrum gives its surface{" "}
-            <strong>temperature</strong>. Around 1910 Ejnar Hertzsprung in Denmark and Henry Norris
-            Russell in the United States independently plotted one against the other. By tradition
+            <strong>temperature</strong>. Around 1910 the Danish astronomer Ejnar Hertzsprung and the American Henry Norris
+            Russell independently plotted one against the other. By tradition
             temperature runs <em>backwards</em> along the bottom, hot on the left, and luminosity
             runs up the side on a logarithmic scale.
           </p>
@@ -598,7 +598,7 @@ export const unit4: UnitModule = {
           </p>
           <div className="formula">
             r<sub>s</sub> ≈ 2.95 km × (M ÷ M☉)
-            <span className="note">a 10 M☉ black hole has a horizon about 30 km across — and is invisible except by its effect on its surroundings</span>
+            <span className="note">a 10 M☉ black hole has a horizon about 60 km across — and is invisible except by its effect on its surroundings</span>
           </div>
           <p>
             We find black holes by their pull on companion stars, by the X-rays of gas heated as it

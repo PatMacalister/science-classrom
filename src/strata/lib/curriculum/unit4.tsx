@@ -533,7 +533,7 @@ export const unit4: UnitModule = {
               Correlation built the <em>geological time scale</em>: the eras and periods — Cambrian,
               Jurassic, Cretaceous — are defined by their fossils, and were named long before anyone
               knew their ages. Radiometric dates of ash beds within the sequence later added the
-              numbers: the Jurassic, for example, ran from about 201 to 145 million years ago.
+              numbers: the Jurassic, for example, ran from about 201 to 143 million years ago.
             </p>
           </div>
         </>

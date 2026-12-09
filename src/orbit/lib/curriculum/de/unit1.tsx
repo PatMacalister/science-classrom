@@ -265,7 +265,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           Innerhalb der Grenze ließen sich Planeten nur aus dem knappen Gestein und Metall bauen,
           also blieben sie klein: Die Erde ist der größte. Jenseits davon wuchsen eisreiche Kerne
           rasch auf etwa zehn Erdmassen. Ab dieser Größe kann die Schwerkraft eines Kerns den
-          umgebenden Wasserstoff und das Helium an sich ziehen, und das Wachstum läuft davon:
+          umgebenden Wasserstoff und das Helium an sich ziehen, und das Wachstum beschleunigt sich lawinenartig:
           Jupiter verschlang über 300 Erdmassen Gas, bevor die Scheibe leergefegt war. Noch weiter
           draußen lief alles langsamer ab, weil die Bahnen länger sind und das Material dünner
           verteilt ist. Die Kerne von Uranus und Neptun wurden erst fertig, als das Gas schon zur
@@ -301,8 +301,8 @@ export const unit1De: Record<string, LessonContentDe> = {
             Eine junge protoplanetare Scheibe, nach Temperatur eingefärbt, die heutigen Planeten
             zur Orientierung markiert. Zieh den Keim an der Scheibe entlang (oder nimm den Regler)
             und stell ein, wie viel Material die Scheibe enthält. Das Labor sagt dir, was dort
-            kondensieren kann, wie groß ein Kern werden kann, wie lange das dauert und ob er die
-            Frist schlägt, wenn das Gas nach etwa 3 Millionen Jahren verschwindet. Das Modell ist
+            kondensieren kann, wie groß ein Kern werden kann, wie lange das dauert und ob er
+            rechtzeitig fertig wird, bevor das Gas nach etwa 3 Millionen Jahren verschwindet. Das Modell ist
             mit Absicht einfach: Seine Zahlen sind grob, das Muster ist echt.
           </p>
           <ul>
@@ -357,7 +357,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Sein eisreicher Kern erreichte schnell genug etwa zehn Erdmassen, um Wasserstoff und Helium an sich zu ziehen, bevor die Scheibe leergefegt war",
         ],
         answer: 3,
-        explain: "Ein Kern von etwa zehn Erdmassen kann das umgebende Gas einfangen, und dann läuft das Wachstum davon. Der Zeitpunkt zählt: Das Gas verschwindet innerhalb weniger Millionen Jahre.",
+        explain: "Ein Kern von etwa zehn Erdmassen kann das umgebende Gas einfangen, und dann beschleunigt sich das Wachstum lawinenartig. Der Zeitpunkt zählt: Das Gas verschwindet innerhalb weniger Millionen Jahre.",
       },
       {
         q: "Warum heißt Pluto Zwergplanet?",
@@ -455,7 +455,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           <span className="co-title">Einen Meteorstrom beobachten</span>
           <p>
             Kein Teleskop nötig; es würde dein Blickfeld nur einengen. Geh weg von Straßenlaternen,
-            leg dich hin, lass deine Augen zwanzig Minuten lang anpassen und beobachte ein großes
+            leg dich hin, lass deine Augen sich zwanzig Minuten lang an die Dunkelheit gewöhnen und beobachte ein großes
             Stück Himmel. Nach Mitternacht steigen die Raten, weil deine Seite der Erde dann in
             Flugrichtung nach vorn zeigt — wie eine Windschutzscheibe, die mehr Regen abbekommt als
             die Heckscheibe.

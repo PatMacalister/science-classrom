@@ -206,8 +206,8 @@ export const unit4De: Record<string, LessonContentDe> = {
           Kennt man die Entfernung eines Sterns, ergibt seine scheinbare Helligkeit seine{" "}
           <strong>Leuchtkraft</strong> <em>L</em>, die gesamte abgestrahlte Leistung, meist in
           Einheiten der Sonnenleuchtkraft angegeben (L☉ = 3,83 × 10²⁶ W). Sein Spektrum liefert
-          seine <strong>Oberflächentemperatur</strong>. Um 1910 trugen Ejnar Hertzsprung in
-          Dänemark und Henry Norris Russell in den USA unabhängig voneinander das eine gegen das
+          seine <strong>Oberflächentemperatur</strong>. Um 1910 trugen der Däne Ejnar Hertzsprung
+          und der US-Amerikaner Henry Norris Russell unabhängig voneinander das eine gegen das
           andere auf. Traditionell läuft die Temperatur unten <em>rückwärts</em>, heiß links, und
           die Leuchtkraft an der Seite nach oben, logarithmisch.
         </p>
@@ -357,7 +357,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Im Kern der Sonne herrschen etwa <strong>15 Millionen K</strong> und die 150-fache Dichte
           von Wasser. Dort stoßen Wasserstoffkerne schnell genug zusammen, um zu verschmelzen. Über
-          eine Kette von Schritten werden aus vier Wasserstoffkernen ein Heliumkern, der 0,7 %
+          eine Kette von Schritten wird aus vier Wasserstoffkernen ein Heliumkern, der 0,7 %
           weniger Masse hat als die vier zusammen. Die fehlende Masse wird nach Einsteins E = mc² zu
           Energie:
         </p>
@@ -536,8 +536,8 @@ export const unit4De: Record<string, LessonContentDe> = {
           Was bleibt, ist ein <strong>Weißer Zwerg</strong>: ein Kern aus Kohlenstoff und
           Sauerstoff, typischerweise 0,6 Sonnenmassen in einer Kugel von der Größe der Erde. Dort
           findet keine Fusion statt; er kühlt einfach über Milliarden Jahre aus. Ein Teelöffel seiner
-          Materie wöge eine bis mehrere Tonnen. Gegen die Schwerkraft hält ihn nicht Hitze, sondern
-          Elektronen, die sich nicht weiter zusammendrücken lassen, ein Quanteneffekt. Diese Stütze
+          Materie wöge eine bis mehrere Tonnen. Der Schwerkraft widersteht er nicht durch Hitze, sondern
+          durch Elektronen, die sich nicht weiter zusammendrücken lassen, ein Quanteneffekt. Diese Stütze
           hat eine Grenze: Über etwa <strong>1,4 Sonnenmassen</strong>, der{" "}
           <strong>Chandrasekhar-Grenze</strong>, kann kein Weißer Zwerg existieren.
         </p>
@@ -574,7 +574,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           r<sub>s</sub> ≈ 2,95 km × (M ÷ M☉)
-          <span className="note">ein Schwarzes Loch mit 10 M☉ hat einen Horizont von etwa 30 km Durchmesser — und ist unsichtbar, außer durch seine Wirkung auf die Umgebung</span>
+          <span className="note">ein Schwarzes Loch mit 10 M☉ hat einen Horizont von etwa 60 km Durchmesser — und ist unsichtbar, außer durch seine Wirkung auf die Umgebung</span>
         </div>
         <p>
           Wir finden Schwarze Löcher durch ihren Zug an Begleitsternen, durch die Röntgenstrahlung

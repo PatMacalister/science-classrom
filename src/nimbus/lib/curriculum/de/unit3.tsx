@@ -91,9 +91,9 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Jede Front liegt in einer Tiefdruckrinne, und die Isobaren knicken an ihr ab, also ändert der
           Wind beim Frontdurchgang seine Richtung. Auf der Nordhalbkugel dreht er im Uhrzeigersinn, er
-          <strong> rechtsdreht</strong> (engl. veer) — typisch von Süd auf Südwest an einer Warmfront und
+          <strong> dreht rechts</strong> (Rechtsdrehen, engl. veer) — typisch von Süd auf Südwest an einer Warmfront und
           von Südwest auf Nordwest an einer Kaltfront. Auf der Südhalbkugel lässt derselbe Durchgang den
-          Wind gegen den Uhrzeigersinn drehen, er <strong>rückdreht</strong> (engl. back), zum Beispiel von
+          Wind gegen den Uhrzeigersinn drehen, er <strong>dreht zurück</strong> (Rückdrehen, engl. back), zum Beispiel von
           Nordwest auf Südwest hinter einer Kaltfront. Seeleute haben Fronten schon immer so gelesen.
         </p>
         <div className="callout note">
@@ -215,7 +215,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Auflösung.</strong> Ohne warme Luft am Boden, die es speist, füllt sich das Tief auf, sein
-            Druck steigt, und es dreht sich aus, meist wenige Tage nach seiner Entstehung.
+            Druck steigt, und es schwächt sich ab, meist wenige Tage nach seiner Entstehung.
           </li>
         </ol>
         <p>
@@ -279,7 +279,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <>
           <p>
             Eine Bodenwetterkarte mit einem Tief und einem Hoch, Isobaren alle 4 hPa. Klick irgendwohin, um
-            eine Station zu setzen. Dann stell deine Vorhersage: Zieh um die Station herum, damit der Pfeil
+            eine Station zu setzen. Dann triff deine Vorhersage: Zieh um die Station herum, damit der Pfeil
             in die Richtung zeigt, in die der Wind deiner Meinung nach weht (Pfeile fliegen mit dem Wind),
             stell das erwartete Tempo ein und drück &bdquo;Prüfen&ldquo;. Die Simulation zeigt dann den
             geostrophischen Wind aus dem Isobarenabstand und den Bodenwind nach der Reibung. Das Druckfeld

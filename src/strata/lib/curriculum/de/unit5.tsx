@@ -35,7 +35,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             Platten ab.
           </li>
           <li>
-            <strong>Wurzeln und Gänge</strong> — Baumwurzeln wachsen in Risse und weiten sie.
+            <strong>Wurzeln und Grabgänge</strong> — Baumwurzeln wachsen in Risse und weiten sie.
           </li>
         </ul>
         <p>
@@ -164,7 +164,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Wasser dehnt sich beim Gefrieren um etwa 9 % aus und stemmt Risse auf",
           "Eis ist eine starke Säure",
-          "Kälte lässt Minerale schneller auflösen",
+          "Kälte lässt Minerale sich schneller auflösen",
           "Eis klebt Körner zusammen, bis sie brechen",
         ],
         answer: 0,
@@ -471,7 +471,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         </table>
         <p>
           Zusammen ändern sie, wie viel Sonnenschein im Sommer die hohen nördlichen Breiten
-          erreicht. Sind die Sommer dort kühl, übersteht der Winterschnee, und Eisschilde wachsen.
+          erreicht. Sind die Sommer dort kühl, überdauert der Winterschnee, und Eisschilde wachsen.
           Die Bahnänderungen allein sind klein; Rückkopplungen verstärken sie. Helles Eis
           reflektiert Sonnenlicht und kühlt den Planeten weiter, und die Ozeane nehmen in kalten
           Zeiten Kohlendioxid auf und geben es in warmen ab. Luftbläschen in antarktischen
@@ -612,7 +612,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Wasser kaum hindurchbewegt. Kies ist weniger porös, aber extrem durchlässig. Ein Gestein,
           das Wasser hält und es frei genug fließen lässt, um Brunnen zu speisen, ist ein{" "}
           <strong>Grundwasserleiter</strong> (Aquifer) — Kies, Sand, Sandstein, klüftiger Kalkstein.
-          Eine Schicht, die kaum Wasser durchlässt, etwa Ton oder Tonschiefer, ist ein{" "}
+          Eine Schicht, die kaum Wasser durchlässt, etwa Ton oder Schieferton, ist ein{" "}
           <strong>Grundwasserstauer</strong>.
         </p>
 

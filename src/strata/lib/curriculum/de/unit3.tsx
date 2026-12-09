@@ -108,7 +108,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <p>
             Manche Vulkane liegen fern jeder Grenze, über einem Strom heißen Mantelmaterials. Während
             die Platte über diesen Plume wandert, entsteht eine Kette von Vulkanen, jeder älter als
-            der nächste. Auf Hawaiʻi ist nur die Große Insel aktiv; die Inseln im Nordwesten werden
+            der nächste. Auf Hawaiʻi liegt fast die gesamte Aktivität auf der Großen Insel; die Inseln im Nordwesten werden
             stetig älter — Kauaʻi rund 5 Millionen Jahre —, und die Kette setzt sich unter Wasser
             über Tausende Kilometer fort. Entfernung geteilt durch Alter ergibt die Geschwindigkeit
             der Platte.
@@ -150,11 +150,11 @@ export const unit3De: Record<string, LessonContentDe> = {
         answer: 350,
         unit: "km",
         hint: "Strecke = Geschwindigkeit × Zeit; dann Zentimeter in Kilometer umrechnen.",
-        explain: "7 cm × 5.000.000 = 35.000.000 cm = 350 km — etwa die Entfernung von der Großen Insel bis Kauaʻi.",
+        explain: "7 cm × 5.000.000 = 35.000.000 cm = 350 km — die richtige Größenordnung: Kauaʻi, rund 5 Millionen Jahre alt, liegt etwa 500 km von den aktiven Vulkanen der Großen Insel entfernt.",
       },
       {
         prompt:
-          "Der Südatlantik ist etwa 5.000 km breit und hat sich im Mittel um etwa 2,5 cm pro Jahr geöffnet. Vor wie vielen Millionen Jahren begann er sich ungefähr zu öffnen?",
+          "Der Zentralatlantik zwischen Nordamerika und Nordwestafrika ist etwa 5.000 km breit und hat sich im Mittel um etwa 2,5 cm pro Jahr geöffnet. Vor wie vielen Millionen Jahren begann er sich ungefähr zu öffnen?",
         answer: 200,
         unit: "Millionen Jahre",
         tolerancePct: 3,
@@ -631,7 +631,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <h2>Das Feldbuch</h2>
         <p>
           Notiere zu jedem Fundstück: seine Nummer; Datum und Ort; eine Skizze etwa in
-          Lebensgröße mit Maßstabsbalken; Farbe, Korngröße und Gefüge; das Ergebnis jedes Tests; und
+          Originalgröße mit Maßstabsbalken; Farbe, Korngröße und Gefüge; das Ergebnis jedes Tests; und
           dein Urteil — magmatisch, sedimentär oder metamorph — mit dem Hinweis, der entschieden hat.
           Das Labor unten ist ein <em>Bestimmungsschlüssel</em>, der dich mit Ja-Nein-Fragen durch
           diese Entscheidung führt. Übe zuerst an seinen Fundstücken. Das Notizbuch eines Geologen
@@ -656,7 +656,7 @@ export const unit3De: Record<string, LessonContentDe> = {
     checklist: [
       {
         id: "permission",
-        text: "Wähle einen Ort, an dem Sammeln erlaubt ist: öffentlicher Grund ohne Verbot oder Privatgrund mit Erlaubnis des Eigentümers — nie ein Naturschutzgebiet, ein Nationalpark oder eine andere geschützte Stätte.",
+        text: "Wähle einen Ort, an dem Sammeln erlaubt ist: öffentlicher Grund ohne Verbot oder Privatgrund mit Erlaubnis des Eigentümers — nie ein Naturschutzgebiet, einen Nationalpark oder eine andere geschützte Stätte.",
       },
       {
         id: "stay-safe",

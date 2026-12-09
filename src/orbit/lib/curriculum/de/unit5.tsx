@@ -225,7 +225,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             Pfeiltasten auf dem Spektrum oder Ziehen), trag den Punkt ein und sieh zu, wie dein
             Hubble-Diagramm wächst. Das Labor legt eine Gerade durch den Ursprung an deine Punkte.
             Außer Andromeda sind die Galaxien erfunden, aber ihre Entfernungen und Geschwindigkeiten
-            sind realistisch, einschließlich der zufälligen Eigenbewegungen, die echte Galaxien haben.
+            sind realistisch, einschließlich der zufälligen Eigengeschwindigkeiten, die echte Galaxien haben.
           </p>
           <ul>
             <li>Miss zuerst Andromeda. In welche Richtung ist ihre K-Linie verschoben, und was bedeutet das?</li>
@@ -305,7 +305,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Ihr Licht wird von Staub abgelenkt",
         ],
         answer: 0,
-        explain: "Die Eigenbewegung naher Galaxien kann die Expansion übertreffen. Andromeda nähert sich mit etwa 300 km/s und wird mit der Milchstraße verschmelzen.",
+        explain: "Die Eigengeschwindigkeit naher Galaxien kann die Expansion übertreffen. Andromeda nähert sich mit etwa 300 km/s und wird mit der Milchstraße verschmelzen.",
       },
       {
         q: "Wie groß ist bei H₀ ≈ 70 km/s/Mpc die grobe Altersschätzung 1 ÷ H₀?",
@@ -328,7 +328,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Was der Urknall ist — und was nicht</h2>
         <p>
           Die Urknalltheorie besagt, dass das Universum einst extrem heiß und dicht war und sich
-          seitdem ausdehnt und abkühlt. Es war keine Explosion von Materie aus einem Punkt in einen
+          seitdem ausdehnt und abkühlt. Er war keine Explosion von Materie aus einem Punkt in einen
           leeren Raum; er geschah überall zugleich, und der Raum selbst dehnt sich seitdem. Die
           Theorie beschreibt, was ab einem winzigen Sekundenbruchteil geschah. Was, wenn überhaupt,
           &bdquo;davor&ldquo; war, gehört nicht dazu, und niemand weiß es.
@@ -370,7 +370,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             <tr><td>380.000 Jahre</td><td>~3.000 K</td><td>Atome bilden sich; das Universum wird durchsichtig; der Mikrowellenhintergrund wird frei</td></tr>
             <tr><td>100–200 Millionen Jahre</td><td>~60 K</td><td>die ersten Sterne zünden</td></tr>
             <tr><td>etwa 1 Milliarde Jahre</td><td>~20 K</td><td>überall Galaxien; ihr Licht hat das Gas zwischen ihnen wieder ionisiert</td></tr>
-            <tr><td>etwa 7,7 Milliarden Jahre</td><td>~5 K</td><td>die Dunkle Energie übernimmt; die Expansion beginnt sich zu beschleunigen</td></tr>
+            <tr><td>etwa 7,7 Milliarden Jahre</td><td>~4,5 K</td><td>die Dunkle Energie übernimmt; die Expansion beginnt sich zu beschleunigen</td></tr>
             <tr><td>9,2 Milliarden Jahre</td><td>~4 K</td><td>Sonne und Sonnensystem entstehen</td></tr>
             <tr><td>13,8 Milliarden Jahre</td><td>2,725 K</td><td>heute</td></tr>
           </tbody>

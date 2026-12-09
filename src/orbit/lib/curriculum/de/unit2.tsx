@@ -343,7 +343,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was bringt die Kanonenkugel in Newtons Gedankenexperiment in eine Umlaufbahn, statt sie landen zu lassen?",
         choices: [
-          "Sie fliegt so schnell seitwärts, dass die Erdoberfläche unter ihr so schnell wegkrümmt, wie sie fällt",
+          "Sie fliegt so schnell seitwärts, dass sich die Erdoberfläche unter ihr so schnell wegkrümmt, wie sie fällt",
           "Sie steigt über die Schwerkraft der Erde hinaus",
           "Die Kanone schießt sie steil nach oben",
           "Die Luft hält sie oben",

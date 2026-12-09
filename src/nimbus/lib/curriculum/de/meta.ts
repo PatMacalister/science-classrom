@@ -36,7 +36,7 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
   u5: {
     title: "Wettervorhersage",
     blurb:
-      "Vom Wetterballon bis zum Supercomputer: wie die Atmosphäre beobachtet, als Rechengitter vorwärtsgerechnet und als Wahrscheinlichkeit vorhergesagt wird — und wie man ehrlich misst, ob eine Vorhersage etwas taugt.",
+      "Vom Wetterballon bis zum Supercomputer: wie die Atmosphäre beobachtet, auf einem Rechengitter vorwärtsgerechnet und als Wahrscheinlichkeit vorhergesagt wird — und wie man ehrlich misst, ob eine Vorhersage etwas taugt.",
   },
   u6: {
     title: "Klima",

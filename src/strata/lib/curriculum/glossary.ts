@@ -28,10 +28,10 @@ const ENTRIES: GlossEntry[] = [
 
   // --- single letters, boundary-guarded ---
   { variants: ["N"], tip: "parent atoms still left now", de: "jetzt noch vorhandene Mutteratome" },
-  { variants: ["t"], tip: "time — here, the age of the sample", de: "Zeit — hier das Alter der Probe" },
+  { variants: ["t"], tip: "time — here, the age of the sample", de: "Zeit — hier das Alter der Probe; in der Abflussformel die mittlere Wassertiefe" },
   { variants: ["ρ"], tip: "density, in g/cm³ (water = 1)", de: "Dichte, in g/cm³ (Wasser = 1)" },
   { variants: ["Q"], tip: "discharge: water volume passing per second, in m³/s", de: "Abfluss: durchfließendes Wasservolumen pro Sekunde, in m³/s" },
-  { variants: ["K"], tip: "hydraulic conductivity: how easily water moves through the rock, in m/s", de: "Durchlässigkeitsbeiwert: wie leicht Wasser durch das Gestein fließt, in m/s" },
+  { variants: ["K"], tip: "hydraulic conductivity: how easily water moves through the rock, in m/day", de: "Durchlässigkeitsbeiwert: wie leicht Wasser durch das Gestein fließt, in m/Tag" },
   { variants: ["A"], tip: "cross-sectional area the water flows through, in m²", de: "durchflossene Querschnittsfläche, in m²" },
   { variants: ["i"], tip: "hydraulic gradient: drop in water-table height per metre travelled", de: "hydraulischer Gradient: Gefälle des Grundwasserspiegels pro Meter Fließweg" },
   { variants: ["n"], tip: "porosity: the fraction of the rock that is open space", de: "Porosität: der Anteil des Gesteins, der Hohlraum ist" },

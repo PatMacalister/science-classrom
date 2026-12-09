@@ -1891,9 +1891,9 @@ export const SEARCH_INDEX: SearchRow[] = [
     "unitTitle": "The Rock Cycle",
     "lessonNo": "2.1",
     "title": "Igneous Rocks: Frozen Fire",
-    "subtitle": "Granite and basalt can grow from the same kind of melt. Whether you get big crystals, tiny ones or glass depends on one thing: how much time the melt had to cool.",
+    "subtitle": "Granite and rhyolite can grow from the same kind of melt. Whether you get big crystals, tiny ones or glass depends on one thing: how much time the melt had to cool.",
     "titleDe": "Magmatische Gesteine: erstarrtes Feuer",
-    "subtitleDe": "Granit und Basalt können aus derselben Art Schmelze wachsen. Ob große Kristalle entstehen, winzige oder Glas, hängt von einem einzigen Umstand ab: wie viel Zeit die Schmelze zum Abkühlen hatte."
+    "subtitleDe": "Granit und Rhyolith können aus derselben Art Schmelze wachsen. Ob große Kristalle entstehen, winzige oder Glas, hängt von einem einzigen Umstand ab: wie viel Zeit die Schmelze zum Abkühlen hatte."
   },
   {
     "course": "strata",
@@ -1981,7 +1981,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "Stratigraphy: Which Came First?",
     "subtitle": "A cliff face is a history book with the oldest page at the bottom. Four simple rules, worked out in the 1600s, let you read it — even when the book has been folded, torn and had pages ripped out.",
     "titleDe": "Stratigraphie: Was kam zuerst?",
-    "subtitleDe": "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und um Seiten beraubt wurde."
+    "subtitleDe": "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde."
   },
   {
     "course": "strata",
@@ -2056,9 +2056,9 @@ export const SEARCH_INDEX: SearchRow[] = [
     "unitTitle": "Structure and Maps",
     "lessonNo": "6.1",
     "title": "Folds and Faults: Rock Under Stress",
-    "subtitle": "The same squeeze that crumples rock into folds a kilometre down snaps it along faults near the surface. Which one happens depends on heat, pressure and time.",
+    "subtitle": "The same squeeze that crumples rock into folds kilometres down snaps it along faults near the surface. Which one happens depends on heat, pressure and time.",
     "titleDe": "Falten und Verwerfungen: Gestein unter Spannung",
-    "subtitleDe": "Derselbe Druck, der Gestein einen Kilometer tief zu Falten staucht, lässt es nahe der Oberfläche an Verwerfungen brechen. Was geschieht, hängt von Hitze, Druck und Zeit ab."
+    "subtitleDe": "Derselbe Druck, der Gestein kilometertief zu Falten staucht, lässt es nahe der Oberfläche an Verwerfungen brechen. Was geschieht, hängt von Hitze, Druck und Zeit ab."
   },
   {
     "course": "strata",
@@ -2079,7 +2079,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "lessonNo": "6.3",
     "title": "Field Task: Read an Outcrop",
     "subtitle": "Find the geological map of where you live, visit one real rock face safely and legally, measure it, sketch it and write the story it tells.",
-    "titleDe": "Feldaufgabe: Einen Aufschluss lesen",
+    "titleDe": "Geländeaufgabe: Einen Aufschluss lesen",
     "subtitleDe": "Finde die geologische Karte deines Wohnorts, besuche sicher und legal eine echte Felswand, miss sie ein, skizziere sie und schreib die Geschichte auf, die sie erzählt."
   },
   {

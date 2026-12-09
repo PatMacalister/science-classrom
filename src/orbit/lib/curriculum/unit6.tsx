@@ -7,7 +7,7 @@ export const unit6: UnitModule = {
     num: 6,
     title: "Other Worlds",
     blurb:
-      "Thirty years ago we knew of no planet around another Sun-like star; now we know of thousands. Learn how a planet a trillion kilometres away is found and weighed, what it takes for liquid water to survive on one — and finish by measuring the sky yourself.",
+      "Thirty years ago we knew of no planet around another Sun-like star; now we know of thousands. Learn how a planet trillions of kilometres away is found and weighed, what it takes for liquid water to survive on one — and finish by measuring the sky yourself.",
     track: "advanced",
   },
   lessons: [
@@ -118,7 +118,7 @@ export const unit6: UnitModule = {
           explain: "0.1² = 0.01 = 1%. That is roughly Jupiter crossing the Sun.",
         },
         {
-          prompt: "A transit around a Sun-like star is 0.25% deep. The Sun is 109.1 Earth radii across. How large is the planet, in Earth radii?",
+          prompt: "A transit around a Sun-like star is 0.25% deep. The Sun's radius is 109.1 Earth radii. How large is the planet, in Earth radii?",
           answer: 5.46,
           unit: "R⊕",
           tolerancePct: 2,
@@ -235,8 +235,8 @@ export const unit6: UnitModule = {
           <p>
             The <strong>habitable zone</strong> is the range of distances from a star where a planet
             like Earth, with a suitable atmosphere, could keep liquid water on its surface. For the
-            Sun it runs from about 0.95 to 1.7 AU in one widely used estimate; Venus lies inside it,
-            Mars near its outer edge. Because the flux falls as 1/d², the zone scales with the square
+            Sun it runs from about 0.95 to 1.7 AU in one widely used estimate; Venus lies sunward of
+            its inner edge, Mars near its outer edge. Because the flux falls as 1/d², the zone scales with the square
             root of the star&rsquo;s luminosity:
           </p>
           <div className="formula">
