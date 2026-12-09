@@ -709,8 +709,8 @@ function classify(p: Protolith, T: number, P: number): MetaResult {
   return { rock: "granulite", mineral: "pyroxene + garnet", grade, fabric: "granular", tex: "granulite" };
 }
 
-/** A hand-specimen sketch of each texture, drawn in a square. */
-function drawTexture(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, tex: string) {
+/** A hand-specimen sketch of each texture, drawn in a square. Also used by the field key. */
+export function drawTexture(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, tex: string) {
   const rand = rng(tex.length * 131 + tex.charCodeAt(0));
   ctx.save();
   ctx.beginPath();
@@ -735,6 +735,11 @@ function drawTexture(ctx: CanvasRenderingContext2D, x: number, y: number, s: num
     marble: "#ece8df",
     sandstone: "#c8a26b",
     quartzite: "#e6dccb",
+    obsidian: "#121015",
+    pumice: "#cfccc4",
+    granite: "#d9c3b8",
+    gabbro: "#3c3d38",
+    conglomerate: "#b99b6e",
   };
   ctx.fillStyle = bg[tex] ?? "#777";
   ctx.fillRect(x, y, s, s);
@@ -832,6 +837,33 @@ function drawTexture(ctx: CanvasRenderingContext2D, x: number, y: number, s: num
       break;
     case "quartzite":
       grains(["#ebe3d4", "#ddd3c0", "#f3ede2"], 64);
+      break;
+    case "obsidian":
+      // a glassy sheen and curved (conchoidal) ripples
+      for (let k = 0; k < 6; k++) D.ring(ctx, x + s * 0.3, y + s * 0.75, 20 + k * 16, "rgba(200,210,230,0.12)", 2);
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.beginPath();
+      ctx.ellipse(x + s * 0.62, y + s * 0.28, s * 0.22, s * 0.07, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    case "pumice":
+      for (let k = 0; k < 140; k++) D.dot(ctx, x + rand() * s, y + rand() * s, 1 + rand() * 3, "rgba(90,85,78,0.55)");
+      break;
+    case "granite":
+      grains(["#e3a08e", "#e3a08e", "#cfd3d6", "#f1ede2", "#2b2620"], 36);
+      break;
+    case "gabbro":
+      grains(["#3b3a2a", "#a7adb3", "#2f302a", "#7f8489"], 36);
+      break;
+    case "conglomerate":
+      specks("rgba(150,110,60,0.5)", 120, 1.6);
+      for (let k = 0; k < 9; k++) {
+        const c = ["#8f8a84", "#6d6660", "#b4aca2", "#a0574a"][k % 4];
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.ellipse(x + 12 + rand() * (s - 24), y + 12 + rand() * (s - 24), 8 + rand() * 9, 6 + rand() * 7, rand() * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
       break;
   }
   ctx.restore();

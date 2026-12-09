@@ -23,6 +23,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Jedes Gestein gehört zu einer von drei Gruppen — magmatisch, sedimentär oder metamorph —, und jede kann zu den anderen werden. Lerne an seinem Aussehen abzulesen, wie ein Gestein entstanden ist, und folge dann einem Sandkorn durch den ganzen Kreislauf.",
   },
+  u3: {
+    title: "Eine unruhige Kruste",
+    blurb:
+      "Der Boden unter dir bewegt sich, etwa so schnell, wie deine Fingernägel wachsen. Lerne, wie Platten Erdbeben und Vulkane antreiben, orte ein Erdbeben aus drei Seismogrammen — und geh dann hinaus und suche deine eigenen Gesteine.",
+  },
   /* @@UNITS@@ */
 };
 
@@ -69,6 +74,27 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Der Gesteinskreislauf: keine Spur eines Anfangs",
     subtitle:
       "Jedes Atom im Gestein unter deinen Füßen war vermutlich schon Magma, Sand und Schiefer. Zwei Motoren — die Wärme der Erde und die der Sonne — halten das Material in Bewegung.",
+  },
+  /* ---- unit 3 ---- */
+  "plate-tectonics": {
+    title: "Plattentektonik: die bewegte Oberfläche",
+    subtitle:
+      "Südamerika und Afrika passen zusammen wie zerrissenes Papier. Es brauchte fünfzig Jahre, ein Echolot aus Kriegszeiten und einen magnetischen Strichcode auf dem Meeresboden, um zu beweisen, warum.",
+  },
+  "earthquakes": {
+    title: "Erdbeben: den Bruch orten",
+    subtitle:
+      "Eine Verwerfung verhakt sich, verbiegt sich und schnellt plötzlich los. Drei Seismographen und eine Subtraktion verraten, wo — denn die langsame Welle kommt immer zu spät.",
+  },
+  "volcanoes": {
+    title: "Vulkane: fließen oder explodieren",
+    subtitle:
+      "Der Kīlauea gießt Lavaströme aus; der Vesuv begrub zwei Städte unter Asche. Der Unterschied liegt nicht in Hitze oder Größe, sondern darin, wie zäh das Magma ist und wie viel Gas es enthält.",
+  },
+  "rock-hunt": {
+    title: "Geländeaufgabe: die Gesteinssuche",
+    subtitle:
+      "Fünf Gesteine aus deiner Umgebung, ein Nagel, eine Münze und ein Schuss Essig. Teste sie, ordne sie ein und halte sie in einem Notizbuch fest — so, wie Geologen seit zwei Jahrhunderten arbeiten.",
   },
   /* @@LESSONS@@ */
 };
