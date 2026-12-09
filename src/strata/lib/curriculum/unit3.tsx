@@ -120,8 +120,8 @@ export const unit3: UnitModule = {
             <span className="co-title">Hotspots: a conveyor-belt record</span>
             <p>
               Some volcanoes sit far from any boundary, above a plume of hot mantle. As the plate
-              moves over the plume, a chain of volcanoes forms, each older than the next. On
-              Hawaiʻi only the Big Island is active; the islands to the north-west are steadily
+              moves over the plume, a chain of volcanoes forms, each older than the next. In
+              Hawaiʻi nearly all the activity is on the Big Island; the islands to the north-west are steadily
               older — Kauaʻi about 5 million years — and the chain continues under water for
               thousands of kilometres. Divide distance by age and you have the plate’s speed.
             </p>
@@ -163,11 +163,11 @@ export const unit3: UnitModule = {
           answer: 350,
           unit: "km",
           hint: "Distance = speed × time; then convert centimetres to kilometres.",
-          explain: "7 cm × 5,000,000 = 35,000,000 cm = 350 km — about the distance from the Big Island to Kauaʻi.",
+          explain: "7 cm × 5,000,000 = 35,000,000 cm = 350 km — the right order of magnitude: Kauaʻi, about 5 million years old, lies roughly 500 km from the Big Island’s active volcanoes.",
         },
         {
           prompt:
-            "The South Atlantic is about 5,000 km wide and has opened at an average of about 2.5 cm per year. Roughly how long ago did it start to open, in millions of years?",
+            "The central Atlantic, between North America and north-west Africa, is about 5,000 km wide and has opened at an average of about 2.5 cm per year. Roughly how long ago did it start to open, in millions of years?",
           answer: 200,
           unit: "million years",
           tolerancePct: 3,

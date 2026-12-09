@@ -309,8 +309,8 @@ export const unit0: UnitModule = {
           <ul>
             <li>
               <strong>The S-wave shadow.</strong> Beyond about 104° from the earthquake — measured
-              as an angle at the Earth&rsquo;s centre — no direct S waves arrive at all. A whole
-              hemisphere hears no S. The only explanation is a liquid layer that stops them. That
+              as an angle at the Earth&rsquo;s centre — no direct S waves arrive at all. More than a
+              third of the Earth&rsquo;s surface hears no S. The only explanation is a liquid layer that stops them. That
               is how Harold Jeffreys showed in 1926 that the outer core is molten.
             </li>
             <li>

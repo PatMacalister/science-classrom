@@ -12,13 +12,13 @@ export const unit2De: Record<string, LessonContentDe> = {
           Mantel, der unter einem Mittelozeanischen Rücken oder einem Hotspot aufsteigt, schmilzt,
           weil der Druck auf ihm nachlässt (<em>Druckentlastungsschmelzen</em>); Wasser, das eine
           abtauchende Platte abgibt, senkt den Schmelzpunkt des Mantels darüber (
-          <em>Fluss-Schmelzen</em>). Geschmolzenes Gestein im Untergrund heißt{" "}
+          <em>fluidinduziertes Schmelzen</em>). Geschmolzenes Gestein im Untergrund heißt{" "}
           <strong>Magma</strong>; sobald es die Oberfläche erreicht, heißt es <strong>Lava</strong>.
           Beide sind etwa 700 bis 1.200 °C heiß.
         </p>
         <p>
-          Gestein, das aus einer Schmelze kristallisiert, heißt <strong>magmatisch</strong> (oder
-          nach dem lateinischen <em>ignis</em>, Feuer, auch Eruptivgestein). Der gesamte
+          Gestein, das aus einer Schmelze kristallisiert, heißt <strong>magmatisch</strong> (englisch
+          <em>igneous</em>, vom lateinischen <em>ignis</em>, Feuer). Der gesamte
           Ozeanboden ist magmatisch, ebenso der größte Teil der tiefen kontinentalen Kruste.
         </p>
 
@@ -220,7 +220,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Ablagerung</strong> lässt sie fallen, wenn das Transportmittel langsamer wird:
-            auf einer Flussbank, einem Strand, in einem Delta, auf einem Seegrund oder in der
+            auf einer Kiesbank im Fluss, an einem Strand, in einem Delta, auf einem Seegrund oder in der
             Tiefsee.
           </li>
           <li>
@@ -456,8 +456,8 @@ export const unit2De: Record<string, LessonContentDe> = {
           zuerst auftaucht, wird aus einer geologischen Karte eine Karte vergangener Temperaturen.
         </p>
         <p>
-          Drei dieser Minerale sind dieselbe Verbindung, Al₂SiO₅, in verschiedenen Gittern:
-          Andalusit ist bei niedrigem Druck stabil, Disthen (Kyanit) bei hohem Druck, Sillimanit bei
+          Zwei dieser Minerale, Disthen und Sillimanit, und ein drittes, Andalusit, sind dieselbe
+          Verbindung, Al₂SiO₅, in verschiedenen Gittern: Andalusit ist bei niedrigem Druck stabil, Disthen (Kyanit) bei hohem Druck, Sillimanit bei
           hoher Temperatur. Ihre drei Felder treffen sich an einem Tripelpunkt bei etwa 500 °C und
           0,4 GPa. Ein Schiefer mit Disthen lag einst tiefer als einer mit Andalusit.
         </p>

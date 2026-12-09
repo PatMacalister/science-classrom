@@ -129,8 +129,8 @@ export const unit0: UnitModule = {
               <em>sidereal day</em>. The 24-hour <em>solar day</em> is longer because Earth also
               moves about 1° along its orbit each day, so it must turn a little extra to bring the
               Sun back to the meridian. The result: each star rises about four minutes earlier than
-              the night before, two hours earlier per month — which is why Orion owns winter
-              evenings and Scorpius summer ones. In the advanced capstone you will time this
+              the night before, two hours earlier per month — which is why Orion owns the
+              evenings around January and Scorpius those around July. In the advanced capstone you will time this
               difference yourself.
             </p>
           </div>

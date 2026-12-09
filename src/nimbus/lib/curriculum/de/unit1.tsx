@@ -38,7 +38,7 @@ export const unit1De: Record<string, LessonContentDe> = {
             </tr>
           </thead>
           <tbody>
-            <tr><td>−10 °C</td><td>2,9 hPa</td><td>2,1 g</td></tr>
+            <tr><td>−10 °C</td><td>2,9 hPa</td><td>2,4 g</td></tr>
             <tr><td>0 °C</td><td>6,1 hPa</td><td>4,8 g</td></tr>
             <tr><td>10 °C</td><td>12,3 hPa</td><td>9,4 g</td></tr>
             <tr><td>20 °C</td><td>23,4 hPa</td><td>17,3 g</td></tr>
@@ -437,7 +437,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       <>
         <h2>Zu klein zum Fallen</h2>
         <p>
-          Ein Wolkentröpfchen von 10 µm Durchmesser fällt in ruhiger Luft etwa einen Zentimeter pro
+          Ein Wolkentröpfchen von 10 µm Durchmesser fällt in ruhiger Luft etwa drei Millimeter pro
           Sekunde; der schwächste Aufwind hält es oben, und wenn es doch unter die Wolke gerät, verdunstet
           es binnen Metern. Ein Regentropfen misst etwa 2 mm und fällt mit etwa 6,5 m/s. Da das Volumen mit
           der dritten Potenz des Durchmessers wächst, enthält ein solcher Regentropfen das Wasser von
@@ -556,7 +556,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Warum fallen Wolkentröpfchen nicht als Regen?",
         choices: [
           "Sie sind leichter als Luft",
-          "Sie fallen nur etwa einen Zentimeter pro Sekunde, also halten Aufwinde sie oben, und sie verdunsten, wenn sie die Wolke verlassen",
+          "Sie fallen nur wenige Millimeter pro Sekunde, also halten Aufwinde sie oben, und sie verdunsten, wenn sie die Wolke verlassen",
           "Elektrische Ladungen halten sie fest",
           "Sie sind gefroren",
         ],

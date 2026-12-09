@@ -503,7 +503,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             Kambrium, Jura, Kreide — sind über ihre Fossilien definiert und wurden benannt, lange
             bevor jemand ihr Alter kannte. Radiometrische Datierungen von Ascheschichten innerhalb
             der Abfolge lieferten später die Zahlen: Der Jura etwa reichte von vor rund 201 bis vor
-            145 Millionen Jahren.
+            143 Millionen Jahren.
           </p>
         </div>
       </>
@@ -551,11 +551,11 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "Kurzlebig grenzt die Zeit ein; weit verbreitet und häufig heißt, man findet sie an vielen Orten.",
       },
       {
-        q: "In einer Klippe ist eine Schicht Sandstein; 50 km entfernt ist eine Schicht mit denselben Ammoniten Tonschiefer. Was ist die beste Erklärung?",
+        q: "In einer Klippe ist eine Schicht Sandstein; 50 km entfernt ist eine Schicht mit denselben Ammoniten Schieferton. Was ist die beste Erklärung?",
         choices: [
           "Die Ammoniten wurden in die falsche Schicht gespült",
           "Die beiden Schichten können nicht gleich alt sein",
-          "Der Tonschiefer ist viel älter als der Sandstein",
+          "Der Schieferton ist viel älter als der Sandstein",
           "Die Schichten entstanden gleichzeitig in verschiedenen Umgebungen — Sand nahe der Küste, Schlamm weiter draußen",
         ],
         answer: 3,

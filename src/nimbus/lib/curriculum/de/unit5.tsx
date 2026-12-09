@@ -44,7 +44,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <ul>
           <li>
             <strong>Entfernung</strong>, aus der Laufzeit: Der Impuls läuft mit Lichtgeschwindigkeit hin und
-            zurück, also kehrt ein Ziel in der Entfernung r zurück nach
+            zurück, also kommt das Echo eines Ziels in der Entfernung r zurück nach
             <span className="formula" style={{ display: "block" }}>
               t = 2r ÷ c
               <span className="note">100 km entfernt: 0,67 Millisekunden</span>

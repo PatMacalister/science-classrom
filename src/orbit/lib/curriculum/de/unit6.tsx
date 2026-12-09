@@ -104,7 +104,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         explain: "0,1² = 0,01 = 1 %. Das entspricht etwa Jupiter vor der Sonne.",
       },
       {
-        prompt: "Ein Transit vor einem sonnenähnlichen Stern ist 0,25 % tief. Die Sonne misst 109,1 Erdradien. Wie groß ist der Planet in Erdradien?",
+        prompt: "Ein Transit vor einem sonnenähnlichen Stern ist 0,25 % tief. Der Sonnenradius beträgt 109,1 Erdradien. Wie groß ist der Planet in Erdradien?",
         answer: 5.46,
         unit: "R⊕",
         tolerancePct: 2,
@@ -218,7 +218,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           Die <strong>habitable Zone</strong> ist der Abstandsbereich um einen Stern, in dem ein
           Planet wie die Erde mit geeigneter Atmosphäre flüssiges Wasser auf seiner Oberfläche halten
           könnte. Für die Sonne reicht sie nach einer verbreiteten Abschätzung von etwa 0,95 bis 1,7
-          AE; die Venus liegt innerhalb davon, der Mars nahe ihrem äußeren Rand. Weil der
+          AE; die Venus liegt noch vor ihrem inneren Rand, zu nah an der Sonne, der Mars nahe ihrem äußeren Rand. Weil der
           Strahlungsfluss mit 1/d² abnimmt, wächst die Zone mit der Quadratwurzel der Leuchtkraft des
           Sterns:
         </p>

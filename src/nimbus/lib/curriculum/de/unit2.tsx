@@ -151,7 +151,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Ein Wind von 10 m/s sind wie viele km/h?",
         choices: ["10 km/h", "100 km/h", "18,5 km/h", "36 km/h"],
         answer: 3,
-        explain: "1 m/s = 3,6 km/h, also 10 m/s = 36 km/h — frischer Wind, Beaufort 5.",
+        explain: "1 m/s = 3,6 km/h, also 10 m/s = 36 km/h — frische Brise, Beaufort 5.",
       },
     ],
   },
@@ -186,7 +186,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <p>
           Entscheidend ist, wie stark sich dein Stück Boden um die örtliche Senkrechte dreht. Am Nordpol
           dreht sich der Boden einmal am Tag um dich, wie das Karussell; am Äquator dreht er sich überhaupt
-          nicht um die Senkrechte, er kippt nur einmal über. Dazwischen skaliert die Rate mit dem Sinus der
+          nicht um die Senkrechte, er überschlägt sich nur. Dazwischen skaliert die Rate mit dem Sinus der
           Breite. Die Coriolis-Beschleunigung ist
         </p>
         <div className="formula">
@@ -446,7 +446,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Warum liegen viele der großen Wüsten der Welt nahe 30° Nord und Süd?",
         choices: [
           "Sie sind der Sonne am nächsten",
-          "Dort sinkt Luft in den subtropischen Hochs ab und erwärmt und trocknet sich dabei",
+          "Dort sinkt Luft in den subtropischen Hochs ab, erwärmt sich dabei und trocknet aus",
           "Die Passate wehen den Sand dorthin",
           "Meeresströmungen tragen Wärme dorthin",
         ],

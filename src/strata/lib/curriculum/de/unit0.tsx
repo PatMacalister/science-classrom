@@ -28,8 +28,8 @@ export const unit0De: Record<string, LessonContentDe> = {
           Fast jeder geologische Vorgang ist so langsam, dass er in einem Menschenleben unsichtbar
           bleibt. Platten driften 2 bis 10 Zentimeter im Jahr, etwa so schnell, wie deine
           Fingernägel wachsen. Flüsse tragen eine Landschaft um wenige Hundertstelmillimeter pro
-          Jahr ab. Schlamm sinkt auf einem ruhigen Meeresboden um ein paar Millimeter pro
-          Jahrhundert. Nichts davon sieht aus, als könnte es irgendetwas aufbauen.
+          Jahr ab. Schlamm lagert sich auf einem ruhigen Meeresboden mit ein paar Millimetern pro
+          Jahrhundert ab. Nichts davon sieht aus, als könnte es irgendetwas aufbauen.
         </p>
         <div className="formula">
           kleine Rate × gewaltige Zeit = Landschaft
@@ -65,7 +65,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           Paläogen, Neogen, Quartär. Die Grenzen liegen nicht bei runden Zahlen. Sie liegen dort, wo
           sich der Fossilbericht abrupt ändert, und die beiden größten sind Massenaussterben: das
           Ende des Perm vor 252 Ma, das die meisten Meeresarten auslöschte, und das Ende der Kreide
-          vor 66 Ma, als ein Asteroid die Dinosaurier beendete.
+          vor 66 Ma, als ein Asteroid das Zeitalter der Dinosaurier beendete.
         </p>
         <p>
           Beachte die Schieflage. Fast <strong>88 Prozent</strong> der Erdgeschichte liegen vor dem
@@ -286,7 +286,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           <li>
             <strong>Die S-Wellen-Schattenzone.</strong> Jenseits von etwa 104° vom Beben —
             gemessen als Winkel am Erdmittelpunkt — kommen überhaupt keine direkten S-Wellen an.
-            Eine ganze Halbkugel hört kein S. Die einzige Erklärung ist eine flüssige Schicht, die
+            Mehr als ein Drittel der Erdoberfläche hört kein S. Die einzige Erklärung ist eine flüssige Schicht, die
             sie aufhält. So zeigte Harold Jeffreys 1926, dass der äußere Kern geschmolzen ist.
           </li>
           <li>
@@ -329,7 +329,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           <ul>
             <li>Zeig nur S-Wellen. Sieh zu, wie sie am Kern enden, und lies ab, wo die S-Schattenzone beginnt.</li>
             <li>Schalte auf nur P. Finde den Ring, an dem keine P-Welle auftaucht, und die Gegenseite, auf die der Kern sie bündelt.</li>
-            <li>Mach jetzt den äußeren Kern fest. Was passiert mit dem S-Schatten? Das ist das Argument für einen flüssigen Kern, rückwärts durchgespielt.</li>
+            <li>Stell jetzt den äußeren Kern auf fest. Was passiert mit dem S-Schatten? Das ist das Argument für einen flüssigen Kern, rückwärts durchgespielt.</li>
           </ul>
         </>
       ),

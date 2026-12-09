@@ -227,7 +227,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Größere Öffnungen liefern schärfere Bilder. In der Praxis setzt die Luft eine zweite
-          Grenze: Turbulenz verschmiert Sternbilder auf typischerweise 1–3″, das sogenannte{" "}
+          Grenze: Turbulenz verschmiert die Bilder der Sterne auf typischerweise 1–3″, das sogenannte{" "}
           <strong>Seeing</strong>. Darum stehen große Sternwarten auf hohen, trockenen Bergen, darum
           wurde das Hubble-Weltraumteleskop über die Luft gebracht, und darum nutzen große moderne
           Teleskope adaptive Optik, die ihre Spiegel hunderte Male pro Sekunde verformt, um das
@@ -273,7 +273,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <>
           <p>
             Der Blick durch das Okular auf zwei gleich helle Sterne in einem wählbaren Abstand. Die
-            Sternbilder sind für die eingestellte Öffnung aus der Wellennatur des Lichts berechnet
+            Bilder der Sterne sind für die eingestellte Öffnung aus der Wellennatur des Lichts berechnet
             (das Beugungsscheibchen) und, wenn du es einschaltest, von der Atmosphäre verschmiert.
             Ihre Größe auf dem Bildschirm folgt der Vergrößerung, so wie sie in deinem Auge
             erscheinen würden. Ein klassisches echtes Ziel ist ε Lyrae, der &bdquo;Doppel-Doppelstern&ldquo;
@@ -338,7 +338,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "Das Lichtsammelvermögen wächst mit der Fläche der Öffnung, also mit D². Doppelter Durchmesser ergibt vierfaches Licht.",
       },
       {
-        q: "Warum wirken Sternbilder in einem großen Teleskop oft größer als die theoretische Grenze?",
+        q: "Warum wirken die Bilder von Sternen in einem großen Teleskop oft größer als die theoretische Grenze?",
         choices: [
           "Turbulenz in der Erdatmosphäre verschmiert sie, ein Effekt namens Seeing",
           "Die Sterne sind tatsächlich so groß",

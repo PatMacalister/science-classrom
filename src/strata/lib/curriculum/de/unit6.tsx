@@ -84,8 +84,8 @@ export const unit6De: Record<string, LessonContentDe> = {
           Wo zwei Abschiebungen einander zugewandt sind, sinkt der Block dazwischen zu einem langen
           Tal ab, einem <em>Graben</em>; die stehen gebliebenen Blöcke zu beiden Seiten sind{" "}
           <em>Horste</em>. Der Rhein zwischen Basel und Frankfurt fließt in einem solchen Graben.
-          Jede Verwerfung, die sich plötzlich bewegt, löst ein Erdbeben aus — der elastische
-          Rückprall aus der Lektion über Erdbeben.
+          Jede Verwerfung, die sich plötzlich bewegt, löst ein Erdbeben aus — die elastische
+          Rückfederung aus der Lektion über Erdbeben.
         </p>
 
         <h2>Streichen und Fallen</h2>
@@ -368,7 +368,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           Skizziere den Aufschluss als Ganzes: seine Form, die Schichten, Falten, Verwerfungen oder
           Klüfte und einen Maßstab (eine Person oder ein Rucksack auf dem Foto taugt auch).
-          Bestimme das Gestein jeder Schicht mit den Tests aus der Gesteinsjagd und achte auf
+          Bestimme das Gestein jeder Schicht mit den Tests aus der Gesteinssuche und achte auf
           Hinweise zu seiner Entstehung: Korngröße, Schrägschichtung, Rippelmarken, Fossilien,
           gebrannte Kontakte. Vergleiche, was du siehst, mit der Karte. Schreib dann die Geschichte
           in einem Absatz auf: was zuerst abgelagert wurde, was damit geschah und was das über den

@@ -435,7 +435,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         ],
         answer: 2,
         explain:
-          "Das Meer schluckt sogar mehr Sonnenlicht als Sand. Aber die Energie verteilt sich auf Meter von Wasser mit hoher spezifischer Wärmekapazität, und die Verdunstung nimmt mehr weg, deshalb erwärmt sich seine Oberfläche kaum.",
+          "Das Meer schluckt sogar mehr Sonnenlicht als Sand. Aber die Energie verteilt sich auf mehrere Meter Wasser mit hoher spezifischer Wärmekapazität, und die Verdunstung nimmt mehr weg, deshalb erwärmt sich seine Oberfläche kaum.",
       },
       {
         q: "Welche Oberfläche wirft den größten Anteil des Sonnenlichts zurück?",
