@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c1017"/>
+  <!-- a cliff of stacked strata, the youngest layer on top -->
+  <path d="M10 22 Q22 18, 32 21 T54 20 L54 28 Q42 30, 32 27 T10 29 Z" fill="#a3e635"/>
+  <path d="M10 31 Q22 28, 32 31 T54 30 L54 38 Q42 40, 32 37 T10 39 Z" fill="#f6b26b"/>
+  <path d="M10 41 Q22 38, 32 41 T54 40 L54 48 Q42 50, 32 47 T10 49 Z" fill="#c792ea"/>
+  <path d="M38 14 L28 54" stroke="#0c1017" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

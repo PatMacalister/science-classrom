@@ -81,6 +81,21 @@
   --sd-style: #4ade80;
 }
 
+.theme-strata {
+  --accent: #a3e635;
+  --accent-dim: #5f8a1a;
+  --btn-fg: #1a2405;
+  /* specimen kinds, used by the rock & mineral cabinet and its drill */
+  --rc-mineral: #38bdf8;
+  --rc-igneous: #f26d6d;
+  --rc-sedimentary: #f6b26b;
+  --rc-metamorphic: #c792ea;
+}
+/* cabinet tiles: hardness marks ("H 2.5") and texture symbols are wider than
+   the single glyphs the shared tile styles were sized for */
+.theme-strata .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-strata .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+
 /* ---- daily practice (Saga) ---- */
 .pr-stats {
   display: flex;

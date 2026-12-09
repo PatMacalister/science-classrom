@@ -1,0 +1,48 @@
+import type { Lesson, Unit } from "../types";
+
+/**
+ * German titles, subtitles and blurbs for every unit and lesson. The full
+ * lesson bodies live in de/unitN.tsx and are merged by ../localize.tsx; this
+ * metadata is what the home page, lesson navigation, review deck and
+ * certificate show in German.
+ */
+
+export const unitMetaDe: Record<string, Partial<Unit>> = {
+  u0: {
+    title: "Der Planet",
+    blurb:
+      "Vor allen Gesteinen die zwei Zahlen, die alles einrahmen: wie alt die Erde ist und was unter deinen Füßen liegt. Lerne, in Millionen Jahren zu denken — und wie Erdbebenwellen einen Kern kartieren, den niemand je besuchen wird.",
+  },
+  u1: {
+    title: "Minerale",
+    blurb:
+      "Gesteine bestehen aus Mineralen, und Minerale aus Atomen in vollkommener Ordnung. Lerne, was etwas zu einem Mineral macht, warum Kristalle ebene Flächen bekommen — und wie man eines mit Fingernagel, Münze und einem Tropfen Säure bestimmt.",
+  },
+  /* @@UNITS@@ */
+};
+
+export const lessonMetaDe: Record<string, Partial<Lesson>> = {
+  /* ---- unit 0 ---- */
+  "deep-time": {
+    title: "Tiefenzeit: Denken in Millionen Jahren",
+    subtitle:
+      "Die Erde ist rund 4,5 Milliarden Jahre alt. Diese Zahl ist kein Quizwissen — sie ist das Werkzeug. Langsame Vorgänge mal gewaltige Zeit bauen Gebirge auf, öffnen Ozeane und schleifen sie wieder ab.",
+  },
+  "earth-layers": {
+    title: "Das Erdinnere: Schichten, von Erdbeben enthüllt",
+    subtitle:
+      "Das tiefste je gebohrte Loch reichte 12 Kilometer hinab — 0,2 % des Wegs zum Mittelpunkt. Alles, was wir über den Rest wissen, stammt vom Lauschen auf Erdbebenwellen, die sich krümmen, abbremsen und verschwinden.",
+  },
+  /* ---- unit 1 ---- */
+  "what-is-a-mineral": {
+    title: "Was ist ein Mineral? Atome in Ordnung",
+    subtitle:
+      "Diamant und Bleistiftmine sind dasselbe Element. Was sie zu verschiedenen Mineralen macht, ist das Muster, in dem die Atome gestapelt sind — und dasselbe Muster ist der Grund, warum Kristalle ebene Flächen haben.",
+  },
+  "identifying-minerals": {
+    title: "Minerale bestimmen: Der Detektivkoffer",
+    subtitle:
+      "Die Farbe lügt. Härte, Strich, Glanz, Spaltbarkeit und Dichte nicht. Mit Fingernagel, Münze, Nagel und Küchenwaage bestimmst du die meisten häufigen Minerale in Minuten.",
+  },
+  /* @@LESSONS@@ */
+};

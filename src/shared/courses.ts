@@ -137,6 +137,23 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "strata",
+    name: "Strata Academy",
+    emoji: "🪨",
+    accent: "#a3e635",
+    field: { en: "Geology", de: "Geologie" },
+    tagline: {
+      en: "Geology from deep time up — minerals, the rock cycle, plate tectonics, dating, landscapes and geological maps, plus a cabinet of rocks and minerals with a memory hook for each.",
+      de: "Geologie von der Tiefenzeit aufwärts — Minerale, Gesteinskreislauf, Plattentektonik, Datierung, Landschaftsformen und geologische Karten, plus eine Gesteins- und Mineraliensammlung mit einer Eselsbrücke für jedes Stück.",
+    },
+    capstone: {
+      en: "Ends outdoors: five rocks from near home tested with a nail, a coin and vinegar, and a real outcrop read in person — strike and dip measured with a phone, its story written down.",
+      de: "Endet draußen: fünf Gesteine aus deiner Umgebung, mit Nagel, Münze und Essig getestet, und ein echter Aufschluss vor Ort gelesen — Streichen und Fallen mit dem Handy gemessen, seine Geschichte aufgeschrieben.",
+    },
+    lessonsTotal: 22,
+    unitsTotal: 7,
+  },
 ];
 
 export function getCourse(id: string): CourseInfo | undefined {
