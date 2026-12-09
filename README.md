@@ -12,7 +12,6 @@ progress and language-aware interface:
 | 🧬 **Helix Academy** | `/helix` | Biology (23 lessons, 10 units, core + advanced through immunity, nerves and CRISPR) | Real DNA pulled out of a strawberry on a stick, and a balloon inflated by living yeast to a volume you predicted — plus the genetic code with a hook for every amino acid at `/helix/codons` |
 | 🪐 **Vector Academy** | `/vector` | Physics (18 lessons, 7 units, core + advanced) | g measured by hand with a string and a stopwatch, and the speed of sound clapped against a wall — plus every SI unit, prefix and constant with a memory hook at `/vector/units` |
 | 🤖 **Servo Academy** | `/servo` | Robotics (19 lessons, 7 units, core + advanced) | Two robots that answer to you: a line follower tuned from lurching to lapping, and an arm taught by demonstration to a measured 80% success rate — plus the whole parts bench with a memory hook each at `/servo/parts` |
-| 🪶 **Saga Academy** *(hidden for now)* | `/saga` | Storytelling & novel writing (21 lessons, 7 units, core storytelling + novel-writing branch) | A story told aloud to a real listener, and your own novel started — premise, outline, cast, a first chapter and a 30-day plan — plus 30 story devices with a memory hook each at `/saga/devices` and repeatable writing exercises with a streak log at `/saga/practice` |
 | 🪨 **Strata Academy** | `/strata` | Geology (22 lessons, 7 units, core + advanced) | A rock hunt with nail, coin and vinegar, keyed out in a field notebook, and a real outcrop read in the field — mapped, measured for strike and dip with a phone, and its story written down — plus 38 rocks and minerals with a memory hook each at `/strata/cabinet` |
 | 🔭 **Orbit Academy** | `/orbit` | Astronomy (21 lessons, 7 units, core + advanced) | A first night under the real sky — the pole found, your latitude measured with a home-made quadrant — and the sky measured by hand: the sidereal day timed against a star and the Sun sized through a pinhole — plus 44 sky objects with a memory hook each at `/orbit/atlas` |
 | ⛅ **Nimbus Academy** | `/nimbus` | Weather & climate (21 lessons, 7 units, core + advanced) | A home-made weather station — rain gauge, jar barometer, wind vane and a shaded thermometer — logged twice a day for a fortnight, and ten days of your own forecasts scored against reality, "same as today" and the official forecast — plus 38 clouds and weather phenomena with a memory hook each at `/nimbus/clouds` |
@@ -23,12 +22,13 @@ with numeric problems on quantitative lessons, a spaced-repetition review deck
 feed that deck, a progress dashboard (`/<course>/stats`) and a printable
 certificate (`/<course>/certificate`).
 
-Saga is currently flagged `hidden: true` in `src/shared/courses.ts`: it is left
-off the landing page and out of `/search` and is marked noindex, but stays
-built and reachable at `/saga`. Remove the flag (and the `robots` line in
-`src/app/saga/layout.tsx`) to publish it again.
+A course can be flagged `hidden: true` in `src/shared/courses.ts`: it is then
+left off the landing page and out of `/search` but stays built and reachable
+by URL. No course is hidden at the moment. (Saga Academy, the storytelling
+and novel-writing course, was built here and has moved to the sibling
+`music-classroom` app.)
 
-Across courses: **`/search`** covers all 227 lessons in both languages (206 while Saga is hidden), lessons
+Across courses: **`/search`** covers all 206 lessons in both languages, lessons
 can point at their counterpart in another field ("same idea, other course"),
 and every lab is keyboard-operable — the canvas takes focus, arrow keys steer a
 virtual pointer, Enter grabs and releases, and the readouts are a live region
@@ -105,12 +105,6 @@ src/
                            parts.ts (30 robot parts × EN hook + DE
                            Eselsbrücke), curriculum/de/* (all 19 lessons
                            in German), labStrings.ts
-  saga/                    The complete Saga course (components + lib):
-                           devices.ts (30 story devices × EN hook + DE
-                           Eselsbrücke), exercises.ts + practice.ts (15
-                           daily writing exercises, streak log),
-                           curriculum/de/* (all 21 lessons in German),
-                           labStrings.ts
   strata/                  The complete Strata course (components + lib):
                            cabinet.ts (38 rocks & minerals × EN hook + DE
                            Eselsbrücke), curriculum/de/* (all 22 lessons
