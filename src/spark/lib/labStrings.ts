@@ -17,7 +17,13 @@
 import { LABS_DE_A } from "./i18n/labsDeA";
 import { LABS_DE_B } from "./i18n/labsDeB";
 
-export const LAB_DE: Record<string, string> = { ...LABS_DE_A, ...LABS_DE_B };
+/* canvas descriptions for screen readers (SimCanvas aria-label) */
+const LABS_DE_SIM: Record<string, string> = {
+  "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
+  "Interactive simulation": "Interaktive Simulation",
+};
+
+export const LAB_DE: Record<string, string> = { ...LABS_DE_A, ...LABS_DE_B, ...LABS_DE_SIM };
 
 let active: Record<string, string> | null = null;
 

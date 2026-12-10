@@ -247,6 +247,35 @@ export const LAB_DE: Record<string, string> = {
   "does not cut": "schneidet nicht",
   yes: "ja",
   no: "nein",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
+  "Interactive simulation": "Interaktive Simulation",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "A cell in cross-section with its organelles": "Eine Zelle im Querschnitt mit ihren Organellen",
+  "A cell in a solution, gaining or losing water": "Eine Zelle in einer Lösung, die Wasser aufnimmt oder verliert",
+  "An enzyme with its active site, and a rate-versus-substrate curve": "Ein Enzym mit seinem aktiven Zentrum und eine Kurve der Reaktionsgeschwindigkeit über der Substratkonzentration",
+  "Pondweed photosynthesising, with limiting-factor bars": "Wasserpest bei der Photosynthese, mit Balken für die begrenzenden Faktoren",
+  "Glucose entering a cell and ATP coming out": "Glucose gelangt in eine Zelle und ATP kommt heraus",
+  "A DNA double helix with base pairs and hydrogen bonds": "Eine DNA-Doppelhelix mit Basenpaaren und Wasserstoffbrücken",
+  "A DNA replication fork with leading and lagging strands": "Eine DNA-Replikationsgabel mit Leitstrang und Folgestrang",
+  "DNA transcribed to mRNA and translated into a protein": "DNA wird in mRNA transkribiert und in ein Protein translatiert",
+  "A gene before and after a mutation, with the resulting proteins": "Ein Gen vor und nach einer Mutation, mit den daraus entstehenden Proteinen",
+  "The strawberry DNA extraction, step by step": "Die DNA-Extraktion aus Erdbeeren, Schritt für Schritt",
+  "A Punnett square with offspring genotypes": "Ein Punnett-Quadrat mit den Genotypen der Nachkommen",
+  "Meiosis, from one parent cell to four gametes": "Meiose, von einer Mutterzelle zu vier Gameten",
+  "Beetles on a background, with mean shade plotted over generations": "Käfer auf einem Untergrund, mit dem mittleren Farbton über die Generationen aufgetragen",
+  "A phylogenetic tree with molecular differences from humans": "Ein phylogenetischer Stammbaum mit molekularen Unterschieden zum Menschen",
+  "An energy pyramid across four trophic levels": "Eine Energiepyramide über vier Trophiestufen",
+  "A population growth curve approaching carrying capacity": "Die Wachstumskurve einer Population, die sich der Kapazitätsgrenze nähert",
+  "A bottle of yeast and sugar inflating a balloon with carbon dioxide": "Eine Flasche mit Hefe und Zucker, die einen Luftballon mit Kohlendioxid aufbläst",
+  "A race between bacterial growth and phagocyte clearance": "Ein Rennen zwischen Bakterienwachstum und der Beseitigung durch Phagozyten",
+  "Pathogen load and antibody level across a first and second exposure": "Erregerlast und Antikörperspiegel über einen Erstkontakt und einen Zweitkontakt",
+  "A neuron's membrane potential trace with stimuli and action potentials": "Der Verlauf des Membranpotenzials eines Neurons mit Reizen und Aktionspotenzialen",
+  "A neuron summing excitatory and inhibitory synaptic inputs": "Ein Neuron, das erregende und hemmende synaptische Eingänge summiert",
+  "A PCR thermal cycler doubling DNA copies each cycle": "Ein PCR-Thermocycler, der die DNA-Kopien in jedem Zyklus verdoppelt",
+  "A CRISPR guide RNA scanning a DNA sequence for its target": "Eine CRISPR-Guide-RNA, die eine DNA-Sequenz nach ihrem Ziel absucht",
 };
 
 let active: Record<string, string> | null = null;

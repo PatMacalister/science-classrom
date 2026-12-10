@@ -296,6 +296,10 @@ export const LAB_DE: Record<string, string> = {
   "red LED (needs ≈ 1.9 V)": "rote LED (braucht ≈ 1,9 V)",
   "each lemon ≈ 0.9 V but with huge internal resistance — series stacking adds voltage, not muscle":
     "jede Zitrone ≈ 0,9 V, aber mit riesigem Innenwiderstand — Reihenschaltung addiert Spannung, nicht Muskeln",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
+  "Interactive simulation": "Interaktive Simulation",
 };
 
 let active: Record<string, string> | null = null;
