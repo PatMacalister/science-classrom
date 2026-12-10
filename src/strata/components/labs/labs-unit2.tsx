@@ -1207,6 +1207,12 @@ export function RockCycleLab() {
       D.label(ctx, n.name, n.x, n.y - 6, { size: 14, bold: true, color: n.color, maxW: 148 });
       D.label(ctx, j.visited.includes(s) ? "✓ visited" : "not yet visited", n.x, n.y + 12, { size: 10, color: j.visited.includes(s) ? D.COL.good : D.COL.muted, maxW: 148 });
     });
+    // a backing panel for the centre text, so the arrows crossing the middle
+    // pass behind it instead of through the words
+    ctx.fillStyle = "rgba(9,13,20,0.9)";
+    ctx.beginPath();
+    ctx.roundRect(318, 130, 264, 134, 10);
+    ctx.fill();
     // the grain travelling
     if (j.last) {
       const pts = arrowPath(j.last.from, j.last.to);

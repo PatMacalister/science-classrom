@@ -547,8 +547,8 @@ export const unit4: UnitModule = {
             <p>
               Warmer oceans raise the ceiling on intensity and a warmer atmosphere holds more water. The IPCC
               assessed in 2021 that the share of major tropical cyclones (category 3 and above) has likely
-              increased over the past four decades and will increase further with warming, as will their
-              rainfall rates, while the total number per year is not projected to rise and may fall. Lesson 6.3 looks at how such
+              increased over the past four decades, and that the share of the most intense ones (categories 4
+              and 5) will increase further with warming, as will tropical-cyclone rainfall rates, while the total number per year is not projected to rise and may fall. Lesson 6.3 looks at how such
               statements are made.
             </p>
           </div>

@@ -526,7 +526,8 @@ export const unit4De: Record<string, LessonContentDe> = {
             Wärmere Ozeane heben die Obergrenze der Intensität an, und eine wärmere Atmosphäre enthält mehr
             Wasser. Der Weltklimarat (IPCC) kam 2021 zu dem Ergebnis, dass der Anteil schwerer tropischer
             Wirbelstürme (Kategorie 3 und mehr) in den letzten vier Jahrzehnten wahrscheinlich gestiegen ist
-            und mit der Erwärmung weiter steigen wird, ebenso ihre Regenraten, während die Gesamtzahl pro Jahr
+            und dass der Anteil der stärksten (Kategorie 4 und 5) mit der Erwärmung weiter steigen wird, ebenso
+            die Regenraten tropischer Wirbelstürme, während die Gesamtzahl pro Jahr
             voraussichtlich nicht zunimmt und eher abnehmen könnte. Lektion 6.3 zeigt, wie solche Aussagen
             zustande kommen.
           </p>

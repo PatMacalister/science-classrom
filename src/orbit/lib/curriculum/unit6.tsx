@@ -102,7 +102,7 @@ export const unit6: UnitModule = {
               <li>Give a Sun-like star a Jupiter-sized planet. Is the dip 1%?</li>
               <li>Shrink the planet to Earth size. Could you see 84 ppm on the plot? Then switch to the red dwarf.</li>
               <li>Move the path off-centre with the impact parameter. What changes in the shape of the dip?</li>
-              <li>Find the mass that makes the star sway at 1 m/s, about the best today&rsquo;s spectrographs can do.</li>
+              <li>Find the mass that makes the star sway at 1 m/s, a sway today&rsquo;s best spectrographs can measure.</li>
             </ul>
           </>
         ),

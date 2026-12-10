@@ -89,7 +89,7 @@ export const unit6De: Record<string, LessonContentDe> = {
             <li>Gib einem sonnenähnlichen Stern einen jupitergroßen Planeten. Beträgt die Delle 1 %?</li>
             <li>Schrumpf den Planeten auf Erdgröße. Könntest du 84 ppm im Diagramm erkennen? Wechsle dann zum Roten Zwerg.</li>
             <li>Verschieb die Bahn mit dem Stoßparameter aus der Mitte. Was ändert sich an der Form der Delle?</li>
-            <li>Finde die Masse, bei der der Stern mit 1 m/s taumelt, etwa die Grenze heutiger Spektrografen.</li>
+            <li>Finde die Masse, bei der der Stern mit 1 m/s taumelt, ein Taumeln, das die besten heutigen Spektrografen messen können.</li>
           </ul>
         </>
       ),

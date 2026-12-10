@@ -231,7 +231,7 @@ export function HRLab() {
     const band = MS.map(([t, l]) => [xOf(t), yOf(l)] as [number, number]);
     D.wire(ctx, band, "rgba(232,121,249,0.18)", 26);
     D.label(ctx, "main sequence", xOf(14000), yOf(msLum(14000)) + 28, { size: 11, color: D.COL.accent });
-    D.label(ctx, "giants", xOf(4300), yOf(150), { size: 11, color: D.COL.amber });
+    D.label(ctx, "giants", xOf(5300), yOf(40), { size: 11, color: D.COL.amber });
     D.label(ctx, "supergiants", xOf(6000), yOf(300000), { size: 11, color: D.COL.amber });
     D.label(ctx, "white dwarfs", xOf(14000), yOf(0.0004), { size: 11, color: D.COL.sky });
     // known stars

@@ -495,14 +495,14 @@ export function CosmicClockLab() {
       const x = X(Math.log10(e.t));
       const reached = logt >= Math.log10(e.t) - 0.005;
       D.wire(ctx, [[x, ty + 22], [x, ty + 28]], reached ? D.COL.good : D.COL.line, 2);
-      D.label(ctx, `${i + 1}`, x, ty + 36 + (i % 2) * 10, { size: 9, color: reached ? D.COL.good : D.COL.muted, mono: true });
+      D.label(ctx, `${i + 1}`, x, ty + 36 + (i % 3) * 10, { size: 9, color: reached ? D.COL.good : D.COL.muted, mono: true });
     });
     // milestone list
     EVENTS.forEach((e, i) => {
       const reached = logt >= Math.log10(e.t) - 0.005;
       const col = i % 2 ? 640 : 380;
       const row = Math.floor(i / 2);
-      D.label(ctx, `${i + 1}. ${tl(e.label)}`, col, 312 + row * 20, { size: 10, color: reached ? D.COL.text : D.COL.line, align: "left", maxW: 250 });
+      D.label(ctx, `${i + 1}. ${tl(e.label)}`, col, 328 + row * 19, { size: 10, color: reached ? D.COL.text : D.COL.line, align: "left", maxW: 250 });
     });
     D.meter(ctx, 30, 390, 160, "time since the start", fmtTime(t, tl), D.COL.accent);
     D.meter(ctx, 200, 390, 160, "temperature", T > 1e5 ? `${fmtSci(T, 2)} K` : `${fmtSig(T, 3)} K`, D.COL.sun);

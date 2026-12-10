@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { SEARCH_INDEX, type SearchRow } from "@/shared/searchIndex.generated";
+import { REFERENCE_INDEX, SEARCH_INDEX, type ReferenceRow, type SearchRow } from "@/shared/searchIndex.generated";
 import { VISIBLE_COURSES } from "@/shared/courses";
 
 const LANG_KEY = "science-lang";
@@ -25,8 +25,17 @@ function score(row: SearchRow, q: string, de: boolean): number {
   const title = (de && row.titleDe ? row.titleDe : row.title).toLowerCase();
   const subtitle = (de && row.subtitleDe ? row.subtitleDe : row.subtitle).toLowerCase();
   const unit = row.unitTitle.toLowerCase();
-  // search both languages regardless, so a German query finds an English-only lesson
-  const haystacks = [title, subtitle, unit, row.title.toLowerCase(), row.subtitle.toLowerCase()];
+  // search both languages regardless of the interface language, so a German
+  // query works from the English interface and the other way round
+  const haystacks = [
+    title,
+    subtitle,
+    unit,
+    row.title.toLowerCase(),
+    row.subtitle.toLowerCase(),
+    (row.titleDe ?? "").toLowerCase(),
+    (row.subtitleDe ?? "").toLowerCase(),
+  ];
 
   if (title.startsWith(q)) return 100;
   if (title.includes(q)) return 70;
@@ -35,6 +44,17 @@ function score(row: SearchRow, q: string, de: boolean): number {
   if (haystacks.some((h) => h.includes(q))) return 20;
   return 0;
 }
+
+/** Score a reference-page entry (an element, a cloud, a story device…) by its name. */
+function scoreRef(row: ReferenceRow, q: string): number {
+  const names = [row.name.toLowerCase(), row.nameDe.toLowerCase()];
+  if (names.some((n) => n === q)) return 95;
+  if (names.some((n) => n.startsWith(q))) return 65;
+  if (names.some((n) => n.includes(q))) return 30;
+  return 0;
+}
+
+type Hit = { kind: "lesson"; r: SearchRow; s: number } | { kind: "ref"; r: ReferenceRow; s: number };
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -55,10 +75,12 @@ export default function SearchPage() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q.length < 2) return [];
-    return ROWS.filter((r) => course === "all" || r.course === course)
-      .map((r) => ({ r, s: score(r, q, de) }))
+    const inCourse = (r: { course: string }) => course === "all" || r.course === course;
+    const lessons: Hit[] = ROWS.filter(inCourse).map((r) => ({ kind: "lesson", r, s: score(r, q, de) }));
+    const refs: Hit[] = REFERENCE_INDEX.filter((r) => r.course in COURSE_BY_ID).filter(inCourse).map((r) => ({ kind: "ref", r, s: scoreRef(r, q) }));
+    return [...lessons, ...refs]
       .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s || a.r.course.localeCompare(b.r.course) || a.r.unitNum - b.r.unitNum)
+      .sort((a, b) => b.s - a.s || a.r.course.localeCompare(b.r.course))
       .slice(0, 40);
   }, [query, course, de]);
 
@@ -75,8 +97,8 @@ export default function SearchPage() {
         <h1>{de ? "Lektionen durchsuchen" : "Search the lessons"}</h1>
         <p className="subtitle">
           {de
-            ? `Alle ${ROWS.length} Lektionen aus jedem Kurs, in einem Feld.`
-            : `All ${ROWS.length} lessons across every course, in one box.`}
+            ? `Alle ${ROWS.length} Lektionen aus jedem Kurs und die Einträge der Nachschlageseiten, in einem Feld.`
+            : `All ${ROWS.length} lessons across every course, plus the entries of the reference pages, in one box.`}
         </p>
       </header>
 
@@ -121,8 +143,28 @@ export default function SearchPage() {
         </p>
       ) : (
         <ul className="search-results">
-          {results.map(({ r }) => {
-            const info = COURSE_BY_ID[r.course];
+          {results.map((hit) => {
+            const info = COURSE_BY_ID[hit.r.course];
+            if (hit.kind === "ref") {
+              const e = hit.r;
+              return (
+                <li key={`${e.course}/${e.route}/${e.name}`}>
+                  <Link href={`/${e.course}/${e.route}`} className="search-hit">
+                    <span className="hit-course" style={{ color: info?.accent }}>
+                      {info?.emoji}
+                    </span>
+                    <span className="hit-body">
+                      <strong>{de ? e.nameDe : e.name}</strong>
+                      <span className="hit-sub">
+                        {de ? `Eintrag auf der Seite „${e.pageDe}“` : `An entry on the ${e.page} page`}
+                      </span>
+                    </span>
+                    <span className="hit-unit">{de ? e.pageDe : e.page}</span>
+                  </Link>
+                </li>
+              );
+            }
+            const r = hit.r;
             return (
               <li key={`${r.course}/${r.slug}`}>
                 <Link href={`/${r.course}/lesson/${r.slug}`} className="search-hit">

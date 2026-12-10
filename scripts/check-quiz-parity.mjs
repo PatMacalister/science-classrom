@@ -12,6 +12,7 @@
  * A German entry may omit any section — it falls back to English — but a
  * section that IS translated must match its original exactly.
  */
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -22,7 +23,10 @@ import {
 } from "./curriculum-ast.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const COURSES = ["spark", "catalyst", "helix", "vector", "servo", "strata", "orbit", "nimbus"];
+// every folder under src/ that has a curriculum, as the search index does
+const COURSES = readdirSync(path.join(ROOT, "src"), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && existsSync(path.join(ROOT, "src", d.name, "lib", "curriculum", "registry.ts")))
+  .map((d) => d.name);
 
 let failures = 0;
 const fail = (course, msg) => {
