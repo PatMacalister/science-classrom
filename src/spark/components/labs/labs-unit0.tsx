@@ -119,6 +119,7 @@ export function CoulombLab() {
         width={900}
         height={440}
         draw={draw}
+        label="Two draggable point charges with force arrows that grow, shrink and flip between attraction and repulsion as charge and distance change"
         onPointerDown={(p) => (sim.current.drag = hit(p.x, p.y))}
         onPointerMove={(p) => {
           const s = sim.current;
@@ -249,6 +250,7 @@ export function VoltageLab() {
         width={900}
         height={440}
         draw={draw}
+        label="A positive test charge between two charged plates with field arrows and equipotential lines; its potential and energy change as it moves"
         onPointerDown={(p) => {
           const s = sim.current;
           if (Math.hypot(p.x - s.x, p.y - s.y) < 26) {
@@ -365,7 +367,7 @@ export function CurrentLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={360} draw={draw} />
+      <SimCanvas width={900} height={360} draw={draw} label="Electrons drifting through a copper wire past a counting cross-section, with conventional current pointing the opposite way and a running charge count" />
       <Controls>
         <Slider
           label="Current I"

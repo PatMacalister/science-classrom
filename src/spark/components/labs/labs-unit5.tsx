@@ -65,7 +65,7 @@ export function AcWaveformsLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A scrolling sine wave of AC voltage with its peak and RMS levels marked, set by peak voltage and frequency" />
       <Controls>
         <Slider label="Peak voltage Vp" min={1} max={12} step={0.5} value={vp} onChange={setVp} fmt={(v) => `${v.toFixed(1)} V`} />
         <Slider label="Frequency f" min={10} max={200} step={5} value={freq} onChange={setFreq} fmt={(v) => `${v} Hz`} />
@@ -184,7 +184,7 @@ export function RectifierLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="An AC input wave above the rectified output: half-wave, full-wave bridge or bridge with a smoothing capacitor, with the DC average and ripple" />
       <Controls>
         <Segmented<RectMode>
           label="Rectifier"
@@ -305,7 +305,7 @@ export function FilterLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="Input and output sine waves of an RC filter beside its frequency response curve, with the cutoff frequency and the current operating point marked" />
       <Controls>
         <Segmented
           label="Topology"

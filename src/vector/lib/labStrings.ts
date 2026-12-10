@@ -325,6 +325,30 @@ export const LAB_DE: Record<string, string> = {
   "Dating: 1/8 left means": "Datierung: 1/8 übrig heißt",
   "The crowd": "Die Menge",
   "halves on schedule": "halbiert sich nach Fahrplan",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
+  "Interactive simulation": "Interaktive Simulation",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "A cart's position–time graph built from three velocity segments": "Das Positions-Zeit-Diagramm eines Wagens, zusammengesetzt aus drei Geschwindigkeitsabschnitten",
+  "A ball in free fall with velocity graph and distance table": "Ein Ball im freien Fall mit Geschwindigkeitsdiagramm und Tabelle der Fallstrecken",
+  "A projectile's parabola with its independent horizontal and vertical shadows": "Die Parabel eines Wurfgeschosses mit ihren unabhängigen waagerechten und senkrechten Schatten",
+  "A cart with push and friction force arrows and the resulting acceleration": "Ein Wagen mit Kraftpfeilen für Schub und Reibung und der resultierenden Beschleunigung",
+  "A block on a tilting board with slope pull versus friction ceiling": "Ein Klotz auf einem kippbaren Brett mit Hangabtrieb gegen Reibungsdecke",
+  "Newton's cannonball fired from a mountain at adjustable speed": "Newtons Kanonenkugel, von einem Berg mit einstellbarer Geschwindigkeit abgefeuert",
+  "A skater on a ramp with potential, kinetic and heat energy bars": "Ein Skater auf einer Rampe mit Balken für potenzielle Energie, kinetische Energie und Wärme",
+  "Two carts colliding with a momentum and energy ledger": "Zwei Wagen stoßen zusammen, mit einer Buchführung über Impuls und Energie",
+  "A pendulum with period formula and a stopwatch for timing twenty swings": "Ein Pendel mit Periodenformel und einer Stoppuhr zum Messen von zwanzig Schwingungen",
+  "A travelling wave with adjustable frequency and medium, and a bobbing bead": "Eine fortschreitende Welle mit einstellbarer Frequenz und wählbarem Medium und einer wippenden Perle",
+  "A moving siren's wavefronts crowding ahead and stretching behind": "Die Wellenfronten einer fahrenden Sirene, vorn gedrängt und hinten gedehnt",
+  "A driven string snapping into standing waves at its harmonic frequencies": "Eine angeregte Saite, die bei ihren harmonischen Frequenzen in stehende Wellen einrastet",
+  "A light ray refracting at a glass boundary with Snell's law readout": "Ein Lichtstrahl, der an einer Glasgrenzfläche gebrochen wird, mit Anzeige des Snellius-Gesetzes",
+  "An optical bench with object, converging lens and image": "Eine optische Bank mit Gegenstand, Sammellinse und Bild",
+  "A prism dispersing white light above the full electromagnetic spectrum": "Ein Prisma, das weißes Licht zerlegt, über dem gesamten elektromagnetischen Spektrum",
+  "Two blocks exchanging heat until they meet at a weighted equilibrium temperature": "Zwei Blöcke tauschen Wärme aus, bis sie sich bei einer gewichteten Gleichgewichtstemperatur treffen",
+  "Photons striking a metal plate, ejecting electrons only above a threshold frequency": "Photonen treffen auf eine Metallplatte und schlagen nur oberhalb einer Schwellenfrequenz Elektronen heraus",
+  "A radioactive population halving on schedule despite individually random decays": "Eine radioaktive Population, die sich trotz einzeln zufälliger Zerfälle nach Fahrplan halbiert",
 };
 
 let active: Record<string, string> | null = null;

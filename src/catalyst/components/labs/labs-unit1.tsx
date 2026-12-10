@@ -109,7 +109,7 @@ export function IonicLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="A metal atom and a nonmetal atom side by side; electrons jump from one to the other and the resulting ions attract" />
       <Controls>
         <Segmented
           label="Pair"
@@ -302,7 +302,7 @@ export function CovalentLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="The chosen molecule as atoms joined by shared electron pairs, with lone electrons and a count of the electrons each atom sees" />
       <Controls>
         <Segmented
           label="Molecule"
@@ -444,7 +444,7 @@ export function BondLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="Two chosen atoms sharing an electron cloud pulled toward the more electronegative one, or a metal lattice in an electron sea, with a gauge of the electronegativity difference" />
       <Controls>
         <Select
           label="Atom A"
@@ -637,7 +637,7 @@ export function ShapeLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={420} draw={draw} />
+      <SimCanvas width={900} height={420} draw={draw} label="The chosen molecule drawn with its central atom, bonds and lone pairs in their VSEPR geometry, with a net dipole arrow when it is polar" />
       <Controls>
         <Select
           label="Molecule"
@@ -816,7 +816,7 @@ export function IMFLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="Molecules of the chosen substance in a box, clinging together as a liquid or flying apart as a gas, beside a thermometer with the boiling point marked" />
       <Controls>
         <Select
           label="Substance"

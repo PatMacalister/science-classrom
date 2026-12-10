@@ -115,7 +115,7 @@ export function PHLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="A beaker of the chosen liquid coloured by its pH and a pH scale from 0 to 14 with a pointer that moves toward neutral as you dilute" />
       <Controls>
         <Select
           label="Substance"
@@ -216,7 +216,7 @@ export function TitrationLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={460} draw={draw} />
+      <SimCanvas width={900} height={460} draw={draw} label="A burette of sodium hydroxide dripping into a flask of hydrochloric acid with indicator, beside the titration curve of pH against volume added" />
       <Controls>
         <Slider label="Open the burette" min={0} max={50} step={0.1} value={added} onChange={setAdded} fmt={(v) => `${v.toFixed(1)} mL`} />
       </Controls>
@@ -299,7 +299,7 @@ export function CabbageLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={460} draw={draw} />
+      <SimCanvas width={900} height={460} draw={draw} label="Seven beakers of kitchen liquids coloured by red-cabbage indicator, plus your own mix whose colour follows the pH you set on a colour scale" />
       <Controls>
         <Slider label="pH of your own mix" min={1} max={14} step={0.1} value={mysteryPh} onChange={setMysteryPh} fmt={(v) => `pH ${v.toFixed(1)}`} />
       </Controls>

@@ -90,7 +90,7 @@ export function ComparatorLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="An op-amp comparator with an output LED beside a scope showing the input signal crossing the threshold and the output snapping high or low" />
       <Controls>
         <Slider label="Threshold Vref" min={1} max={8} step={0.1} value={vref} onChange={setVref} fmt={(v) => `${v.toFixed(1)} V`} />
         <Segmented
@@ -230,7 +230,7 @@ export function FeedbackAmpLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="An op-amp with feedback resistors as an inverting amplifier, non-inverting amplifier or buffer, beside input and output waves that clip at the supply rails" />
       <Controls>
         <Segmented<AmpMode>
           label="Topology"

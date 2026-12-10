@@ -340,6 +340,31 @@ export const LAB_DE: Record<string, string> = {
   "press DEPLOY": "drücke DEPLOY",
   "(stale)": "(veraltet)",
   "train across many wrong worlds → survive the real one": "trainiere in vielen falschen Welten → überlebe die echte",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
+  "Interactive simulation": "Interaktive Simulation",
+
+  /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
+  "A robot approaching a wall, braking when its sampled rangefinder crosses the stop line": "Ein Roboter fährt auf eine Wand zu und bremst, sobald sein abgetasteter Entfernungsmesser die Stopplinie überschreitet",
+  "A PWM square wave with its average line, driving an LED and a motor": "Ein PWM-Rechtecksignal mit seiner Mittelwertlinie, das eine LED und einen Motor ansteuert",
+  "A DC motor with H-bridge direction control, battery sag and a brown-out indicator": "Ein Gleichstrommotor mit Richtungssteuerung per H-Brücke, Akku-Einbruch und einer Brown-out-Anzeige",
+  "A servo and a stepper dial side by side, with the stepper's belief drifting from its true angle": "Die Zeigerskalen eines Servos und eines Schrittmotors nebeneinander, wobei der Glaube des Schrittmotors von seinem wahren Winkel abdriftet",
+  "Two meshed gears with adjustable ratio lifting a load, showing backlash at each reversal": "Zwei ineinandergreifende Zahnräder mit einstellbarer Übersetzung heben eine Last und zeigen bei jedem Richtungswechsel das Spiel",
+  "An ultrasonic cone and a laser line measuring the same corridor, with a movable target": "Ein Ultraschallkegel und eine Laserlinie vermessen denselben Flur, mit einem verschiebbaren Ziel",
+  "Accelerometer and gyro traces reporting one tilting board: noise versus drift": "Die Spuren von Beschleunigungssensor und Gyro für ein und dasselbe kippende Brett: Rauschen gegen Drift",
+  "The complementary filter's fused estimate over the accelerometer and gyro traces": "Die fusionierte Schätzung des Komplementärfilters über den Spuren von Beschleunigungssensor und Gyro",
+  "A fan-driven cart under bang-bang control, its position sawing around the target": "Ein lüftergetriebener Wagen unter Zweipunktregelung, dessen Position sägezahnartig um das Ziel pendelt",
+  "A weighted arm's PID step response, plotted and replayed live": "Die PID-Sprungantwort eines gewichtsbelasteten Arms, aufgezeichnet und live nachgespielt",
+  "A line-following robot lapping a closed track, its trail showing oscillation": "Ein Linienfolger-Roboter umrundet eine geschlossene Strecke, seine Spur zeigt die Schwingung",
+  "A two-link arm with its workspace annulus and a trace of visited hand positions": "Ein zweigliedriger Arm mit seinem ringförmigen Arbeitsraum und einer Spur der besuchten Handpositionen",
+  "Inverse kinematics solving a draggable target, with the mirror solution ghosted": "Die inverse Kinematik löst ein ziehbares Ziel, die gespiegelte Lösung ist blass angedeutet",
+  "A two-finger gripper squeezing an object, with the slip–hold–crush window drawn to scale": "Ein Zweifingergreifer drückt ein Objekt zusammen, mit dem maßstäblich gezeichneten Fenster zwischen Rutschen, Halten und Zerdrücken",
+  "A robot driving a square while its odometry estimate drifts away, doubt circle growing": "Ein Roboter fährt ein Quadrat, während seine Odometrie-Schätzung abdriftet und der Zweifelskreis wächst",
+  "An occupancy grid developing from lidar rays as you drive, walls darkening and floors clearing": "Ein Belegungsgitter entsteht aus Lidar-Strahlen, während du fährst, Wände werden dunkler und Böden freigeräumt",
+  "A* rippling across a grid map toward the goal, with inflated walls tinted red": "A* breitet sich wellenförmig über eine Gitterkarte zum Ziel aus, aufgeblähte Wände sind rot getönt",
+  "A robot arm's demonstration map and test results, success and failure rings across the spawn zone": "Demonstrationskarte und Testergebnisse eines Roboterarms, mit Ringen für Erfolg und Fehlschlag über die Spawn-Zone verteilt",
+  "Step responses in the training simulation next to the deployed reality run and its score": "Sprungantworten in der Trainingssimulation neben dem deployten Lauf in der Realität und seiner Punktzahl",
 };
 
 let active: Record<string, string> | null = null;

@@ -92,7 +92,7 @@ export function MixerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={360} draw={draw} />
+      <SimCanvas width={900} height={360} draw={draw} label="A radio spectrum before and after a mixer: three stations, the local oscillator, their sum and difference products and the fixed IF filter window" />
       <Controls>
         <Slider label="Local oscillator (LO)" min={75} max={100} step={0.1} value={lo} onChange={setLo} fmt={(v) => `${v.toFixed(1)} MHz`} />
       </Controls>
@@ -181,7 +181,7 @@ export function IqLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={360} draw={draw} />
+      <SimCanvas width={900} height={360} draw={draw} label="A signal drawn as a rotating arrow on the I/Q plane beside its I and Q traces; its length carries AM and its spin rate carries FM" />
       <Controls>
         <Segmented<IqMode>
           label="Signal"
@@ -310,7 +310,7 @@ export function ConstellationLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A constellation diagram of received BPSK, QPSK or 16-QAM symbols scattered by channel noise, with a count of symbol errors" />
       <Controls>
         <Segmented<ModName>
           label="Modulation"
@@ -453,7 +453,7 @@ export function WaterfallLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A waterfall display of a radio band with FM stations, a keyed beacon and digital bursts, plus a tuning cursor and the receiver's output there" />
       <Controls>
         <Slider label="Tuning" min={F_MIN} max={F_MAX} step={0.1} value={tune} onChange={setTune} fmt={(v) => `${v.toFixed(1)} MHz`} />
       </Controls>

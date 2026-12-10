@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
+
+/**
+ * The lab dictionary of the course a canvas sits in (English → the language
+ * shown), or null for English. A course's LessonView provides it, so the
+ * description a screen reader hears is in the reader's language without each
+ * lab having to translate its own label.
+ */
+export const SimDictionary = createContext<Record<string, string> | null>(null);
 
 export interface PointerInfo {
   x: number;
@@ -45,6 +53,8 @@ export default function SimCanvas({
   onClick,
   label,
 }: SimCanvasProps) {
+  const dict = useContext(SimDictionary);
+  const say = (s: string) => dict?.[s] ?? s;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const handlers = useRef({ draw, onPointerDown, onPointerMove, onPointerUp, onClick });
 
@@ -174,11 +184,7 @@ export default function SimCanvas({
       style={{ aspectRatio: `${width} / ${height}` }}
       tabIndex={0}
       role="application"
-      aria-label={
-        label
-          ? `${label}. Arrow keys move the pointer, Enter grabs and releases.`
-          : "Interactive simulation. Arrow keys move the pointer, Enter grabs and releases."
-      }
+      aria-label={`${say(label ?? "Interactive simulation")}. ${say("Arrow keys move the pointer, Enter grabs and releases")}.`}
     />
   );
 }

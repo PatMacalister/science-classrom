@@ -82,7 +82,7 @@ export function RedoxLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="A metal strip standing in a beaker of metal salt solution with drifting ions, beside a panel stating whether and how the redox reaction runs" />
       <Controls>
         <Segmented
           label="Experiment"
@@ -240,7 +240,7 @@ export function GalvanicLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={470} draw={draw} />
+      <SimCanvas width={900} height={470} draw={draw} label="A galvanic cell of two half-cells with metal electrodes, a salt bridge and a wire with a bulb; electrons flow and the cell voltage changes with the chosen metals" />
       <Controls>
         <Select
           label="Anode metal (−)"
@@ -326,7 +326,7 @@ export function ElectrolysisLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="Water electrolysis with two electrodes under inverted test tubes collecting hydrogen and oxygen, driven by a power supply whose voltage you set" />
       <Controls>
         <Slider label="Voltage" min={0} max={5} step={0.1} value={volts} onChange={setVolts} fmt={(v) => `${v.toFixed(1)} V`} />
         <div className="ctl-row">
@@ -435,7 +435,7 @@ export function LemonLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="Lemons with zinc and copper electrodes wired in series to a red LED that lights up once enough lemons are connected" />
       <Controls>
         <Slider label="Lemons in series" min={1} max={6} step={1} value={cells} onChange={setCells} fmt={(v) => `${v} 🍋`} />
       </Controls>

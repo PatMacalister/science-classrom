@@ -84,6 +84,7 @@ export function AluLab() {
         width={900}
         height={360}
         draw={draw}
+        label="A 4-bit ALU with clickable input bits A and B, the result of the chosen operation in unsigned and signed form and the zero, carry and negative flags"
         onClick={(p) => {
           for (let i = 0; i < 4; i++) {
             if (Math.abs(p.x - colX(i)) < 24) {
@@ -187,7 +188,7 @@ export function MemoryBusLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A CPU joined to sixteen numbered RAM cells by an address bus and a data bus, animating each read and write" />
       <Controls>
         <Slider label="Address (0–15)" min={0} max={15} step={1} value={addr} onChange={setAddr} fmt={(v) => `cell ${v}`} />
         <Slider label="Value to write (0–255)" min={0} max={255} step={1} value={value} onChange={setValue} fmt={(v) => String(v)} />
@@ -326,7 +327,7 @@ export function FetchDecodeLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A small CPU's program counter, instruction register, accumulator and program memory, stepping through the fetch, decode and execute phases of each instruction" />
       <Controls>
         <div className="ctl-row">
           <label>Clock</label>
@@ -483,7 +484,7 @@ export function CpuLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A complete 8-bit CPU running a program: sixteen memory cells, program counter, accumulator, zero flag and an output display" />
       <Controls>
         <Segmented
           label="Program"

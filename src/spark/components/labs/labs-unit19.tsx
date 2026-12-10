@@ -95,6 +95,7 @@ export function HBridgeLab() {
         width={900}
         height={380}
         draw={draw}
+        label="An H-bridge of four clickable switches around a DC motor, showing the current path, motor speed and a blown fuse on shoot-through"
         onClick={(p) => {
           const hits: Array<[number, number, number]> = [[250, 110, 0], [250, 250, 1], [650, 110, 2], [650, 250, 3]];
           for (const [x, y, i] of hits) {
@@ -209,7 +210,7 @@ export function ServoStepperLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} />
+      <SimCanvas width={900} height={370} draw={draw} label="A hobby servo whose horn follows the pulse width beside a stepper motor whose rotor snaps to whichever of its coils is energised" />
       <Controls>
         <Slider label="Servo pulse width" min={1.0} max={2.0} step={0.01} value={pulseMs} onChange={setPulseMs} fmt={(v) => `${v.toFixed(2)} ms`} />
         <div className="ctl-row">
@@ -301,7 +302,7 @@ export function EncoderLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={350} draw={draw} />
+      <SimCanvas width={900} height={350} draw={draw} label="A slotted encoder disc with two sensors a quarter slot apart, their A and B signals, and the position count and direction they give" />
       <Controls>
         <Slider label="Wheel speed" min={-4} max={4} step={0.05} value={speed} onChange={setSpeed} fmt={(v) => `${v.toFixed(2)} rev/s`} />
       </Controls>
@@ -430,7 +431,7 @@ export function LineFollowerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A two-sensor robot seen from above driving around a line track; its steering depends on base speed and the PD gains" />
       <Controls>
         <Slider label="Base speed" min={30} max={220} step={5} value={base} onChange={setBase} fmt={(v) => String(v)} />
         <Slider label="Steering Kp" min={0} max={200} step={5} value={kp} onChange={setKp} fmt={(v) => String(v)} />

@@ -119,7 +119,7 @@ export function EnergyLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="An energy diagram from reactants over an activation-energy hill to products, with a ball that rolls over the hill or back depending on the collision energy" />
       <Controls>
         <Slider label="ΔH (products − reactants)" min={-100} max={100} step={5} value={dH} onChange={setDH} fmt={(v) => `${v} kJ`} />
         <Slider label="Activation energy Ea" min={30} max={150} step={5} value={ea} onChange={setEa} fmt={(v) => `${v} kJ`} />
@@ -248,7 +248,7 @@ export function RateLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="Particles of A and B colliding in a box and forming product AB, beside a reaction-rate meter that responds to temperature, concentration and catalyst" />
       <Controls>
         <Slider label="Temperature" min={5} max={100} step={1} value={tempPct} onChange={setTempPct} fmt={(v) => `${v} %`} />
         <Slider label="Concentration (pairs)" min={6} max={50} step={2} value={conc} onChange={setConc} fmt={(v) => `${v}`} />
@@ -356,7 +356,7 @@ export function EquilibriumLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="Particles switching between A and B in a box, beside bars of their amounts and the values of Q and K as you disturb the equilibrium" />
       <Controls>
         <div className="ctl-row">
           <label>{tl("Stress the system")}</label>

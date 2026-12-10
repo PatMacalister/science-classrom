@@ -92,7 +92,7 @@ export function PControlLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A heater's temperature and drive plotted against the setpoint under proportional control, showing a steady offset or oscillation as the gain changes" />
       <Controls>
         <Slider label="Setpoint" min={30} max={90} step={1} value={setpoint} onChange={setSetpoint} fmt={(v) => `${v} °C`} />
         <Slider label="Gain Kp" min={0.2} max={20} step={0.2} value={kp} onChange={setKp} fmt={(v) => v.toFixed(1)} />
@@ -210,7 +210,7 @@ export function PidLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A heater's temperature chasing its setpoint under PID control, with the error, the worst overshoot and the size of the three terms" />
       <Controls>
         <Slider label="Setpoint" min={30} max={90} step={1} value={setpoint} onChange={setSetpoint} fmt={(v) => `${v} °C`} />
         <Slider label="Kp (proportional)" min={0} max={15} step={0.1} value={kp} onChange={setKp} fmt={(v) => v.toFixed(1)} />

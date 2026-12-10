@@ -131,7 +131,7 @@ export default function LiveScope() {
 
   return (
     <>
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A live oscilloscope trace of voltages streamed from your Pico over USB, or of a demo stream, with the latest sample and the incoming rate" />
       <Controls>
         <div className="ctl-row">
           <label>Connection</label>

@@ -128,7 +128,7 @@ export function StatesLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="Particles in a box that vibrate in a lattice, slide as a liquid or fly free as a gas as the thermometer passes the melting and boiling points" />
       <Controls>
         <Segmented
           label="Substance"
@@ -220,7 +220,7 @@ export function GasLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="Gas particles bouncing in a cylinder closed by a movable piston, with a pressure gauge that responds to amount, temperature and volume" />
       <Controls>
         <Slider label="Amount n" min={0.5} max={2} step={0.1} value={n} onChange={setN} fmt={(v) => `${v.toFixed(1)} mol`} />
         <Slider label="Temperature T" min={100} max={600} step={5} value={tempK} onChange={setTempK} fmt={(v) => `${v} K`} />
@@ -324,7 +324,7 @@ export function DissolveLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="A beaker of water with dissolved solute and undissolved crystals on the bottom, beside solubility curves against temperature with your added amount marked" />
       <Controls>
         <Segmented label="Solute" options={SOLUTES.map((s) => ({ value: s.id, label: s.label }))} value={solId} onChange={setSolId} />
         <Slider label="Amount added" min={0} max={200} step={5} value={added} onChange={setAdded} fmt={(v) => `${v} g`} />
