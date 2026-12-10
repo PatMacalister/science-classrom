@@ -32,3 +32,26 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Search index is committed up to date
         run: git diff --exit-code -- src/shared/searchIndex.generated.ts
+
+  # Deploy only what passed the check above, and only from main. Coolify's
+  # deploy webhook (the URL from the application's Webhooks tab) and an API
+  # token live in the repository secrets COOLIFY_WEBHOOK and COOLIFY_TOKEN;
+  # until both are set this job does nothing.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Coolify to deploy
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::notice::COOLIFY_WEBHOOK or COOLIFY_TOKEN is not set; skipping the deploy."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --header "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_WEBHOOK"
