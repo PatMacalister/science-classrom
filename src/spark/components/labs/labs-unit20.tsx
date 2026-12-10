@@ -144,7 +144,7 @@ export function LayerExplorerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A 555 blinker circuit board whose layers (silkscreen, soldermask, top copper, core, bottom copper and drills) can be hidden or pulled apart" />
       <Controls>
         {LAYER_INFO.map((l) => (
           <div className="ctl-row" key={l.id}>
@@ -405,6 +405,7 @@ export function RoutePuzzleLab() {
         width={900}
         height={510}
         draw={draw}
+        label="A board grid with a chip in the middle and four pairs of pads; you draw traces on two copper layers to connect each net without crossings"
         onPointerDown={(p) => {
           drawing.current = true;
           tryExtend(p.x, p.y);
@@ -631,6 +632,7 @@ export function LayoutMistakesLab() {
         width={900}
         height={400}
         draw={draw}
+        label="A circuit board layout with hidden design mistakes; clicking a suspicious spot marks it and logs what is wrong"
         onClick={(p) => {
           for (const m of MISTAKES) {
             if (Math.hypot(p.x - m.x, p.y - m.y) <= m.r) {
@@ -768,6 +770,7 @@ export function AssemblyOrderLab() {
         width={900}
         height={410}
         draw={draw}
+        label="The blinker circuit board with its part outlines and a height ladder; you click the parts in soldering order from lowest to tallest"
         onClick={(p) => {
           for (const part of PARTS) {
             if (p.x >= part.x && p.x <= part.x + part.w && p.y >= part.y && p.y <= part.y + part.h) {

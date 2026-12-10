@@ -73,7 +73,7 @@ export function KirchhoffLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="Kirchhoff's two laws side by side: currents adding at a junction and voltage drops around a 9 V loop with two resistors" />
       <Controls>
         <Slider label="Branch current I₁" min={0} max={2} step={0.05} value={i1} onChange={setI1} fmt={(v) => fmtSI(v, "A", 2)} />
         <Slider label="Branch current I₂" min={0} max={2} step={0.05} value={i2} onChange={setI2} fmt={(v) => fmtSI(v, "A", 2)} />
@@ -160,7 +160,7 @@ export function DividerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A voltage divider or potentiometer with an output gauge; the output voltage follows the resistors or wiper and sags under a load" />
       <Controls>
         <Segmented
           label="Mode"
@@ -284,7 +284,7 @@ export function CapacitorLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="An RC circuit with a charge and discharge switch beside a scope trace of the capacitor voltage rising and falling at its time constant" />
       <Controls>
         <Segmented
           label="Switch"
@@ -422,7 +422,7 @@ export function InductorLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={430} draw={draw} />
+      <SimCanvas width={900} height={430} draw={draw} label="An RL circuit with a switch and optional flyback diode beside scope traces of coil current and voltage, including the kick when the switch opens" />
       <Controls>
         <Segmented
           label="Switch"

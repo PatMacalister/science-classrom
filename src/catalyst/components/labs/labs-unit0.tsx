@@ -106,7 +106,7 @@ export function AtomBuilderLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="An atom with a nucleus of protons and neutrons and electrons on shells, beside a panel naming the element, mass number and charge set by the sliders" />
       <Controls>
         <Slider label="Protons (Z)" min={1} max={20} step={1} value={p} onChange={(v) => setP(clamp(v, 1, 20))} fmt={(v) => `${v}`} />
         <Slider label="Neutrons" min={0} max={24} step={1} value={n} onChange={setN} fmt={(v) => `${v}`} />
@@ -167,7 +167,7 @@ export function ShellLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="An atom whose electron shells fill as you place electrons, with a bar for each shell showing how full it is" />
       <Controls>
         <Select
           label="Element"
@@ -354,6 +354,7 @@ export function TrendsLab() {
         width={900}
         height={420}
         draw={draw}
+        label="The first twenty elements as a small periodic table, each cell shaded by the chosen property, with a colour scale and the value of the element under the pointer"
         onPointerMove={(pt) => setHover(pick(pt.x, pt.y))}
       />
       <Controls>

@@ -177,7 +177,7 @@ export function BalanceLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={height} draw={draw} />
+      <SimCanvas width={900} height={height} draw={draw} label="A chemical equation with your coefficients and one balance beam per element comparing atom counts on the left and right sides" />
       <Controls>
         <Segmented label="Reaction" options={EQUATIONS.map((e) => ({ value: e.id, label: e.label }))} value={eqId} onChange={setEq} />
         {allSpecies.map((s, i) => (
@@ -259,7 +259,7 @@ export function MoleLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={440} draw={draw} />
+      <SimCanvas width={900} height={440} draw={draw} label="A beaker filled with the chosen substance beside a calculation converting its mass into moles and number of particles" />
       <Controls>
         <Select
           label="Substance"
@@ -327,7 +327,7 @@ export function LimitingLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="Bar charts of hydrogen, oxygen and water before and after the reaction, showing which reactant runs out first" />
       <Controls>
         <Slider label="Hydrogen H₂" min={0} max={10} step={0.5} value={h2} onChange={setH2} fmt={(v) => `${v} mol`} />
         <Slider label="Oxygen O₂" min={0} max={10} step={0.5} value={o2} onChange={setO2} fmt={(v) => `${v} mol`} />
@@ -457,7 +457,7 @@ export function ReactionTypeLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} />
+      <SimCanvas width={900} height={370} draw={draw} label="A card showing a chemical equation to classify among five reaction patterns, with feedback once you answer and a running score" />
       <Controls>
         <div className="ctl-row">
           <label>{tl("Classify it")}</label>
@@ -659,7 +659,7 @@ export function ConservationLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={420} draw={draw} />
+      <SimCanvas width={900} height={420} draw={draw} label="A two-pan balance holding a reaction vessel against a reference weight; it tips as gas escapes or joins an open vessel and stays level when sealed" />
       <Controls>
         <Select
           label="Reaction"

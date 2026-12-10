@@ -227,7 +227,7 @@ export function AdcLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={360} draw={draw} />
+      <SimCanvas width={900} height={360} draw={draw} label="An ADC transfer staircase against the ideal line, with the operating point, digital code and quantisation error for the chosen input voltage and resolution" />
       <Controls>
         <Slider label="Analog input" min={0} max={3.3} step={0.01} value={volts} onChange={setVolts} fmt={(v) => `${v.toFixed(2)} V`} />
         <Segmented

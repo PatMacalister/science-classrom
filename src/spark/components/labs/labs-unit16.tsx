@@ -197,7 +197,7 @@ export function ScopeTwinLab() {
   return (
     <>
       {modeToggle}
-      <SimCanvas width={900} height={390} draw={draw} />
+      <SimCanvas width={900} height={390} draw={draw} label="A simulated Pico oscilloscope: the true signal of the chosen source overlaid with the Pico's sampled reconstruction, showing clipping and aliasing" />
       <Controls>
         <Segmented<Source>
           label="Probe target"

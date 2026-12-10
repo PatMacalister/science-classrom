@@ -94,6 +94,7 @@ export function FirstCircuitLab() {
         width={900}
         height={400}
         draw={draw}
+        label="A battery, switch and lamp in a loop with moving current dots; opening the switch or adding a short-circuit wire changes the flow"
         onClick={(p) => {
           if (Math.abs(p.x - 450) < 60 && Math.abs(p.y - 80) < 45) {
             setMode((m) => (m === "open" ? "normal" : "open"));
@@ -190,7 +191,7 @@ export function OhmsLawLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A battery and resistor loop with current dots and bar meters that follow Ohm's law as you set voltage and resistance" />
       <Controls>
         <Slider label="Voltage V" min={0} max={12} step={0.1} value={volts} onChange={setVolts} fmt={(v) => `${v.toFixed(1)} V`} />
         <PickSlider label="Resistance R" values={OHM_R_VALUES} index={rIdx} onChange={setRIdx} fmt={(v) => fmtSI(v, "Ω")} />
@@ -293,7 +294,7 @@ export function ResistorCodeLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={250} draw={draw} />
+      <SimCanvas width={900} height={250} draw={draw} label="A resistor with four colour bands and the resistance and tolerance they encode" />
       <Controls>
         <Select label="Band 1 (1st digit)" options={digitOptions} value={String(b1)} onChange={(v) => { setB1(Number(v)); setHidden(false); }} />
         <Select label="Band 2 (2nd digit)" options={digitOptions} value={String(b2)} onChange={(v) => { setB2(Number(v)); setHidden(false); }} />
@@ -377,7 +378,7 @@ export function PowerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={320} draw={draw} />
+      <SimCanvas width={900} height={320} draw={draw} label="A bulb whose glow follows its power beside a resistor heat check showing how much of its quarter-watt rating is used" />
       <Controls>
         <Slider label="Voltage V" min={0} max={12} step={0.1} value={volts} onChange={setVolts} fmt={(v) => `${v.toFixed(1)} V`} />
         <Slider label="Current I (bulb)" min={0} max={2} step={0.01} value={amps} onChange={setAmps} fmt={(v) => fmtSI(v, "A")} />
@@ -485,7 +486,7 @@ export function SeriesParallelLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="Three resistors on a 9 V battery wired in series or in parallel, with moving current dots, the equivalent resistance and the total current" />
       <Controls>
         <Segmented
           label="Topology"

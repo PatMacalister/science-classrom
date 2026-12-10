@@ -127,6 +127,7 @@ export function GatesLab() {
         width={900}
         height={290}
         draw={draw}
+        label="A logic gate with clickable input switches A and B and an output indicator that follows the chosen gate's truth table"
         onClick={(p) => {
           if (Math.hypot(p.x - 170, p.y - 100) < 45) setA((v) => !v);
           else if (twoInputs && Math.hypot(p.x - 170, p.y - 200) < 45) setB((v) => !v);
@@ -245,6 +246,7 @@ export function AdderLab() {
         width={900}
         height={330}
         draw={draw}
+        label="A 4-bit ripple-carry adder: two rows of clickable bits A and B, the carries between columns and the binary and decimal sum"
         onClick={(p) => {
           for (let i = 0; i < 4; i++) {
             if (Math.abs(p.x - colX(i)) < 26) {
@@ -331,7 +333,7 @@ export function CounterLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} />
+      <SimCanvas width={900} height={370} draw={draw} label="A 3-bit ripple counter of flip-flops with three output LEDs and scope traces showing each stage halving the clock frequency" />
       <Controls>
         <Slider label="Clock frequency" min={0.5} max={8} step={0.5} value={freq} onChange={setFreq} fmt={(v) => `${v.toFixed(1)} Hz`} />
         <Segmented

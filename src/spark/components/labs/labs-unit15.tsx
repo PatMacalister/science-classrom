@@ -109,7 +109,7 @@ export function MonteCarloLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} />
+      <SimCanvas width={900} height={370} draw={draw} label="A histogram of output voltages from a batch of voltage dividers built with resistors of the chosen tolerance, with spec limits and yield" />
       <Controls>
         <Segmented
           label="Resistor tolerance"
@@ -329,6 +329,7 @@ export function FaultFinderLab() {
         width={900}
         height={350}
         draw={draw}
+        label="A faulty 555 blinker schematic with glowing probe points; clicking a node shows its multimeter reading so you can find the broken part"
         onClick={(p) => {
           for (const n of NODES) {
             if (Math.hypot(p.x - n.x, p.y - n.y) < 20) {

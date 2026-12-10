@@ -78,7 +78,7 @@ export function PwmDimmerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} />
+      <SimCanvas width={900} height={370} draw={draw} label="The PWM output of a 555 dimmer in slow motion beside the LED and the steady brightness your eye sees as the potentiometer changes the duty cycle" />
       <Controls>
         <Slider
           label="Potentiometer knob"

@@ -105,7 +105,7 @@ export function LcRingLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="An LC tank circuit with a loss resistor, energy bars for capacitor and coil, and scope traces of the ringing as it dies away" />
       <Controls>
         <PickSlider label="Inductance L" values={LC_L_VALUES} index={lIdx} onChange={setLIdx} fmt={(v) => fmtSI(v, "H")} />
         <PickSlider label="Capacitance C" values={LC_C_VALUES} index={cIdx} onChange={setCIdx} fmt={(v) => fmtSI(v, "F")} />
@@ -240,7 +240,7 @@ export function TunerLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={410} draw={draw} />
+      <SimCanvas width={900} height={410} draw={draw} label="A radio tuner: the antenna signal with all stations at once, the signal after the tuned circuit and the tank's response curve across the AM band" />
       <Controls>
         <Slider
           label="Tuning capacitor"
@@ -348,7 +348,7 @@ export function AmDetectorLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="An AM radio signal with its ideal envelope and the output of a diode and RC envelope detector, set by modulation depth and time constant" />
       <Controls>
         <Slider label="Modulation depth" min={0} max={1} step={0.05} value={depth} onChange={setDepth} fmt={(v) => `${Math.round(v * 100)}%`} />
         <PickSlider label="Detector RC" values={AM_RC_VALUES} index={rcIdx} onChange={setRcIdx} fmt={(v) => fmtSI(v, "s")} />

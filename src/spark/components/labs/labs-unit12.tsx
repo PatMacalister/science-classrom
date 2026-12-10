@@ -84,7 +84,7 @@ export function NightLightLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={295} draw={draw} />
+      <SimCanvas width={900} height={295} draw={draw} label="The night-light signal chain block by block: room light, LDR divider, ADC reading, threshold decision with hysteresis, PWM duty and the LED" />
       <Controls>
         <Slider label="Room light (walk to the window…)" min={0} max={100} step={1} value={light} onChange={setLight} fmt={(v) => `${v}%`} />
         <Slider label="Threshold knob (the pot on GP27)" min={0} max={100} step={1} value={knob} onChange={setKnob} fmt={(v) => `${v}%`} />

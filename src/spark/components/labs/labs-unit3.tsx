@@ -109,7 +109,7 @@ export function DiodeLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="An LED with a series resistor on an adjustable supply and its I–V curve; the LED glows, stays dark when reversed or burns out" />
       <Controls>
         <Slider label="Supply Vs" min={0} max={9} step={0.1} value={vs} onChange={setVs} fmt={(v) => `${v.toFixed(1)} V`} />
         <Select
@@ -237,7 +237,7 @@ export function TransistorLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="An NPN transistor switching an LED, with bars comparing the tiny base current to the much larger collector current" />
       <Controls>
         <Slider label="Input signal Vin" min={0} max={5} step={0.05} value={vin} onChange={setVin} fmt={(v) => `${v.toFixed(2)} V`} />
         <PickSlider label="Base resistor Rb" values={RB_VALUES} index={rbIdx} onChange={setRbIdx} fmt={(v) => fmtSI(v, "Ω")} />
@@ -367,7 +367,7 @@ export function Timer555Lab({
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A 555 timer in astable mode blinking an LED, with scope traces of the capacitor voltage swinging between its two thresholds and of the output" />
       <Controls>
         <PickSlider label="R1 (Vcc → pin 7)" values={r1Options} index={r1Idx} onChange={setR1Idx} fmt={(v) => fmtSI(v, "Ω")} />
         <PickSlider label="R2 (pin 7 → pin 6)" values={r2Options} index={r2Idx} onChange={setR2Idx} fmt={(v) => fmtSI(v, "Ω")} />

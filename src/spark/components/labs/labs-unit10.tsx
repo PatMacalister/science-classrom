@@ -87,7 +87,7 @@ export function LinearRegLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A linear regulator block diagram from input through regulator to load, with a bar splitting the input power into load power and heat" />
       <Controls>
         <Slider label="Input voltage Vin" min={5} max={15} step={0.1} value={vin} onChange={setVin} fmt={(v) => `${v.toFixed(1)} V`} />
         <Slider label="Load current" min={0.02} max={1} step={0.01} value={amps} onChange={setAmps} fmt={(v) => fmtSI(v, "A")} />
@@ -206,7 +206,7 @@ export function BuckLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A buck converter's chopped switch-node voltage above its smoothed output, with efficiency bars comparing it to a linear regulator" />
       <Controls>
         <Slider label="Input Vin" min={6} max={15} step={0.1} value={vin} onChange={setVin} fmt={(v) => `${v.toFixed(1)} V`} />
         <Slider label="PWM duty cycle D" min={10} max={90} step={1} value={duty} onChange={setDuty} fmt={(v) => `${v}%`} />

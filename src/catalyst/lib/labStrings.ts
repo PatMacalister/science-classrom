@@ -300,6 +300,58 @@ export const LAB_DE: Record<string, string> = {
   /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
   "Arrow keys move the pointer, Enter grabs and releases": "Pfeiltasten bewegen den Zeiger, Enter greift und lässt los",
   "Interactive simulation": "Interaktive Simulation",
+  "An atom with a nucleus of protons and neutrons and electrons on shells, beside a panel naming the element, mass number and charge set by the sliders":
+    "Ein Atom mit einem Kern aus Protonen und Neutronen und Elektronen auf Schalen, daneben ein Feld mit Element, Massenzahl und Ladung, die du mit den Reglern festlegst",
+  "An atom whose electron shells fill as you place electrons, with a bar for each shell showing how full it is":
+    "Ein Atom, dessen Elektronenschalen sich füllen, während du Elektronen setzt, mit einem Balken pro Schale für ihren Füllstand",
+  "The first twenty elements as a small periodic table, each cell shaded by the chosen property, with a colour scale and the value of the element under the pointer":
+    "Die ersten zwanzig Elemente als kleines Periodensystem, jedes Feld nach der gewählten Eigenschaft eingefärbt, mit Farbskala und dem Wert des Elements unter dem Zeiger",
+  "A metal atom and a nonmetal atom side by side; electrons jump from one to the other and the resulting ions attract":
+    "Ein Metallatom und ein Nichtmetallatom nebeneinander; Elektronen springen vom einen zum anderen, und die entstandenen Ionen ziehen sich an",
+  "The chosen molecule as atoms joined by shared electron pairs, with lone electrons and a count of the electrons each atom sees":
+    "Das gewählte Molekül als Atome, verbunden durch bindende Elektronenpaare, mit freien Elektronen und der Zahl der Elektronen, die jedes Atom sieht",
+  "Two chosen atoms sharing an electron cloud pulled toward the more electronegative one, or a metal lattice in an electron sea, with a gauge of the electronegativity difference":
+    "Zwei gewählte Atome mit gemeinsamer Elektronenwolke, die zum elektronegativeren Atom gezogen wird, oder ein Metallgitter im Elektronenmeer, dazu eine Anzeige der Elektronegativitätsdifferenz",
+  "The chosen molecule drawn with its central atom, bonds and lone pairs in their VSEPR geometry, with a net dipole arrow when it is polar":
+    "Das gewählte Molekül mit Zentralatom, Bindungen und freien Elektronenpaaren in seiner Geometrie nach VSEPR, mit einem Pfeil für den Gesamtdipol, wenn es polar ist",
+  "Molecules of the chosen substance in a box, clinging together as a liquid or flying apart as a gas, beside a thermometer with the boiling point marked":
+    "Moleküle des gewählten Stoffs in einem Kasten, die als Flüssigkeit aneinander haften oder als Gas auseinanderfliegen, daneben ein Thermometer mit markiertem Siedepunkt",
+  "A chemical equation with your coefficients and one balance beam per element comparing atom counts on the left and right sides":
+    "Eine Reaktionsgleichung mit deinen Koeffizienten und je einer Balkenwaage pro Element, die die Atomzahlen links und rechts vergleicht",
+  "A beaker filled with the chosen substance beside a calculation converting its mass into moles and number of particles":
+    "Ein Becherglas mit der gewählten Substanz neben einer Rechnung, die ihre Masse in Stoffmenge und Teilchenzahl umrechnet",
+  "Bar charts of hydrogen, oxygen and water before and after the reaction, showing which reactant runs out first":
+    "Balkendiagramme für Wasserstoff, Sauerstoff und Wasser vor und nach der Reaktion, die zeigen, welches Edukt zuerst aufgebraucht ist",
+  "A card showing a chemical equation to classify among five reaction patterns, with feedback once you answer and a running score":
+    "Eine Karte mit einer Reaktionsgleichung, die du einem von fünf Reaktionsmustern zuordnest, mit Rückmeldung nach deiner Antwort und laufendem Punktestand",
+  "A two-pan balance holding a reaction vessel against a reference weight; it tips as gas escapes or joins an open vessel and stays level when sealed":
+    "Eine Balkenwaage mit einem Reaktionsgefäß und einem Referenzgewicht; sie neigt sich, wenn Gas aus einem offenen Gefäß entweicht oder hinzukommt, und bleibt bei verschlossenem Gefäß waagerecht",
+  "Particles in a box that vibrate in a lattice, slide as a liquid or fly free as a gas as the thermometer passes the melting and boiling points":
+    "Teilchen in einem Kasten, die im Gitter schwingen, als Flüssigkeit gleiten oder als Gas frei fliegen, sobald das Thermometer Schmelz- und Siedepunkt überschreitet",
+  "Gas particles bouncing in a cylinder closed by a movable piston, with a pressure gauge that responds to amount, temperature and volume":
+    "Gasteilchen, die in einem Zylinder mit beweglichem Kolben umherprallen, mit einem Manometer, das auf Stoffmenge, Temperatur und Volumen reagiert",
+  "A beaker of water with dissolved solute and undissolved crystals on the bottom, beside solubility curves against temperature with your added amount marked":
+    "Ein Becherglas mit Wasser, gelöstem Stoff und ungelösten Kristallen am Boden, daneben Löslichkeitskurven über der Temperatur mit deiner zugegebenen Menge als Markierung",
+  "A beaker of the chosen liquid coloured by its pH and a pH scale from 0 to 14 with a pointer that moves toward neutral as you dilute":
+    "Ein Becherglas mit der gewählten Flüssigkeit, gefärbt nach ihrem pH-Wert, und eine pH-Skala von 0 bis 14 mit einem Zeiger, der beim Verdünnen in Richtung neutral wandert",
+  "A burette of sodium hydroxide dripping into a flask of hydrochloric acid with indicator, beside the titration curve of pH against volume added":
+    "Eine Bürette mit Natronlauge, die in einen Kolben mit Salzsäure und Indikator tropft, daneben die Titrationskurve des pH-Werts über dem zugegebenen Volumen",
+  "Seven beakers of kitchen liquids coloured by red-cabbage indicator, plus your own mix whose colour follows the pH you set on a colour scale":
+    "Sieben Bechergläser mit Küchenflüssigkeiten, gefärbt durch Rotkohl-Indikator, dazu deine eigene Mischung, deren Farbe dem eingestellten pH-Wert auf einer Farbskala folgt",
+  "An energy diagram from reactants over an activation-energy hill to products, with a ball that rolls over the hill or back depending on the collision energy":
+    "Ein Energiediagramm von den Edukten über den Hügel der Aktivierungsenergie zu den Produkten, mit einer Kugel, die je nach Stoßenergie über den Hügel rollt oder zurückrollt",
+  "Particles of A and B colliding in a box and forming product AB, beside a reaction-rate meter that responds to temperature, concentration and catalyst":
+    "Teilchen A und B, die in einem Kasten zusammenstoßen und das Produkt AB bilden, daneben eine Anzeige der Reaktionsgeschwindigkeit, die auf Temperatur, Konzentration und Katalysator reagiert",
+  "Particles switching between A and B in a box, beside bars of their amounts and the values of Q and K as you disturb the equilibrium":
+    "Teilchen, die in einem Kasten zwischen A und B wechseln, daneben Balken ihrer Mengen und die Werte von Q und K, während du das Gleichgewicht störst",
+  "A metal strip standing in a beaker of metal salt solution with drifting ions, beside a panel stating whether and how the redox reaction runs":
+    "Ein Metallstreifen in einem Becherglas mit Metallsalzlösung und treibenden Ionen, daneben ein Feld, das angibt, ob und wie die Redoxreaktion abläuft",
+  "A galvanic cell of two half-cells with metal electrodes, a salt bridge and a wire with a bulb; electrons flow and the cell voltage changes with the chosen metals":
+    "Eine galvanische Zelle aus zwei Halbzellen mit Metallelektroden, Salzbrücke und einem Draht mit Lämpchen; Elektronen fließen, und die Zellspannung ändert sich mit den gewählten Metallen",
+  "Water electrolysis with two electrodes under inverted test tubes collecting hydrogen and oxygen, driven by a power supply whose voltage you set":
+    "Wasserelektrolyse mit zwei Elektroden unter umgedrehten Reagenzgläsern, die Wasserstoff und Sauerstoff auffangen, angetrieben von einem Netzteil, dessen Spannung du einstellst",
+  "Lemons with zinc and copper electrodes wired in series to a red LED that lights up once enough lemons are connected":
+    "Zitronen mit Zink- und Kupferelektroden, in Reihe an eine rote LED geschaltet, die leuchtet, sobald genug Zitronen verbunden sind",
 };
 
 let active: Record<string, string> | null = null;

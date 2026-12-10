@@ -88,7 +88,7 @@ export function SamplingLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A sine wave with its sample points and the wave those samples reconstruct, which becomes a false alias when the sample rate is too low" />
       <Controls>
         <Slider label="Signal frequency f" min={50} max={1500} step={10} value={sigF} onChange={setSigF} fmt={(v) => fmtSI(v, "Hz")} />
         <Slider label="Sample rate fs" min={100} max={3000} step={20} value={fs} onChange={setFs} fmt={(v) => fmtSI(v, "Hz")} />
@@ -187,7 +187,7 @@ export function FourierLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} />
+      <SimCanvas width={900} height={380} draw={draw} label="A square, triangle or sawtooth target wave overlaid with a sum of sine harmonics, beside the spectrum bars of that sum" />
       <Controls>
         <Segmented<WaveShape>
           label="Target shape"
@@ -287,7 +287,7 @@ export function DigitalFilterLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={400} draw={draw} />
+      <SimCanvas width={900} height={400} draw={draw} label="A noisy sensor signal with step disturbances and the smoother, delayed trace from a moving-average or exponential digital filter" />
       <Controls>
         <Segmented<DFMode>
           label="Filter"
