@@ -79,7 +79,7 @@ export const unit0: UnitModule = {
             </li>
             <li>
               <strong>Thermosphere</strong> above, where the few remaining molecules are heated by the
-              Sun&rsquo;s X-rays to hundreds of degrees — though so sparse that you would freeze there.
+              Sun&rsquo;s X-rays and extreme ultraviolet to many hundreds of degrees, at times 2000 °C or more — though so sparse that you would freeze there.
             </li>
           </ul>
 

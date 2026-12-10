@@ -219,7 +219,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           <strong> barische Windgesetz</strong>: Auf der Nordhalbkugel gilt: <strong>Stell dich mit dem
           Rücken zum Wind, dann liegt das Tief links</strong>. Auf der Südhalbkugel liegt es rechts. In
           Bodennähe bremst die Reibung den Wind, also wird die Coriolis-Ablenkung schwächer, und das
-          Druckgefälle gewinnt ein wenig: Der Bodenwind kreuzt die Isobaren schräg, etwa 20–30° über dem
+          Druckgefälle gewinnt ein wenig: Der Bodenwind kreuzt die Isobaren schräg, etwa 10–20° über dem
           Meer und 30–45° über Land, zum Tief hin geneigt.
         </p>
 

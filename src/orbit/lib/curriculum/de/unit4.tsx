@@ -43,7 +43,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <tbody>
             <tr><td>Sonne</td><td>−26,7</td></tr>
             <tr><td>Vollmond</td><td>−12,7</td></tr>
-            <tr><td>Venus in größtem Glanz</td><td>−4,6</td></tr>
+            <tr><td>Venus in größtem Glanz</td><td>−4,9</td></tr>
             <tr><td>Sirius, hellster Stern am Nachthimmel</td><td>−1,46</td></tr>
             <tr><td>Wega</td><td>0,03</td></tr>
             <tr><td>Polarstern</td><td>1,98</td></tr>
@@ -394,8 +394,9 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Ist der Wasserstoff im Kern verbraucht, zieht sich der Kern zusammen und heizt sich auf,
           während in einer Schale um ihn herum weiter Wasserstoff brennt. Die äußeren Schichten
-          blähen sich auf und kühlen ab: Der Stern wird zum <strong>Roten Riesen</strong>. In etwa 5
-          Milliarden Jahren wird die Sonne auf rund den 200-fachen heutigen Radius anwachsen, Merkur
+          blähen sich auf und kühlen ab: Der Stern wird zum <strong>Roten Riesen</strong>. Die Sonne
+          schlägt diesen Weg in etwa 5 Milliarden Jahren ein und wird in den 2 bis 3 Milliarden Jahren
+          danach auf rund den 200-fachen heutigen Radius anwachsen, Merkur
           und Venus verschlucken und vielleicht auch die Erde. Ihr Kern erreicht dann 100 Millionen
           K und verschmilzt Helium zu Kohlenstoff und Sauerstoff. Ein Stern wie die Sonne hört dort
           auf. Sterne über etwa <strong>8 Sonnenmassen</strong> verschmelzen weiter Kohlenstoff,

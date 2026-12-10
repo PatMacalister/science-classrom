@@ -370,7 +370,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             <tr><td>380.000 Jahre</td><td>~3.000 K</td><td>Atome bilden sich; das Universum wird durchsichtig; der Mikrowellenhintergrund wird frei</td></tr>
             <tr><td>100–200 Millionen Jahre</td><td>~60 K</td><td>die ersten Sterne zünden</td></tr>
             <tr><td>etwa 1 Milliarde Jahre</td><td>~20 K</td><td>überall Galaxien; ihr Licht hat das Gas zwischen ihnen wieder ionisiert</td></tr>
-            <tr><td>etwa 7,7 Milliarden Jahre</td><td>~4,5 K</td><td>die Dunkle Energie übernimmt; die Expansion beginnt sich zu beschleunigen</td></tr>
+            <tr><td>etwa 7,7 Milliarden Jahre</td><td>~4,5 K</td><td>der Schub der Dunklen Energie überwiegt die Bremswirkung der Schwerkraft; die Expansion beginnt sich zu beschleunigen</td></tr>
             <tr><td>9,2 Milliarden Jahre</td><td>~4 K</td><td>Sonne und Sonnensystem entstehen</td></tr>
             <tr><td>13,8 Milliarden Jahre</td><td>2,725 K</td><td>heute</td></tr>
           </tbody>

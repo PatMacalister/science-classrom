@@ -50,8 +50,8 @@ export const ATLAS_ENTRIES: AtlasEntry[] = [
     hook: "Named for the *messenger of the gods* because it is the fastest runner: once round the Sun every *88 days*. You only catch it in the twilight, just after sunset or just before sunrise.",
     esel: "Nach dem *Götterboten* benannt, weil er der schnellste Läufer ist: alle *88 Tage* einmal um die Sonne. Erwischen kannst du ihn nur in der Dämmerung, kurz nach Sonnenuntergang oder kurz vor Sonnenaufgang." },
   { id: "venus", glyph: "♀", name: "Venus", nameDe: "Venus", kind: "world",
-    fact: "brightest planet (up to magnitude −4.6); a thick CO₂ atmosphere makes its surface the hottest in the Solar System, about 465 °C",
-    factDe: "hellster Planet (bis Helligkeit −4,6); eine dichte CO₂-Atmosphäre macht ihre Oberfläche zur heißesten im Sonnensystem, etwa 465 °C",
+    fact: "brightest planet (up to magnitude −4.9); a thick CO₂ atmosphere makes its surface the hottest in the Solar System, about 465 °C",
+    factDe: "hellster Planet (bis Helligkeit −4,9); eine dichte CO₂-Atmosphäre macht ihre Oberfläche zur heißesten im Sonnensystem, etwa 465 °C",
     find: "the brilliant 'evening star' or 'morning star', never more than 47° from the Sun",
     findDe: "der strahlende „Abendstern“ oder „Morgenstern“, nie mehr als 47° von der Sonne entfernt",
     hook: "The 'evening star' that is *not a star*. Nearly twice as far from the Sun as Mercury, yet hotter: a runaway *greenhouse* does it. It also spins backwards, more slowly than it orbits.",
@@ -115,8 +115,8 @@ export const ATLAS_ENTRIES: AtlasEntry[] = [
   { id: "ceres", glyph: "⚳", name: "Ceres", nameDe: "Ceres", kind: "world",
     fact: "the largest body in the asteroid belt and its only dwarf planet, about 940 km across; the first asteroid found, in 1801",
     factDe: "der größte Körper im Asteroidengürtel und sein einziger Zwergplanet, etwa 940 km groß; 1801 als erster Asteroid entdeckt",
-    hook: "Found on *New Year's Day 1801*, called a planet, then an asteroid, now a *dwarf planet*: Ceres alone holds about a third of the whole belt's mass.",
-    esel: "Am *Neujahrstag 1801* gefunden, erst Planet, dann Asteroid, heute *Zwergplanet* genannt: Ceres allein trägt etwa ein Drittel der Masse des ganzen Gürtels." },
+    hook: "Found on *New Year's Day 1801*, called a planet, then an asteroid, now a *dwarf planet*: Ceres alone holds more than a third of the whole belt's mass.",
+    esel: "Am *Neujahrstag 1801* gefunden, erst Planet, dann Asteroid, heute *Zwergplanet* genannt: Ceres allein trägt mehr als ein Drittel der Masse des ganzen Gürtels." },
 
   /* ---- stars (tile: apparent visual magnitude) ---- */
   { id: "sun", glyph: "−26.7", name: "the Sun", nameDe: "die Sonne", kind: "star",
@@ -153,7 +153,7 @@ export const ATLAS_ENTRIES: AtlasEntry[] = [
     find: "the blue-white star diagonally opposite Betelgeuse across Orion",
     findDe: "der blauweiße Stern, der Beteigeuze im Orion diagonal gegenübersteht",
     hook: "Orion shows the colour code at a glance: *red Betelgeuse is cool, blue Rigel is hot*. Colour is a thermometer.",
-    esel: "Orion zeigt den Farbcode auf einen Blick: *rote Beteigeuze ist kühl, blauer Rigel ist heiß*. Farbe ist ein Thermometer." },
+    esel: "Orion zeigt den Farbcode auf einen Blick: *roter Beteigeuze ist kühl, blauer Rigel ist heiß*. Farbe ist ein Thermometer." },
   { id: "vega", glyph: "0.03", name: "Vega", nameDe: "Wega", kind: "star",
     fact: "bright white star of Lyra, 25 light-years away; the historical zero point of the magnitude scale, and the pole star of about 14,000 years ago",
     factDe: "heller weißer Stern in der Leier, 25 Lichtjahre entfernt; historischer Nullpunkt der Größenklassen und Polarstern vor etwa 14.000 Jahren",
@@ -289,8 +289,8 @@ export const ATLAS_ENTRIES: AtlasEntry[] = [
     factDe: "eine Begleitgalaxie der Milchstraße, etwa 160.000 Lichtjahre entfernt; Ort der Supernova 1987A, der nächsten der Neuzeit",
     find: "a detached piece of Milky Way in the far southern sky; never visible from Germany",
     findDe: "wie ein abgerissenes Stück Milchstraße am tiefen Südhimmel; von Deutschland aus nie sichtbar",
-    hook: "A *cloud that never rains*: a whole galaxy, visible to the eye from the south. Magellan's crew wrote it down in 1519.",
-    esel: "Eine *Wolke, die nie regnet*: eine ganze Galaxie, von Süden aus mit bloßem Auge sichtbar. Magellans Mannschaft notierte sie 1519." },
+    hook: "A *cloud that never rains*: a whole galaxy, visible to the eye from the south. Magellan's crew wrote it down on their voyage of 1519–22.",
+    esel: "Eine *Wolke, die nie regnet*: eine ganze Galaxie, von Süden aus mit bloßem Auge sichtbar. Magellans Mannschaft notierte sie auf ihrer Reise 1519–1522." },
   { id: "smc", glyph: "SMC", name: "Small Magellanic Cloud", nameDe: "Kleine Magellansche Wolke", kind: "deep-sky",
     fact: "the smaller companion, about 200,000 light-years away; where Henrietta Leavitt found the Cepheid period–luminosity law",
     factDe: "die kleinere Begleiterin, etwa 200.000 Lichtjahre entfernt; dort fand Henrietta Leavitt die Perioden-Leuchtkraft-Beziehung der Cepheiden",
@@ -320,8 +320,8 @@ export const ATLAS_ENTRIES: AtlasEntry[] = [
     factDe: "ein Planetarischer Nebel in der Leier: die abgestoßenen Außenschichten eines sterbenden sonnenähnlichen Sterns, die um seinen Weißen Zwerg leuchten, etwa 2500 Lichtjahre entfernt",
     find: "between the two bottom stars of Lyra's parallelogram; needs a small telescope",
     findDe: "zwischen den beiden unteren Sternen des Leier-Parallelogramms; braucht ein kleines Teleskop",
-    hook: "A *smoke ring* from a star that ran out of fuel: this is roughly how *our Sun will end*, in about 5 billion years. 'Planetary' is a misnomer from the days of small telescopes.",
-    esel: "Ein *Rauchring* eines Sterns, dem der Brennstoff ausging: Ungefähr so wird *unsere Sonne enden*, in etwa 5 Milliarden Jahren. „Planetarisch“ ist ein Irrtum aus der Zeit kleiner Teleskope." },
+    hook: "A *smoke ring* from a star that ran out of fuel: this is roughly how *our Sun will end*, in about 8 billion years. 'Planetary' is a misnomer from the days of small telescopes.",
+    esel: "Ein *Rauchring* eines Sterns, dem der Brennstoff ausging: Ungefähr so wird *unsere Sonne enden*, in etwa 8 Milliarden Jahren. „Planetarisch“ ist ein Irrtum aus der Zeit kleiner Teleskope." },
 ];
 
 export const ATLAS_BY_ID: Record<string, AtlasEntry> = Object.fromEntries(ATLAS_ENTRIES.map((e) => [e.id, e]));

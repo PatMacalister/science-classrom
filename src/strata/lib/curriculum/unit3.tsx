@@ -159,11 +159,11 @@ export const unit3: UnitModule = {
           explain: "300 km = 30,000,000 cm; 30,000,000 ÷ 3 = 10,000,000 years.",
         },
         {
-          prompt: "The Pacific plate moves over the Hawaiian hotspot at about 7 cm per year. How far does it carry a volcano in 5 million years, in kilometres?",
-          answer: 350,
+          prompt: "The Pacific plate moves over the Hawaiian hotspot at about 9 cm per year. How far does it carry a volcano in 5 million years, in kilometres?",
+          answer: 450,
           unit: "km",
           hint: "Distance = speed × time; then convert centimetres to kilometres.",
-          explain: "7 cm × 5,000,000 = 35,000,000 cm = 350 km — the right order of magnitude: Kauaʻi, about 5 million years old, lies roughly 500 km from the Big Island’s active volcanoes.",
+          explain: "9 cm × 5,000,000 = 45,000,000 cm = 450 km — close to the real map: Kauaʻi, about 5 million years old, lies roughly 500 km from the Big Island’s active volcanoes.",
         },
         {
           prompt:
@@ -318,7 +318,7 @@ export const unit3: UnitModule = {
             <p>
               Germany is far from a plate boundary but not quiet. Stresses from the Alpine collision
               reach the Upper Rhine Graben, the Swabian Jura and the Lower Rhine Embayment. The
-              Albstadt earthquake of 1978 (magnitude 5.7) and the Roermond earthquake of 1992 (5.4,
+              Albstadt earthquake of 1978 (magnitude 5.7) and the Roermond earthquake of 1992 (5.9,
               just across the Dutch border) damaged thousands of buildings. Earthquakes cannot be
               predicted to the day; hazard maps, building codes and “drop, cover, hold on” save
               lives — it is falling buildings, not shaking ground, that kill.

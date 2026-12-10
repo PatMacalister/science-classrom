@@ -68,7 +68,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           vor 66 Ma, als ein Asteroid das Zeitalter der Dinosaurier beendete.
         </p>
         <p>
-          Beachte die Schieflage. Fast <strong>88 Prozent</strong> der Erdgeschichte liegen vor dem
+          Beachte die Schieflage. Rund <strong>88 Prozent</strong> der Erdgeschichte liegen vor dem
           Kambrium, in den Äonen ohne Schalen, die versteinern könnten. Der Teil, den sich die
           meisten unter „Urzeit“ vorstellen — von Trilobiten bis Mammuts —, ist das letzte Achtel.
         </p>
@@ -178,7 +178,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: ["Hadaikum", "Archaikum", "Proterozoikum", "Phanerozoikum"],
         answer: 3,
         explain:
-          "Das Phanerozoikum, „sichtbares Leben“, begann vor 539 Millionen Jahren mit dem Kambrium. Die drei Äonen davor umfassen fast 88 % der Erdgeschichte.",
+          "Das Phanerozoikum, „sichtbares Leben“, begann vor 539 Millionen Jahren mit dem Kambrium. Die drei Äonen davor umfassen rund 88 % der Erdgeschichte.",
       },
       {
         q: "Viele Grenzen der geologischen Zeitskala liegen dort, wo…",

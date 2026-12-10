@@ -620,11 +620,11 @@ export const unit5De: Record<string, LessonContentDe> = {
         <p>
           1856 maß der französische Ingenieur Henry Darcy beim Planen der Wasserversorgung von
           Dijon, wie schnell Wasser durch Sandsäulen sickert. Er fand, dass der Durchfluss
-          proportional zum Abfall des Wasserstands (der <em>Druckhöhe</em>) entlang des Weges ist:
+          proportional zum Abfall des Wasserstands (der <em>Standrohrspiegelhöhe</em>) entlang des Weges ist:
         </p>
         <div className="formula">
           Q = K × A × Δh ÷ L
-          <span className="note">Q Durchfluss (m³/Tag), K Durchlässigkeitsbeiwert (m/Tag), A Querschnittsfläche (m²), Δh Abfall der Druckhöhe (m) über die Strecke L (m)</span>
+          <span className="note">Q Durchfluss (m³/Tag), K Durchlässigkeitsbeiwert (m/Tag), A Querschnittsfläche (m²), Δh Abfall der Standrohrspiegelhöhe (m) über die Strecke L (m)</span>
         </div>
         <p>
           Das Verhältnis Δh ÷ L ist das <em>hydraulische Gefälle</em>. Der Durchlässigkeitsbeiwert
@@ -700,7 +700,7 @@ export const unit5De: Record<string, LessonContentDe> = {
     problems: [
       {
         prompt:
-          "Wasser fließt durch einen Sand-Grundwasserleiter mit K = 20 m/Tag. Der Strom durchquert einen Querschnitt von 100 m², und die Druckhöhe fällt auf 400 m um 2 m. Wie viel Wasser fließt pro Tag hindurch, in m³?",
+          "Wasser fließt durch einen Sand-Grundwasserleiter mit K = 20 m/Tag. Der Strom durchquert einen Querschnitt von 100 m², und die Standrohrspiegelhöhe fällt auf 400 m um 2 m. Wie viel Wasser fließt pro Tag hindurch, in m³?",
         answer: 10,
         unit: "m³/Tag",
         hint: "Q = K × A × Δh ÷ L.",

@@ -400,7 +400,7 @@ export const unit5: UnitModule = {
               <tr><td>380,000 years</td><td>~3,000 K</td><td>atoms form; the universe turns transparent; the microwave background is released</td></tr>
               <tr><td>100–200 million years</td><td>~60 K</td><td>the first stars switch on</td></tr>
               <tr><td>about 1 billion years</td><td>~20 K</td><td>galaxies everywhere; their light has re-ionised the gas between them</td></tr>
-              <tr><td>about 7.7 billion years</td><td>~4.5 K</td><td>dark energy takes over; the expansion starts to accelerate</td></tr>
+              <tr><td>about 7.7 billion years</td><td>~4.5 K</td><td>dark energy&rsquo;s push outweighs gravity&rsquo;s braking; the expansion starts to accelerate</td></tr>
               <tr><td>9.2 billion years</td><td>~4 K</td><td>the Sun and the Solar System form</td></tr>
               <tr><td>13.8 billion years</td><td>2.725 K</td><td>today</td></tr>
             </tbody>

@@ -239,7 +239,7 @@ export const unit2: UnitModule = {
             <strong> stand with your back to the wind and low pressure is on your left</strong>. In the
             southern hemisphere it is on your right. Near the ground, friction slows the wind, so the
             Coriolis turn weakens and the pressure gradient wins a little: the surface wind crosses the
-            isobars at an angle, about 20–30° over the sea and 30–45° over land, angled in towards the low.
+            isobars at an angle, about 10–20° over the sea and 30–45° over land, angled in towards the low.
           </p>
 
           <h2>Why lows spin one way and highs the other</h2>

@@ -246,7 +246,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <ul>
           <li>
             <strong>Richtung</strong>: entlang der Isobaren, auf der Nordhalbkugel mit dem tiefen Druck zur
-            Linken (auf der Südhalbkugel zur Rechten), am Boden 20–45° zum Tief hin geneigt.
+            Linken (auf der Südhalbkugel zur Rechten), am Boden 10–45° zum Tief hin geneigt.
           </li>
           <li>
             <strong>Stärke</strong>: proportional dazu, wie eng die Isobaren liegen. Oberhalb der

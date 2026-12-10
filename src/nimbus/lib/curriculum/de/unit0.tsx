@@ -64,7 +64,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Thermosphäre</strong> darüber, wo die wenigen verbliebenen Moleküle von der
-            Röntgenstrahlung der Sonne auf Hunderte Grad erhitzt werden — aber so dünn verteilt, dass du
+            Röntgen- und extremen Ultraviolettstrahlung der Sonne auf viele Hundert Grad, zeitweise 2000 °C und mehr, erhitzt werden — aber so dünn verteilt, dass du
             dort erfrieren würdest.
           </li>
         </ul>

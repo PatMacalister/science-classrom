@@ -265,7 +265,7 @@ export const unit3: UnitModule = {
           <ul>
             <li>
               <strong>Direction</strong>: along the isobars, with low pressure on the left in the
-              northern hemisphere (on the right in the southern), turned 20–45° in towards the low near
+              northern hemisphere (on the right in the southern), turned 10–45° in towards the low near
               the ground.
             </li>
             <li>

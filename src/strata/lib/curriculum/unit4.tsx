@@ -17,7 +17,7 @@ export const unit4: UnitModule = {
       unitId: "u4",
       title: "Stratigraphy: Which Came First?",
       subtitle:
-        "A cliff face is a history book with the oldest page at the bottom. Four simple rules, worked out in the 1600s, let you read it — even when the book has been folded, torn and had pages ripped out.",
+        "A cliff face is a history book with the oldest page at the bottom. A handful of simple rules, the first of them worked out in the 1600s, let you read it — even when the book has been folded, torn and had pages ripped out.",
       buildsOn: ["sedimentary-rocks", "the-rock-cycle"],
       Theory: () => (
         <>

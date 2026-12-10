@@ -58,7 +58,7 @@ export const unit4: UnitModule = {
             <tbody>
               <tr><td>Sun</td><td>−26.7</td></tr>
               <tr><td>Full Moon</td><td>−12.7</td></tr>
-              <tr><td>Venus at its brightest</td><td>−4.6</td></tr>
+              <tr><td>Venus at its brightest</td><td>−4.9</td></tr>
               <tr><td>Sirius, brightest star at night</td><td>−1.46</td></tr>
               <tr><td>Vega</td><td>0.03</td></tr>
               <tr><td>Polaris</td><td>1.98</td></tr>
@@ -418,8 +418,8 @@ export const unit4: UnitModule = {
           <p>
             When the core hydrogen runs out, the core contracts and heats up while hydrogen keeps
             burning in a shell around it. The outer layers swell and cool: the star becomes a{" "}
-            <strong>red giant</strong>. In about 5 billion years the Sun will grow to roughly 200
-            times its present radius, swallowing Mercury and Venus and perhaps Earth. Its core will
+            <strong>red giant</strong>. The Sun starts down this road in about 5 billion years and,
+            over the 2 to 3 billion years after that, will grow to roughly 200 times its present radius, swallowing Mercury and Venus and perhaps Earth. Its core will
             then reach 100 million K and fuse helium into carbon and oxygen. A star like the Sun
             stops there. Stars above about <strong>8 solar masses</strong> go on fusing carbon,
             neon, oxygen and silicon, layer inside layer like an onion, until the core is iron —

@@ -81,7 +81,7 @@ export const unit3De: Record<string, LessonContentDe> = {
             <tr>
               <td>Transform</td>
               <td>aneinander vorbei</td>
-              <td>Seitenverschiebung, flache Erdbeben</td>
+              <td>Blattverschiebung, flache Erdbeben</td>
               <td>San-Andreas-Verwerfung</td>
             </tr>
           </tbody>
@@ -146,11 +146,11 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "300 km = 30.000.000 cm; 30.000.000 ÷ 3 = 10.000.000 Jahre.",
       },
       {
-        prompt: "Die Pazifische Platte bewegt sich mit etwa 7 cm pro Jahr über den Hawaii-Hotspot. Wie weit trägt sie einen Vulkan in 5 Millionen Jahren, in Kilometern?",
-        answer: 350,
+        prompt: "Die Pazifische Platte bewegt sich mit etwa 9 cm pro Jahr über den Hawaii-Hotspot. Wie weit trägt sie einen Vulkan in 5 Millionen Jahren, in Kilometern?",
+        answer: 450,
         unit: "km",
         hint: "Strecke = Geschwindigkeit × Zeit; dann Zentimeter in Kilometer umrechnen.",
-        explain: "7 cm × 5.000.000 = 35.000.000 cm = 350 km — die richtige Größenordnung: Kauaʻi, rund 5 Millionen Jahre alt, liegt etwa 500 km von den aktiven Vulkanen der Großen Insel entfernt.",
+        explain: "9 cm × 5.000.000 = 45.000.000 cm = 450 km — nah an der echten Karte: Kauaʻi, rund 5 Millionen Jahre alt, liegt etwa 500 km von den aktiven Vulkanen der Großen Insel entfernt.",
       },
       {
         prompt:
@@ -304,7 +304,7 @@ export const unit3De: Record<string, LessonContentDe> = {
             Deutschland liegt fern jeder Plattengrenze, ist aber nicht still. Spannungen aus der
             Alpenkollision reichen bis in den Oberrheingraben, die Schwäbische Alb und die
             Niederrheinische Bucht. Das Albstadt-Beben von 1978 (Magnitude 5,7) und das
-            Roermond-Beben von 1992 (5,4, knapp hinter der niederländischen Grenze) beschädigten
+            Roermond-Beben von 1992 (5,9, knapp hinter der niederländischen Grenze) beschädigten
             Tausende Gebäude. Erdbeben lassen sich nicht auf den Tag vorhersagen; Gefährdungskarten,
             Bauvorschriften und „Ducken, Schützen, Festhalten“ retten Leben — es sind einstürzende
             Gebäude, nicht der bebende Boden, die töten.

@@ -114,7 +114,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "stratigraphy": {
     title: "Stratigraphie: Was kam zuerst?",
     subtitle:
-      "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde.",
+      "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Eine Handvoll einfacher Regeln, die ersten aus dem 17. Jahrhundert, lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde.",
   },
   "radiometric-dating": {
     title: "Radiometrische Datierung: Uhren im Gestein",

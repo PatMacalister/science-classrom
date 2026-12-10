@@ -56,7 +56,7 @@ export const CLOUD_ENTRIES: CloudEntry[] = [
     tells: "scattered and unchanging: fair weather; thickening from the west into a veil: often the first sign of a warm front a day or so away",
     tellsDe: "vereinzelt und unverändert: schönes Wetter; von Westen zu einem Schleier verdichtend: oft das erste Zeichen einer Warmfront, etwa einen Tag entfernt",
     hook: "*Cirrus* is Latin for a *curl of hair*. The hooked ones are *mares' tails*: falling ice crystals dragged sideways by fast winds aloft.",
-    esel: "*Cirrus* heißt auf Lateinisch *Haarlocke*. Die hakenförmigen sind *Windbäume*: fallende Eiskristalle, von schnellem Höhenwind seitlich ausgezogen." },
+    esel: "*Cirrus* heißt auf Lateinisch *Haarlocke*; im Volksmund sind es *Federwolken*. Die hakenförmigen (*uncinus*) sind fallende Eiskristalle, von schnellem Höhenwind seitlich ausgezogen." },
   { id: "cirrocumulus", glyph: "Cc", name: "Cirrocumulus", nameDe: "Cirrocumulus", kind: "cloud",
     fact: "high sheets of tiny white grains or ripples, each smaller than a fingertip at arm's length, without shading",
     factDe: "hohe Felder aus winzigen weißen Körnchen oder Rippeln, jedes kleiner als eine Fingerkuppe bei ausgestrecktem Arm, ohne Schatten",
