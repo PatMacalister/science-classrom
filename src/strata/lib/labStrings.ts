@@ -470,7 +470,7 @@ export const LAB_DE: Record<string, string> = {
 
   /* ---- unit 3: plates ---- */
   "transform boundary": "Transformgrenze",
-  "a long strike-slip fault; streams and roads offset in steps": "eine lange Seitenverschiebung; Bäche und Straßen ruckweise versetzt",
+  "a long strike-slip fault; streams and roads offset in steps": "eine lange Blattverschiebung; Bäche und Straßen ruckweise versetzt",
   "San Andreas Fault, California": "San-Andreas-Verwerfung, Kalifornien",
   "frequent, shallow (under 20 km)": "häufig, flach (unter 20 km)",
   none: "keine",

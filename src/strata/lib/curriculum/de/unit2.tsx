@@ -42,9 +42,9 @@ export const unit2De: Record<string, LessonContentDe> = {
             Wochen ab. Ihre Kristalle sind ohne Lupe nicht zu sehen — <em>feinkörnig</em>.
           </li>
           <li>
-            Lava, die in Sekunden abgeschreckt wird, etwa wo sie ins Meer fließt, hat gar keine
-            Zeit zu kristallisieren. Ihre Atome erstarren ungeordnet zu <strong>Glas</strong>:
-            Obsidian.
+            Lava, die zu schnell abkühlt, um überhaupt zu kristallisieren, erstarrt mit
+            ungeordneten Atomen zu <strong>Glas</strong>. So entsteht Obsidian aus zäher Lava,
+            deren Atome zu träge sind, um sich rechtzeitig zu ordnen.
           </li>
         </ul>
         <p>
@@ -161,7 +161,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         ],
         answer: 3,
         explain:
-          "Obsidian ist felsische Lava, in Augenblicken abgeschreckt. Ohne Zeit für Keimbildung und Wachstum wurde die ungeordnete Schmelze einfach steif — zu Glas.",
+          "Obsidian ist felsische, sehr zähe Lava, die rasch abkühlte. Ihren trägen Atomen blieb keine Zeit für Keimbildung und Kristallwachstum, also wurde die ungeordnete Schmelze einfach steif — zu Glas.",
       },
       {
         q: "Basalt und Gabbro haben dieselbe chemische Zusammensetzung. Worin unterscheiden sie sich?",

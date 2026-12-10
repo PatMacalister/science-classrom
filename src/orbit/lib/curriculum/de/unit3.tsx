@@ -404,7 +404,7 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Bau einen Quadranten</h2>
         <p>
-          Du brauchst ein Geodreieck oder einen Winkelmesser mit Halbkreisskala, einen Trinkhalm,
+          Du brauchst einen Winkelmesser mit Halbkreisskala, einen Trinkhalm,
           einen Faden und ein kleines Gewicht wie eine Schraubenmutter oder einen Schlüssel. Kleb den
           Halm an die gerade Kante des Winkelmessers. Fädel den Faden durch das Loch im Mittelpunkt
           und häng das Gewicht daran, sodass der Faden senkrecht über die gebogene Skala hängt. Liegt

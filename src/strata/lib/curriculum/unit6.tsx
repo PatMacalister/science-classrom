@@ -217,7 +217,7 @@ export const unit6: UnitModule = {
           <p>
             William Smith published the first geological map of a whole country, England and
             Wales, in 1815. Today every country has a geological survey — in Germany the state
-            geological services and the Federal Institute for Geosciences (BGR), in Britain the
+            geological services and the Federal Institute for Geosciences and Natural Resources (BGR), in Britain the
             British Geological Survey — and many of their maps can be viewed online for free.
           </p>
 
@@ -357,7 +357,7 @@ export const unit6: UnitModule = {
           <h2>Before you go: the map</h2>
           <p>
             Look up the geological map of your area. In Germany, each state’s geological survey
-            publishes maps online, and the Federal Institute for Geosciences (BGR) has a nationwide
+            publishes maps online, and the Federal Institute for Geosciences and Natural Resources (BGR) has a nationwide
             viewer; in Britain, the British Geological Survey’s <em>Geology Viewer</em> is free;
             most other countries have a national survey with an online map. Find which units should
             crop out near you, what they are made of, and how old they are. Then pick one outcrop

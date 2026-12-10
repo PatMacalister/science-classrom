@@ -56,9 +56,9 @@ export const unit2: UnitModule = {
               Their crystals are too small to see without a lens — <em>fine-grained</em>.
             </li>
             <li>
-              Lava chilled in seconds, for instance where it pours into the sea, has no time to
-              crystallise at all. Its atoms freeze in disorder as <strong>glass</strong>:
-              obsidian.
+              Lava that cools too fast to crystallise at all freezes with its atoms in disorder,
+              as <strong>glass</strong>. Obsidian forms this way from thick, sticky lava whose
+              atoms are too sluggish to line up in time.
             </li>
           </ul>
           <p>
@@ -174,7 +174,7 @@ export const unit2: UnitModule = {
           ],
           answer: 3,
           explain:
-            "Obsidian is a felsic lava chilled in moments. Without time to nucleate and grow crystals, the disordered melt simply stiffened into glass.",
+            "Obsidian is felsic lava, very viscous, that cooled quickly. Its sluggish atoms had no time to nucleate and grow crystals, so the disordered melt simply stiffened into glass.",
         },
         {
           q: "Basalt and gabbro have the same chemical composition. What is the difference between them?",

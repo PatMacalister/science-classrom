@@ -262,8 +262,8 @@ export const unit6: UnitModule = {
           </p>
           <p>
             The classic way to show a place&rsquo;s climate is a <strong>climate graph</strong>: the mean
-            temperature of each month as a line and the mean precipitation of each month as bars. In 1900 the
-            German climatologist Wladimir Köppen used such data to sort the world into five main groups, still
+            temperature of each month as a line and the mean precipitation of each month as bars. Around 1900 the
+            Russian-born German climatologist Wladimir Köppen used such data to sort the world into five main groups, still
             in use: <strong>A</strong> tropical (every month above 18 °C), <strong>B</strong> dry (more
             evaporation than rain), <strong>C</strong> temperate (mild winters), <strong>D</strong> continental
             (cold winters), <strong>E</strong> polar (even the warmest month below 10 °C).
@@ -517,7 +517,7 @@ export const unit6: UnitModule = {
             </thead>
             <tbody>
               <tr><td>very low: net zero CO₂ around 2050</td><td>1.4 °C (1.0–1.8)</td></tr>
-              <tr><td>low: net zero CO₂ around 2070</td><td>1.8 °C (1.3–2.4)</td></tr>
+              <tr><td>low: net zero CO₂ around 2075</td><td>1.8 °C (1.3–2.4)</td></tr>
               <tr><td>intermediate: emissions near today&rsquo;s until mid-century</td><td>2.7 °C (2.1–3.5)</td></tr>
               <tr><td>high: emissions doubling by 2100</td><td>3.6 °C (2.8–4.6)</td></tr>
               <tr><td>very high</td><td>4.4 °C (3.3–5.7)</td></tr>

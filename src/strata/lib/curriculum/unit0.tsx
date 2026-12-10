@@ -79,7 +79,7 @@ export const unit0: UnitModule = {
             marine species, and the end-Cretaceous at 66 Ma, when an asteroid ended the dinosaurs.
           </p>
           <p>
-            Notice the lopsidedness. Nearly <strong>88 percent</strong> of Earth history happened
+            Notice the lopsidedness. About <strong>88 percent</strong> of Earth history happened
             before the Cambrian, in the eons with no shells to fossilise. The part most people
             picture as &ldquo;prehistory&rdquo; — trilobites to mammoths — is the last eighth.
           </p>
@@ -188,7 +188,7 @@ export const unit0: UnitModule = {
           choices: ["Hadean", "Archean", "Proterozoic", "Phanerozoic"],
           answer: 3,
           explain:
-            "The Phanerozoic, 'visible life', began 539 million years ago with the Cambrian. The three eons before it make up nearly 88% of Earth history.",
+            "The Phanerozoic, 'visible life', began 539 million years ago with the Cambrian. The three eons before it make up about 88% of Earth history.",
         },
         {
           q: "Many boundaries in the geologic time scale are placed where…",

@@ -221,8 +221,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Die klassische Darstellung des Klimas eines Ortes ist das <strong>Klimadiagramm</strong>: die
-          Mitteltemperatur jedes Monats als Linie und der mittlere Niederschlag jedes Monats als Balken. 1900
-          ordnete der deutsche Klimatologe Wladimir Köppen die Welt anhand solcher Daten in fünf Hauptgruppen,
+          Mitteltemperatur jedes Monats als Linie und der mittlere Niederschlag jedes Monats als Balken. Um 1900
+          ordnete der in Russland geborene deutsche Klimatologe Wladimir Köppen die Welt anhand solcher Daten in fünf Hauptgruppen,
           die bis heute verwendet werden: <strong>A</strong> tropisch (jeder Monat über 18 °C), <strong>B</strong>
           trocken (mehr Verdunstung als Regen), <strong>C</strong> gemäßigt (milde Winter), <strong>D</strong>
           kontinental (kalte Winter), <strong>E</strong> polar (selbst der wärmste Monat unter 10 °C).
@@ -474,7 +474,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           </thead>
           <tbody>
             <tr><td>sehr niedrig: CO₂-Netto-Null um 2050</td><td>1,4 °C (1,0–1,8)</td></tr>
-            <tr><td>niedrig: CO₂-Netto-Null um 2070</td><td>1,8 °C (1,3–2,4)</td></tr>
+            <tr><td>niedrig: CO₂-Netto-Null um 2075</td><td>1,8 °C (1,3–2,4)</td></tr>
             <tr><td>mittel: Emissionen bis zur Jahrhundertmitte etwa auf heutigem Stand</td><td>2,7 °C (2,1–3,5)</td></tr>
             <tr><td>hoch: Emissionen verdoppeln sich bis 2100</td><td>3,6 °C (2,8–4,6)</td></tr>
             <tr><td>sehr hoch</td><td>4,4 °C (3,3–5,7)</td></tr>

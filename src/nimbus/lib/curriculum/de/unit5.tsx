@@ -453,7 +453,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <ul>
             <li>Spiel den Monat selbst. Liegt dein Diagramm nahe der Diagonale?</li>
             <li>Lass den Vorhersager „immer 30 %“ laufen. Warum ist er zuverlässig, aber ohne Güte?</li>
-            <li>Lass den übermütigen Vorhersager laufen, der nur 0 % oder 100 % sagt. Was passiert mit seinem Brier-Score?</li>
+            <li>Lass den zu selbstsicheren Vorhersager laufen, der nur 0 % oder 100 % sagt. Was passiert mit seinem Brier-Score?</li>
           </ul>
         </>
       ),

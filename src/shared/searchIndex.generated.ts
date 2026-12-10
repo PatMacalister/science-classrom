@@ -1979,9 +1979,9 @@ export const SEARCH_INDEX: SearchRow[] = [
     "unitTitle": "Reading the Record",
     "lessonNo": "4.1",
     "title": "Stratigraphy: Which Came First?",
-    "subtitle": "A cliff face is a history book with the oldest page at the bottom. Four simple rules, worked out in the 1600s, let you read it — even when the book has been folded, torn and had pages ripped out.",
+    "subtitle": "A cliff face is a history book with the oldest page at the bottom. A handful of simple rules, the first of them worked out in the 1600s, let you read it — even when the book has been folded, torn and had pages ripped out.",
     "titleDe": "Stratigraphie: Was kam zuerst?",
-    "subtitleDe": "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Vier einfache Regeln aus dem 17. Jahrhundert lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde."
+    "subtitleDe": "Eine Klippe ist ein Geschichtsbuch mit der ältesten Seite unten. Eine Handvoll einfacher Regeln, die ersten aus dem 17. Jahrhundert, lassen dich darin lesen — selbst wenn das Buch gefaltet, zerrissen und einiger Seiten beraubt wurde."
   },
   {
     "course": "strata",
