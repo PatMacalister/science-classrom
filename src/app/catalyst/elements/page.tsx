@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
-import PeriodicTable, { CATEGORY_KEYS, EselText } from "@/catalyst/components/PeriodicTable";
+import { useMemo, type CSSProperties } from "react";
+import PeriodicTable, { CATEGORY_KEYS, EselText, entryId } from "@/catalyst/components/PeriodicTable";
 import ElementDrill from "@/catalyst/components/ElementDrill";
 import { ELEMENTS, categoryVar } from "@/catalyst/lib/elements";
 import { useLang, useT } from "@/catalyst/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The full periodic table page: the classic grid (click for details and the
@@ -15,8 +16,12 @@ import { useLang, useT } from "@/catalyst/lib/i18n";
 export default function ElementsPage() {
   const t = useT();
   const { lang } = useLang();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one element (…/elements#na) needs the grid, where the
+  // element is selected: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

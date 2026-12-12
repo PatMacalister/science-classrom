@@ -48,3 +48,6 @@ Desktop.ini
 
 # local sync database
 /data
+
+# lesson body text for /search, written by scripts/build-search-index.mjs
+/public/search-body.json

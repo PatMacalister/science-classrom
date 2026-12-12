@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import CodonTable, { AminoList } from "@/helix/components/CodonTable";
+import CodonTable, { AminoList, entryId } from "@/helix/components/CodonTable";
 import CodonDrill from "@/helix/components/CodonDrill";
 import { useT } from "@/helix/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The genetic code page: the classic 4×4×4 table (click a codon for its amino
@@ -14,8 +14,12 @@ import { useT } from "@/helix/lib/i18n";
  */
 export default function CodonsPage() {
   const t = useT();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one amino acid (…/codons#trp) needs the grid, where its
+  // codon is picked: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   return (
     <div className="main-wide">

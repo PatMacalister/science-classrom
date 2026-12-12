@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import PartsTable, { PartsList } from "@/servo/components/PartsTable";
+import PartsTable, { entryId, PartsList } from "@/servo/components/PartsTable";
 import PartsDrill from "@/servo/components/PartsDrill";
 import { useT } from "@/servo/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The parts-bench page: the grouped reference (click any tile for its role
@@ -14,8 +14,12 @@ import { useT } from "@/servo/lib/i18n";
  */
 export default function PartsPage() {
   const t = useT();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one entry (…/parts#<id>) needs the grid, where the entry
+  // is selected: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   return (
     <div className="main-wide">

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import CabinetTable, { CabinetList } from "@/strata/components/CabinetTable";
+import CabinetTable, { entryId, CabinetList } from "@/strata/components/CabinetTable";
 import CabinetDrill from "@/strata/components/CabinetDrill";
 import { useT } from "@/strata/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The cabinet page: the grouped reference (click any tile for its
@@ -14,8 +14,12 @@ import { useT } from "@/strata/lib/i18n";
  */
 export default function CabinetPage() {
   const t = useT();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one entry (…/cabinet#<id>) needs the grid, where the entry
+  // is selected: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   return (
     <div className="main-wide">
