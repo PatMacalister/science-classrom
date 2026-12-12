@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import AtlasTable, { AtlasList } from "@/orbit/components/AtlasTable";
+import AtlasTable, { entryId, AtlasList } from "@/orbit/components/AtlasTable";
 import AtlasDrill from "@/orbit/components/AtlasDrill";
 import { useT } from "@/orbit/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The sky-atlas page: the grouped reference (click any tile for its
@@ -14,8 +14,12 @@ import { useT } from "@/orbit/lib/i18n";
  */
 export default function AtlasPage() {
   const t = useT();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one entry (…/atlas#<id>) needs the grid, where the entry
+  // is selected: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   return (
     <div className="main-wide">

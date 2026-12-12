@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import SiTable, { SiList } from "@/vector/components/SiTable";
+import SiTable, { entryId, SiList } from "@/vector/components/SiTable";
 import SiDrill from "@/vector/components/SiDrill";
 import { useT } from "@/vector/lib/i18n";
+import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
  * The units & constants page: the grouped reference (click any tile for its
@@ -14,8 +14,12 @@ import { useT } from "@/vector/lib/i18n";
  */
 export default function UnitsPage() {
   const t = useT();
-  const [view, setView] = useState<"grid" | "list" | "drill">("grid");
-  const [query, setQuery] = useState("");
+  // A deep link to one entry (…/units#<id>) needs the grid, where the entry
+  // is selected: view and filter fall back to their defaults for a new target.
+  const target = useHashTarget(entryId);
+  const [view, setView] = useTargetState<"grid" | "list" | "drill">(target, "grid");
+  const [query, setQuery] = useTargetState(target, "");
+  useScrollToTarget(target);
 
   return (
     <div className="main-wide">

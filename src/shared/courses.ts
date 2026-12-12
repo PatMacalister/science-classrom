@@ -32,13 +32,6 @@ export interface CourseInfo {
    *  have to import the whole curriculum bundle). */
   lessonsTotal: number;
   unitsTotal: number;
-  /**
-   * Hidden courses stay built and reachable by direct URL (progress and sync
-   * keep working), but are left off the landing page and out of search, and
-   * their pages ask search engines not to index them. Remove the flag to
-   * publish the course again.
-   */
-  hidden?: boolean;
 }
 
 export const COURSES: CourseInfo[] = [
@@ -179,9 +172,6 @@ export const COURSES: CourseInfo[] = [
     unitsTotal: 7,
   },
 ];
-
-/** The courses visitors are shown: everything not flagged `hidden`. */
-export const VISIBLE_COURSES: CourseInfo[] = COURSES.filter((c) => !c.hidden);
 
 export function getCourse(id: string): CourseInfo | undefined {
   return COURSES.find((c) => c.id === id);

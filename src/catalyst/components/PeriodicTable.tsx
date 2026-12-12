@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import { ELEMENTS, categoryVar, type ChemElement, type ElementCategory } from "@/catalyst/lib/elements";
 import { useLang, useT, type UIKey } from "@/catalyst/lib/i18n";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 
 export const CATEGORY_KEYS: Record<ElementCategory, UIKey> = {
   alkali: "catAlkali",
@@ -53,6 +54,16 @@ function gridPos(el: ChemElement): { row: number; col: number } {
   const isLa = el.category === "lanthanide";
   const base = isLa ? 57 : 89;
   return { row: isLa ? 9 : 10, col: 3 + (el.z - base) };
+}
+
+/** An element's anchor on the /elements page: its symbol in lower case ("na"). */
+export const elementAnchor = (el: ChemElement): string => el.symbol.toLowerCase();
+
+const Z_BY_ANCHOR: Record<string, number> = Object.fromEntries(ELEMENTS.map((el) => [elementAnchor(el), el.z]));
+
+/** The element a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(Z_BY_ANCHOR, fragment) ? fragment : "";
 }
 
 export function ElementDetail({ el }: { el: ChemElement }) {
@@ -126,7 +137,9 @@ export default function PeriodicTable({
 }) {
   const t = useT();
   const { lang } = useLang();
-  const [selectedZ, setSelectedZ] = useState<number | null>(null);
+  // a deep link (…/elements#na, as /search writes them) opens on that element
+  const target = useHashTarget(entryId);
+  const [selectedZ, setSelectedZ] = useTargetState<number | null>(target, target ? Z_BY_ANCHOR[target] : null);
   const selected = selectedZ !== null ? ELEMENTS[selectedZ - 1] : null;
 
   return (
@@ -138,8 +151,9 @@ export default function PeriodicTable({
             return (
               <button
                 key={el.z}
+                id={elementAnchor(el)}
                 type="button"
-                className={`pt-tile${selectedZ === el.z ? " selected" : ""}`}
+                className={`pt-tile${selectedZ === el.z ? " selected" : ""}${target === elementAnchor(el) ? " ref-target" : ""}`}
                 style={{ ...catStyle(el.category), gridRow: row, gridColumn: col }}
                 onClick={() => setSelectedZ(el.z)}
                 title={`${el.z} · ${lang === "de" ? el.nameDe : el.name}`}

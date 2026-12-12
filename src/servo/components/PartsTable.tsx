@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { KIND_ORDER, PART_ENTRIES, kindVar, type PartEntry, type PartKind } from "@/servo/lib/parts";
+import { type CSSProperties, type ReactNode } from "react";
+import { KIND_ORDER, PART_ENTRIES, PART_BY_ID, kindVar, type PartEntry, type PartKind } from "@/servo/lib/parts";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 import { useLang, useT, type UIKey } from "@/servo/lib/i18n";
 
 export const KIND_KEYS: Record<PartKind, UIKey> = {
@@ -53,6 +54,11 @@ export function PartDetail({ entry }: { entry: PartEntry }) {
   );
 }
 
+/** The entry a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(PART_BY_ID, fragment) ? fragment : "";
+}
+
 /**
  * The reference view: one section per kind (sensor, actuator, driver, brain,
  * mechanism), each a grid of tiles. Click a tile for its role and memory
@@ -61,7 +67,9 @@ export function PartDetail({ entry }: { entry: PartEntry }) {
 export default function PartsTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>("h-bridge");
+  // a deep link (…/parts#<id>, as /search writes them) opens on that entry
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target || "h-bridge");
   const entry = PART_ENTRIES.find((e) => e.id === picked) ?? PART_ENTRIES[0];
 
   return (
@@ -73,8 +81,9 @@ export default function PartsTable() {
             {PART_ENTRIES.filter((e) => e.kind === kind).map((e) => (
               <button
                 key={e.id}
+                id={e.id}
                 type="button"
-                className={`codon-tile${picked === e.id ? " selected" : ""}`}
+                className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
                 onClick={() => setPicked(e.id)}
                 title={`${e.glyph} ${lang === "de" ? e.nameDe : e.name}`}

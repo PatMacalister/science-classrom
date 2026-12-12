@@ -405,7 +405,7 @@ export function RoutePuzzleLab() {
         width={900}
         height={510}
         draw={draw}
-        label="A board grid with a chip in the middle and four pairs of pads; you draw traces on two copper layers to connect each net without crossings"
+        label="A board grid with a chip in the middle and four pairs of pads; you drag from pad to pad to draw each net's trace on two copper layers, where traces on the same layer may not cross and the chip blocks the top layer"
         onPointerDown={(p) => {
           drawing.current = true;
           tryExtend(p.x, p.y);

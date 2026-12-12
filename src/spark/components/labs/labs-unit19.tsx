@@ -210,7 +210,7 @@ export function ServoStepperLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={370} draw={draw} label="A hobby servo whose horn follows the pulse width beside a stepper motor whose rotor snaps to whichever of its coils is energised" />
+      <SimCanvas width={900} height={370} draw={draw} label="A hobby servo whose horn swings to the angle set by the pulse width, with its command pulse train, beside a stepper motor whose four coils are energised one at a time while the rotor arrow advances one small step per coil change" />
       <Controls>
         <Slider label="Servo pulse width" min={1.0} max={2.0} step={0.01} value={pulseMs} onChange={setPulseMs} fmt={(v) => `${v.toFixed(2)} ms`} />
         <div className="ctl-row">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import {
   AMINO_ACIDS,
   AMINO_BY_CODE,
@@ -12,6 +12,7 @@ import {
   type AminoAcid,
 } from "@/helix/lib/codons";
 import { useLang, useT, type UIKey } from "@/helix/lib/i18n";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 
 export const CLASS_KEYS: Record<string, UIKey> = {
   nonpolar: "aaNonpolar",
@@ -33,6 +34,18 @@ export function HookText({ text }: { text: string }): ReactNode {
 
 function aaStyle(aa: AminoAcid): CSSProperties {
   return { "--aa": classVar(aa.cls) } as CSSProperties;
+}
+
+/** An amino acid's anchor on the /codons page: its three-letter code in lower case ("trp", "stop"). */
+const aminoAnchor = (aa: AminoAcid): string => aa.code3.toLowerCase();
+
+/** anchor → the first codon in the table that codes for it; that tile carries the anchor. */
+const CODON_BY_ANCHOR: Record<string, string> = {};
+for (const [codon, code1] of Object.entries(CODON_TABLE)) CODON_BY_ANCHOR[aminoAnchor(AMINO_BY_CODE[code1])] ??= codon;
+
+/** The amino acid a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(CODON_BY_ANCHOR, fragment) ? fragment : "";
 }
 
 export function AminoDetail({ codon }: { codon: string }) {
@@ -99,7 +112,10 @@ export function AminoLegend() {
 export default function CodonTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>(START_CODON);
+  // a deep link (…/codons#trp, as /search writes them) names an amino acid:
+  // its first codon is picked and every codon that codes for it is marked
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target ? CODON_BY_ANCHOR[target] : START_CODON);
 
   return (
     <div className="codon-wrap">
@@ -131,10 +147,11 @@ export default function CodonTable() {
                     return (
                       <td key={codon} className="codon-cell">
                         <button
+                          id={CODON_BY_ANCHOR[aminoAnchor(aa)] === codon ? aminoAnchor(aa) : undefined}
                           type="button"
                           className={`codon-tile${picked === codon ? " selected" : ""}${
                             codon === START_CODON ? " start" : ""
-                          }`}
+                          }${target === aminoAnchor(aa) ? " ref-target" : ""}`}
                           style={aaStyle(aa)}
                           onClick={() => setPicked(codon)}
                           title={`${codon} — ${lang === "de" ? aa.nameDe : aa.name}`}

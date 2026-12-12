@@ -1,7 +1,16 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { KIND_ORDER, CLOUD_ENTRIES, glyphOf, kindVar, type CloudEntry, type CloudKind } from "@/nimbus/lib/clouds";
+import { type CSSProperties, type ReactNode } from "react";
+import {
+  KIND_ORDER,
+  CLOUD_ENTRIES,
+  CLOUD_BY_ID,
+  glyphOf,
+  kindVar,
+  type CloudEntry,
+  type CloudKind,
+} from "@/nimbus/lib/clouds";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 import { useLang, useT, type UIKey } from "@/nimbus/lib/i18n";
 
 export const KIND_KEYS: Record<CloudKind, UIKey> = {
@@ -53,6 +62,11 @@ export function CloudDetail({ entry }: { entry: CloudEntry }) {
   );
 }
 
+/** The entry a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(CLOUD_BY_ID, fragment) ? fragment : "";
+}
+
 /**
  * The reference view: one section per kind (cloud, precipitation, sky
  * optics, weather system), each a grid of tiles. Click a tile for its key fact and memory
@@ -61,7 +75,9 @@ export function CloudDetail({ entry }: { entry: CloudEntry }) {
 export default function CloudsTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>("cumulonimbus");
+  // a deep link (…/clouds#<id>, as /search writes them) opens on that entry
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target || "cumulonimbus");
   const entry = CLOUD_ENTRIES.find((e) => e.id === picked) ?? CLOUD_ENTRIES[0];
 
   return (
@@ -73,8 +89,9 @@ export default function CloudsTable() {
             {CLOUD_ENTRIES.filter((e) => e.kind === kind).map((e) => (
               <button
                 key={e.id}
+                id={e.id}
                 type="button"
-                className={`codon-tile${picked === e.id ? " selected" : ""}`}
+                className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
                 onClick={() => setPicked(e.id)}
                 title={`${glyphOf(e, lang)} ${lang === "de" ? e.nameDe : e.name}`}

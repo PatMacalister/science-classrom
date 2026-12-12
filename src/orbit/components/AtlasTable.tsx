@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { KIND_ORDER, ATLAS_ENTRIES, kindVar, type AtlasEntry, type AtlasKind } from "@/orbit/lib/atlas";
+import { type CSSProperties, type ReactNode } from "react";
+import { KIND_ORDER, ATLAS_ENTRIES, ATLAS_BY_ID, kindVar, type AtlasEntry, type AtlasKind } from "@/orbit/lib/atlas";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 import { useLang, useT, type UIKey } from "@/orbit/lib/i18n";
 
 export const KIND_KEYS: Record<AtlasKind, UIKey> = {
@@ -53,6 +54,11 @@ export function AtlasDetail({ entry }: { entry: AtlasEntry }) {
   );
 }
 
+/** The entry a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(ATLAS_BY_ID, fragment) ? fragment : "";
+}
+
 /**
  * The reference view: one section per kind (world, star, constellation,
  * deep-sky object), each a grid of tiles. Click a tile for its key fact and memory
@@ -61,7 +67,9 @@ export function AtlasDetail({ entry }: { entry: AtlasEntry }) {
 export default function AtlasTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>("polaris");
+  // a deep link (…/atlas#<id>, as /search writes them) opens on that entry
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target || "polaris");
   const entry = ATLAS_ENTRIES.find((e) => e.id === picked) ?? ATLAS_ENTRIES[0];
 
   return (
@@ -73,8 +81,9 @@ export default function AtlasTable() {
             {ATLAS_ENTRIES.filter((e) => e.kind === kind).map((e) => (
               <button
                 key={e.id}
+                id={e.id}
                 type="button"
-                className={`codon-tile${picked === e.id ? " selected" : ""}`}
+                className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
                 onClick={() => setPicked(e.id)}
                 title={`${e.glyph} ${lang === "de" ? e.nameDe : e.name}`}

@@ -1538,6 +1538,13 @@ sub, sup { font-size: 0.72em; }
   line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+.hit-snippet mark {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.search-note { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 6px 0; margin: 0; }
 .hit-unit {
   color: var(--muted);
   font-size: 0.75rem;
@@ -1673,4 +1680,15 @@ sub, sup { font-size: 0.72em; }
   border-radius: 50%;
   background: var(--aa, var(--muted));
   margin-right: 8px;
+}
+
+/* A reference entry opened from a link (/…/elements#na): the tile is selected
+   by the page and pulses once so the eye finds it. */
+.ref-target { scroll-margin: 90px 16px; animation: ref-target-pulse 2.4s ease-out 1; }
+@keyframes ref-target-pulse {
+  0%, 55% { outline: 3px solid var(--accent); outline-offset: 3px; }
+  100% { outline: 3px solid transparent; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-target { animation-duration: 0.01s; }
 }

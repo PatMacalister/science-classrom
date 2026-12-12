@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { KIND_ORDER, SI_ENTRIES, kindVar, type SiEntry, type SiKind } from "@/vector/lib/si";
+import { type CSSProperties, type ReactNode } from "react";
+import { KIND_ORDER, SI_ENTRIES, SI_BY_ID, kindVar, type SiEntry, type SiKind } from "@/vector/lib/si";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 import { useLang, useT, type UIKey } from "@/vector/lib/i18n";
 
 export const KIND_KEYS: Record<SiKind, UIKey> = {
@@ -52,6 +53,11 @@ export function SiDetail({ entry }: { entry: SiEntry }) {
   );
 }
 
+/** The entry a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(SI_BY_ID, fragment) ? fragment : "";
+}
+
 /**
  * The reference view: one section per kind (base, derived, prefix, constant),
  * each a grid of tiles. Click a tile for its meaning and memory hook —
@@ -60,7 +66,9 @@ export function SiDetail({ entry }: { entry: SiEntry }) {
 export default function SiTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>("g-earth");
+  // a deep link (…/units#<id>, as /search writes them) opens on that entry
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target || "g-earth");
   const entry = SI_ENTRIES.find((e) => e.id === picked) ?? SI_ENTRIES[0];
 
   return (
@@ -72,8 +80,9 @@ export default function SiTable() {
             {SI_ENTRIES.filter((e) => e.kind === kind).map((e) => (
               <button
                 key={e.id}
+                id={e.id}
                 type="button"
-                className={`codon-tile${picked === e.id ? " selected" : ""}`}
+                className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
                 onClick={() => setPicked(e.id)}
                 title={`${e.symbol} — ${lang === "de" ? e.nameDe : e.name}`}

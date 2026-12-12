@@ -1,7 +1,15 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { KIND_ORDER, SPECIMEN_ENTRIES, kindVar, type SpecimenEntry, type SpecimenKind } from "@/strata/lib/cabinet";
+import { type CSSProperties, type ReactNode } from "react";
+import {
+  KIND_ORDER,
+  SPECIMEN_ENTRIES,
+  SPECIMEN_BY_ID,
+  kindVar,
+  type SpecimenEntry,
+  type SpecimenKind,
+} from "@/strata/lib/cabinet";
+import { useHashTarget, useTargetState } from "@/shared/hashTarget";
 import { useLang, useT, type UIKey } from "@/strata/lib/i18n";
 
 export const KIND_KEYS: Record<SpecimenKind, UIKey> = {
@@ -52,6 +60,11 @@ export function SpecimenDetail({ entry }: { entry: SpecimenEntry }) {
   );
 }
 
+/** The entry a URL fragment names, or "" — exported for the page, which resets its view for a deep link. */
+export function entryId(fragment: string): string {
+  return Object.hasOwn(SPECIMEN_BY_ID, fragment) ? fragment : "";
+}
+
 /**
  * The reference view: one section per kind (mineral, igneous, sedimentary,
  * metamorphic), each a grid of tiles. Click a tile for its identifying fact and memory
@@ -60,7 +73,9 @@ export function SpecimenDetail({ entry }: { entry: SpecimenEntry }) {
 export default function CabinetTable() {
   const t = useT();
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string>("quartz");
+  // a deep link (…/cabinet#<id>, as /search writes them) opens on that entry
+  const target = useHashTarget(entryId);
+  const [picked, setPicked] = useTargetState<string>(target, target || "quartz");
   const entry = SPECIMEN_ENTRIES.find((e) => e.id === picked) ?? SPECIMEN_ENTRIES[0];
 
   return (
@@ -72,8 +87,9 @@ export default function CabinetTable() {
             {SPECIMEN_ENTRIES.filter((e) => e.kind === kind).map((e) => (
               <button
                 key={e.id}
+                id={e.id}
                 type="button"
-                className={`codon-tile${picked === e.id ? " selected" : ""}`}
+                className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
                 onClick={() => setPicked(e.id)}
                 title={`${e.glyph} ${lang === "de" ? e.nameDe : e.name}`}
