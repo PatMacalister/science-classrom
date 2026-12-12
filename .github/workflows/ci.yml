@@ -52,6 +52,6 @@ jobs:
             echo "::notice::COOLIFY_WEBHOOK or COOLIFY_TOKEN is not set; skipping the deploy."
             exit 0
           fi
-          curl --fail-with-body --silent --show-error --max-time 60 \
+          curl --fail-with-body --silent --show-error --max-time 60 --request POST \
             --header "Authorization: Bearer $COOLIFY_TOKEN" \
             "$COOLIFY_WEBHOOK"
