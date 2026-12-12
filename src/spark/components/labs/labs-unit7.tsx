@@ -127,7 +127,7 @@ export function GatesLab() {
         width={900}
         height={290}
         draw={draw}
-        label="A logic gate with clickable input switches A and B and an output indicator that follows the chosen gate's truth table"
+        label="The symbol of the chosen logic gate with clickable input switches A and B (only A for NOT), wires that light up when they carry a 1, and an output lamp showing 0 or 1"
         onClick={(p) => {
           if (Math.hypot(p.x - 170, p.y - 100) < 45) setA((v) => !v);
           else if (twoInputs && Math.hypot(p.x - 170, p.y - 200) < 45) setB((v) => !v);

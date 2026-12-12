@@ -309,7 +309,7 @@ export const LAB_DE: Record<string, string> = {
   "A metal atom and a nonmetal atom side by side; electrons jump from one to the other and the resulting ions attract":
     "Ein Metallatom und ein Nichtmetallatom nebeneinander; Elektronen springen vom einen zum anderen, und die entstandenen Ionen ziehen sich an",
   "The chosen molecule as atoms joined by shared electron pairs, with lone electrons and a count of the electrons each atom sees":
-    "Das gewählte Molekül als Atome, verbunden durch bindende Elektronenpaare, mit freien Elektronen und der Zahl der Elektronen, die jedes Atom sieht",
+    "Das gewählte Molekül als Atome, verbunden durch bindende Elektronenpaare, mit nichtbindenden Elektronen und der Zahl der Elektronen, die jedes Atom sieht",
   "Two chosen atoms sharing an electron cloud pulled toward the more electronegative one, or a metal lattice in an electron sea, with a gauge of the electronegativity difference":
     "Zwei gewählte Atome mit gemeinsamer Elektronenwolke, die zum elektronegativeren Atom gezogen wird, oder ein Metallgitter im Elektronenmeer, dazu eine Anzeige der Elektronegativitätsdifferenz",
   "The chosen molecule drawn with its central atom, bonds and lone pairs in their VSEPR geometry, with a net dipole arrow when it is polar":
@@ -317,7 +317,7 @@ export const LAB_DE: Record<string, string> = {
   "Molecules of the chosen substance in a box, clinging together as a liquid or flying apart as a gas, beside a thermometer with the boiling point marked":
     "Moleküle des gewählten Stoffs in einem Kasten, die als Flüssigkeit aneinander haften oder als Gas auseinanderfliegen, daneben ein Thermometer mit markiertem Siedepunkt",
   "A chemical equation with your coefficients and one balance beam per element comparing atom counts on the left and right sides":
-    "Eine Reaktionsgleichung mit deinen Koeffizienten und je einer Balkenwaage pro Element, die die Atomzahlen links und rechts vergleicht",
+    "Eine Reaktionsgleichung mit deinen Koeffizienten und einer Balkenwaage pro Element, die die Atomzahlen links und rechts vergleicht",
   "A beaker filled with the chosen substance beside a calculation converting its mass into moles and number of particles":
     "Ein Becherglas mit der gewählten Substanz neben einer Rechnung, die ihre Masse in Stoffmenge und Teilchenzahl umrechnet",
   "Bar charts of hydrogen, oxygen and water before and after the reaction, showing which reactant runs out first":
@@ -329,7 +329,7 @@ export const LAB_DE: Record<string, string> = {
   "Particles in a box that vibrate in a lattice, slide as a liquid or fly free as a gas as the thermometer passes the melting and boiling points":
     "Teilchen in einem Kasten, die im Gitter schwingen, als Flüssigkeit gleiten oder als Gas frei fliegen, sobald das Thermometer Schmelz- und Siedepunkt überschreitet",
   "Gas particles bouncing in a cylinder closed by a movable piston, with a pressure gauge that responds to amount, temperature and volume":
-    "Gasteilchen, die in einem Zylinder mit beweglichem Kolben umherprallen, mit einem Manometer, das auf Stoffmenge, Temperatur und Volumen reagiert",
+    "Gasteilchen, die in einem Zylinder mit beweglichem Kolben umherfliegen und abprallen, mit einem Manometer, das auf Stoffmenge, Temperatur und Volumen reagiert",
   "A beaker of water with dissolved solute and undissolved crystals on the bottom, beside solubility curves against temperature with your added amount marked":
     "Ein Becherglas mit Wasser, gelöstem Stoff und ungelösten Kristallen am Boden, daneben Löslichkeitskurven über der Temperatur mit deiner zugegebenen Menge als Markierung",
   "A beaker of the chosen liquid coloured by its pH and a pH scale from 0 to 14 with a pointer that moves toward neutral as you dilute":

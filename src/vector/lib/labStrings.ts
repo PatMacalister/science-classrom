@@ -331,13 +331,13 @@ export const LAB_DE: Record<string, string> = {
   "Interactive simulation": "Interaktive Simulation",
 
   /* ---- canvas descriptions for screen readers (SimCanvas aria-label) ---- */
-  "A cart's position–time graph built from three velocity segments": "Das Positions-Zeit-Diagramm eines Wagens, zusammengesetzt aus drei Geschwindigkeitsabschnitten",
+  "A cart's position–time graph built from three velocity segments": "Der Position-Zeit-Graph eines Wagens, zusammengesetzt aus drei Geschwindigkeitsabschnitten",
   "A ball in free fall with velocity graph and distance table": "Ein Ball im freien Fall mit Geschwindigkeitsdiagramm und Tabelle der Fallstrecken",
   "A projectile's parabola with its independent horizontal and vertical shadows": "Die Parabel eines Wurfgeschosses mit ihren unabhängigen waagerechten und senkrechten Schatten",
   "A cart with push and friction force arrows and the resulting acceleration": "Ein Wagen mit Kraftpfeilen für Schub und Reibung und der resultierenden Beschleunigung",
-  "A block on a tilting board with slope pull versus friction ceiling": "Ein Klotz auf einem kippbaren Brett mit Hangabtrieb gegen Reibungsdecke",
+  "A block on a tilting board with slope pull versus friction ceiling": "Ein Klotz auf einem kippbaren Brett mit Hangabtrieb gegen Reibungsmaximum",
   "Newton's cannonball fired from a mountain at adjustable speed": "Newtons Kanonenkugel, von einem Berg mit einstellbarer Geschwindigkeit abgefeuert",
-  "A skater on a ramp with potential, kinetic and heat energy bars": "Ein Skater auf einer Rampe mit Balken für potenzielle Energie, kinetische Energie und Wärme",
+  "A skater on a ramp with potential, kinetic and heat energy bars": "Eine Skaterin auf einer Rampe mit Balken für potenzielle Energie, kinetische Energie und Wärme",
   "Two carts colliding with a momentum and energy ledger": "Zwei Wagen stoßen zusammen, mit einer Buchführung über Impuls und Energie",
   "A pendulum with period formula and a stopwatch for timing twenty swings": "Ein Pendel mit Periodenformel und einer Stoppuhr zum Messen von zwanzig Schwingungen",
   "A travelling wave with adjustable frequency and medium, and a bobbing bead": "Eine fortschreitende Welle mit einstellbarer Frequenz und wählbarem Medium und einer wippenden Perle",

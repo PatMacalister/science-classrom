@@ -69,7 +69,7 @@ export function LinearRegLab() {
     ctx.fillRect(bx + 2, by + 2, bw - 4, bh - 4 - hOut);
     D.label(ctx, "heat", bx + bw + 26, by + (bh - 4 - hOut) / 2 + 6, { color: D.COL.bad, size: 12 });
     D.label(ctx, "load", bx + bw + 26, by + bh - hOut / 2, { color: D.COL.good, size: 12 });
-    D.label(ctx, "where Vin's power goes", bx + 22, by + bh + 22, { color: D.COL.muted, size: 11 });
+    D.label(ctx, "where Vin's power goes", bx + 22, by - 14, { color: D.COL.muted, size: 11 });
 
     D.meter(ctx, 60, 320, 150, "power to the load", fmtSI(pOut, "W", 2), D.COL.good);
     D.meter(ctx, 225, 320, 150, "power burned as heat", fmtSI(pWaste, "W", 2), pWaste > 1 ? D.COL.bad : D.COL.amber);
@@ -87,7 +87,7 @@ export function LinearRegLab() {
 
   return (
     <>
-      <SimCanvas width={900} height={380} draw={draw} label="A linear regulator block diagram from input through regulator to load, with a bar splitting the input power into load power and heat" />
+      <SimCanvas width={900} height={380} draw={draw} label="A 5 V linear regulator between its input and a load, with the input and output voltages, a bar splitting the input power into load power and heat, the efficiency, a heatsink verdict and a warning when the input falls below the dropout limit" />
       <Controls>
         <Slider label="Input voltage Vin" min={5} max={15} step={0.1} value={vin} onChange={setVin} fmt={(v) => `${v.toFixed(1)} V`} />
         <Slider label="Load current" min={0.02} max={1} step={0.01} value={amps} onChange={setAmps} fmt={(v) => fmtSI(v, "A")} />
