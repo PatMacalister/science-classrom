@@ -420,7 +420,7 @@ export const unit6: UnitModule = {
           <h2>What has been measured</h2>
           <p>
             <strong>Carbon dioxide.</strong> Continuous measurements at Mauna Loa in Hawaii began in 1958 at
-            315 parts per million (ppm). The annual mean passed 420 ppm in 2023 and is still climbing by
+            about 315 parts per million (ppm). The annual mean passed 420 ppm in 2023 and is still climbing by
             2–3 ppm a year. Air bubbles trapped in Antarctic ice show that for at least 800,000 years before
             industrialisation, CO₂ swung between about 180 ppm in ice ages and 300 ppm in warm periods; in 1850
             it stood at about 280 ppm. Today&rsquo;s level is about 50 % higher.
@@ -428,8 +428,9 @@ export const unit6: UnitModule = {
           <p>
             <strong>Temperature.</strong> Thousands of weather stations, ships and buoys, assembled
             independently by several research groups, show the global average surface temperature in the
-            decade 2015–2024 about 1.2–1.3 °C above the 1850–1900 average. 2024 was the first calendar year
-            more than 1.5 °C above it. Each of the last four decades has been warmer than any decade before it.
+            decade 2015–2024 about 1.2–1.3 °C above the 1850–1900 average. 2024 was, on the
+            World Meteorological Organization&rsquo;s estimate of about 1.55 °C, the first calendar year more
+            than 1.5 °C above it. Each of the last four decades has been warmer than any decade before it.
           </p>
           <p>
             <strong>Everything else agrees.</strong> The oceans hold most of the extra heat and their heat
