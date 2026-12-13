@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, drawWaves, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -15,6 +17,7 @@ const LC_C_VALUES = [10e-9, 47e-9, 100e-9, 400e-9, 1e-6, 10e-6];
 const LC_R_VALUES = [1, 10, 47, 220];
 
 export function LcRingLab() {
+  const tl = useTl();
   const [lIdx, setLIdx] = useState(LC_L_VALUES.indexOf(0.1));
   const [cIdx, setCIdx] = useState(LC_C_VALUES.indexOf(1e-6));
   const [rIdx, setRIdx] = useState(LC_R_VALUES.indexOf(10));
@@ -96,7 +99,7 @@ export function LcRingLab() {
     ctx.fillRect(62 + (eC / eTot) * 236, barY + 2, (eL / eTot) * 236, 14);
     D.label(ctx, "energy: E-field (C)  ⇄  B-field (L)", 180, barY + 32, { color: D.COL.muted, size: 11 });
 
-    s.scope.draw(ctx, 350, 30, 530, 300, { timeLabel: `${fmtSI(t0, "s", 2)} / div — 6 ring cycles` });
+    s.scope.draw(ctx, 350, 30, 530, 300, { timeLabel: fill(tl("{0} / div — 6 ring cycles"), fmtSI(t0, "s", 2)) });
 
     D.meter(ctx, 350, 350, 170, "resonant f₀ = 1/(2π√LC)", fmtSI(f0, "Hz", 2), D.COL.amber);
     D.meter(ctx, 535, 350, 140, "ring period", fmtSI(t0, "s", 2));
@@ -111,10 +114,10 @@ export function LcRingLab() {
         <PickSlider label="Capacitance C" values={LC_C_VALUES} index={cIdx} onChange={setCIdx} fmt={(v) => fmtSI(v, "F")} />
         <PickSlider label="Loop loss R" values={LC_R_VALUES} index={rIdx} onChange={setRIdx} fmt={(v) => fmtSI(v, "Ω")} />
         <div className="ctl-row">
-          <label>Excite</label>
+          <label>{tl("Excite")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={kick}>
-              ⚡ Kick it (charge C to 9 V)
+              {tl("⚡ Kick it (charge C to 9 V)")}
             </button>
           </div>
         </div>
@@ -276,6 +279,7 @@ export function TunerLab() {
 const AM_RC_VALUES = [0.05e-3, 0.2e-3, 0.8e-3, 3e-3, 12e-3];
 
 export function AmDetectorLab() {
+  const tl = useTl();
   const [depth, setDepth] = useState(0.6);
   const [rcIdx, setRcIdx] = useState(AM_RC_VALUES.indexOf(0.8e-3));
   const sim = useRef({ t0: 0 });
@@ -317,7 +321,7 @@ export function AmDetectorLab() {
       860,
       280,
       [
-        { label: `AM signal — ${fmtSI(FC, "Hz")} carrier`, color: "#44536a", width: 1, fn: at(am) },
+        { label: fill(tl("AM signal — {0} carrier"), fmtSI(FC, "Hz")), color: "#44536a", width: 1, fn: at(am) },
         {
           label: "ideal envelope (the audio!)",
           color: "#47c26b",
@@ -325,9 +329,9 @@ export function AmDetectorLab() {
           width: 1.5,
           fn: (t) => 2.5 * (1 + depth * Math.sin(2 * Math.PI * FA * (t + s.t0))) - 0.3,
         },
-        { label: `detector output (diode + RC = ${fmtSI(rc, "s")})`, color: "#f6b26b", fn: at(env) },
+        { label: fill(tl("detector output (diode + RC = {0})"), fmtSI(rc, "s")), color: "#f6b26b", fn: at(env) },
       ],
-      { tSpan, vMin: -5, vMax: 5, timeLabel: `${fmtSI(tSpan / 6, "s", 2)}/div — two audio cycles`, samples: 860 }
+      { tSpan, vMin: -5, vMax: 5, timeLabel: fill(tl("{0}/div — two audio cycles"), fmtSI(tSpan / 6, "s", 2)), samples: 860 }
     );
 
     const tooFast = rc < 2.5 / FC;

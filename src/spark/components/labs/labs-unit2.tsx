@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, e12Range, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -95,6 +97,7 @@ export function KirchhoffLab() {
 const DIV_VALUES = e12Range(1000, 100000);
 
 export function DividerLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<"divider" | "pot">("divider");
   const [vin, setVin] = useState(9);
   const [r1Idx, setR1Idx] = useState(DIV_VALUES.indexOf(10000));
@@ -123,7 +126,7 @@ export function DividerLab() {
 
     if (loaded === "loaded") {
       D.wire(ctx, [[560, 210], [620, 210]]);
-      D.resistor(ctx, 620, 210, 620, 310, { label: `load ${fmtSI(RL, "Ω")}` });
+      D.resistor(ctx, 620, 210, 620, 310, { label: fill(tl("load {0}"), fmtSI(RL, "Ω")) });
       D.ground(ctx, 620, 312);
     }
 
@@ -151,7 +154,7 @@ export function DividerLab() {
 
     D.meter(ctx, 480, 300, 190, "Vout = Vin·R₂/(R₁+R₂)", `${vout.toFixed(2)} V`, D.COL.good);
     if (mode === "pot") {
-      D.label(ctx, `wiper at ${wiper}% — a potentiometer is just a divider you can turn`, 400, 375, {
+      D.label(ctx, fill(tl("wiper at {0}% — a potentiometer is just a divider you can turn"), wiper), 400, 375, {
         color: D.COL.muted,
         size: 12,
       });
@@ -213,6 +216,7 @@ const RC_R_VALUES = e12Range(100, 100000);
 const RC_C_VALUES = [1e-6, 2.2e-6, 4.7e-6, 10e-6, 22e-6, 47e-6, 100e-6, 220e-6, 470e-6, 1000e-6];
 
 export function CapacitorLab() {
+  const tl = useTl();
   const [rIdx, setRIdx] = useState(RC_R_VALUES.indexOf(1000));
   const [cIdx, setCIdx] = useState(RC_C_VALUES.indexOf(100e-6));
   const [mode, setMode] = useState<"charge" | "discharge">("charge");
@@ -261,7 +265,7 @@ export function CapacitorLab() {
 
     // scope
     s.scope.draw(ctx, 340, 40, 540, 330, {
-      timeLabel: `${fmtSI(tau, "s", 2)} / div  ·  window = 6τ`,
+      timeLabel: fill(tl("{0} / div  ·  window = 6τ"), fmtSI(tau, "s", 2)),
       hlines:
         mode === "charge"
           ? [{ trace: 0, value: VS * 0.632, label: "63% — reached at t = τ" }]
@@ -314,6 +318,7 @@ const RL_L_VALUES = [0.01, 0.022, 0.047, 0.1, 0.22, 0.47, 1];
 const RL_R_VALUES = e12Range(10, 1000);
 
 export function InductorLab() {
+  const tl = useTl();
   const [lIdx, setLIdx] = useState(RL_L_VALUES.indexOf(0.1));
   const [rIdx, setRIdx] = useState(RL_R_VALUES.indexOf(100));
   const [closed, setClosed] = useState<"closed" | "open">("closed");
@@ -403,7 +408,7 @@ export function InductorLab() {
         ? "voltage across L — spike off-scale!"
         : "voltage across L";
     s.scope.draw(ctx, 380, 40, 500, 330, {
-      timeLabel: `${fmtSI(tau, "s", 2)} / div · window = 6τ`,
+      timeLabel: fill(tl("{0} / div · window = 6τ"), fmtSI(tau, "s", 2)),
     });
 
     D.meter(ctx, 40, 370, 160, "time constant τ = L/R", fmtSI(tau, "s", 2), D.COL.amber);

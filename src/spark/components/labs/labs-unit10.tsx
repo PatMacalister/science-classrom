@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, drawWaves, fmtSI } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -113,6 +115,7 @@ const BUCK_C_VALUES = [22e-6, 100e-6, 470e-6];
 const BUCK_F_VALUES = [20e3, 50e3, 100e3, 200e3];
 
 export function BuckLab() {
+  const tl = useTl();
   const [vin, setVin] = useState(12);
   const [duty, setDuty] = useState(42);
   const [fIdx, setFIdx] = useState(1);
@@ -143,13 +146,13 @@ export function BuckLab() {
       280,
       [
         {
-          label: `switch node — Vin chopped at ${fmtSI(fsw, "Hz")}`,
+          label: fill(tl("switch node — Vin chopped at {0}"), fmtSI(fsw, "Hz")),
           color: "#44536a",
           width: 1.4,
           fn: (t) => (((t / tsw + s.phase) % 1 + 1) % 1 < d ? vin : 0),
         },
         {
-          label: `after the LC filter: Vout ≈ D × Vin = ${vout.toFixed(2)} V`,
+          label: fill(tl("after the LC filter: Vout ≈ D × Vin = {0} V"), vout.toFixed(2)),
           color: "#f6b26b",
           fn: (t) => {
             const p = (((t / tsw + s.phase) % 1) + 1) % 1;
@@ -162,8 +165,8 @@ export function BuckLab() {
         tSpan: 4 * tsw,
         vMin: -1,
         vMax: 16,
-        timeLabel: `${fmtSI(tsw, "s", 2)} per switching cycle`,
-        hlines: [{ value: vout, label: `average = ${vout.toFixed(2)} V` }],
+        timeLabel: fill(tl("{0} per switching cycle"), fmtSI(tsw, "s", 2)),
+        hlines: [{ value: vout, label: fill(tl("average = {0} V"), vout.toFixed(2)) }],
         samples: 800,
       }
     );

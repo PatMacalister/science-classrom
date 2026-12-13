@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { pickTarget, TouchHint, useTightTouch } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import * as D from "@/spark/lib/sim/draw";
 
 /* =====================================================================
@@ -44,6 +46,7 @@ const TRACES_BOT: Array<Array<[number, number]>> = [
 ];
 
 export function LayerExplorerLab() {
+  const tl = useTl();
   const [visible, setVisible] = useState<Record<LayerName, boolean>>({
     silkTop: true,
     maskTop: true,
@@ -149,18 +152,18 @@ export function LayerExplorerLab() {
       <Controls>
         {LAYER_INFO.map((l) => (
           <div className="ctl-row" key={l.id}>
-            <label>{l.label}</label>
+            <label>{tl(l.label)}</label>
             <div className="seg">
               <button
                 type="button"
                 className={`seg-btn${visible[l.id] ? " active" : ""}`}
                 onClick={() => setVisible((v) => ({ ...v, [l.id]: !v[l.id] }))}
               >
-                {visible[l.id] ? "visible" : "hidden"}
+                {tl(visible[l.id] ? "visible" : "hidden")}
               </button>
             </div>
             <span className="read" style={{ flex: 1, textAlign: "left", color: "var(--muted)" }}>
-              {l.blurb}
+              {tl(l.blurb)}
             </span>
           </div>
         ))}
@@ -202,6 +205,7 @@ for (let x = 6; x <= 9; x++) for (let y = 3; y <= 5; y++) BLOCKED.add(`${x},${y}
 type Cell = { x: number; y: number; layer: 0 | 1 };
 
 export function RoutePuzzleLab() {
+  const tl = useTl();
   const [paths, setPaths] = useState<Record<string, Cell[]>>({});
   const [activeNet, setActiveNet] = useState(0);
   const [layer, setLayer] = useState<0 | 1>(0);
@@ -455,17 +459,17 @@ export function RoutePuzzleLab() {
           ]}
         />
         <div className="ctl-row">
-          <label>Tools</label>
+          <label>{tl("Tools")}</label>
           <div className="seg">
             <button
               type="button"
               className="seg-btn"
               onClick={() => setPaths((old) => ({ ...old, [NETS[activeNet].name]: [] }))}
             >
-              ✂ Rip up this net
+              {tl("✂ Rip up this net")}
             </button>
             <button type="button" className="seg-btn" onClick={() => setPaths({})}>
-              ↺ Clear board
+              {tl("↺ Clear board")}
             </button>
           </div>
         </div>
@@ -475,8 +479,8 @@ export function RoutePuzzleLab() {
           label={allDone ? "🎉 Board routed!" : "Progress"}
           value={
             allDone
-              ? `all four nets connected with ${viaCount} via${viaCount === 1 ? "" : "s"} — a real autorouter would be proud`
-              : `${NETS.filter(netDone).length} / 4 nets routed · ${viaCount} vias used`
+              ? fill(tl(viaCount === 1 ? "all four nets connected with {0} via — a real autorouter would be proud" : "all four nets connected with {0} vias — a real autorouter would be proud"), viaCount)
+              : fill(tl("{0} / 4 nets routed · {1} vias used"), NETS.filter(netDone).length, viaCount)
           }
           tone={allDone ? "good" : "amber"}
         />
@@ -566,6 +570,7 @@ const MISTAKES: Mistake[] = [
 ];
 
 export function LayoutMistakesLab() {
+  const tl = useTl();
   const [found, setFound] = useState<Set<string>>(new Set());
   const [lastMsg, setLastMsg] = useState<LogEntry | null>(null);
   const [amps, setAmps] = useState(1);
@@ -644,7 +649,7 @@ export function LayoutMistakesLab() {
       344,
       580,
       "inspector's log",
-      lastMsg ? (lastMsg.miss ? "nothing wrong there" : `found: ${lastMsg.label} — details below`) : "click anywhere on the board that looks wrong to you",
+      lastMsg ? (lastMsg.miss ? "nothing wrong there" : fill(tl("found: {0} — details below"), lastMsg.label)) : "click anywhere on the board that looks wrong to you",
       lastMsg?.miss ? D.COL.muted : D.COL.accent
     );
   };
@@ -723,6 +728,7 @@ const PARTS: Part[] = [
 ];
 
 export function AssemblyOrderLab() {
+  const tl = useTl();
   const [placed, setPlaced] = useState<Set<string>>(new Set());
   const [message, setMessage] = useState<string | null>(null);
   const [slips, setSlips] = useState(0);
@@ -733,13 +739,13 @@ export function AssemblyOrderLab() {
     if (placed.has(part.id)) return;
     if (part.height === nextHeight) {
       setPlaced((s) => new Set(s).add(part.id));
-      setMessage(`✓ ${part.name} — ${part.note}`);
+      setMessage(`✓ ${tl(part.name)} — ${tl(part.note)}`);
     } else {
       setSlips((n) => n + 1);
       const shouldDo = PARTS.filter((p) => !placed.has(p.id) && p.height === nextHeight)
-        .map((p) => p.name)
+        .map((p) => tl(p.name))
         .join(", ");
-      setMessage(`✗ Not yet — ${part.name} is taller than what's left. Lowest profile first: ${shouldDo}.`);
+      setMessage(fill(tl("✗ Not yet — {0} is taller than what's left. Lowest profile first: {1}."), tl(part.name), shouldDo));
     }
   };
 
@@ -783,7 +789,7 @@ export function AssemblyOrderLab() {
       D.label(ctx, parts.map((p) => p.name).join(" · "), 740, y, { color: allIn ? D.COL.good : D.COL.muted, size: 10, align: "left" });
     });
 
-    D.meter(ctx, 50, 354, 200, "progress", done ? "board populated! 🎉" : `${placed.size} / ${PARTS.length} placed · ${slips} slip${slips === 1 ? "" : "s"}`, done ? D.COL.good : D.COL.amber);
+    D.meter(ctx, 50, 354, 200, "progress", done ? "board populated! 🎉" : fill(tl(slips === 1 ? "{0} / {1} placed · {2} slip" : "{0} / {1} placed · {2} slips"), placed.size, PARTS.length, slips), done ? D.COL.good : D.COL.amber);
     D.meter(ctx, 270, 354, 610, "bench notes", message ?? "click the part you would solder next", D.COL.accent);
   };
 
@@ -805,7 +811,7 @@ export function AssemblyOrderLab() {
       />
       <Controls>
         <div className="ctl-row">
-          <label>Bench</label>
+          <label>{tl("Bench")}</label>
           <div className="seg">
             <button
               type="button"
@@ -816,7 +822,7 @@ export function AssemblyOrderLab() {
                 setSlips(0);
               }}
             >
-              ↺ Empty board
+              {tl("↺ Empty board")}
             </button>
           </div>
         </div>

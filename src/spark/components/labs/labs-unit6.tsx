@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, drawWaves, e12Range, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -133,6 +135,7 @@ const FB_R_VALUES = e12Range(1000, 100000);
 type AmpMode = "noninv" | "inv" | "buffer";
 
 export function FeedbackAmpLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<AmpMode>("noninv");
   const [rfIdx, setRfIdx] = useState(FB_R_VALUES.indexOf(47000));
   const [rgIdx, setRgIdx] = useState(FB_R_VALUES.indexOf(10000));
@@ -157,9 +160,9 @@ export function FeedbackAmpLab() {
       560,
       290,
       [
-        { label: `input (±${amp.toFixed(1)} V)`, color: "#5a6b7d", fn: (t) => amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), width: 1.5 },
+        { label: fill(tl("input (±{0} V)"), amp.toFixed(1)), color: "#5a6b7d", fn: (t) => amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), width: 1.5 },
         {
-          label: clipping ? "output — CLIPPING at the rails!" : `output (gain ${gain.toFixed(1)}×)`,
+          label: clipping ? "output — CLIPPING at the rails!" : fill(tl("output (gain {0}×)"), gain.toFixed(1)),
           color: clipping ? "#f26d6d" : "#f6b26b",
           fn: (t) => clamp(gain * amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), -RAIL, RAIL),
         },

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -116,6 +118,7 @@ export function AluLab() {
  * ===================================================================== */
 
 export function MemoryBusLab() {
+  const tl = useTl();
   const [addr, setAddr] = useState(3);
   const [value, setValue] = useState(42);
   const memRef = useRef<number[]>([7, 12, 0, 99, 0, 0, 21, 0, 0, 0, 5, 0, 0, 0, 3, 4]);
@@ -137,7 +140,7 @@ export function MemoryBusLab() {
 
     // CPU box
     D.icBox(ctx, 60, 120, 180, 130, "CPU");
-    D.label(ctx, readValue !== null ? `last read: ${readValue}` : "…", 150, 225, { color: D.COL.amber, size: 12, mono: true });
+    D.label(ctx, readValue !== null ? fill(tl("last read: {0}"), readValue) : "…", 150, 225, { color: D.COL.amber, size: 12, mono: true });
 
     // RAM column
     const ramX = 560;
@@ -167,7 +170,7 @@ export function MemoryBusLab() {
           : `rgba(71,194,107,${0.35 + 0.6 * pulse})`
         : "rgba(76,201,240,0.35)";
     D.arrow(ctx, 240, busY1, ramX - 10, busY1, addrGlow, 3 + pulse * 3);
-    D.label(ctx, `address bus — “pigeonhole ${addr}!”`, 400, busY1 - 16, { color: D.COL.amber, size: 12 });
+    D.label(ctx, fill(tl("address bus — “pigeonhole {0}!”"), addr), 400, busY1 - 16, { color: D.COL.amber, size: 12 });
     if (lastOp?.kind === "read") {
       D.arrow(ctx, ramX - 10, busY2, 240, busY2, dataGlow, 3 + pulse * 3);
     } else {
@@ -175,7 +178,7 @@ export function MemoryBusLab() {
     }
     D.label(
       ctx,
-      lastOp?.kind === "read" ? `data bus ← value ${lastOp.data} comes back` : `data bus → value ${lastOp ? lastOp.data : value} goes in`,
+      lastOp?.kind === "read" ? fill(tl("data bus ← value {0} comes back"), lastOp.data) : fill(tl("data bus → value {0} goes in"), lastOp ? lastOp.data : value),
       400,
       busY2 + 18,
       { color: lastOp?.kind === "read" ? D.COL.good : D.COL.accent, size: 12 }
@@ -191,16 +194,16 @@ export function MemoryBusLab() {
     <>
       <SimCanvas width={900} height={380} draw={draw} label="A CPU joined to sixteen numbered RAM cells by an address bus and a data bus, animating each read and write" />
       <Controls>
-        <Slider label="Address (0–15)" min={0} max={15} step={1} value={addr} onChange={setAddr} fmt={(v) => `cell ${v}`} />
+        <Slider label="Address (0–15)" min={0} max={15} step={1} value={addr} onChange={setAddr} fmt={(v) => fill(tl("cell {0}"), v)} />
         <Slider label="Value to write (0–255)" min={0} max={255} step={1} value={value} onChange={setValue} fmt={(v) => String(v)} />
         <div className="ctl-row">
-          <label>Bus operation</label>
+          <label>{tl("Bus operation")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={doRead}>
-              📖 Read from cell
+              {tl("📖 Read from cell")}
             </button>
             <button type="button" className="seg-btn" onClick={doWrite}>
-              ✏ Write to cell
+              {tl("✏ Write to cell")}
             </button>
           </div>
         </div>
@@ -228,6 +231,7 @@ const FD_DATA: Record<number, number> = { 14: 3, 15: 4 };
 type Phase = "fetch" | "decode" | "execute";
 
 export function FetchDecodeLab() {
+  const tl = useTl();
   const [pc, setPc] = useState(0);
   const [cur, setCur] = useState(0); // the instruction currently in flight
   const [phase, setPhase] = useState<Phase>("fetch");
@@ -273,10 +277,10 @@ export function FetchDecodeLab() {
   const narration = halted
     ? "HLT reached — the clock stops. 3 + 4 computed, one heartbeat at a time."
     : phase === "fetch"
-      ? `FETCH: PC says ${pc} → address bus → the instruction returns into IR while PC steps forward`
+      ? fill(tl("FETCH: PC says {0} → address bus → the instruction returns into IR while PC steps forward"), pc)
       : phase === "decode"
-        ? `DECODE: IR holds ${FD_PROGRAM[cur].dis} — top 4 bits pick the operation, bottom 4 the address (note: PC already points at ${pc})`
-        : `EXECUTE: ${FD_PROGRAM[cur].explain}`;
+        ? fill(tl("DECODE: IR holds {0} — top 4 bits pick the operation, bottom 4 the address (note: PC already points at {1})"), FD_PROGRAM[cur].dis, pc)
+        : fill(tl("EXECUTE: {0}"), FD_PROGRAM[cur].explain);
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     const box = (x: number, y: number, w: number, name: string, val: string, hot: boolean, color = D.COL.accent) => {
@@ -331,13 +335,13 @@ export function FetchDecodeLab() {
       <SimCanvas width={900} height={380} draw={draw} label="A small CPU's program counter, instruction register, accumulator and program memory, stepping through the fetch, decode and execute phases of each instruction" />
       <Controls>
         <div className="ctl-row">
-          <label>Clock</label>
+          <label>{tl("Clock")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={step} disabled={halted}>
-              🫀 One heartbeat
+              {tl("🫀 One heartbeat")}
             </button>
             <button type="button" className="seg-btn" onClick={reset}>
-              ↺ Reset
+              {tl("↺ Reset")}
             </button>
           </div>
         </div>
@@ -410,6 +414,7 @@ function cpuStep(s: CpuState): CpuState {
 }
 
 export function CpuLab() {
+  const tl = useTl();
   const [progKey, setProgKey] = useState<keyof typeof PROGRAMS>("add");
   const [cpu, setCpu] = useState<CpuState>(() => freshCpu(PROGRAMS.add.mem));
   const [running, setRunning] = useState(false);
@@ -434,7 +439,7 @@ export function CpuLab() {
   }, [running, cpu, speed]);
 
   const dis = (v: number, i: number) => {
-    if (i >= 13) return `data ${v}`; // cells 13-15 are data by convention
+    if (i >= 13) return fill(tl("data {0}"), v); // cells 13-15 are data by convention
     if (v === 0) return "NOP";
     const op = v >> 4;
     const arg = v & 0xf;
@@ -498,16 +503,16 @@ export function CpuLab() {
           options={Object.entries(PROGRAMS).map(([k, p]) => ({ value: k, label: p.name }))}
         />
         <div className="ctl-row">
-          <label>Clock</label>
+          <label>{tl("Clock")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => setCpu((s) => cpuStep(s))} disabled={running || cpu.halted}>
-              ⏭ Step
+              {tl("⏭ Step")}
             </button>
             <button type="button" className={`seg-btn${running ? " active" : ""}`} onClick={() => setRunning((r) => !r)} disabled={cpu.halted}>
-              {running ? "⏸ Pause" : "▶ Run"}
+              {tl(running ? "⏸ Pause" : "▶ Run")}
             </button>
             <button type="button" className="seg-btn" onClick={() => loadProgram(progKey)}>
-              ↺ Reset
+              {tl("↺ Reset")}
             </button>
           </div>
         </div>

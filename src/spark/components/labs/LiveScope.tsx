@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented } from "@/spark/components/controls";
+
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, fmtSI } from "@/spark/lib/sim/helpers";
 import { useSerialNumbers } from "@/spark/lib/serial";
 import * as D from "@/spark/lib/sim/draw";
@@ -18,6 +20,7 @@ const WINDOWS: Array<{ label: string; ms: number }> = [
  * Expects the Unit 16 live firmware (one number per line, already ×3.128).
  */
 export default function LiveScope() {
+  const tl = useTl();
   const serial = useSerialNumbers();
   const [winIdx, setWinIdx] = useState(1);
   const [demo, setDemo] = useState(false);
@@ -134,11 +137,11 @@ export default function LiveScope() {
       <SimCanvas width={900} height={390} draw={draw} label="A live oscilloscope trace of voltages streamed from your Pico over USB, or of a demo stream, with the latest sample and the incoming rate" />
       <Controls>
         <div className="ctl-row">
-          <label>Connection</label>
+          <label>{tl("Connection")}</label>
           <div className="seg">
             {serial.status === "open" ? (
               <button type="button" className="seg-btn active" onClick={() => serial.disconnect()}>
-                ⏏ Disconnect
+                {tl("⏏ Disconnect")}
               </button>
             ) : (
               <button
@@ -150,7 +153,7 @@ export default function LiveScope() {
                 }}
                 disabled={serial.status === "unsupported" || serial.status === "connecting"}
               >
-                🔌 {serial.status === "connecting" ? "Choosing port…" : "Connect Pico (Chrome)"}
+                🔌 {tl(serial.status === "connecting" ? "Choosing port…" : "Connect Pico (Chrome)")}
               </button>
             )}
             <button
@@ -161,7 +164,7 @@ export default function LiveScope() {
                 setDemo(!demo);
               }}
             >
-              {demo ? "⏸ Stop demo stream" : "▶ Demo stream (no hardware)"}
+              {tl(demo ? "⏸ Stop demo stream" : "▶ Demo stream (no hardware)")}
             </button>
           </div>
         </div>

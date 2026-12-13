@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
 import { Controls, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, fmtSI, fmtSci, polyPath, Flow } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -152,6 +154,7 @@ const PLATE_TOP = 70;
 const PLATE_BOT = 350;
 
 export function VoltageLab() {
+  const tl = useTl();
   const [volts, setVolts] = useState(6);
   const sim = useRef({
     x: 250,
@@ -240,7 +243,7 @@ export function VoltageLab() {
     );
     if (s.arrived) {
       const gained = Math.max(0, (s.vRel - vx) * 1e-6);
-      D.label(ctx, `⚡ Crossed the gap: it gained ${fmtSI(gained, "J", 2)} of kinetic energy (= q × ΔV from where you dropped it)`, 450, 50, {
+      D.label(ctx, fill(tl("⚡ Crossed the gap: it gained {0} of kinetic energy (= q × ΔV from where you dropped it)"), fmtSI(gained, "J", 2)), 450, 50, {
         color: D.COL.good,
         size: 14,
         bold: true,
@@ -283,7 +286,7 @@ export function VoltageLab() {
           fmt={(v) => `${v.toFixed(1)} V`}
         />
         <div className="ctl-row">
-          <label>Let it fly</label>
+          <label>{tl("Let it fly")}</label>
           <div className="seg">
             <button
               type="button"
@@ -296,10 +299,10 @@ export function VoltageLab() {
                 s.vx = 0;
               }}
             >
-              ▶ Release charge
+              {tl("▶ Release charge")}
             </button>
             <button type="button" className="seg-btn" onClick={reset}>
-              ↺ Reset
+              {tl("↺ Reset")}
             </button>
           </div>
         </div>
@@ -313,6 +316,7 @@ export function VoltageLab() {
  * ===================================================================== */
 
 export function CurrentLab() {
+  const tl = useTl();
   const [amps, setAmps] = useState(0.5);
   const sim = useRef({
     q: 0,
@@ -383,10 +387,10 @@ export function CurrentLab() {
           fmt={(v) => fmtSI(v, "A")}
         />
         <div className="ctl-row">
-          <label>Counter</label>
+          <label>{tl("Counter")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => (sim.current.q = 0)}>
-              ↺ Reset counter
+              {tl("↺ Reset counter")}
             </button>
           </div>
         </div>

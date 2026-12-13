@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+
+import { useTl } from "@/spark/components/labs/useTl";
 import { fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -78,6 +80,7 @@ function drawGateBody(ctx: CanvasRenderingContext2D, gate: GateName, x: number, 
 }
 
 export function GatesLab() {
+  const tl = useTl();
   const [gate, setGate] = useState<GateName>("AND");
   const [a, setA] = useState(true);
   const [b, setB] = useState(false);
@@ -148,7 +151,7 @@ export function GatesLab() {
           <tr>
             <th>A</th>
             {twoInputs ? <th>B</th> : null}
-            <th>{gate} output</th>
+            <th>{gate} {tl("output")}</th>
           </tr>
         </thead>
         <tbody>
@@ -275,6 +278,7 @@ export function AdderLab() {
  * ===================================================================== */
 
 export function CounterLab() {
+  const tl = useTl();
   const [freq, setFreq] = useState(2);
   const [running, setRunning] = useState<"run" | "pause">("run");
   const sim = useRef({
@@ -350,10 +354,10 @@ export function CounterLab() {
           ]}
         />
         <div className="ctl-row">
-          <label>Manual clock</label>
+          <label>{tl("Manual clock")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={pulse}>
-              ⏫ Pulse once
+              {tl("⏫ Pulse once")}
             </button>
           </div>
         </div>

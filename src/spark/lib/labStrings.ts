@@ -92,3 +92,8 @@ export function tl(s: string): string {
   if (!active) return s;
   return active[s] ?? s;
 }
+
+/** Fill the {0}, {1}, … slots of an (already translated) template string. */
+export function fill(s: string, ...args: Array<string | number>): string {
+  return s.replace(/\{(\d)\}/g, (m: string, i: string) => (Number(i) < args.length ? String(args[Number(i)]) : m));
+}
