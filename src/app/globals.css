@@ -116,6 +116,21 @@
 .theme-nimbus .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-nimbus .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 
+.theme-biome {
+  --accent: #4ade80;
+  --accent-dim: #1f8a4c;
+  --btn-fg: #062412;
+  /* entry kinds, used by the field guide and its drill */
+  --bm-interaction: #fb923c;
+  --bm-population: #38bdf8;
+  --bm-biome: #4ade80;
+  --bm-evolution: #c4b5fd;
+}
+/* field-guide tiles: short codes such as "K/r" and "H-W" are wider than
+   the single glyphs the shared tile styles were sized for */
+.theme-biome .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-biome .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+
 /* ---- units & constants reference (Vector) ---- */
 .si-section { margin: 18px 0; }
 .si-kind-head {

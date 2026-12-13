@@ -171,6 +171,23 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "biome",
+    name: "Biome Academy",
+    emoji: "🌿",
+    accent: "#4ade80",
+    field: { en: "Ecology & Evolution", de: "Ökologie & Evolution" },
+    tagline: {
+      en: "How living things share a place and change over generations — energy pyramids and food webs, population growth and predator–prey cycles, biomes and succession, selection, drift and the origin of species, plus a field guide with a memory hook for every interaction, pattern and mechanism.",
+      de: "Wie Lebewesen einen Ort teilen und sich über Generationen verändern — Energiepyramiden und Nahrungsnetze, Populationswachstum und Räuber-Beute-Zyklen, Biome und Sukzession, Selektion, Gendrift und die Entstehung der Arten, plus ein Feldführer mit einer Eselsbrücke für jede Wechselbeziehung, jedes Muster und jeden Mechanismus.",
+    },
+    capstone: {
+      en: "Ends outdoors and at the kitchen table: a survey of your own patch of ground with sample plots, a diversity index and a food web, and a selection experiment with paper dots on patterned cloth, run against a blindfolded control.",
+      de: "Endet draußen und am Küchentisch: eine Bestandsaufnahme deines eigenen Stücks Boden mit Probeflächen, Diversitätsindex und Nahrungsnetz und ein Selektionsexperiment mit Papierpunkten auf gemustertem Stoff, verglichen mit einer Kontrolle mit verbundenen Augen.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
 ];
 
 export function getCourse(id: string): CourseInfo | undefined {
