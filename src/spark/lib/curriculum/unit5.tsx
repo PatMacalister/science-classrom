@@ -16,41 +16,43 @@ export function DiodeSym({ x, y, angle }: { x: number; y: number; angle: number 
 export function BridgeSVG() {
   return (
     <div className="diagram">
-      <svg viewBox="0 0 560 270" width="560" height="270" role="img" aria-label="Full-wave bridge rectifier">
-        <g stroke={W} strokeWidth="2" fill="none">
-          {/* diamond */}
-          <line x1="150" y1="130" x2="230" y2="50" />
-          <line x1="230" y1="50" x2="310" y2="130" />
-          <line x1="150" y1="130" x2="230" y2="210" />
-          <line x1="230" y1="210" x2="310" y2="130" />
-          {/* AC source */}
-          <circle cx="70" cy="130" r="22" />
-          <path d="M 58 130 q 6 -10 12 0 q 6 10 12 0" />
-          <line x1="92" y1="130" x2="150" y2="130" />
-          <line x1="70" y1="152" x2="70" y2="240" />
-          <line x1="70" y1="240" x2="310" y2="240" />
-          <line x1="310" y1="240" x2="310" y2="130" />
-          {/* DC out */}
-          <line x1="230" y1="50" x2="230" y2="28" />
-          <line x1="230" y1="28" x2="480" y2="28" />
-          <line x1="480" y1="28" x2="480" y2="90" />
-          <polyline points="480,90 472,98 488,106 472,114 488,122 472,130 488,138 480,146" />
-          <line x1="480" y1="146" x2="480" y2="212" />
-          <line x1="480" y1="212" x2="230" y2="212" />
-          <line x1="230" y1="212" x2="230" y2="210" />
-        </g>
-        {/* the four diodes, all pointing "towards +" */}
-        <DiodeSym x={190} y={90} angle={-45} />
-        <DiodeSym x={270} y={90} angle={-135} />
-        <DiodeSym x={190} y={170} angle={-135} />
-        <DiodeSym x={270} y={170} angle={-45} />
-        <g fill="#8fa0b3" fontSize="12" fontFamily="sans-serif">
-          <text x="40" y="100">AC in</text>
-          <text x="500" y="120">load</text>
-          <text x="240" y="46" fill="#f26d6d" fontWeight="bold">+</text>
-          <text x="240" y="206" fill="#4cc9f0" fontWeight="bold">−</text>
-        </g>
-      </svg>
+      <div className="diagram-scroll">
+        <svg viewBox="0 0 560 270" width="560" height="270" role="img" aria-label="Full-wave bridge rectifier">
+          <g stroke={W} strokeWidth="2" fill="none">
+            {/* diamond */}
+            <line x1="150" y1="130" x2="230" y2="50" />
+            <line x1="230" y1="50" x2="310" y2="130" />
+            <line x1="150" y1="130" x2="230" y2="210" />
+            <line x1="230" y1="210" x2="310" y2="130" />
+            {/* AC source */}
+            <circle cx="70" cy="130" r="22" />
+            <path d="M 58 130 q 6 -10 12 0 q 6 10 12 0" />
+            <line x1="92" y1="130" x2="150" y2="130" />
+            <line x1="70" y1="152" x2="70" y2="240" />
+            <line x1="70" y1="240" x2="310" y2="240" />
+            <line x1="310" y1="240" x2="310" y2="130" />
+            {/* DC out */}
+            <line x1="230" y1="50" x2="230" y2="28" />
+            <line x1="230" y1="28" x2="480" y2="28" />
+            <line x1="480" y1="28" x2="480" y2="90" />
+            <polyline points="480,90 472,98 488,106 472,114 488,122 472,130 488,138 480,146" />
+            <line x1="480" y1="146" x2="480" y2="212" />
+            <line x1="480" y1="212" x2="230" y2="212" />
+            <line x1="230" y1="212" x2="230" y2="210" />
+          </g>
+          {/* the four diodes, all pointing "towards +" */}
+          <DiodeSym x={190} y={90} angle={-45} />
+          <DiodeSym x={270} y={90} angle={-135} />
+          <DiodeSym x={190} y={170} angle={-135} />
+          <DiodeSym x={270} y={170} angle={-45} />
+          <g fill="#8fa0b3" fontSize="12" fontFamily="sans-serif">
+            <text x="40" y="100">AC in</text>
+            <text x="500" y="120">load</text>
+            <text x="240" y="46" fill="#f26d6d" fontWeight="bold">+</text>
+            <text x="240" y="206" fill="#4cc9f0" fontWeight="bold">−</text>
+          </g>
+        </svg>
+      </div>
       <div className="caption">
         The full-wave bridge: whichever way the AC swings, current is steered through two diodes
         so it always exits the + terminal. Trace both half-cycles with your finger.

@@ -658,6 +658,12 @@ sub, sup { font-size: 0.72em; }
 .diagram { text-align: center; margin: 20px 0; }
 .diagram svg { max-width: 100%; height: auto; }
 .diagram .caption { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+/* A schematic drawn for a wide page: on a phone it keeps its drawn size (labels
+   stay 10–14 px instead of shrinking to 5) and scrolls sideways in its own box. */
+@media (max-width: 640px) {
+  .diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .diagram-scroll svg { max-width: none; vertical-align: top; }
+}
 
 /* ===== interactive lab ===== */
 .interactive {

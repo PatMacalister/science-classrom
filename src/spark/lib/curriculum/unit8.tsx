@@ -6,80 +6,82 @@ const W = "#94a3b3";
 export function PwmSchematic() {
   return (
     <div className="diagram">
-      <svg viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="555 PWM dimmer schematic">
-        <g stroke={W} strokeWidth="2" fill="none">
-          {/* 555 body */}
-          <rect x="200" y="80" width="120" height="130" rx="8" fill="#1c2635" stroke="#3d4f6b" />
-          {/* power stubs */}
-          <line x1="240" y1="80" x2="240" y2="52" />
-          <line x1="280" y1="80" x2="280" y2="52" />
-          <line x1="260" y1="210" x2="260" y2="240" />
-          {/* pins 2+6 node bus to the left */}
-          <line x1="110" y1="140" x2="200" y2="140" />
-          {/* C to ground */}
-          <line x1="110" y1="140" x2="110" y2="168" />
-          <line x1="96" y1="168" x2="124" y2="168" strokeWidth="3" />
-          <line x1="96" y1="178" x2="124" y2="178" strokeWidth="3" />
-          <line x1="110" y1="178" x2="110" y2="206" />
-          <line x1="96" y1="206" x2="124" y2="206" />
-          <line x1="101" y1="212" x2="119" y2="212" />
-          <line x1="106" y1="218" x2="114" y2="218" />
-          {/* D1 branch: node up and over to pot top */}
-          <line x1="150" y1="140" x2="150" y2="118" />
-          <line x1="150" y1="84" x2="150" y2="60" />
-          <line x1="150" y1="60" x2="435" y2="60" />
-          <line x1="435" y1="60" x2="435" y2="90" />
-          {/* D2 branch: node down and over to pot bottom */}
-          <line x1="170" y1="140" x2="170" y2="160" />
-          <line x1="170" y1="196" x2="170" y2="252" />
-          <line x1="170" y1="252" x2="435" y2="252" />
-          <line x1="435" y1="252" x2="435" y2="190" />
-          {/* pot body */}
-          <polyline points="435,90 427,98 443,106 427,114 443,122 427,130 443,138 427,146 443,154 427,162 443,170 427,178 435,186" />
-          {/* wiper from pin 3 */}
-          <line x1="320" y1="140" x2="370" y2="140" />
-          <line x1="370" y1="140" x2="370" y2="138" />
-          <line x1="370" y1="138" x2="418" y2="138" />
-          <polygon points="418,133 418,143 428,138" fill={W} />
-          {/* LED branch off pin-3 wire */}
-          <line x1="352" y1="140" x2="352" y2="200" />
-          <polyline points="352,200 344,206 360,212 344,218 360,224 344,230 352,236" />
-          <line x1="352" y1="236" x2="352" y2="248" />
-          <polygon points="344,248 360,248 352,262" fill={W} />
-          <line x1="344" y1="262" x2="360" y2="262" strokeWidth="2.5" />
-          <line x1="352" y1="262" x2="352" y2="272" />
-          <line x1="340" y1="272" x2="364" y2="272" />
-          <line x1="344" y1="278" x2="360" y2="278" />
-          <line x1="348" y1="284" x2="356" y2="284" />
-        </g>
-        {/* D1 pointing DOWN toward the node bus (cathode/band toward the chip side) */}
-        <g transform="translate(150,101) rotate(90)">
-          <polygon points="-9,-9 -9,9 8,0" fill={W} />
-          <line x1="8" y1="-9" x2="8" y2="9" stroke={W} strokeWidth="2.5" />
-        </g>
-        {/* D2 pointing DOWN away from the node bus (band toward the pot side) */}
-        <g transform="translate(170,178) rotate(90)">
-          <polygon points="-9,-9 -9,9 8,0" fill={W} />
-          <line x1="8" y1="-9" x2="8" y2="9" stroke={W} strokeWidth="2.5" />
-        </g>
-        <g fill="#8fa0b3" fontSize="11" fontFamily="sans-serif">
-          <text x="260" y="150" fill="#dde6f0" fontSize="16" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
-          <text x="228" y="44">8</text>
-          <text x="274" y="44">4</text>
-          <text x="230" y="34" fill="#f26d6d" fontWeight="bold">+9 V</text>
-          <text x="252" y="256">1 ⏚</text>
-          <text x="140" y="128" textAnchor="end">pins 2+6</text>
-          <text x="60" y="176">C 10 nF</text>
-          <text x="128" y="98" textAnchor="end">D1 (band ↓)</text>
-          <text x="196" y="176">D2 (band ↓)</text>
-          <text x="455" y="142">100 kΩ pot</text>
-          <text x="382" y="128">wiper → pin 3</text>
-          <text x="300" y="222" textAnchor="end">470 Ω</text>
-          <text x="300" y="258" textAnchor="end">LED</text>
-          <text x="475" y="78">charge path (Ra)</text>
-          <text x="475" y="212">discharge path (Rb)</text>
-        </g>
-      </svg>
+      <div className="diagram-scroll">
+        <svg viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="555 PWM dimmer schematic">
+          <g stroke={W} strokeWidth="2" fill="none">
+            {/* 555 body */}
+            <rect x="200" y="80" width="120" height="130" rx="8" fill="#1c2635" stroke="#3d4f6b" />
+            {/* power stubs */}
+            <line x1="240" y1="80" x2="240" y2="52" />
+            <line x1="280" y1="80" x2="280" y2="52" />
+            <line x1="260" y1="210" x2="260" y2="240" />
+            {/* pins 2+6 node bus to the left */}
+            <line x1="110" y1="140" x2="200" y2="140" />
+            {/* C to ground */}
+            <line x1="110" y1="140" x2="110" y2="168" />
+            <line x1="96" y1="168" x2="124" y2="168" strokeWidth="3" />
+            <line x1="96" y1="178" x2="124" y2="178" strokeWidth="3" />
+            <line x1="110" y1="178" x2="110" y2="206" />
+            <line x1="96" y1="206" x2="124" y2="206" />
+            <line x1="101" y1="212" x2="119" y2="212" />
+            <line x1="106" y1="218" x2="114" y2="218" />
+            {/* D1 branch: node up and over to pot top */}
+            <line x1="150" y1="140" x2="150" y2="118" />
+            <line x1="150" y1="84" x2="150" y2="60" />
+            <line x1="150" y1="60" x2="435" y2="60" />
+            <line x1="435" y1="60" x2="435" y2="90" />
+            {/* D2 branch: node down and over to pot bottom */}
+            <line x1="170" y1="140" x2="170" y2="160" />
+            <line x1="170" y1="196" x2="170" y2="252" />
+            <line x1="170" y1="252" x2="435" y2="252" />
+            <line x1="435" y1="252" x2="435" y2="190" />
+            {/* pot body */}
+            <polyline points="435,90 427,98 443,106 427,114 443,122 427,130 443,138 427,146 443,154 427,162 443,170 427,178 435,186" />
+            {/* wiper from pin 3 */}
+            <line x1="320" y1="140" x2="370" y2="140" />
+            <line x1="370" y1="140" x2="370" y2="138" />
+            <line x1="370" y1="138" x2="418" y2="138" />
+            <polygon points="418,133 418,143 428,138" fill={W} />
+            {/* LED branch off pin-3 wire */}
+            <line x1="352" y1="140" x2="352" y2="200" />
+            <polyline points="352,200 344,206 360,212 344,218 360,224 344,230 352,236" />
+            <line x1="352" y1="236" x2="352" y2="248" />
+            <polygon points="344,248 360,248 352,262" fill={W} />
+            <line x1="344" y1="262" x2="360" y2="262" strokeWidth="2.5" />
+            <line x1="352" y1="262" x2="352" y2="272" />
+            <line x1="340" y1="272" x2="364" y2="272" />
+            <line x1="344" y1="278" x2="360" y2="278" />
+            <line x1="348" y1="284" x2="356" y2="284" />
+          </g>
+          {/* D1 pointing DOWN toward the node bus (cathode/band toward the chip side) */}
+          <g transform="translate(150,101) rotate(90)">
+            <polygon points="-9,-9 -9,9 8,0" fill={W} />
+            <line x1="8" y1="-9" x2="8" y2="9" stroke={W} strokeWidth="2.5" />
+          </g>
+          {/* D2 pointing DOWN away from the node bus (band toward the pot side) */}
+          <g transform="translate(170,178) rotate(90)">
+            <polygon points="-9,-9 -9,9 8,0" fill={W} />
+            <line x1="8" y1="-9" x2="8" y2="9" stroke={W} strokeWidth="2.5" />
+          </g>
+          <g fill="#8fa0b3" fontSize="11" fontFamily="sans-serif">
+            <text x="260" y="150" fill="#dde6f0" fontSize="16" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
+            <text x="228" y="44">8</text>
+            <text x="274" y="44">4</text>
+            <text x="230" y="34" fill="#f26d6d" fontWeight="bold">+9 V</text>
+            <text x="252" y="256">1 ⏚</text>
+            <text x="140" y="128" textAnchor="end">pins 2+6</text>
+            <text x="60" y="176">C 10 nF</text>
+            <text x="128" y="98" textAnchor="end">D1 (band ↓)</text>
+            <text x="196" y="176">D2 (band ↓)</text>
+            <text x="455" y="142">100 kΩ pot</text>
+            <text x="382" y="128">wiper → pin 3</text>
+            <text x="300" y="222" textAnchor="end">470 Ω</text>
+            <text x="300" y="258" textAnchor="end">LED</text>
+            <text x="475" y="78">charge path (Ra)</text>
+            <text x="475" y="212">discharge path (Rb)</text>
+          </g>
+        </svg>
+      </div>
       <div className="caption">
         The output itself charges and discharges the capacitor through the two halves of the pot,
         steered by D1 and D2. Turning the knob trades charge-time for discharge-time — duty
