@@ -89,7 +89,7 @@ export default function ElementsPage() {
       ) : filtered.length === 0 ? (
         <p className="pt-empty">{t("elementsNoHit", { q: query.trim() })}</p>
       ) : (
-        <div style={{ overflowX: "auto" }}>
+        <div className="pt-list-wrap">
           <table className="pt-list">
             <thead>
               <tr>

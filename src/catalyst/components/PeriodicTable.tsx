@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode } from "react";
 import { ELEMENTS, categoryVar, type ChemElement, type ElementCategory } from "@/catalyst/lib/elements";
 import { useLang, useT, type UIKey } from "@/catalyst/lib/i18n";
 import { useHashTarget, useTargetState } from "@/shared/hashTarget";
+import RefSheet from "@/shared/RefSheet";
 
 export const CATEGORY_KEYS: Record<ElementCategory, UIKey> = {
   alkali: "catAlkali",
@@ -140,6 +141,8 @@ export default function PeriodicTable({
   // a deep link (…/elements#na, as /search writes them) opens on that element
   const target = useHashTarget(entryId);
   const [selectedZ, setSelectedZ] = useTargetState<number | null>(target, target ? Z_BY_ANCHOR[target] : null);
+  // on a phone the detail opens as a bottom sheet after a tap or a deep link
+  const [sheetOpen, setSheetOpen] = useTargetState<boolean>(target, target !== "");
   const selected = selectedZ !== null ? ELEMENTS[selectedZ - 1] : null;
 
   return (
@@ -155,7 +158,10 @@ export default function PeriodicTable({
                 type="button"
                 className={`pt-tile${selectedZ === el.z ? " selected" : ""}${target === elementAnchor(el) ? " ref-target" : ""}`}
                 style={{ ...catStyle(el.category), gridRow: row, gridColumn: col }}
-                onClick={() => setSelectedZ(el.z)}
+                onClick={() => {
+                  setSelectedZ(el.z);
+                  setSheetOpen(true);
+                }}
                 title={`${el.z} · ${lang === "de" ? el.nameDe : el.name}`}
               >
                 <span className="z">{el.z}</span>
@@ -189,7 +195,9 @@ export default function PeriodicTable({
       {legend ? <CategoryLegend /> : null}
 
       {selected ? (
-        <ElementDetail el={selected} />
+        <RefSheet open={sheetOpen} onClose={() => setSheetOpen(false)} lang={lang} anchorKey={selectedZ}>
+          <ElementDetail el={selected} />
+        </RefSheet>
       ) : (
         <div className="pt-detail">
           <p style={{ margin: 0, color: "var(--muted)" }}>{t("detailPickOne")}</p>
