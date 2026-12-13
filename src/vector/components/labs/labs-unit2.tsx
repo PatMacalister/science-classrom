@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Slider } from "@/vector/components/controls";
+import { Controls, Readout, Readouts, Slider, useTl } from "@/vector/components/controls";
+import { tl as translate } from "@/vector/lib/labStrings";
 import { clamp } from "@/vector/lib/sim/helpers";
 import * as D from "@/vector/lib/sim/draw";
 
@@ -12,6 +13,7 @@ import * as D from "@/vector/lib/sim/draw";
  * ===================================================================== */
 
 export function RampEnergyLab() {
+  const tl = useTl();
   const [height, setHeight] = useState(5);
   const [frictionPct, setFrictionPct] = useState(0);
 
@@ -71,7 +73,7 @@ export function RampEnergyLab() {
       <SimCanvas width={900} height={400} draw={draw} label="A skater on a ramp with potential, kinetic and heat energy bars" />
       <Controls>
         <Slider label="Drop height" min={1} max={10} step={0.5} value={height} onChange={setHeight} fmt={(v) => `${v.toFixed(1)} m`} />
-        <Slider label="Friction" min={0} max={100} step={5} value={frictionPct} onChange={setFrictionPct} fmt={(v) => (v === 0 ? "none" : `${v}%`)} />
+        <Slider label="Friction" min={0} max={100} step={5} value={frictionPct} onChange={setFrictionPct} fmt={(v) => (v === 0 ? tl("none") : `${v}%`)} />
       </Controls>
       <Readouts>
         <Readout label="Total energy" value={`${(total / 1000).toFixed(1)} kJ`} tone="good" />
@@ -88,6 +90,7 @@ export function RampEnergyLab() {
  * ===================================================================== */
 
 export function CollisionLab() {
+  const tl = useTl();
   const [m1, setM1] = useState(2);
   const [m2, setM2] = useState(2);
   const [v1, setV1] = useState(4);
@@ -135,7 +138,7 @@ export function CollisionLab() {
     const rows: Array<[string, string, string, string]> = [
       ["", "momentum (kg·m/s)", "kinetic energy (J)", ""],
       ["before", pBefore.toFixed(1), keBefore.toFixed(1), ""],
-      ["after", pAfter.toFixed(1), keAfter.toFixed(1), keLost > 0.05 ? `${keLost.toFixed(1)} J → heat & dents` : "all survived"],
+      ["after", pAfter.toFixed(1), keAfter.toFixed(1), keLost > 0.05 ? `${keLost.toFixed(1)} J → ${translate("heat & dents")}` : "all survived"],
     ];
     rows.forEach(([a, b, c, d], i) => {
       const y = 286 + i * 30;
@@ -156,7 +159,7 @@ export function CollisionLab() {
         <Slider label="Mass of cart 1" min={1} max={8} step={1} value={m1} onChange={setM1} fmt={(v) => `${v} kg`} />
         <Slider label="Mass of cart 2" min={1} max={8} step={1} value={m2} onChange={setM2} fmt={(v) => `${v} kg`} />
         <Slider label="Speed of cart 1" min={1} max={8} step={0.5} value={v1} onChange={setV1} fmt={(v) => `${v.toFixed(1)} m/s`} />
-        <Slider label="Bounciness" min={0} max={100} step={10} value={elasticity} onChange={setElasticity} fmt={(v) => (v === 100 ? "elastic" : v === 0 ? "sticky" : `${v}%`)} />
+        <Slider label="Bounciness" min={0} max={100} step={10} value={elasticity} onChange={setElasticity} fmt={(v) => (v === 100 ? tl("elastic") : v === 0 ? tl("sticky") : `${v}%`)} />
       </Controls>
       <Readouts>
         <Readout label="Momentum" value="conserved, always" tone="good" />

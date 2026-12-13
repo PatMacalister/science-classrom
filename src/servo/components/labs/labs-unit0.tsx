@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, PickSlider, Readout, Readouts, Slider } from "@/servo/components/controls";
+import { Controls, PickSlider, Readout, Readouts, Slider, useTl } from "@/servo/components/controls";
 import { clamp } from "@/servo/lib/sim/helpers";
 import { tl as translate } from "@/servo/lib/labStrings";
 import * as D from "@/servo/lib/sim/draw";
@@ -13,6 +13,7 @@ import * as D from "@/servo/lib/sim/draw";
  * ===================================================================== */
 
 export function BumpBotLab() {
+  const tl = useTl();
   const [speed, setSpeed] = useState(0.8);
   const [rate, setRate] = useState(10);
   const [stopDist, setStopDist] = useState(0.6);
@@ -112,7 +113,7 @@ export function BumpBotLab() {
         <Slider label="Stop distance" min={0.1} max={1.5} step={0.05} value={stopDist} onChange={setStopDist} fmt={(v) => `${(v * 100).toFixed(0)} cm`} />
       </Controls>
       <Readouts>
-        <Readout label="Stop margin" value={run.crashed ? translate("crashed") : `${(margin * 100).toFixed(0)} cm`} tone={run.crashed ? "warn" : "good"} />
+        <Readout label="Stop margin" value={run.crashed ? tl("crashed") : `${(margin * 100).toFixed(0)} cm`} tone={run.crashed ? "warn" : "good"} />
         <Readout label="Worst-case overshoot" value={`${(worstOvershoot * 100).toFixed(0)} cm`} tone="amber" />
         <Readout label="Rule" value="a slow loop drives blind between samples" />
       </Readouts>
@@ -128,6 +129,7 @@ export function BumpBotLab() {
 const PWM_FREQS = [10, 20, 50, 100, 200, 1000, 5000, 20000];
 
 export function PwmLab() {
+  const tl = useTl();
   const [duty, setDuty] = useState(40);
   const [fIdx, setFIdx] = useState(5);
 
@@ -221,7 +223,7 @@ export function PwmLab() {
         <PickSlider label="Frequency" values={PWM_FREQS} index={fIdx} onChange={setFIdx} fmt={(v) => (v >= 1000 ? `${v / 1000} kHz` : `${v} Hz`)} />
       </Controls>
       <Readouts>
-        <Readout label="Average voltage" value={`${vAvg.toFixed(2)} V ${translate("of")} 6 V`} tone="amber" />
+        <Readout label="Average voltage" value={`${vAvg.toFixed(2)} V ${tl("of")} 6 V`} tone="amber" />
         <Readout label="LED" value={ledFlickers ? "strobing — eye can follow the pulses" : "steady to the eye"} tone={ledFlickers ? "warn" : "good"} />
         <Readout label="Motor" value={motorLumpy ? "lumpy — inertia can't smooth this" : "smooth — rides the average"} tone={motorLumpy ? "warn" : "good"} />
       </Readouts>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented } from "@/helix/components/controls";
+import { Controls, Readout, Readouts, Segmented, useTl } from "@/helix/components/controls";
 import { tl as translate } from "@/helix/lib/labStrings";
 import * as D from "@/helix/lib/sim/draw";
 
@@ -17,6 +17,7 @@ type Geno = "AA" | "Aa" | "aa";
 const GENOS: Geno[] = ["AA", "Aa", "aa"];
 
 export function PunnettLab() {
+  const tl = useTl();
   const [p1, setP1] = useState<Geno>("Aa");
   const [p2, setP2] = useState<Geno>("Aa");
 
@@ -81,7 +82,7 @@ export function PunnettLab() {
       y += 32;
     }
     D.label(ctx, translate("Phenotype"), bx + 185, 262, { color: D.COL.muted, size: 11 });
-    D.label(ctx, `${dominant} dominant : ${recessive} recessive`, bx + 185, 284, {
+    D.label(ctx, `${dominant} ${translate("dominant")} : ${recessive} ${translate("recessive")}`, bx + 185, 284, {
       size: 16,
       bold: true,
       color: D.COL.good,
@@ -113,7 +114,7 @@ export function PunnettLab() {
         <Readout label="Phenotype ratio" value={`${dominant} : ${recessive}`} tone="amber" />
         <Readout
           label="Recessive shows"
-          value={recessive > 0 ? `${(recessive / 4) * 100}% of offspring` : "not at all"}
+          value={recessive > 0 ? `${(recessive / 4) * 100}% ${tl("of offspring")}` : "not at all"}
           tone={recessive > 0 ? "warn" : "good"}
         />
       </Readouts>
@@ -127,6 +128,7 @@ export function PunnettLab() {
  * ===================================================================== */
 
 export function MeiosisLab() {
+  const tl = useTl();
   const [stage, setStage] = useState(0);
   const [crossing, setCrossing] = useState<"on" | "off">("on");
 
@@ -232,16 +234,16 @@ export function MeiosisLab() {
       <SimCanvas width={900} height={400} draw={draw} label="Meiosis, from one parent cell to four gametes" />
       <Controls>
         <div className="ctl-row">
-          <label>{translate("Step")}</label>
+          <label>{tl("Step")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => setStage((s) => Math.max(0, s - 1))}>
-              ← back
+              {tl("← back")}
             </button>
             <button type="button" className="seg-btn" onClick={() => setStage((s) => Math.min(5, s + 1))}>
-              next →
+              {tl("next →")}
             </button>
             <button type="button" className="seg-btn" onClick={() => setStage(0)}>
-              {translate("Reset")}
+              {tl("Reset")}
             </button>
           </div>
         </div>

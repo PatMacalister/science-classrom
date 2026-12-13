@@ -796,6 +796,7 @@ export const LAB_DE: Record<string, string> = {
   "Mean temperature": "Mitteltemperatur",
   "Rainfall": "Niederschlag",
   "mm/yr": "mm/Jahr",
+  "cm/yr": "cm/Jahr",
   "Bedrock": "Grundgestein",
   "Main process": "Hauptprozess",
   "chemical: dissolving (carbonation)": "chemisch: Lösung (Kohlensäureverwitterung)",

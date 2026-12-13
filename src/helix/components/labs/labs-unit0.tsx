@@ -164,7 +164,7 @@ export function CellLab() {
       const inAll = sel.kinds.length === 3;
       D.label(
         ctx,
-        inAll ? "in every cell — animal, plant and bacterial" : `only in: ${sel.kinds.join(", ")}`,
+        inAll ? "in every cell — animal, plant and bacterial" : `${translate("only in:")} ${sel.kinds.map((k) => translate(k)).join(", ")}`,
         bx + 155,
         330,
         { color: inAll ? D.COL.good : D.COL.amber, size: 11 }
@@ -334,7 +334,7 @@ export function OsmosisLab() {
       { color: D.COL.muted, size: 12 }
     );
     D.barGauge(ctx, bx + 30, 150, 250, 18, v / 1.6, burst ? D.COL.bad : D.COL.accent,
-      `${Math.round(v * 100)}% volume`);
+      `${Math.round(v * 100)}% ${translate("volume")}`);
     D.label(ctx, translate("net water flow"), bx + 155, 200, { color: D.COL.muted, size: 11 });
     D.label(
       ctx,

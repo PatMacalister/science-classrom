@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/vector/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/vector/components/controls";
 import * as D from "@/vector/lib/sim/draw";
 
 /* =====================================================================
@@ -11,6 +11,7 @@ import * as D from "@/vector/lib/sim/draw";
  * ===================================================================== */
 
 export function PendulumLab() {
+  const tl = useTl();
   const [length, setLength] = useState(1.0);
   const [world, setWorld] = useState<"earth" | "moon">("earth");
   const [amplitude, setAmplitude] = useState(10);
@@ -108,10 +109,10 @@ export function PendulumLab() {
           onChange={setWorld}
         />
         <div className="ctl-row">
-          <label>Stopwatch</label>
+          <label>{tl("Stopwatch")}</label>
           <div className="seg">
             <button type="button" className={`seg-btn${startAt !== null ? " active" : ""}`} onClick={toggle}>
-              {startAt !== null ? "■ Stop" : "▶ Start timing"}
+              {startAt !== null ? tl("■ Stop") : tl("▶ Start timing")}
             </button>
           </div>
         </div>

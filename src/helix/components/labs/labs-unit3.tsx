@@ -109,7 +109,7 @@ export function StrawberryLab() {
       const passed = i < stage;
       D.dot(ctx, lx, y, 9, passed ? D.COL.good : active ? D.COL.accent : "#2a3646");
       if (passed) D.label(ctx, "✓", lx, y + 1, { size: 11, color: "#07240f", bold: true });
-      D.label(ctx, `${i + 1}. ${st.name}`, lx + 20, y, {
+      D.label(ctx, `${i + 1}. ${translate(st.name)}`, lx + 20, y, {
         align: "left",
         size: 13,
         bold: active,

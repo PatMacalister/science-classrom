@@ -88,6 +88,7 @@ function describe(L: Crust, R: Crust, m: Motion): Boundary {
 }
 
 export function PlateLab() {
+  const tl = useTl();
   const [left, setLeft] = useState<Crust>("ocean");
   const [right, setRight] = useState<Crust>("continent");
   const [motion, setMotion] = useState<Motion>("converge");
@@ -315,7 +316,7 @@ export function PlateLab() {
           value={motion}
           onChange={setMotion}
         />
-        <Slider label="Speed" min={1} max={15} step={1} value={speed} onChange={setSpeed} fmt={(v) => `${v} cm/yr`} />
+        <Slider label="Speed" min={1} max={15} step={1} value={speed} onChange={setSpeed} fmt={(v) => `${v} ${tl("cm/yr")}`} />
       </Controls>
       <Readouts>
         <Readout label="Boundary" value={b.name} tone="good" />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/servo/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/servo/components/controls";
 import { clamp } from "@/servo/lib/sim/helpers";
 import { tl as translate } from "@/servo/lib/labStrings";
 import * as D from "@/servo/lib/sim/draw";
@@ -245,6 +245,7 @@ function drawTraces(
 }
 
 export function DriftLab() {
+  const tl = useTl();
   const [tilt, setTilt] = useState(10);
   const [vib, setVib] = useState(0.3);
   const [bias, setBias] = useState(0.4);
@@ -280,7 +281,7 @@ export function DriftLab() {
       </Controls>
       <Readouts>
         <Readout label="Accelerometer" value="noisy now, honest on average" tone="amber" />
-        <Readout label="Gyro" value={`${translate("smooth now, drifting")} ${(bias * 60).toFixed(0)}°/min`} tone="warn" />
+        <Readout label="Gyro" value={`${tl("smooth now, drifting")} ${(bias * 60).toFixed(0)}°/min`} tone="warn" />
         <Readout label="Note" value="the gyro trace re-zeroes every 45 s — real drift never does" />
       </Readouts>
     </>

@@ -358,7 +358,7 @@ export function ClimateGraphLab() {
         <Readout label="Annual mean" value={`${cl.mean.toFixed(1)} °C`} />
         <Readout label="Coldest / warmest month" value={`${Math.min(...cl.temps).toFixed(1)} / ${Math.max(...cl.temps).toFixed(1)} °C`} />
         <Readout label="Annual range" value={`${cl.range.toFixed(1)} °C`} tone="amber" />
-        <Readout label="Precipitation" value={`${Math.round(cl.P)} mm/year`} />
+        <Readout label="Precipitation" value={`${Math.round(cl.P)} ${tl("mm/year")}`} />
         <Readout label="Köppen group" value={cl.group} tone="good" />
       </Readouts>
     </>

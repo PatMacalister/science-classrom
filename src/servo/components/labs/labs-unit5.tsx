@@ -21,6 +21,7 @@ function noiseAt(i: number, salt = 0): number {
  * ===================================================================== */
 
 export function OdometryLab() {
+  const tl = useTl();
   const [slip, setSlip] = useState(2);
   const [calib, setCalib] = useState(1);
 
@@ -125,7 +126,7 @@ export function OdometryLab() {
         <Slider label="Track miscalibration" min={0} max={6} step={0.5} value={calib} onChange={setCalib} fmt={(v) => `${v.toFixed(1)} %`} />
       </Controls>
       <Readouts>
-        <Readout label="After one lap" value={`${(sim.posErr * 100).toFixed(0)} cm ${translate("and")} ${sim.headErr.toFixed(1)}° ${translate("of fiction")}`} tone={sim.posErr > 0.3 ? "warn" : "amber"} />
+        <Readout label="After one lap" value={`${(sim.posErr * 100).toFixed(0)} cm ${tl("and")} ${sim.headErr.toFixed(1)}° ${tl("of fiction")}`} tone={sim.posErr > 0.3 ? "warn" : "amber"} />
         <Readout label="Pattern" value="locally excellent, globally rotten" tone="amber" />
         <Readout label="Cure" value="calibrate first — then anchor to a map" />
       </Readouts>
@@ -286,7 +287,7 @@ export function MappingLab() {
         <Slider label="Odometry drift" min={0} max={10} step={1} value={drift} onChange={setDrift} fmt={(v) => `${v}`} />
       </Controls>
       <Readouts>
-        <Readout label="Coverage" value={`${coverage} % ${translate("of the flat mapped")}`} tone="good" />
+        <Readout label="Coverage" value={`${coverage} % ${tl("of the flat mapped")}`} tone="good" />
         <Readout
           label="Pose honesty"
           value={drift === 0 ? "perfect — the map will be crisp" : "drifting — watch walls smear and double"}
@@ -361,6 +362,7 @@ const MAPS: Record<string, string[]> = {
 };
 
 export function PathLab() {
+  const tl = useTl();
   const [mapKey, setMapKey] = useState<"hall" | "office" | "maze">("office");
   const [algo, setAlgo] = useState<"astar" | "dijkstra">("astar");
   const [inflate, setInflate] = useState(0);
@@ -497,13 +499,13 @@ export function PathLab() {
           value={algo}
           onChange={setAlgo}
         />
-        <Slider label="Inflation radius" min={0} max={3} step={1} value={inflate} onChange={setInflate} fmt={(v) => `${v} ${v === 1 ? "cell" : "cells"}`} />
+        <Slider label="Inflation radius" min={0} max={3} step={1} value={inflate} onChange={setInflate} fmt={(v) => `${v} ${tl(v === 1 ? "cell" : "cells")}`} />
       </Controls>
       <Readouts>
-        <Readout label="Search effort" value={`${result.explored} ${translate("cells expanded")}`} tone="amber" />
+        <Readout label="Search effort" value={`${result.explored} ${tl("cells expanded")}`} tone="amber" />
         <Readout
           label="Route"
-          value={result.found ? `${result.path.length} ${translate("cells long")}` : "none — inflation closed the last door"}
+          value={result.found ? `${result.path.length} ${tl("cells long")}` : "none — inflation closed the last door"}
           tone={result.found ? "good" : "warn"}
         />
         <Readout label="Try" value="same map, both algorithms — compare the ripples" />

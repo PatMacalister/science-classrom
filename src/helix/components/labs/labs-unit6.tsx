@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Slider } from "@/helix/components/controls";
+import { Controls, Readout, Readouts, Slider, useTl } from "@/helix/components/controls";
 import { clamp } from "@/helix/lib/sim/helpers";
 import { tl as translate } from "@/helix/lib/labStrings";
 import * as D from "@/helix/lib/sim/draw";
@@ -51,7 +51,7 @@ export function EnergyPyramidLab() {
         const lost = energies[i - 1] - energies[i];
         D.label(
           ctx,
-          `↓ ${Math.round((1 - efficiency / 100) * 100)}% lost — ${Math.round(lost).toLocaleString("en-GB")} kJ`,
+          `↓ ${Math.round((1 - efficiency / 100) * 100)}% ${translate("lost")} — ${Math.round(lost).toLocaleString("en-GB")} kJ`,
           cx + maxW / 2 + 40,
           y + levelH - 4,
           { align: "left", size: 11, color: D.COL.bad }
@@ -69,7 +69,7 @@ export function EnergyPyramidLab() {
     D.label(ctx, "where the rest goes", 750, 324, { color: D.COL.muted, size: 11 });
     const losses = ["respiration (heat)", "undigested waste", "parts never eaten"];
     losses.forEach((l, i) => {
-      D.label(ctx, `• ${l}`, 646, 348 + i * 20, { align: "left", size: 12, color: D.COL.text });
+      D.label(ctx, `• ${translate(l)}`, 646, 348 + i * 20, { align: "left", size: 12, color: D.COL.text });
     });
 
     D.meter(ctx, 20, 14, 200, "Transfer efficiency", `${efficiency} %`, D.COL.accent);
@@ -115,6 +115,7 @@ export function EnergyPyramidLab() {
  * ===================================================================== */
 
 export function PopulationLab() {
+  const tl = useTl();
   const [rate, setRate] = useState(0.5);
   const [capacity, setCapacity] = useState(600);
   const [mode, setMode] = useState<"logistic" | "exponential">("logistic");
@@ -213,7 +214,7 @@ export function PopulationLab() {
       <SimCanvas width={900} height={400} draw={draw} label="A population growth curve approaching carrying capacity" />
       <Controls>
         <div className="ctl-row">
-          <label>Model</label>
+          <label>{tl("Model")}</label>
           <div className="seg">
             {(["logistic", "exponential"] as const).map((m) => (
               <button
@@ -222,7 +223,7 @@ export function PopulationLab() {
                 className={`seg-btn${mode === m ? " active" : ""}`}
                 onClick={() => setMode(m)}
               >
-                {m}
+                {tl(m)}
               </button>
             ))}
           </div>
@@ -339,7 +340,7 @@ export function FermentationLab() {
       D.label(ctx, k, px + 30, y, { align: "left", size: 12, color: D.COL.muted });
       D.label(ctx, v, px + 390, y, { align: "right", size: 13, mono: true, color: i === 4 ? D.COL.good : D.COL.text });
     });
-    D.barGauge(ctx, px + 30, 318, 360, 20, progress, D.COL.good, `${Math.round(progress * 100)}% of the way`);
+    D.barGauge(ctx, px + 30, 318, 360, 20, progress, D.COL.good, `${Math.round(progress * 100)}% ${translate("of the way")}`);
 
     D.meter(ctx, 20, 14, 180, "Temperature", `${temp} °C`, temp > 45 ? D.COL.bad : D.COL.accent);
     D.meter(ctx, 210, 14, 180, "balloon", `${volume.toFixed(2)} L`, D.COL.good);

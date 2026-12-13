@@ -216,7 +216,7 @@ export function ServoStepperLab() {
         <Readout label="Servo" value="fights back — its loop closes on the truth" tone="good" />
         <Readout
           label="Stepper belief vs reality"
-          value={skew > 0.5 ? `${skew.toFixed(1)}° ${translate("off — and it doesn't know")}` : "honest (so far)"}
+          value={skew > 0.5 ? `${skew.toFixed(1)}° ${tl("off — and it doesn't know")}` : "honest (so far)"}
           tone={skew > 0.5 ? "warn" : "good"}
         />
         <Readout label="Last move skipped" value={`${lastMove.skipped.toFixed(1)}°`} tone={lastMove.skipped > 0 ? "warn" : undefined} />
@@ -232,6 +232,7 @@ export function ServoStepperLab() {
 const RATIOS = [1, 2, 5, 10, 20, 50];
 
 export function GearLab() {
+  const tl = useTl();
   const [rIdx, setRIdx] = useState(2);
   const [need, setNeed] = useState(0.6);
   const [lash, setLash] = useState(2);
@@ -311,7 +312,7 @@ export function GearLab() {
       </Controls>
       <Readouts>
         <Readout label="Verdict" value={lifts ? "lifts it" : "stalls — gear down further"} tone={lifts ? "good" : "warn"} />
-        <Readout label="Trade" value={`${translate("speed")} ÷ ${ratio}, ${translate("torque")} × ${ratio}`} tone="amber" />
+        <Readout label="Trade" value={`${tl("speed")} ÷ ${ratio}, ${tl("torque")} × ${ratio}`} tone="amber" />
         <Readout label="Dead zone on reversal" value={`${lash.toFixed(1)}°`} />
       </Readouts>
     </>

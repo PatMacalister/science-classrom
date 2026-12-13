@@ -28,6 +28,7 @@ function shellsFor(electrons: number): number[] {
  * ===================================================================== */
 
 export function AtomBuilderLab() {
+  const tl = useTl();
   const { lang } = useLang();
   const [p, setP] = useState(6);
   const [n, setN] = useState(6);
@@ -36,7 +37,7 @@ export function AtomBuilderLab() {
   const el = ELEMENTS[p - 1];
   const elName = lang === "de" ? el.nameDe : el.name;
   const charge = p - e;
-  const chargeLabel = charge === 0 ? "neutral atom" : charge > 0 ? `${charge}+ ion (cation)` : `${-charge}− ion (anion)`;
+  const chargeLabel = charge === 0 ? "neutral atom" : charge > 0 ? tl("{n}+ ion (cation)").replace("{n}", String(charge)) : tl("{n}− ion (anion)").replace("{n}", String(-charge));
   const commonN = Math.round(Number.parseFloat(el.mass.replace(/[()]/g, ""))) - p;
   const shells = shellsFor(e);
 
@@ -92,7 +93,7 @@ export function AtomBuilderLab() {
     });
     D.label(
       ctx,
-      n === commonN ? "most common isotope" : `isotope ${el.symbol}-${p + n}`,
+      n === commonN ? "most common isotope" : `${tl("isotope")} ${el.symbol}-${p + n}`,
       745,
       310,
       { size: 13, color: n === commonN ? D.COL.good : D.COL.violet }
@@ -124,6 +125,7 @@ export function AtomBuilderLab() {
 const SHELL_ELEMENTS = ELEMENTS.slice(0, 20);
 
 export function ShellLab() {
+  const tl = useTl();
   const { lang } = useLang();
   const [z, setZ] = useState(11);
   const [placed, setPlaced] = useState(11);
@@ -147,7 +149,7 @@ export function ShellLab() {
     for (let s = 0; s < 4; s++) {
       const y = 90 + s * 66;
       const count = shells[s] ?? 0;
-      D.label(ctx, `shell ${capNames[s]}`, 700, y - 14, { size: 12, color: D.COL.muted });
+      D.label(ctx, `${tl("shell")} ${capNames[s]}`, 700, y - 14, { size: 12, color: D.COL.muted });
       D.barGauge(ctx, 590, y, 220, 20, count / caps[s], count === caps[s] ? D.COL.good : D.COL.accent, `${count} / ${caps[s]}`);
     }
 
@@ -160,7 +162,7 @@ export function ShellLab() {
         14,
         260,
         "verdict",
-        isNoble ? "full shell — noble & lazy" : valence <= 3 ? `wants to LOSE ${valence}` : valence >= 6 && valence < 8 ? `wants to GAIN ${8 - valence}` : "shares instead",
+        isNoble ? "full shell — noble & lazy" : valence <= 3 ? tl("wants to LOSE {n}").replace("{n}", String(valence)) : valence >= 6 && valence < 8 ? tl("wants to GAIN {n}").replace("{n}", String(8 - valence)) : "shares instead",
         isNoble ? D.COL.violet : D.COL.good
       );
     }

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/servo/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/servo/components/controls";
 import { clamp } from "@/servo/lib/sim/helpers";
 import { tl as translate } from "@/servo/lib/labStrings";
 import * as D from "@/servo/lib/sim/draw";
@@ -16,6 +16,7 @@ const L2 = 90;
  * ===================================================================== */
 
 export function ArmLab() {
+  const tl = useTl();
   const [th1, setTh1] = useState(60);
   const [th2, setTh2] = useState(45);
   // the trace lives outside React state: appended per frame, never re-renders
@@ -81,7 +82,7 @@ export function ArmLab() {
       <Readouts>
         <Readout label="Forward kinematics" value={`x = ${ex.toFixed(0)}, y = ${ey.toFixed(0)}`} tone="good" />
         <Readout label="Formula" value="x = L₁cos θ₁ + L₂cos(θ₁+θ₂)" tone="amber" />
-        <Readout label="Workspace" value={`${translate("ring from")} ${Math.abs(L1 - L2)} ${translate("to")} ${L1 + L2} px`} />
+        <Readout label="Workspace" value={`${tl("ring from")} ${Math.abs(L1 - L2)} ${tl("to")} ${L1 + L2} px`} />
       </Readouts>
     </>
   );
