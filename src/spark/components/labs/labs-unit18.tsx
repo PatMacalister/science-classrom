@@ -404,7 +404,7 @@ export function WaterfallLab() {
     ctx.drawImage(off, wx, wy, ww, wh);
     ctx.strokeStyle = "#33445e";
     ctx.strokeRect(wx, wy, ww, wh);
-    D.label(ctx, "newest rows arrive at the TOP — the waterfall remembers the last ~3 s", wx + 170, wy + wh + 14, { color: D.COL.muted, size: 10 });
+    D.label(ctx, "newest rows arrive at the TOP — the waterfall remembers the last ~3 s", wx, wy + wh + 14, { color: D.COL.muted, size: 10, align: "left" });
 
     // live spectrum trace on top
     ctx.strokeStyle = D.COL.accent;

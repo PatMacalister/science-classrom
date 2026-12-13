@@ -265,7 +265,7 @@ export const LABS_DE_A: Record<string, string> = {
   "+ rail": "+ Rail",
   "− rail": "− Rail",
   "out": "Ausgang",
-  "in →  +": "Eingang →  +",
+  "in →  +": "Ein → +",
   "in": "Eingang",
   "output wired straight back to −": "Ausgang direkt auf − zurückgeführt",
   "exactly 1× (buffer)": "genau 1× (Puffer)",

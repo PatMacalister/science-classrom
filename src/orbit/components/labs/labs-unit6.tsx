@@ -355,7 +355,7 @@ export function MeasureSkyLab() {
       // pinhole projector: Sun → card with hole → screen
       D.glow(ctx, 50, 210, 50, D.COL.sun, 0.8);
       D.dot(ctx, 50, 210, 22, D.COL.sun);
-      D.label(ctx, "never look at the Sun", 50, 260, { size: 10, bold: true, color: D.COL.bad });
+      D.label(ctx, "never look at the Sun", 10, 260, { size: 10, bold: true, color: D.COL.bad, align: "left" });
       const hx = 260;
       const scX = 260 + clamp(L, 0.3, 3) * 190;
       ctx.fillStyle = "#8a7660";

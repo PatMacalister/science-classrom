@@ -327,9 +327,11 @@ export function CounterLab() {
     D.meter(ctx, 55, 210, 100, "binary", `${(s.count >> 2) & 1}${(s.count >> 1) & 1}${s.count & 1}`, D.COL.accent);
     D.meter(ctx, 170, 210, 100, "decimal", String(s.count), D.COL.amber);
     D.meter(ctx, 55, 270, 215, "clock", running === "run" ? `${freq.toFixed(1)} Hz` : "paused — use Pulse", running === "run" ? D.COL.amber : D.COL.muted);
-    D.label(ctx, "each stage toggles when the one before it falls: divide-by-two, chained", 165, 335, {
+    // wrapped into the column left of the scope (it used to run off the canvas and into the scope)
+    D.wrapText(ctx, "each stage toggles when the one before it falls: divide-by-two, chained", 163, 328, 290, 15, {
       color: "rgba(148,163,179,0.6)",
       size: 11,
+      align: "center",
     });
   };
 

@@ -480,7 +480,8 @@ export function CpuLab() {
     D.label(ctx, "OUT register — your CPU's display", 745, 84, { color: D.COL.muted, size: 11 });
     D.glow(ctx, 745, 145, 70, D.COL.bad, cpu.out !== null ? 0.25 : 0);
     D.label(ctx, cpu.out !== null ? String(cpu.out) : "—", 745, 150, { color: cpu.out !== null ? "#ff8888" : "#33445e", size: 52, bold: true, mono: true });
-    D.label(ctx, PROGRAMS[progKey].note, 620, 250, { color: "rgba(148,163,179,0.65)", size: 11, align: "left" });
+    // wrapped under the display: the note is far wider than the 250 px the display leaves
+    D.wrapText(ctx, PROGRAMS[progKey].note, 622, 236, 250, 16, { color: "rgba(148,163,179,0.65)", size: 11 });
   };
 
   return (

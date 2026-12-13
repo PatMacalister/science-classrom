@@ -183,7 +183,8 @@ export function FeedbackAmpLab() {
     D.label(ctx, "out", ox + 122, oy, { color: D.COL.amber, size: 12 });
     if (mode === "noninv") {
       D.wire(ctx, [[20, oy + 16], [ox, oy + 16]]);
-      D.label(ctx, "in →  +", 34, oy + 34, { color: D.COL.accent, size: 11 });
+      // above the input wire, clear of the canvas edge and of the Rg label below it
+      D.label(ctx, "in →  +", 4, oy + 3, { color: D.COL.accent, size: 11, align: "left" });
       // feedback: out → Rf → (−); (−) → Rg → gnd
       D.wire(ctx, [[ox + 92, oy], [ox + 92, oy - 70]]);
       D.resistor(ctx, ox + 92, oy - 70, ox - 40, oy - 70, { label: `Rf ${fmtSI(rf, "Ω")}` });
@@ -192,7 +193,7 @@ export function FeedbackAmpLab() {
       D.ground(ctx, ox - 40, oy + 72);
     } else if (mode === "inv") {
       D.resistor(ctx, 10, oy - 16, ox, oy - 16, { label: `Rin ${fmtSI(rg, "Ω")}` });
-      D.label(ctx, "in", 14, oy - 36, { color: D.COL.accent, size: 11 });
+      D.label(ctx, "in", 4, oy - 36, { color: D.COL.accent, size: 11, align: "left" });
       D.wire(ctx, [[ox - 30, oy + 16], [ox, oy + 16]]);
       D.wire(ctx, [[ox - 30, oy + 16], [ox - 30, oy + 50]]);
       D.ground(ctx, ox - 30, oy + 52);
@@ -202,7 +203,8 @@ export function FeedbackAmpLab() {
       D.node(ctx, ox - 20, oy - 16);
     } else {
       D.wire(ctx, [[20, oy + 16], [ox, oy + 16]]);
-      D.label(ctx, "in →  +", 34, oy + 34, { color: D.COL.accent, size: 11 });
+      // above the input wire, clear of the canvas edge and of the Rg label below it
+      D.label(ctx, "in →  +", 4, oy + 3, { color: D.COL.accent, size: 11, align: "left" });
       D.wire(ctx, [[ox + 92, oy], [ox + 92, oy - 60], [ox - 20, oy - 60], [ox - 20, oy - 16], [ox, oy - 16]]);
       D.label(ctx, "output wired straight back to −", ox + 40, oy - 78, { color: D.COL.muted, size: 11 });
     }

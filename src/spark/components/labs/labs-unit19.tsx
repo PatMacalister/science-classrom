@@ -291,9 +291,10 @@ export function EncoderLab() {
     D.meter(ctx, 350, 260, 160, "position count", String(s.count), D.COL.accent);
     D.meter(ctx, 525, 260, 170, "direction", speed > 0.02 ? "→ A leads B" : speed < -0.02 ? "← B leads A" : "stopped", speed > 0.02 ? D.COL.good : speed < -0.02 ? D.COL.amber : D.COL.muted);
     D.meter(ctx, 710, 260, 165, "the rule", "count on A's edge, read B for sign", D.COL.muted);
-    D.label(ctx, "reverse the wheel and watch which channel leads — that quarter-slot offset is the whole trick", 615, 330, {
+    D.wrapText(ctx, "reverse the wheel and watch which channel leads — that quarter-slot offset is the whole trick", 612, 322, 500, 15, {
       color: "rgba(148,163,179,0.6)",
       size: 11,
+      align: "center",
     });
   };
 

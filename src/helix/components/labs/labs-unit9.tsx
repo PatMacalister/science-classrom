@@ -179,7 +179,10 @@ export function CrisprLab() {
     }
 
     // the guide, aligned underneath
-    D.label(ctx, "guide RNA", x0 + pos * step - 10, gy + 46, { align: "right", size: 11, color: D.COL.accent });
+    // left of the guide where there is room, otherwise underneath its first bases
+    const guideX = x0 + pos * step;
+    if (guideX - 10 >= 80) D.label(ctx, "guide RNA", guideX - 10, gy + 46, { align: "right", size: 11, color: D.COL.accent });
+    else D.label(ctx, "guide RNA", guideX - 5, gy + 68, { align: "left", size: 11, color: D.COL.accent });
     for (let i = 0; i < 10; i++) {
       const ok = GUIDE[i] === window10[i];
       D.label(ctx, GUIDE[i], x0 + (pos + i) * step, gy + 46, { size: 14, mono: true, bold: true, color: ok ? D.COL.good : D.COL.bad });

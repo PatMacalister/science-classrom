@@ -49,6 +49,43 @@ export function label(
   ctx.fillText(s, x, y);
 }
 
+/**
+ * A sentence wrapped to `maxW` canvas units, one line every `lineH`; returns
+ * the y after the last line. For captions that would otherwise run past the
+ * canvas edge or into a neighbouring panel (German runs longer than English).
+ */
+export function wrapText(
+  ctx: Ctx,
+  text: string,
+  x: number,
+  y: number,
+  maxW: number,
+  lineH: number,
+  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign } = {}
+): number {
+  ctx.fillStyle = opts.color ?? COL.text;
+  ctx.font = FONT(opts.size ?? 13, opts.bold);
+  ctx.textAlign = opts.align ?? "left";
+  ctx.textBaseline = "middle";
+  let line = "";
+  let yy = y;
+  for (const w of tl(text).split(" ")) {
+    const probe = line ? `${line} ${w}` : w;
+    if (ctx.measureText(probe).width > maxW && line) {
+      ctx.fillText(line, x, yy);
+      yy += lineH;
+      line = w;
+    } else {
+      line = probe;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, yy);
+    yy += lineH;
+  }
+  return yy;
+}
+
 export function dot(ctx: Ctx, x: number, y: number, r: number, color: string) {
   ctx.fillStyle = color;
   ctx.beginPath();

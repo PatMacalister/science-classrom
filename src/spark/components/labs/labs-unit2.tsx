@@ -252,7 +252,7 @@ export function CapacitorLab() {
     D.capacitor(ctx, 280, 190, 280, 260, { label: `C ${fmtSI(c, "F")}` });
     if (!batteryOn) {
       D.wire(ctx, [[60, 110], [30, 110], [30, 330], [60, 330]], D.COL.amber, 2);
-      D.label(ctx, "discharge path", 30, 90, { color: D.COL.amber, size: 11 });
+      D.label(ctx, "discharge path", 8, 90, { color: D.COL.amber, size: 11, align: "left" });
     }
     // capacitor fill indicator
     const frac = clamp(s.vc / VS, 0, 1);
