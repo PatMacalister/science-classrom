@@ -428,8 +428,9 @@ export const unit6: UnitModule = {
           <p>
             <strong>Temperature.</strong> Thousands of weather stations, ships and buoys, assembled
             independently by several research groups, show the global average surface temperature in the
-            decade 2015–2024 about 1.2–1.3 °C above the 1850–1900 average. 2024 was the first calendar year
-            more than 1.5 °C above it. Each of the last four decades has been warmer than any decade before it.
+            decade 2015–2024 about 1.2–1.3 °C above the 1850–1900 average. 2024 was, on the
+            World Meteorological Organization&rsquo;s estimate of about 1.55 °C, the first calendar year more
+            than 1.5 °C above it. Each of the last four decades has been warmer than any decade before it.
           </p>
           <p>
             <strong>Everything else agrees.</strong> The oceans hold most of the extra heat and their heat

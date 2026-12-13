@@ -380,8 +380,9 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           <strong>Temperatur.</strong> Tausende Wetterstationen, Schiffe und Bojen, unabhängig voneinander von
           mehreren Forschungsgruppen ausgewertet, zeigen die globale mittlere Oberflächentemperatur im
-          Jahrzehnt 2015–2024 etwa 1,2–1,3 °C über dem Mittel von 1850–1900. 2024 war das erste Kalenderjahr
-          mehr als 1,5 °C darüber. Jedes der letzten vier Jahrzehnte war wärmer als jedes Jahrzehnt davor.
+          Jahrzehnt 2015–2024 etwa 1,2–1,3 °C über dem Mittel von 1850–1900. 2024 war nach der
+          Schätzung der Weltorganisation für Meteorologie (etwa 1,55 °C) das erste Kalenderjahr mehr als
+          1,5 °C darüber. Jedes der letzten vier Jahrzehnte war wärmer als jedes Jahrzehnt davor.
         </p>
         <p>
           <strong>Alles andere passt dazu.</strong> Die Ozeane nehmen den größten Teil der zusätzlichen Wärme
