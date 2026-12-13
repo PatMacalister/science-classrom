@@ -405,7 +405,7 @@ export function WaterfallLab() {
     }
 
     // paint waterfall scaled
-    const wx = 30, wy = 96, ww = 840, wh = 220;
+    const wx = 30, wy = 96, ww = 840, wh = 208;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(off, wx, wy, ww, wh);
     ctx.strokeStyle = "#33445e";
