@@ -154,11 +154,11 @@ export const unit6De: Record<string, LessonContentDe> = {
       title: "Der Realitäts-Check",
       intro: (
         <>
-          <p>Stimme einen Wagen-Regler in der Simulation, dann drücke DEPLOY: Er läuft auf einem „echten“ Wagen mit versteckt anderer Physik. Ein Randomisierungs-Schieber variiert die Trainingswelten.</p>
+          <p>Stimme einen Wagen-Regler in der Simulation, dann drücke ÜBERTRAGEN: Er läuft auf einem „echten“ Wagen mit versteckt anderer Physik. Ein Randomisierungs-Schieber variiert die Trainingswelten.</p>
           <ul>
-            <li>Randomisierung auf null: Stimme auf perfekte Sim-Punktzahl, deploye — und sieh die Punktzahl abstürzen. Du hast die Lücke getroffen.</li>
-            <li>Erhöhe die Randomisierung und stimme neu: Die Sim-Punktzahl fällt, die Deploy-Punktzahl steigt. Finde den Sweet Spot.</li>
-            <li>Drücke bei deiner besten Einstellung ein paarmal auf NEUE REALITÄT — Robustheit heißt: Der Deploy-Punktzahl ist egal, welche Realität du bekommst.</li>
+            <li>Randomisierung auf null: Stimme auf perfekte Sim-Punktzahl, übertrage ihn — und sieh die Punktzahl abstürzen. Du hast die Lücke getroffen.</li>
+            <li>Erhöhe die Randomisierung und stimme neu: Die Sim-Punktzahl fällt, die Real-Punktzahl steigt. Finde den Sweet Spot.</li>
+            <li>Drücke bei deiner besten Einstellung ein paarmal auf NEUE REALITÄT — Robustheit heißt: Der Real-Punktzahl ist egal, welche Realität du bekommst.</li>
           </ul>
         </>
       ),
