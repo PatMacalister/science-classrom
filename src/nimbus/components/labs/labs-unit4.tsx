@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { pickTarget, TouchHint, useTightTouch } from "@/nimbus/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/nimbus/components/controls";
 import { clamp, rng } from "@/nimbus/lib/sim/helpers";
 import * as D from "@/nimbus/lib/sim/draw";
@@ -34,6 +35,9 @@ export function SoundingLab() {
   const [preset, setPreset] = useState("summer");
   const parcel = useRef({ z: 0, w: 0, free: false, trail: [] as number[], maxZ: 0 });
   const grab = useRef<"parcel" | number | null>(null);
+  const grabOff = useRef(0);
+  // the profile's nodes are one kilometre apart: 32 canvas units
+  const [tight, watchTouch] = useTightTouch(380 / TOP);
   const [status, setStatus] = useState("lift the parcel and let go");
 
   const T0 = env[0];
@@ -75,7 +79,8 @@ export function SoundingLab() {
   const Y = (z: number) => 410 - (z / TOP) * 380;
   const Zy = (y: number) => clamp(((410 - y) / 380) * TOP, 0, TOP);
 
-  const draw = (ctx: CanvasRenderingContext2D, dt: number) => {
+  const draw = (ctx: CanvasRenderingContext2D, dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     const pc = parcel.current;
     if (pc.free) {
       const steps = 40;
@@ -182,36 +187,35 @@ export function SoundingLab() {
     D.label(ctx, `${tl("w")} = ${pc.w.toFixed(1)} m/s`, cx, 64, { size: 11, mono: true, color: D.COL.muted });
   };
 
-  const onDown = (p: { x: number; y: number }) => {
+  const onDown = (p: PointerInfo) => {
     const pc = parcel.current;
     const pz = pc.z;
-    if (Math.hypot(p.x - X(Tp(pz)), p.y - Y(pz)) < 18 || (p.x < 620 && Math.abs(p.y - Y(pz)) < 12 && !env.some((c, i) => Math.hypot(p.x - X(c), p.y - Y(i)) < 12))) {
+    // The parcel (first, so it wins where it sits on a node) and the nodes of the
+    // environment profile: the nearest one within a finger's reach is grabbed.
+    const hit = pickTarget(p, [{ x: X(Tp(pz)), y: Y(pz), r: 18 }, ...env.map((c, i) => ({ x: X(c), y: Y(i), r: 16 }))]);
+    // level with the parcel but off to the side still lifts it
+    const band = hit === -1 && p.x < 620 && Math.abs(p.y - Y(pz)) < hitRadius(p, 12, 12);
+    if (hit === 0 || band) {
       grab.current = "parcel";
+      // grabbed a little off-centre, it keeps that offset instead of jumping under the finger
+      grabOff.current = hit === 0 ? Y(pz) - p.y : 0;
       pc.free = false;
       pc.w = 0;
       pc.trail = [];
       pc.maxZ = pz;
-      return;
+    } else if (hit > 0) {
+      grab.current = hit - 1;
+      grabOff.current = X(env[hit - 1]) - p.x;
     }
-    let best = -1;
-    let bd = 16;
-    env.forEach((c, i) => {
-      const dd = Math.hypot(p.x - X(c), p.y - Y(i));
-      if (dd < bd) {
-        bd = dd;
-        best = i;
-      }
-    });
-    if (best >= 0) grab.current = best;
   };
-  const onMove = (p: { x: number; y: number }) => {
+  const onMove = (p: PointerInfo) => {
     const g = grab.current;
     if (g === "parcel") {
-      parcel.current.z = Math.round(Zy(p.y) * 100) / 100;
+      parcel.current.z = Math.round(Zy(p.y + grabOff.current) * 100) / 100;
       parcel.current.maxZ = Math.max(parcel.current.maxZ, parcel.current.z);
     } else if (typeof g === "number") {
       const next = env.slice();
-      next[g] = clamp(Math.round(Tx(p.x) * 2) / 2, tMin, tMax);
+      next[g] = clamp(Math.round(Tx(p.x + grabOff.current) * 2) / 2, tMin, tMax);
       setEnv(next);
       setPreset("");
     }
@@ -238,6 +242,7 @@ export function SoundingLab() {
         onPointerUp={onUp}
         label="A temperature-height sounding with the environment's profile, the path of a parcel lifted from the ground, shaded CAPE and CIN, and a parcel you lift and release"
       />
+      <TouchHint show={tight} />
       <Controls>
         <Segmented
           label="Sounding"

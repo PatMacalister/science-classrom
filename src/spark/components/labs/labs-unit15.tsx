@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented } from "@/spark/components/controls";
 import { clamp } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -331,11 +332,10 @@ export function FaultFinderLab() {
         draw={draw}
         label="A faulty 555 blinker schematic with glowing probe points; clicking a node shows its multimeter reading so you can find the broken part"
         onClick={(p) => {
-          for (const n of NODES) {
-            if (Math.hypot(p.x - n.x, p.y - n.y) < 20) {
-              setLastProbe(n);
-              if (!solved) setProbeCount((c) => c + 1);
-            }
+          const i = pickTarget(p, NODES.map((n) => ({ x: n.x, y: n.y, r: 20 })));
+          if (i >= 0) {
+            setLastProbe(NODES[i]);
+            if (!solved) setProbeCount((c) => c + 1);
           }
         }}
       />

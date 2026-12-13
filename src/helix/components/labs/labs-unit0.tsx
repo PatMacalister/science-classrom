@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/helix/components/controls";
 import { clamp, rng } from "@/helix/lib/sim/helpers";
 import { tl as translate } from "@/helix/lib/labStrings";
@@ -174,13 +174,22 @@ export function CellLab() {
     D.meter(ctx, 230, 14, 180, "parts shown", String(visible.length), D.COL.amber);
   };
 
-  const pick = (x: number, y: number) => {
-    // smallest hit wins, so a ribosome inside the cytoplasm is still clickable
+  const pick = (pt: PointerInfo) => {
+    // smallest hit wins, so a ribosome inside the cytoplasm is still clickable;
+    // a part drawn smaller than a fingertip is given a fingertip's reach
+    const reach = hitRadius(pt, 0, 18);
     const hits = visible.filter((p) => {
       const g = tf(p);
-      return ((x - g.x) / g.rx) ** 2 + ((y - g.y) / g.ry) ** 2 <= 1;
+      return ((pt.x - g.x) / Math.max(g.rx, reach)) ** 2 + ((pt.y - g.y) / Math.max(g.ry, reach)) ** 2 <= 1;
     });
-    if (hits.length === 0) return;
+    if (hits.length === 0) {
+      // just outside the cell: a finger aiming at the thin outermost layer (wall or membrane)
+      const outer = [...visible].sort((a, b) => b.rx * b.ry - a.rx * a.ry)[0];
+      const g = outer ? tf(outer) : null;
+      const slack = hitRadius(pt, 0) - 22; // nothing extra at full size
+      if (g && slack > 0 && ((pt.x - g.x) / (g.rx + slack)) ** 2 + ((pt.y - g.y) / (g.ry + slack)) ** 2 <= 1) setPicked(outer.id);
+      return;
+    }
     hits.sort((a, b) => a.rx * a.ry - b.rx * b.ry);
     setPicked(hits[0].id);
   };
@@ -192,7 +201,7 @@ export function CellLab() {
         height={420}
         draw={draw}
         label="A cell in cross-section with its organelles"
-        onClick={(p) => pick(p.x, p.y)}
+        onClick={pick}
       />
       <Controls>
         <Segmented

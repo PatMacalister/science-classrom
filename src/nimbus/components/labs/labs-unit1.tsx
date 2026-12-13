@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
+import { pickTarget } from "@/nimbus/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/nimbus/components/controls";
 import { clamp, rng } from "@/nimbus/lib/sim/helpers";
 import * as D from "@/nimbus/lib/sim/draw";
@@ -439,6 +440,7 @@ export function PrecipTypeLab() {
   const [profile, setProfile] = useState<number[]>(PRESETS.snow);
   const [preset, setPreset] = useState("snow");
   const grab = useRef<number | null>(null);
+  const grabDx = useRef(0);
 
   const { states, maxMelt } = fallStates(profile);
   const ground = states[states.length - 1];
@@ -533,22 +535,16 @@ export function PrecipTypeLab() {
     });
   };
 
-  const nodeAt = (p: { x: number; y: number }) => {
-    let best = -1;
-    let bd = 22;
-    profile.forEach((c, i) => {
-      const d = Math.hypot(p.x - X(c), p.y - Y(LEVELS[i]));
-      if (d < bd) {
-        bd = d;
-        best = i;
-      }
-    });
-    if (best === -1 && p.x > PX0 - 20) {
-      // keyboard users: the nearest level by height
+  /** The node a press means: `direct` when the press is on (or a finger's reach from) the node itself. */
+  const nodeAt = (p: PointerInfo): { i: number; direct: boolean } => {
+    const hit = pickTarget(p, profile.map((c, i) => ({ x: X(c), y: Y(LEVELS[i]), r: 22 })));
+    if (hit >= 0) return { i: hit, direct: true };
+    if (p.x > PX0 - 20) {
+      // beside the curve (and for keyboard users): the nearest level by height
       const i = Math.round(((380 - p.y) / 310) * 6);
-      if (i >= 0 && i <= 6 && Math.abs(Y(LEVELS[i]) - p.y) < 26) best = i;
+      if (i >= 0 && i <= 6 && Math.abs(Y(LEVELS[i]) - p.y) < hitRadius(p, 26)) return { i, direct: false };
     }
-    return best;
+    return { i: -1, direct: false };
   };
 
   const setNode = (i: number, x: number) => {
@@ -565,14 +561,16 @@ export function PrecipTypeLab() {
         height={440}
         draw={draw}
         onPointerDown={(p) => {
-          const i = nodeAt(p);
+          const { i, direct } = nodeAt(p);
           if (i >= 0) {
             grab.current = i;
-            setNode(i, p.x);
+            // a node grabbed a little off-centre keeps that offset instead of jumping under the finger
+            grabDx.current = direct ? X(profile[i]) - p.x : 0;
+            setNode(i, p.x + grabDx.current);
           }
         }}
         onPointerMove={(p) => {
-          if (grab.current !== null) setNode(grab.current, p.x);
+          if (grab.current !== null) setNode(grab.current, p.x + grabDx.current);
         }}
         onPointerUp={() => (grab.current = null)}
         label="Snow falling from a cloud base at three kilometres through a temperature profile you shape, showing whether it lands as snow, rain, ice pellets or freezing rain"

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { TouchHint, useTightTouch } from "@/nimbus/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/nimbus/components/controls";
 import { clamp } from "@/nimbus/lib/sim/helpers";
 import * as D from "@/nimbus/lib/sim/draw";
@@ -548,6 +549,13 @@ export function ScoreSheetLab() {
   const [youT, setYouT] = useState<number[]>(ACT_T.slice(0, 10)); // starts equal to persistence
   const [youP, setYouP] = useState<number[]>(ACT_RAIN.slice(0, 10).map((r) => r * 100));
   const [day, setDay] = useState(4);
+  // a press on the chart can slide to the day meant: one column is narrower than a fingertip on a phone
+  const scrubbing = useRef(false);
+  const [tight, watchTouch] = useTightTouch(52);
+  const pickDay = (p: PointerInfo, start: boolean) => {
+    if (start) scrubbing.current = p.x > 60 && p.x < 580;
+    if (scrubbing.current) setDay(clamp(Math.floor(((p.x - 60) / 520) * 10) + 1, 1, 10));
+  };
 
   const days = Array.from({ length: 10 }, (_, i) => i + 1);
   const mae = (f: (d: number) => number) => days.reduce((s, d) => s + Math.abs(f(d) - ACT_T[d]), 0) / 10;
@@ -560,7 +568,8 @@ export function ScoreSheetLab() {
   const bsOff = brier((d) => OFF_P[d]);
   const skill = 1 - maeYou / maePers;
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     ctx.fillStyle = D.COL.space;
     ctx.fillRect(0, 0, 900, 440);
     D.panel(ctx, 10, 10, 600, 420);
@@ -622,10 +631,17 @@ export function ScoreSheetLab() {
         width={900}
         height={440}
         draw={draw}
-        onPointerDown={(p) => {
-          if (p.x > 60 && p.x < 580) setDay(clamp(Math.floor(((p.x - 60) / 520) * 10) + 1, 1, 10));
-        }}
+        onPointerDown={(p) => pickDay(p, true)}
+        onPointerMove={(p) => pickDay(p, false)}
+        onPointerUp={() => (scrubbing.current = false)}
         label="A ten-day forecast score sheet comparing your temperature and rain forecasts with persistence and an official forecast, with mean absolute errors and Brier scores"
+      />
+      <TouchHint
+        show={tight}
+        what={{
+          en: "The day columns are narrow on this screen: slide your finger across them, use the “Day” slider, or tap “Enlarge”.",
+          de: "Die Tagesspalten sind auf diesem Bildschirm schmal: Fahre mit dem Finger darüber, nimm den Regler „Tag“ oder tippe auf „Vergrößern“.",
+        }}
       />
       <Controls>
         <Slider label="Day" min={1} max={10} step={1} value={day} onChange={setDay} fmt={(v) => String(v)} />

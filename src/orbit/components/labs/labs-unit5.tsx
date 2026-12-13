@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Select, Slider, Toggle, useTl } from "@/orbit/components/controls";
 import { clamp, fmtInt, fmtSci, fmtSig, rng } from "@/orbit/lib/sim/helpers";
 import * as D from "@/orbit/lib/sim/draw";
@@ -283,8 +283,17 @@ export function HubbleLab() {
     D.label(ctx, Number.isFinite(H0) ? `H₀ = ${fmtSig(H0, 3)} km/s/Mpc` : tl("record two or more galaxies"), hx + 10, hy + 14, { size: 12, bold: true, color: D.COL.accent, align: "left", maxW: 250 });
   };
 
-  const fromPointer = (p: { x: number; y: number }) => {
-    if (p.x >= SX0 && p.x <= SX1 && p.y > 125 && p.y < 260) setLam(Math.round(clamp(nmOf(p.x), S0, S1) * 100) / 100);
+  // A press in the spectra starts moving the marker; after that only x counts,
+  // so a finger that drifts off the narrow strip keeps hold of it.
+  const fromPointer = (p: PointerInfo, start: boolean) => {
+    if (start && !(p.x >= SX0 && p.x <= SX1 && p.y > 125 - hitRadius(p, 0, 8) && p.y < 260 + hitRadius(p, 0, 8))) return false;
+    let nm = clamp(nmOf(p.x), S0, S1);
+    // The K line counts as hit within 0.06 nm, less than a canvas pixel: no
+    // fingertip can hold that. A touch that comes within a few screen pixels of
+    // the galaxy's K line settles on it; a mouse stays exact.
+    if (p.pointerType === "touch" && Math.abs(p.x - sx(obsK)) < hitRadius(p, 0, 5)) nm = obsK;
+    setLam(Math.round(nm * 100) / 100);
+    return true;
   };
 
   return (
@@ -295,15 +304,15 @@ export function HubbleLab() {
         draw={draw}
         onPointerDown={(p) => {
           if (p.y < 110) {
+            // the galaxy whose slot is nearest (the slots are 60 units wide)
             const i = Math.round((p.x - 40) / 60);
             if (i >= 0 && i < GALAXIES.length) setSel(GALAXIES[i].id);
             return;
           }
-          dragging.current = true;
-          fromPointer(p);
+          dragging.current = fromPointer(p, true);
         }}
         onPointerMove={(p) => {
-          if (dragging.current) fromPointer(p);
+          if (dragging.current) fromPointer(p, false);
         }}
         onPointerUp={() => (dragging.current = false)}
         label="Nine galaxies, the spectrum of the chosen one with its shifted calcium lines beside a laboratory reference, a movable wavelength marker, and a Hubble diagram of the recorded speeds against distance"

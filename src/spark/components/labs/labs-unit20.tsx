@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { pickTarget, TouchHint, useTightTouch } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -205,6 +206,7 @@ export function RoutePuzzleLab() {
   const [activeNet, setActiveNet] = useState(0);
   const [layer, setLayer] = useState<0 | 1>(0);
   const drawing = useRef(false);
+  const [tight, watchTouch] = useTightTouch(CELL);
 
   const key = (x: number, y: number) => `${x},${y}`;
   const cellAt = (px: number, py: number): [number, number] | null => {
@@ -231,9 +233,28 @@ export function RoutePuzzleLab() {
     return occ;
   };
 
-  const tryExtend = (px: number, py: number) => {
+  /**
+   * The cell a pointer means. A press has to begin on a pad (new trace), and a
+   * via is placed by pressing the end of the trace after switching layers:
+   * both snap to that cell when it is within a finger's reach, because one
+   * cell is smaller than a fingertip on a phone. Everything else is simply the
+   * cell under the pointer — the trace walks towards it from wherever it ends.
+   */
+  const cellFor = (p: PointerInfo, start: boolean): [number, number] | null => {
+    if (start) {
+      const net = NETS[activeNet];
+      const path = paths[net.name] ?? [];
+      const head = path[path.length - 1];
+      const anchors: Array<[number, number]> = !head ? [net.a, net.b] : head.layer !== layer ? [[head.x, head.y]] : [];
+      const i = pickTarget(p, anchors.map(([x, y]) => ({ x: GX + x * CELL + CELL / 2, y: GY + y * CELL + CELL / 2, hw: CELL / 2 })));
+      if (i >= 0) return anchors[i];
+    }
+    return cellAt(p.x, p.y);
+  };
+
+  const tryExtend = (p: PointerInfo, start = false) => {
     const net = NETS[activeNet];
-    const cell = cellAt(px, py);
+    const cell = cellFor(p, start);
     if (!cell) return;
     const [tx, ty] = cell;
     setPaths((old) => {
@@ -308,7 +329,8 @@ export function RoutePuzzleLab() {
     return acc + v;
   }, 0);
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     // board + grid
     ctx.fillStyle = "#14340f";
     ctx.beginPath();
@@ -408,13 +430,14 @@ export function RoutePuzzleLab() {
         label="A board grid with a chip in the middle and four pairs of pads; you drag from pad to pad to draw each net's trace on two copper layers, where traces on the same layer may not cross and the chip blocks the top layer"
         onPointerDown={(p) => {
           drawing.current = true;
-          tryExtend(p.x, p.y);
+          tryExtend(p, true);
         }}
         onPointerMove={(p) => {
-          if (drawing.current) tryExtend(p.x, p.y);
+          if (drawing.current) tryExtend(p);
         }}
         onPointerUp={() => (drawing.current = false)}
       />
+      <TouchHint show={tight} />
       <Controls>
         <Segmented
           label="Routing net"
@@ -634,12 +657,12 @@ export function LayoutMistakesLab() {
         draw={draw}
         label="A circuit board layout with hidden design mistakes; clicking a suspicious spot marks it and logs what is wrong"
         onClick={(p) => {
-          for (const m of MISTAKES) {
-            if (Math.hypot(p.x - m.x, p.y - m.y) <= m.r) {
-              setFound((f) => new Set(f).add(m.id));
-              setLastMsg({ label: m.label, detail: m.explain });
-              return;
-            }
+          const hit = pickTarget(p, MISTAKES);
+          if (hit >= 0) {
+            const m = MISTAKES[hit];
+            setFound((f) => new Set(f).add(m.id));
+            setLastMsg({ label: m.label, detail: m.explain });
+            return;
           }
           setLastMsg({ label: "—", detail: "Nothing wrong there — that part of the layout is honest work.", miss: true });
         }}
@@ -772,12 +795,12 @@ export function AssemblyOrderLab() {
         draw={draw}
         label="The blinker circuit board with its part outlines and a height ladder; you click the parts in soldering order from lowest to tallest"
         onClick={(p) => {
-          for (const part of PARTS) {
-            if (p.x >= part.x && p.x <= part.x + part.w && p.y >= part.y && p.y <= part.y + part.h) {
-              clickPart(part);
-              return;
-            }
-          }
+          // The chip's outline lies inside the socket's: the socket is the target
+          // until it is soldered in, the chip after that. Parts already placed
+          // no longer take a click, so a near miss goes to a part still open.
+          const open = PARTS.filter((part) => !placed.has(part.id) && (part.id !== "chip" || placed.has("socket")));
+          const hit = pickTarget(p, open.map((part) => ({ x: part.x + part.w / 2, y: part.y + part.h / 2, hw: part.w / 2, hh: part.h / 2 })));
+          if (hit >= 0) clickPart(open[hit]);
         }}
       />
       <Controls>

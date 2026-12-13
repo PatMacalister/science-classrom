@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
 import { fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -129,8 +130,9 @@ export function GatesLab() {
         draw={draw}
         label="The symbol of the chosen logic gate with clickable input switches A and B (only A for NOT), wires that light up when they carry a 1, and an output lamp showing 0 or 1"
         onClick={(p) => {
-          if (Math.hypot(p.x - 170, p.y - 100) < 45) setA((v) => !v);
-          else if (twoInputs && Math.hypot(p.x - 170, p.y - 200) < 45) setB((v) => !v);
+          const hit = pickTarget(p, twoInputs ? [{ x: 170, y: 100, r: 45 }, { x: 170, y: 200, r: 45 }] : [{ x: 170, y: 100, r: 45 }]);
+          if (hit === 0) setA((v) => !v);
+          else if (hit === 1) setB((v) => !v);
         }}
       />
       <Controls>
@@ -248,12 +250,12 @@ export function AdderLab() {
         draw={draw}
         label="A 4-bit ripple-carry adder: two rows of clickable bits A and B, the carries between columns and the binary and decimal sum"
         onClick={(p) => {
-          for (let i = 0; i < 4; i++) {
-            if (Math.abs(p.x - colX(i)) < 26) {
-              if (Math.abs(p.y - 70) < 26) setABits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-              if (Math.abs(p.y - 160) < 26) setBBits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-            }
-          }
+          // cells 0–3 are the bits of A, 4–7 those of B; the nearest cell within a finger's reach wins
+          const cells = [70, 160].flatMap((y) => [0, 1, 2, 3].map((i) => ({ x: colX(i), y, hw: 26 })));
+          const hit = pickTarget(p, cells);
+          if (hit < 0) return;
+          const i = hit % 4;
+          (hit < 4 ? setABits : setBBits)((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
         }}
       />
       <Readouts>

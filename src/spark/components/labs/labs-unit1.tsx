@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Select, Slider } from "@/spark/components/controls";
 import { clamp, e12Range, fmtSI, polyPath, Flow } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -96,7 +97,7 @@ export function FirstCircuitLab() {
         draw={draw}
         label="A battery, switch and lamp in a loop with moving current dots; opening the switch or adding a short-circuit wire changes the flow"
         onClick={(p) => {
-          if (Math.abs(p.x - 450) < 60 && Math.abs(p.y - 80) < 45) {
+          if (pickTarget(p, [{ x: 450, y: 80, hw: 60, hh: 45 }]) === 0) {
             setMode((m) => (m === "open" ? "normal" : "open"));
           }
         }}

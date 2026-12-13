@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
 import { clamp } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -86,12 +87,12 @@ export function AluLab() {
         draw={draw}
         label="A 4-bit ALU with clickable input bits A and B, the result of the chosen operation in unsigned and signed form and the zero, carry and negative flags"
         onClick={(p) => {
-          for (let i = 0; i < 4; i++) {
-            if (Math.abs(p.x - colX(i)) < 24) {
-              if (Math.abs(p.y - 60) < 24) setABits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-              if (Math.abs(p.y - 140) < 24) setBBits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-            }
-          }
+          // cells 0–3 are the bits of A, 4–7 those of B; the nearest cell within a finger's reach wins
+          const cells = [60, 140].flatMap((y) => [0, 1, 2, 3].map((i) => ({ x: colX(i), y, hw: 24 })));
+          const hit = pickTarget(p, cells);
+          if (hit < 0) return;
+          const i = hit % 4;
+          (hit < 4 ? setABits : setBBits)((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
         }}
       />
       <Controls>

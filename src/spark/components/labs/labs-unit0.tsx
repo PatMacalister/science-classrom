@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
 import { Controls, Slider } from "@/spark/components/controls";
 import { clamp, fmtSI, fmtSci, polyPath, Flow } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -106,11 +106,15 @@ export function CoulombLab() {
     D.label(ctx, "drag the charges around", 760, 34, { color: "rgba(148,163,179,0.5)", size: 12 });
   };
 
-  const hit = (x: number, y: number) => {
+  // the charge under the pointer; a finger reaches further than a mouse, and the nearer charge wins
+  const hit = (p: PointerInfo): 0 | 1 | 2 => {
     const { p1, p2 } = sim.current;
-    if (Math.hypot(x - p1.x, y - p1.y) < chargeRadius(q1) + 14) return 1;
-    if (Math.hypot(x - p2.x, y - p2.y) < chargeRadius(q2) + 14) return 2;
-    return 0;
+    const d1 = Math.hypot(p.x - p1.x, p.y - p1.y);
+    const d2 = Math.hypot(p.x - p2.x, p.y - p2.y);
+    const in1 = d1 < hitRadius(p, chargeRadius(q1) + 14);
+    const in2 = d2 < hitRadius(p, chargeRadius(q2) + 14);
+    if (in1 && in2) return d1 <= d2 ? 1 : 2;
+    return in1 ? 1 : in2 ? 2 : 0;
   };
 
   return (
@@ -120,7 +124,7 @@ export function CoulombLab() {
         height={440}
         draw={draw}
         label="Two draggable point charges with force arrows that grow, shrink and flip between attraction and repulsion as charge and distance change"
-        onPointerDown={(p) => (sim.current.drag = hit(p.x, p.y))}
+        onPointerDown={(p) => (sim.current.drag = hit(p))}
         onPointerMove={(p) => {
           const s = sim.current;
           if (!s.drag) return;
@@ -253,7 +257,7 @@ export function VoltageLab() {
         label="A positive test charge between two charged plates with field arrows and equipotential lines; its potential and energy change as it moves"
         onPointerDown={(p) => {
           const s = sim.current;
-          if (Math.hypot(p.x - s.x, p.y - s.y) < 26) {
+          if (Math.hypot(p.x - s.x, p.y - s.y) < hitRadius(p, 26)) {
             s.drag = true;
             s.released = false;
             s.arrived = false;

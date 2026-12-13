@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { type PointerInfo } from "@/shared/SimCanvas";
+import { pickTarget } from "@/strata/components/labs/touch";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Select, Toggle, useTl } from "@/strata/components/controls";
 import { clamp, fmtInt } from "@/strata/lib/sim/helpers";
 import * as D from "@/strata/lib/sim/draw";
@@ -242,17 +243,10 @@ export function DeepTimeLab() {
     if (hover.current) D.pointer(ctx, hover.current.x, hover.current.y, false);
   };
 
-  const pickAt = (p: { x: number; y: number }) => {
-    let best: string | null = null;
-    let bestD = 22;
-    for (const h of hits.current) {
-      const d = Math.hypot(h.x - p.x, h.y - p.y);
-      if (d < bestD) {
-        bestD = d;
-        best = h.id;
-      }
-    }
-    if (best) setPicked(best);
+  // the marker nearest to the pointer, within a finger's reach
+  const pickAt = (p: PointerInfo) => {
+    const i = pickTarget(p, hits.current.map((h) => ({ x: h.x, y: h.y, r: 22 })));
+    if (i >= 0) setPicked(hits.current[i].id);
   };
 
   return (

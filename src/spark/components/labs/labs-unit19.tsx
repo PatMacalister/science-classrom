@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Slider } from "@/spark/components/controls";
 import { clamp, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
@@ -97,12 +98,8 @@ export function HBridgeLab() {
         draw={draw}
         label="An H-bridge of four clickable switches around a DC motor, showing the current path, motor speed and a blown fuse on shoot-through"
         onClick={(p) => {
-          const hits: Array<[number, number, number]> = [[250, 110, 0], [250, 250, 1], [650, 110, 2], [650, 250, 3]];
-          for (const [x, y, i] of hits) {
-            if (Math.abs(p.x - x) < 36 && Math.abs(p.y - y) < 30) {
-              setSw((old) => old.map((v, k) => (k === i ? !v : v)));
-            }
-          }
+          const i = pickTarget(p, [[250, 110], [250, 250], [650, 110], [650, 250]].map(([x, y]) => ({ x, y, hw: 36, hh: 30 })));
+          if (i >= 0) setSw((old) => old.map((v, k) => (k === i ? !v : v)));
         }}
       />
       <Controls>
