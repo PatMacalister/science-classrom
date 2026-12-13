@@ -420,7 +420,7 @@ export const unit6: UnitModule = {
           <h2>What has been measured</h2>
           <p>
             <strong>Carbon dioxide.</strong> Continuous measurements at Mauna Loa in Hawaii began in 1958 at
-            315 parts per million (ppm). The annual mean passed 420 ppm in 2023 and is still climbing by
+            about 315 parts per million (ppm). The annual mean passed 420 ppm in 2023 and is still climbing by
             2–3 ppm a year. Air bubbles trapped in Antarctic ice show that for at least 800,000 years before
             industrialisation, CO₂ swung between about 180 ppm in ice ages and 300 ppm in warm periods; in 1850
             it stood at about 280 ppm. Today&rsquo;s level is about 50 % higher.

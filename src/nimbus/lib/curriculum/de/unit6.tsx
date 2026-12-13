@@ -371,8 +371,8 @@ export const unit6De: Record<string, LessonContentDe> = {
       <>
         <h2>Was gemessen wurde</h2>
         <p>
-          <strong>Kohlendioxid.</strong> Fortlaufende Messungen am Mauna Loa auf Hawaii begannen 1958 bei 315
-          Teilen pro Million (ppm). Der Jahresmittelwert überschritt 2023 die Marke von 420 ppm und steigt
+          <strong>Kohlendioxid.</strong> Fortlaufende Messungen am Mauna Loa auf Hawaii begannen 1958 bei etwa
+          315 Teilen pro Million (ppm). Der Jahresmittelwert überschritt 2023 die Marke von 420 ppm und steigt
           weiter um 2–3 ppm pro Jahr. Luftbläschen im antarktischen Eis zeigen, dass CO₂ vor der
           Industrialisierung mindestens 800.000 Jahre lang zwischen etwa 180 ppm in Eiszeiten und 300 ppm in
           Warmzeiten schwankte; 1850 lag es bei etwa 280 ppm. Der heutige Wert liegt rund 50 % höher.
