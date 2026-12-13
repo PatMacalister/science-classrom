@@ -501,7 +501,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             <strong>Eine stabile Hybridzone.</strong> Geht es den Hybriden etwas schlechter, kann sich
             ein schmaler Mischgürtel halten. Die ganz schwarze Rabenkrähe Westeuropas und die
             grau-schwarze Nebelkrähe des Ostens treffen in einer solchen Zone aufeinander, die in
-            Deutschland ungefähr der Elbe folgt und nur einige Dutzend Kilometer breit ist.
+            Deutschland ungefähr der Elbe folgt und nirgends mehr als etwa 150 km breit ist.
           </li>
           <li>
             <strong>Vollendete Artbildung.</strong> Scheitern die Hybriden, hinterlassen Individuen,
@@ -513,7 +513,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <span className="co-title">Wie lange dauert das?</span>
           <p>
             Eine feste Zeit gibt es nicht. Eine polyploide Pflanzenart kann in einer Generation
-            entstehen; die Buntbarsche des Victoriasees brauchten einige Tausend Jahre; viele Vogel- und
+            entstehen; die Buntbarsche des Victoriasees brauchten höchstens etwa 15.000 Jahre; viele Vogel- und
             Säugetierpaare brauchten eine Million Jahre Trennung oder mehr. Artbildung ist meist ein
             Nebenprodukt davon, dass Populationen getrennte Wege gehen. Einen Drang dazu gibt es nicht.
           </p>

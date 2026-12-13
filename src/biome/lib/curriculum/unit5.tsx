@@ -243,7 +243,7 @@ export const unit5: UnitModule = {
             The reasoning behind the prediction is coevolutionary. A flower whose spur is a little
             longer than the moth&rsquo;s tongue forces the moth to press in deeply, so pollen sticks
             to it. A moth with a longer tongue reaches more nectar. Each selects for greater length in
-            the other. Figs and their fig wasps have gone further: each of the roughly 750 fig species
+            the other. Figs and their fig wasps have gone further: each of the more than 750 fig species
             is pollinated by one or a few wasp species that can breed nowhere else.
           </p>
 
@@ -519,7 +519,7 @@ export const unit5: UnitModule = {
           </div>
           <p>
             Island species are also the most endangered. Having evolved without mammal predators, many
-            are helpless against the rats, cats and goats that people bring. About nine in ten of the
+            are helpless against the rats, cats and goats that people bring. The great majority of the
             bird species known to have died out since 1500 lived on islands.
           </p>
         </>

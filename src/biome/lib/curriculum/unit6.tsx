@@ -329,7 +329,7 @@ export const unit6: UnitModule = {
             The cod of the Grand Banks off Newfoundland had been fished for almost five hundred years.
             In the 1960s factory trawlers raised the catch to about 800,000 tonnes a year. The stock
             declined, the quotas remained too high, and in 1992, with the spawning stock at about one
-            per cent of its earlier level, Canada closed the fishery. Some 30,000 people lost their
+            per cent of its earlier level, Canada closed the fishery. More than 35,000 people lost their
             work. Three decades later the stock has only partly recovered.
           </p>
           <p>

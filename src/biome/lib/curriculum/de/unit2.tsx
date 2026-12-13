@@ -40,7 +40,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           <tbody>
             <tr><td>Atmosphäre</td><td>etwa 890 (590 vor der Industrialisierung)</td></tr>
             <tr><td>Landpflanzen</td><td>etwa 450</td></tr>
-            <tr><td>Böden einschließlich Permafrost</td><td>etwa 3.000</td></tr>
+            <tr><td>Böden einschließlich Permafrost</td><td>rund 2.500 bis 3.000</td></tr>
             <tr><td>Ozean, überwiegend Tiefenwasser</td><td>etwa 38.000</td></tr>
             <tr><td>Fossile Brennstoffe im Boden</td><td>mehrere Tausend</td></tr>
             <tr><td>Kalkstein und anderes Gestein</td><td>mehrere zehn Millionen</td></tr>
@@ -278,7 +278,7 @@ export const unit2De: Record<string, LessonContentDe> = {
 
         <h2>Warum der Mittelwert nicht genügt</h2>
         <p>
-          Rom und Chicago erhalten im Jahr ähnlich viel Niederschlag. In Rom fällt er im Winter, und
+          Rom und Chicago erhalten im Jahr beide etwa 750 bis 1.000 mm Niederschlag. In Rom fällt er im Winter, und
           die Sommer sind trocken, also besteht die natürliche Vegetation aus immergrünem Gebüsch und
           Eichenwald; um Chicago, wo der Regen in der Vegetationszeit fällt, gab es Hochgrasprärie und
           Laubwald. <strong>Wann</strong> das Wasser kommt, zählt so viel wie die Menge.
@@ -392,7 +392,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: ["um etwa 2 °C", "um etwa 6,5 °C", "um etwa 13 °C", "um etwa 26 °C"],
         answer: 2,
         explain:
-          "Etwa 6,5 °C je 1.000 m, also 13 °C für 2.000 m. Das entspricht ungefähr dem Unterschied im Jahresmittel zwischen München und Spitzbergen.",
+          "Etwa 6,5 °C je 1.000 m, also 13 °C für 2.000 m. Etwa so weit liegen die Jahresmittel von München und Longyearbyen auf Spitzbergen auseinander, nach neueren Mittelwerten rund 14 °C.",
       },
       {
         q: "Kakteen in Amerika und manche Wolfsmilchgewächse in Afrika sehen sich sehr ähnlich, gehören aber zu verschiedenen Pflanzenfamilien. Das ist ein Beispiel für …",
@@ -475,7 +475,7 @@ export const unit2De: Record<string, LessonContentDe> = {
 
         <h2>Gibt es einen Endpunkt?</h2>
         <p>
-          Um 1900 vertrat der amerikanische Botaniker Frederic Clements die Ansicht, die Sukzession
+          Anfang des 20. Jahrhunderts vertrat der amerikanische Botaniker Frederic Clements die Ansicht, die Sukzession
           führe zu einer einzigen, vom Klima bestimmten stabilen Schlussgesellschaft, der
           <strong> Klimax</strong>, und er verglich die Lebensgemeinschaft mit einem Organismus, der
           heranwächst. Sein Zeitgenosse Henry Gleason hielt dagegen, jede Art reagiere für sich auf die

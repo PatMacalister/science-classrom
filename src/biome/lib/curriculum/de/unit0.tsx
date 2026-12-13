@@ -282,7 +282,8 @@ export const unit0De: Record<string, LessonContentDe> = {
             dünner als ein Haar. Wähle dann die Größe der Landschaft und einen Spitzenräuber. Das Labor
             teilt die Energie, die auf der obersten Ebene ankommt, durch den Jahresbedarf eines Tieres.
             Das ist eine Obergrenze: Kein Räuber erwischt alles, was seine Ebene hervorbringt. Die
-            Energiebedarfe sind gerundete Schätzwerte für erwachsene Tiere.
+            Produktionswerte und Energiebedarfe sind gerundete Schätzwerte; die Bedarfe gelten für
+            erwachsene Tiere.
           </p>
           <ul>
             <li>Wie viele Füchse ernähren 100 km² Wald mit den Voreinstellungen auf Ebene 4? Wie viele auf Ebene 3?</li>
@@ -441,7 +442,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           ochraceus</em>, von einem Stück Felsküste im US-Bundesstaat Washington, und zwar über Jahre
           immer wieder. Der Seestern frisst Miesmuscheln. Ohne ihn breiteten sich die Muscheln über den
           Fels aus und verdrängten Seepocken, Napfschnecken und Algen; die Artenzahl auf dem Fels sank
-          von fünfzehn auf acht. Paine nannte eine solche Art eine <strong>Schlüsselart</strong>: eine
+          etwa auf die Hälfte, nach Paines Zählung von fünfzehn auf acht. Paine nannte eine solche Art eine <strong>Schlüsselart</strong>: eine
           Art, deren Wirkung auf die Gemeinschaft weit größer ist, als ihre Zahl oder Masse vermuten
           lässt. Biber, die Teiche schaffen, und Feigenbäume, die tropische Tiere ernähren, wenn sonst
           nichts fruchtet, sind weitere Beispiele.

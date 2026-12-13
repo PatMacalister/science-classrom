@@ -527,7 +527,7 @@ export const unit4: UnitModule = {
               <strong>A stable hybrid zone.</strong> If hybrids do somewhat worse, a narrow belt of
               mixing can persist. The all-black carrion crow of western Europe and the grey-and-black
               hooded crow of the east meet in such a zone, which runs through Germany roughly along the
-              Elbe and is only some tens of kilometres wide.
+              Elbe and is nowhere more than about 150 km wide.
             </li>
             <li>
               <strong>Completed speciation.</strong> If hybrids fail, individuals that avoid mating
@@ -539,7 +539,7 @@ export const unit4: UnitModule = {
             <span className="co-title">How long does it take?</span>
             <p>
               There is no fixed time. A polyploid plant species can arise in one generation; the Lake
-              Victoria cichlids took a few thousand years; many pairs of birds and mammals needed a
+              Victoria cichlids took at most about 15,000 years; many pairs of birds and mammals needed a
               million years or more of separation. Speciation is usually a by-product of populations
               going their separate ways. There is no drive towards it.
             </p>

@@ -223,7 +223,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           als der Rüssel des Falters, zwingt den Falter, sich tief hineinzudrücken, sodass Pollen an
           ihm haftet. Ein Falter mit längerem Rüssel erreicht mehr Nektar. Jeder selektiert beim
           anderen auf größere Länge. Feigen und ihre Feigenwespen sind noch weiter gegangen: Jede der
-          rund 750 Feigenarten wird von einer oder wenigen Wespenarten bestäubt, die sich nirgends
+          mehr als 750 Feigenarten wird von einer oder wenigen Wespenarten bestäubt, die sich nirgends
           sonst fortpflanzen können.
         </p>
 
@@ -502,8 +502,8 @@ export const unit5De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Inselarten sind zugleich die am stärksten bedrohten. Ohne Raubsäuger entstanden, sind viele
-          den Ratten, Katzen und Ziegen hilflos ausgeliefert, die der Mensch mitbringt. Etwa neun von
-          zehn Vogelarten, deren Aussterben seit 1500 bekannt ist, lebten auf Inseln.
+          den Ratten, Katzen und Ziegen hilflos ausgeliefert, die der Mensch mitbringt. Die große
+          Mehrheit der Vogelarten, deren Aussterben seit 1500 bekannt ist, lebte auf Inseln.
         </p>
       </>
     ),

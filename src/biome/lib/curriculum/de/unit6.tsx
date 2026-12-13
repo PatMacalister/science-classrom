@@ -312,7 +312,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           Der Kabeljau der Grand Banks vor Neufundland war fast fünfhundert Jahre lang befischt worden.
           In den 1960er-Jahren steigerten Fabrikschiffe den Fang auf etwa 800.000 Tonnen im Jahr. Der
           Bestand ging zurück, die Quoten blieben zu hoch, und 1992, als der Laicherbestand bei etwa
-          einem Prozent seines früheren Werts lag, schloss Kanada die Fischerei. Rund 30.000 Menschen
+          einem Prozent seines früheren Werts lag, schloss Kanada die Fischerei. Mehr als 35.000 Menschen
           verloren ihre Arbeit. Drei Jahrzehnte später hat sich der Bestand erst teilweise erholt.
         </p>
         <p>

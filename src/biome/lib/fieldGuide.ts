@@ -104,8 +104,8 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
   { id: "decomposer", glyph: "🍄", name: "Decomposer", nameDe: "Destruent (Zersetzer)", kind: "interaction",
     fact: "fungi and bacteria that break dead material down to minerals, returning nutrients to the producers",
     factDe: "Pilze und Bakterien, die totes Material bis zu Mineralstoffen abbauen und so die Nährstoffe den Produzenten zurückgeben",
-    example: "a fallen beech leaf in a European forest is gone in two to three years; without decomposers the forest would bury itself",
-    exampleDe: "ein gefallenes Buchenblatt ist im europäischen Wald nach zwei bis drei Jahren verschwunden; ohne Zersetzer würde der Wald sich selbst begraben",
+    example: "a fallen beech leaf in a European forest is gone within a few years; without decomposers the forest would bury itself",
+    exampleDe: "ein gefallenes Buchenblatt ist im europäischen Wald nach wenigen Jahren verschwunden; ohne Zersetzer würde der Wald sich selbst begraben",
     hook: "Energy takes a *one-way street*; nutrients ride a *roundabout* — and the decomposers are the roundabout.",
     esel: "Energie fährt *Einbahnstraße*, Nährstoffe fahren *Kreisverkehr* — und die Destruenten sind der Kreisverkehr." },
   /* ---- population and community terms ---- */

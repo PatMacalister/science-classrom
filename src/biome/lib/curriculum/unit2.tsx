@@ -56,7 +56,7 @@ export const unit2: UnitModule = {
             <tbody>
               <tr><td>Atmosphere</td><td>about 890 (590 before industry)</td></tr>
               <tr><td>Land plants</td><td>about 450</td></tr>
-              <tr><td>Soils, including permafrost</td><td>about 3,000</td></tr>
+              <tr><td>Soils, including permafrost</td><td>roughly 2,500 to 3,000</td></tr>
               <tr><td>Ocean, mostly deep water</td><td>about 38,000</td></tr>
               <tr><td>Fossil fuels in the ground</td><td>several thousand</td></tr>
               <tr><td>Limestone and other rock</td><td>tens of millions</td></tr>
@@ -299,7 +299,7 @@ export const unit2: UnitModule = {
 
           <h2>Why the average is not enough</h2>
           <p>
-            Rome and Chicago receive a similar amount of precipitation in a year. Rome&rsquo;s falls in
+            Rome and Chicago both receive between about 750 and 1,000 mm of precipitation in a year. Rome&rsquo;s falls in
             winter and its summers are dry, so its natural vegetation is evergreen scrub and oak
             woodland; around Chicago, where rain falls in the growing season, there was tall-grass
             prairie and deciduous forest. <strong>When</strong> the water arrives matters as much as how
@@ -414,7 +414,7 @@ export const unit2: UnitModule = {
           choices: ["about 2 °C", "about 6.5 °C", "about 13 °C", "about 26 °C"],
           answer: 2,
           explain:
-            "About 6.5 °C per 1,000 m, so 13 °C for 2,000 m. That is roughly the difference in annual mean between Munich and Spitsbergen.",
+            "About 6.5 °C per 1,000 m, so 13 °C for 2,000 m. The annual means of Munich and Longyearbyen on Spitsbergen lie about that far apart, roughly 14 °C on recent averages.",
         },
         {
           q: "Cacti in America and some spurges in Africa look much alike but belong to different plant families. This is an example of …",
@@ -499,7 +499,7 @@ export const unit2: UnitModule = {
 
           <h2>Is there an end point?</h2>
           <p>
-            Around 1900 the American botanist Frederic Clements held that succession leads to a single
+            In the early twentieth century the American botanist Frederic Clements held that succession leads to a single
             stable final community fixed by the climate, the <strong>climax</strong>, and he compared
             the community to an organism that grows up. His contemporary Henry Gleason objected that
             each species responds to conditions on its own, and that communities are looser

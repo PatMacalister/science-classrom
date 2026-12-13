@@ -177,7 +177,7 @@ const PRODUCERS = [
 ];
 /** Rough field energy needs of one adult, kJ per year. */
 const PREDATORS = [
-  { id: "weasel", label: "Weasel", need: 2e5 },
+  { id: "weasel", label: "Weasel", need: 1e5 },
   { id: "fox", label: "Fox", need: 9e5 },
   { id: "wolf", label: "Wolf", need: 6e6 },
 ];

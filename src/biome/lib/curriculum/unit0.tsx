@@ -298,7 +298,7 @@ export const unit0: UnitModule = {
               upper levels would be thinner than a hair. Then choose the size of the landscape and a top
               predator. The lab divides the energy arriving at the top level by one animal&rsquo;s yearly
               need. That is an upper limit: no predator catches everything its level produces. The
-              energy needs are rounded estimates for adult animals.
+              production figures and energy needs are rounded estimates; the needs are for adult animals.
             </p>
             <ul>
               <li>With the defaults, how many foxes can 100 km² of forest feed at level 4? How many at level 3?</li>
@@ -461,7 +461,7 @@ export const unit0: UnitModule = {
             In the 1960s Robert Paine removed one species of starfish, <em>Pisaster ochraceus</em>, from
             a stretch of rocky shore in Washington State and kept removing it for years. The starfish
             eats mussels. Without it, mussels spread over the rock and crowded out barnacles, limpets
-            and algae; the number of species on the rock fell from fifteen to eight. Paine called such a
+            and algae; the number of species on the rock fell by about half, from fifteen to eight by Paine&rsquo;s count. Paine called such a
             species a <strong>keystone species</strong>: one whose effect on the community is far larger
             than its numbers or mass would suggest. Beavers, which create ponds, and fig trees, which
             feed tropical animals when nothing else fruits, are other examples.
