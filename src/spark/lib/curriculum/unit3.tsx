@@ -16,32 +16,34 @@ export function Pinout555() {
   ];
   return (
     <div className="diagram">
-      <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="555 timer pinout">
-        <rect x="200" y="70" width="240" height="120" rx="8" fill="#1c2635" stroke="#3d4f6b" strokeWidth="2" />
-        <path d="M 200 115 A 15 15 0 0 1 200 145" fill="#0c1017" stroke="#3d4f6b" strokeWidth="2" />
-        <text x="320" y="138" fill="#dde6f0" fontSize="22" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
-        {pinsBottom.map(([n, name], i) => {
-          const x = 230 + i * 60;
-          return (
-            <g key={n}>
-              <rect x={x - 7} y="190" width="14" height="18" fill="#3d4f6b" />
-              <text x={x} y="225" fill="#4cc9f0" fontSize="12" textAnchor="middle" fontFamily="monospace">{n}</text>
-              <text x={x} y="242" fill="#8fa0b3" fontSize="11" textAnchor="middle">{name}</text>
-            </g>
-          );
-        })}
-        {pinsTop.map(([n, name], i) => {
-          const x = 230 + i * 60;
-          return (
-            <g key={n}>
-              <rect x={x - 7} y="52" width="14" height="18" fill="#3d4f6b" />
-              <text x={x} y="42" fill="#4cc9f0" fontSize="12" textAnchor="middle" fontFamily="monospace">{n}</text>
-              <text x={x} y="26" fill="#8fa0b3" fontSize="11" textAnchor="middle">{name}</text>
-            </g>
-          );
-        })}
-        <text x="180" y="134" fill="#8fa0b3" fontSize="11" textAnchor="end">notch marks pin 1 side ⟶</text>
-      </svg>
+      <div className="diagram-scroll">
+        <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="555 timer pinout">
+          <rect x="200" y="70" width="240" height="120" rx="8" fill="#1c2635" stroke="#3d4f6b" strokeWidth="2" />
+          <path d="M 200 115 A 15 15 0 0 1 200 145" fill="#0c1017" stroke="#3d4f6b" strokeWidth="2" />
+          <text x="320" y="138" fill="#dde6f0" fontSize="22" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
+          {pinsBottom.map(([n, name], i) => {
+            const x = 230 + i * 60;
+            return (
+              <g key={n}>
+                <rect x={x - 7} y="190" width="14" height="18" fill="#3d4f6b" />
+                <text x={x} y="225" fill="#4cc9f0" fontSize="12" textAnchor="middle" fontFamily="monospace">{n}</text>
+                <text x={x} y="242" fill="#8fa0b3" fontSize="11" textAnchor="middle">{name}</text>
+              </g>
+            );
+          })}
+          {pinsTop.map(([n, name], i) => {
+            const x = 230 + i * 60;
+            return (
+              <g key={n}>
+                <rect x={x - 7} y="52" width="14" height="18" fill="#3d4f6b" />
+                <text x={x} y="42" fill="#4cc9f0" fontSize="12" textAnchor="middle" fontFamily="monospace">{n}</text>
+                <text x={x} y="26" fill="#8fa0b3" fontSize="11" textAnchor="middle">{name}</text>
+              </g>
+            );
+          })}
+          <text x="180" y="134" fill="#8fa0b3" fontSize="11" textAnchor="end">notch marks pin 1 side ⟶</text>
+        </svg>
+      </div>
       <div className="caption">
         The 555 in its 8-pin DIP package, viewed from above. Pin 1 is the first pin
         counter-clockwise from the notch — bottom-left here.

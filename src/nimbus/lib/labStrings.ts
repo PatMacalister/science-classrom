@@ -681,6 +681,9 @@ export const LAB_DE: Record<string, string> = {
   "A climate graph of monthly temperature and precipitation for a town placed by latitude, distance from the sea, prevailing wind, height and coastal current, with its Köppen climate group": "Ein Klimadiagramm der monatlichen Temperatur und des Niederschlags für eine Stadt, deren Lage durch Breite, Entfernung vom Meer, vorherrschenden Wind, Höhe und Küstenströmung bestimmt ist, mit ihrer Köppen-Gruppe",
   "Three linked charts from 2000 to 2100: an emissions path you choose, the resulting CO₂ concentration and the global warming with its likely range": "Drei verknüpfte Diagramme von 2000 bis 2100: ein Emissionspfad, den du wählst, die daraus folgende CO₂-Konzentration und die globale Erwärmung mit ihrer wahrscheinlichen Spanne",
   "A ten-day forecast score sheet comparing your temperature and rain forecasts with persistence and an official forecast, with mean absolute errors and Brier scores": "Ein Auswertungsbogen für zehn Tage Vorhersage, der deine Temperatur- und Regenvorhersagen mit der Persistenz und einer amtlichen Vorhersage vergleicht, mit mittleren absoluten Fehlern und Brier-Scores",
+
+  /* ---- strings found untranslated by the German lab scan ---- */
+  "mm/year": "mm/Jahr",
 };
 
 let active: Record<string, string> | null = null;

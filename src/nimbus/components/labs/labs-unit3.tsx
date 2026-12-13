@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { TouchHint, useTightTouch } from "@/nimbus/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/nimbus/components/controls";
 import { clamp, rng } from "@/nimbus/lib/sim/helpers";
 import * as D from "@/nimbus/lib/sim/draw";
@@ -111,8 +112,9 @@ export function FrontLab() {
     }
     D.curve(ctx, wedge, kind === "warm" ? D.COL.warm : D.COL.cold, 2.5);
     const lx = (x: number) => clamp(x, 70, 540);
-    if (kind === "warm") D.label(ctx, "warm air glides up", lx(xf + 160), zy(9), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
-    else D.label(ctx, "cold air pushes under", lx(xf - 150), zy(1.4), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
+    // these two captions are up to 170 wide: keep their centre that far from the panel's edges
+    if (kind === "warm") D.label(ctx, "warm air glides up", clamp(xf + 160, 100, 525), zy(9), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
+    else D.label(ctx, "cold air pushes under", clamp(xf - 150, 100, 525), zy(1.4), { size: 11, color: D.COL.text, bold: true, maxW: 170 });
     D.label(ctx, "cold air", lx(kind === "warm" ? xf + 240 : xf - 150), zy(kind === "warm" ? 0.5 : 0.6), { size: 11, color: D.COL.cold, bold: true });
     D.label(ctx, "warm air", lx(kind === "warm" ? xf + 40 : xf + 150), zy(kind === "warm" ? 7.5 : 0.6), { size: 11, color: D.COL.warm, bold: true });
     // clouds along the frontal surface
@@ -438,10 +440,11 @@ export function IsobarLab() {
     D.label(ctx, "thin arrow: geostrophic · green: surface", 750, 412, { size: 9, color: D.COL.muted, maxW: 260 });
   };
 
-  const handle = (p: { x: number; y: number }, down: boolean) => {
+  const handle = (p: PointerInfo, down: boolean) => {
     if (p.x > MAP_W) return;
     const dist = Math.hypot(p.x - station.x, p.y - station.y);
-    if (down && dist > 70) {
+    // the aiming zone around the station stays at least a thumb wide on a small screen
+    if (down && dist > hitRadius(p, 70, 28)) {
       setStation({ x: Math.round(clamp(p.x, 10, MAP_W - 10)), y: Math.round(clamp(p.y, 24, MAP_H - 10)) });
       setRevealed(false);
       aiming.current = false;
@@ -552,6 +555,9 @@ export function StationLogLab() {
   const [diam, setDiam] = useState(10);
   const [vol, setVol] = useState(157);
   const [sel, setSel] = useState(4);
+  // a press on the log can slide to the reading meant: two readings a day are closer together than a fingertip
+  const scrubbing = useRef(false);
+  const [tight, watchTouch] = useTightTouch(500 / 28);
 
   const area = Math.PI * (diam / 2) ** 2;
   const mm = (vol * 10) / area;
@@ -572,7 +578,8 @@ export function StationLogLab() {
   const X = (day: number) => GX + (day / 14) * GW;
   const PY = (p: number) => 60 + ((1030 - p) / 45) * 250;
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     ctx.fillStyle = D.COL.space;
     ctx.fillRect(0, 0, 900, 440);
 
@@ -628,8 +635,10 @@ export function StationLogLab() {
     D.meter(ctx, 700, 362, 170, "falls followed by rain", `${fallsWet} / ${falls}`, D.COL.good);
   };
 
-  const pick = (p: { x: number; y: number }) => {
-    if (p.x < GX - 10 || p.x > GX + GW + 10 || p.y > 330) return;
+  // the reading nearest to the pointer along the time axis
+  const pick = (p: PointerInfo, start: boolean) => {
+    if (start) scrubbing.current = !(p.x < GX - hitRadius(p, 10) || p.x > GX + GW + hitRadius(p, 10) || p.y > 330);
+    if (!scrubbing.current) return;
     const day = ((p.x - GX) / GW) * 14;
     let best = 0;
     LOG.forEach((r, i) => {
@@ -644,8 +653,17 @@ export function StationLogLab() {
         width={900}
         height={440}
         draw={draw}
-        onPointerDown={pick}
+        onPointerDown={(p) => pick(p, true)}
+        onPointerMove={(p) => pick(p, false)}
+        onPointerUp={() => (scrubbing.current = false)}
         label="A rain-gauge calculator from funnel diameter and collected volume, and a two-week weather log of pressure and rain with a selectable reading"
+      />
+      <TouchHint
+        show={tight}
+        what={{
+          en: "The readings lie close together on this screen: slide your finger along the log, use the “Reading” slider, or tap “Enlarge”.",
+          de: "Die Messwerte liegen auf diesem Bildschirm dicht beieinander: Fahre mit dem Finger über das Protokoll, nimm den Regler „Messung“ oder tippe auf „Vergrößern“.",
+        }}
       />
       <Controls>
         <Slider label="Funnel diameter" min={5} max={20} step={0.5} value={diam} onChange={setDiam} fmt={(v) => `${v} cm`} />

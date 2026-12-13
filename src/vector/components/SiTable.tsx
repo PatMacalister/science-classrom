@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode } from "react";
 import { KIND_ORDER, SI_ENTRIES, SI_BY_ID, kindVar, type SiEntry, type SiKind } from "@/vector/lib/si";
 import { useHashTarget, useTargetState } from "@/shared/hashTarget";
+import RefSheet from "@/shared/RefSheet";
 import { useLang, useT, type UIKey } from "@/vector/lib/i18n";
 
 export const KIND_KEYS: Record<SiKind, UIKey> = {
@@ -69,6 +70,8 @@ export default function SiTable() {
   // a deep link (…/units#<id>, as /search writes them) opens on that entry
   const target = useHashTarget(entryId);
   const [picked, setPicked] = useTargetState<string>(target, target || "g-earth");
+  // on a phone the detail opens as a bottom sheet after a tap or a deep link
+  const [sheetOpen, setSheetOpen] = useTargetState<boolean>(target, target !== "");
   const entry = SI_ENTRIES.find((e) => e.id === picked) ?? SI_ENTRIES[0];
 
   return (
@@ -84,7 +87,10 @@ export default function SiTable() {
                 type="button"
                 className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
-                onClick={() => setPicked(e.id)}
+                onClick={() => {
+                  setPicked(e.id);
+                  setSheetOpen(true);
+                }}
                 title={`${e.symbol} — ${lang === "de" ? e.nameDe : e.name}`}
               >
                 <span className="t-codon">{e.symbol}</span>
@@ -94,7 +100,9 @@ export default function SiTable() {
           </div>
         </section>
       ))}
-      <SiDetail entry={entry} />
+      <RefSheet open={sheetOpen} onClose={() => setSheetOpen(false)} lang={lang} anchorKey={picked}>
+        <SiDetail entry={entry} />
+      </RefSheet>
     </div>
   );
 }
@@ -118,7 +126,7 @@ export function SiList({ query }: { query: string }) {
   if (rows.length === 0) return <p className="pt-empty">{t("siNoHit", { q: query.trim() })}</p>;
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="pt-list-wrap">
       <table className="pt-list">
         <thead>
           <tr>

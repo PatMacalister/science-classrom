@@ -165,7 +165,7 @@ export function BalanceLab() {
     if (balanced && simplest) {
       D.label(ctx, "⚖ balanced — every atom accounted for. Lavoisier approves.", 450, msgY, { size: 15, color: D.COL.good, bold: true });
     } else if (balanced) {
-      D.label(ctx, `balanced — but every coefficient is divisible by ${g}. Find the smallest set!`, 450, msgY, { size: 14, color: D.COL.amber });
+      D.label(ctx, tl("balanced — but every coefficient is divisible by {n}. Find the smallest set!").replace("{n}", String(g)), 450, msgY, { size: 14, color: D.COL.amber });
     } else {
       const off = elements.filter((el) => (leftTotals[el] ?? 0) !== (rightTotals[el] ?? 0));
       D.label(ctx, `${tl("not balanced:")} ${off.join(", ")}`, 450, msgY, { size: 14, color: D.COL.bad });
@@ -413,7 +413,7 @@ export function ReactionTypeLab() {
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     D.panel(ctx, 80, 60, 740, 116);
-    D.label(ctx, `reaction ${i + 1} of ${CARDS.length}`, 450, 84, { color: D.COL.muted, size: 11 });
+    D.label(ctx, tl("reaction {i} of {n}").replace("{i}", String(i + 1)).replace("{n}", String(CARDS.length)), 450, 84, { color: D.COL.muted, size: 11 });
     D.label(ctx, card.eq, 450, 124, { size: 24, bold: true, color: D.COL.accent, mono: true });
     D.label(ctx, picked ? TYPE_PATTERN[card.type] : "which pattern is this?", 450, 156, {
       color: picked ? D.COL.amber : D.COL.muted, size: picked ? 14 : 12, mono: !!picked,
@@ -421,7 +421,7 @@ export function ReactionTypeLab() {
 
     if (picked) {
       D.panel(ctx, 80, 196, 740, 150, correct ? "rgba(71,194,107,0.10)" : "rgba(242,109,109,0.10)");
-      D.label(ctx, correct ? "correct" : `it is ${TYPE_LABEL[card.type]}`, 450, 226, {
+      D.label(ctx, correct ? "correct" : `${tl("it is")} ${tl(TYPE_LABEL[card.type])}`, 450, 226, {
         size: 18, bold: true, color: correct ? D.COL.good : D.COL.bad,
       });
       // translate before wrapping — the per-line tl() inside D.label could
@@ -438,7 +438,7 @@ export function ReactionTypeLab() {
       }
       D.label(ctx, line.trim(), 450, ly, { color: D.COL.text, size: 13 });
       if (!correct) {
-        D.label(ctx, `you said ${TYPE_LABEL[picked]}: ${TYPE_PATTERN[picked]}`, 450, 326, {
+        D.label(ctx, `${tl("you said")} ${tl(TYPE_LABEL[picked])}: ${tl(TYPE_PATTERN[picked])}`, 450, 326, {
           color: D.COL.muted, size: 12, mono: true,
         });
       }
@@ -604,11 +604,11 @@ export function ConservationLab() {
       ctx.globalAlpha = p;
       if (demo.gasLeaves) {
         D.arrow(ctx, lx, jarY - 26, lx, gy, "rgba(167,243,208,0.9)", 2.5, 8);
-        D.label(ctx, `${demo.gasName} escapes`, lx, gy - 16, { color: "#a7f3d0", size: 12, bold: true });
+        D.label(ctx, tl("{gas} escapes").replace("{gas}", demo.gasName), lx, gy - 16, { color: "#a7f3d0", size: 12, bold: true });
       } else {
         D.arrow(ctx, lx - 90, gy - 10, lx - 30, jarY + 20, "rgba(76,201,240,0.9)", 2.5, 8);
         D.arrow(ctx, lx + 90, gy - 10, lx + 30, jarY + 20, "rgba(76,201,240,0.9)", 2.5, 8);
-        D.label(ctx, `${demo.gasName} joins from the air`, lx, gy - 24, {
+        D.label(ctx, tl("{gas} joins from the air").replace("{gas}", demo.gasName), lx, gy - 24, {
           color: "#4cc9f0", size: 12, bold: true,
         });
       }

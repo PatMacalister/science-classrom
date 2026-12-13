@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { Children, useEffect, useState, type ReactNode } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -18,7 +20,11 @@ interface CodeLine {
 const KW = ({ children }: { children: ReactNode }) => <span className="kw">{children}</span>;
 const FN = ({ children }: { children: ReactNode }) => <span className="fn">{children}</span>;
 const NUM = ({ children }: { children: ReactNode }) => <span className="num">{children}</span>;
-const CMT = ({ children }: { children: ReactNode }) => <span className="comment">{children}</span>;
+/** A code comment: its prose is translated, the numbers inside it are left alone. */
+function CMT({ children }: { children: ReactNode }) {
+  const tl = useTl();
+  return <span className="comment">{Children.map(children, (c) => (typeof c === "string" ? tl(c) : c))}</span>;
+}
 
 const LINES: CodeLine[] = [
   { text: "from machine import Pin", jsx: <><KW>from</KW> machine <KW>import</KW> Pin</> },
@@ -47,6 +53,7 @@ const STEPS: Array<{ line: number; led?: boolean; sleep?: boolean; loopTop?: boo
 const LOOP_BACK_TO = 3; // after the last step, jump to "while True:"
 
 export function BlinkCodeLab() {
+  const tl = useTl();
   const [stepIdx, setStepIdx] = useState(0);
   const [ledOn, setLedOn] = useState(false);
   const [running, setRunning] = useState(false);
@@ -97,35 +104,37 @@ export function BlinkCodeLab() {
         </pre>
         <div className="sim-side">
           <div className={`led-dot${ledOn ? " on" : ""}`} />
-          <div className="sim-note">the LED on GP15</div>
+          <div className="sim-note">{tl("the LED on GP15")}</div>
           <div className="sim-note">
-            loop passes: <b style={{ color: "var(--amber)" }}>{loops}</b>
+            {tl("loop passes:")} <b style={{ color: "var(--amber)" }}>{loops}</b>
           </div>
           <div className="sim-note">
-            {STEPS[stepIdx].sleep
-              ? "…sleeping — the CPU just waits here…"
-              : STEPS[stepIdx].loopTop
-                ? "while True: — jump back, forever"
-                : "executing this line"}
+            {tl(
+              STEPS[stepIdx].sleep
+                ? "…sleeping — the CPU just waits here…"
+                : STEPS[stepIdx].loopTop
+                  ? "while True: — jump back, forever"
+                  : "executing this line"
+            )}
           </div>
         </div>
       </div>
       <Controls>
         <div className="ctl-row">
-          <label>Execution</label>
+          <label>{tl("Execution")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={advance} disabled={running}>
-              ⏭ Step one line
+              {tl("⏭ Step one line")}
             </button>
             <button
               type="button"
               className={`seg-btn${running ? " active" : ""}`}
               onClick={() => setRunning((r) => !r)}
             >
-              {running ? "⏸ Pause" : "▶ Run"}
+              {tl(running ? "⏸ Pause" : "▶ Run")}
             </button>
             <button type="button" className="seg-btn" onClick={reset}>
-              ↺ Reset
+              {tl("↺ Reset")}
             </button>
           </div>
         </div>
@@ -146,6 +155,7 @@ export function BlinkCodeLab() {
 const ADC_BITS = [2, 3, 4, 8];
 
 export function AdcLab() {
+  const tl = useTl();
   const [volts, setVolts] = useState(1.8);
   const [bitsIdx, setBitsIdx] = useState(1);
   const [lamp, setLamp] = useState(false);
@@ -169,7 +179,7 @@ export function AdcLab() {
     ctx.fillRect(px, py, pw, ph);
     ctx.strokeStyle = "#33445e";
     ctx.strokeRect(px, py, pw, ph);
-    D.label(ctx, `${bits}-bit ADC transfer curve — ${levels} levels`, px + pw / 2, py + 16, {
+    D.label(ctx, fill(tl("{0}-bit ADC transfer curve — {1} levels"), bits, levels), px + pw / 2, py + 16, {
       color: D.COL.accent,
       size: 13,
       bold: true,
@@ -234,7 +244,7 @@ export function AdcLab() {
           label="Resolution"
           value={String(bitsIdx)}
           onChange={(v) => setBitsIdx(Number(v))}
-          options={ADC_BITS.map((b, i) => ({ value: String(i), label: `${b} bits` }))}
+          options={ADC_BITS.map((b, i) => ({ value: String(i), label: `${b} ${tl("bits")}` }))}
         />
       </Controls>
       <div className="code-sim">
@@ -246,7 +256,7 @@ export function AdcLab() {
         </pre>
         <div className="sim-side">
           <div className={`led-dot${lamp ? " on" : ""}`} />
-          <div className="sim-note">software Schmitt trigger — slide the input slowly through 1.5 V and note the two different switching points</div>
+          <div className="sim-note">{tl("software Schmitt trigger — slide the input slowly through 1.5 V and note the two different switching points")}</div>
         </div>
       </div>
       <Readouts>

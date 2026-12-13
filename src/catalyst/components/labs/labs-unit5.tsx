@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Slider, Segmented, useTl } from "@/catalyst/components/controls";
+import { tl as translate } from "@/catalyst/lib/labStrings";
 import { clamp, rng } from "@/catalyst/lib/sim/helpers";
 import * as D from "@/catalyst/lib/sim/draw";
 
@@ -113,7 +114,7 @@ export function EnergyLab() {
     const made = b.s >= 1;
     const stuck = !b.running && b.s === 0;
     D.meter(ctx, 80, 380, 190, "reaction type", dH < 0 ? "exothermic (releases)" : dH > 0 ? "endothermic (absorbs)" : "thermoneutral", dH < 0 ? D.COL.good : D.COL.bad);
-    D.meter(ctx, 285, 380, 190, "hill to climb", `${eaEff.toFixed(0)} kJ${catalyst === "on" ? " (catalyzed)" : ""}`, D.COL.amber);
+    D.meter(ctx, 285, 380, 190, "hill to climb", `${eaEff.toFixed(0)} kJ${catalyst === "on" ? ` ${tl("(catalyzed)")}` : ""}`, D.COL.amber);
     D.meter(ctx, 490, 380, 260, "last attempt", made ? "made it — products!" : stuck ? "rolled back — no reaction" : "…rolling…", made ? D.COL.good : stuck ? D.COL.bad : D.COL.muted);
   };
 
@@ -241,7 +242,7 @@ export function RateLab() {
     D.barGauge(ctx, 665, 140, 180, 16, rate / 12, D.COL.good);
     D.label(ctx, "A = red · B = cyan", 755, 190, { size: 11, color: D.COL.muted });
     D.label(ctx, "AB product = green", 755, 208, { size: 11, color: D.COL.muted });
-    D.label(ctx, `energy threshold: ${catalyst === "on" ? "LOWERED" : "full"}`, 755, 248, { size: 11.5, color: catalyst === "on" ? D.COL.good : D.COL.amber });
+    D.label(ctx, translate(catalyst === "on" ? "energy threshold: LOWERED" : "energy threshold: full"), 755, 248, { size: 11.5, color: catalyst === "on" ? D.COL.good : D.COL.amber });
     D.label(ctx, "slow collisions bounce,", 755, 296, { size: 11, color: D.COL.muted });
     D.label(ctx, "fast ones react", 755, 312, { size: 11, color: D.COL.muted });
   };

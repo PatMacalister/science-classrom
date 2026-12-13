@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider, Select } from "@/catalyst/components/controls";
+import { useRef, useState } from "react";
+import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { pickTarget, TouchHint, useTightTouch } from "@/catalyst/components/labs/touch";
+import { Controls, Readout, Readouts, Segmented, Slider, Select, useTl } from "@/catalyst/components/controls";
 import { clamp } from "@/catalyst/lib/sim/helpers";
 import * as D from "@/catalyst/lib/sim/draw";
 import { ELEMENTS } from "@/catalyst/lib/elements";
@@ -27,6 +28,7 @@ function shellsFor(electrons: number): number[] {
  * ===================================================================== */
 
 export function AtomBuilderLab() {
+  const tl = useTl();
   const { lang } = useLang();
   const [p, setP] = useState(6);
   const [n, setN] = useState(6);
@@ -35,7 +37,7 @@ export function AtomBuilderLab() {
   const el = ELEMENTS[p - 1];
   const elName = lang === "de" ? el.nameDe : el.name;
   const charge = p - e;
-  const chargeLabel = charge === 0 ? "neutral atom" : charge > 0 ? `${charge}+ ion (cation)` : `${-charge}− ion (anion)`;
+  const chargeLabel = charge === 0 ? "neutral atom" : charge > 0 ? tl("{n}+ ion (cation)").replace("{n}", String(charge)) : tl("{n}− ion (anion)").replace("{n}", String(-charge));
   const commonN = Math.round(Number.parseFloat(el.mass.replace(/[()]/g, ""))) - p;
   const shells = shellsFor(e);
 
@@ -91,7 +93,7 @@ export function AtomBuilderLab() {
     });
     D.label(
       ctx,
-      n === commonN ? "most common isotope" : `isotope ${el.symbol}-${p + n}`,
+      n === commonN ? "most common isotope" : `${tl("isotope")} ${el.symbol}-${p + n}`,
       745,
       310,
       { size: 13, color: n === commonN ? D.COL.good : D.COL.violet }
@@ -123,6 +125,7 @@ export function AtomBuilderLab() {
 const SHELL_ELEMENTS = ELEMENTS.slice(0, 20);
 
 export function ShellLab() {
+  const tl = useTl();
   const { lang } = useLang();
   const [z, setZ] = useState(11);
   const [placed, setPlaced] = useState(11);
@@ -146,7 +149,7 @@ export function ShellLab() {
     for (let s = 0; s < 4; s++) {
       const y = 90 + s * 66;
       const count = shells[s] ?? 0;
-      D.label(ctx, `shell ${capNames[s]}`, 700, y - 14, { size: 12, color: D.COL.muted });
+      D.label(ctx, `${tl("shell")} ${capNames[s]}`, 700, y - 14, { size: 12, color: D.COL.muted });
       D.barGauge(ctx, 590, y, 220, 20, count / caps[s], count === caps[s] ? D.COL.good : D.COL.accent, `${count} / ${caps[s]}`);
     }
 
@@ -159,7 +162,7 @@ export function ShellLab() {
         14,
         260,
         "verdict",
-        isNoble ? "full shell — noble & lazy" : valence <= 3 ? `wants to LOSE ${valence}` : valence >= 6 && valence < 8 ? `wants to GAIN ${8 - valence}` : "shares instead",
+        isNoble ? "full shell — noble & lazy" : valence <= 3 ? tl("wants to LOSE {n}").replace("{n}", String(valence)) : valence >= 6 && valence < 8 ? tl("wants to GAIN {n}").replace("{n}", String(8 - valence)) : "shares instead",
         isNoble ? D.COL.violet : D.COL.good
       );
     }
@@ -257,8 +260,14 @@ function trendCell(z: number): { col: number; period: number } {
 
 export function TrendsLab() {
   const [trend, setTrend] = useState<TrendKey>("radius");
-  const [hover, setHover] = useState<number | null>(null);
+  // `pinned` is the element last tapped or clicked and stays until the next
+  // tap; `hover` is the one under a mouse pointer and wins while it is there
+  const [pinned, setPinned] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const hover = hovered ?? pinned;
+  const pressed = useRef(false);
   const { lang } = useLang();
+  const tl = useTl();
 
   const meta = TREND_META[trend];
   const values = TRENDS.map((r) => (trend === "en" ? r.en : trend === "radius" ? r.radius : r.ie));
@@ -271,7 +280,10 @@ export function TrendsLab() {
   const left = 120;
   const top = 80;
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const [tight, watchTouch] = useTightTouch(cellW - 5);
+
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     D.label(ctx, meta.title, 450, 26, { size: 16, bold: true, color: D.COL.accent });
     D.label(ctx, meta.note, 450, 48, { size: 12, color: D.COL.muted });
 
@@ -338,15 +350,22 @@ export function TrendsLab() {
     }
   };
 
-  const pick = (x: number, y: number) => {
-    for (const row of TRENDS) {
-      const { col, period } = trendCell(row.z);
-      const cx = left + (col - 1) * cellW;
-      const cy = top + (period - 1) * cellH;
-      if (x >= cx && x <= cx + cellW - 5 && y >= cy && y <= cy + cellH - 5) return row.z;
-    }
-    return null;
+  // the cell under the pointer, or the nearest one within a finger's reach
+  const pick = (p: PointerInfo) => {
+    const hw = (cellW - 5) / 2;
+    const hh = (cellH - 5) / 2;
+    const i = pickTarget(
+      p,
+      TRENDS.map((row) => {
+        const { col, period } = trendCell(row.z);
+        return { x: left + (col - 1) * cellW + hw, y: top + (period - 1) * cellH + hh, hw, hh };
+      })
+    );
+    return i >= 0 ? TRENDS[i].z : null;
   };
+
+  const shown = hover ? ELEMENTS[hover - 1] : null;
+  const shownValue = hover ? values[hover - 1] : null;
 
   return (
     <>
@@ -355,8 +374,24 @@ export function TrendsLab() {
         height={420}
         draw={draw}
         label="The first twenty elements as a small periodic table, each cell shaded by the chosen property, with a colour scale and the value of the element under the pointer"
-        onPointerMove={(pt) => setHover(pick(pt.x, pt.y))}
+        onPointerDown={(pt) => {
+          // a tap or click pins the element; one on empty space clears it
+          pressed.current = true;
+          setPinned(pick(pt));
+          setHovered(null);
+        }}
+        onPointerMove={(pt) => {
+          const z = pick(pt);
+          if (pressed.current) {
+            // a finger (or a held mouse button) sliding over the table moves the pin
+            if (z !== null) setPinned(z);
+          } else if (pt.pointerType !== "touch") {
+            setHovered(z);
+          }
+        }}
+        onPointerUp={() => (pressed.current = false)}
       />
+      <TouchHint show={tight} />
       <Controls>
         <Segmented
           label="Property"
@@ -373,6 +408,14 @@ export function TrendsLab() {
         <Readout label="Showing" value={meta.title} />
         <Readout label="Smallest" value={`${vMin} ${meta.unit}`} />
         <Readout label="Largest" value={`${vMax} ${meta.unit}`} tone="amber" />
+        <Readout
+          label="Selected element"
+          value={
+            shown
+              ? `${shown.symbol} \u2014 ${lang === "de" ? shown.nameDe : shown.name}: ${shownValue === null ? tl("no accepted value") : `${shownValue} ${meta.unit}`.trim()}`
+              : tl("pick an element in the table")
+          }
+        />
       </Readouts>
     </>
   );

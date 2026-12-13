@@ -56,10 +56,49 @@ export function useTargetState<T>(target: string, initial: T): [T, (value: T) =>
   return [value, (next: T) => setHeld({ target, value: next })];
 }
 
-/** Scroll the element with this DOM id to the middle of the view once it is on the page. */
+/**
+ * Bring an element into the part of the window that is really visible: below
+ * the sticky top bar and above an open bottom sheet (RefSheet on a phone).
+ * "center" centres it there; "ifNeeded" only scrolls when it is (partly)
+ * hidden. Scrolls instantly, so a later call is never undone by an animation
+ * that is still running. Inside a sideways-scrolling grid (the periodic
+ * table) it is centred horizontally too.
+ */
+export function revealElement(el: HTMLElement, mode: "center" | "ifNeeded" = "center"): void {
+  const bar = document.querySelector(".topbar");
+  const top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 8;
+  let bottom = window.innerHeight - 8;
+  const sheet = document.querySelector<HTMLElement>(".ref-sheet.open");
+  if (sheet && getComputedStyle(sheet).position === "fixed") bottom = sheet.getBoundingClientRect().top - 8;
+  el.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+  const r = el.getBoundingClientRect();
+  if (mode === "ifNeeded" && r.top >= top && r.bottom <= bottom) return;
+  const want = top + Math.max(0, (bottom - top - r.height) / 2);
+  window.scrollBy({ top: r.top - want, behavior: "instant" });
+}
+
+/**
+ * Scroll the element with this DOM id to the middle of the visible area once
+ * it is on the page. On a client-side navigation the router scrolls to the
+ * fragment itself, sometimes after this effect has run, so the position is
+ * settled again on the next frames.
+ */
 export function useScrollToTarget(domId: string): void {
   useEffect(() => {
     if (!domId) return;
-    document.getElementById(domId)?.scrollIntoView({ block: "center", inline: "center" });
+    const run = () => {
+      const el = document.getElementById(domId);
+      if (el) revealElement(el);
+    };
+    run();
+    let raf = requestAnimationFrame(() => {
+      run();
+      raf = requestAnimationFrame(run);
+    });
+    const late = window.setTimeout(run, 300);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(late);
+    };
   }, [domId]);
 }

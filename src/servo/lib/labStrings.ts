@@ -365,6 +365,13 @@ export const LAB_DE: Record<string, string> = {
   "A* rippling across a grid map toward the goal, with inflated walls tinted red": "A* breitet sich wellenförmig über eine Gitterkarte zum Ziel aus, aufgeblähte Wände sind rot getönt",
   "A robot arm's demonstration map and test results, success and failure rings across the spawn zone": "Demonstrationskarte und Testergebnisse eines Roboterarms, mit Ringen für Erfolg und Fehlschlag über die Spawn-Zone verteilt",
   "Step responses in the training simulation next to the deployed reality run and its score": "Sprungantworten in der Trainingssimulation neben dem deployten Lauf in der Realität und seiner Punktzahl",
+
+  /* ---- strings found untranslated by the German lab scan ---- */
+  "cell": "Zelle",
+  "cells": "Zellen",
+  "Ø error": "Ø-Fehler",
+  "angle = α·(angle + gyro·dt) + (1−α)·accel": "Winkel = α·(Winkel + Gyro·dt) + (1−α)·Beschl.",
+  "hold = µ · grip · 2 ≥ m·g": "Halt = µ · Griffkraft · 2 ≥ m·g",
 };
 
 let active: Record<string, string> | null = null;

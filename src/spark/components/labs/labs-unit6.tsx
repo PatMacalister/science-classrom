@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, drawWaves, e12Range, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -133,6 +135,7 @@ const FB_R_VALUES = e12Range(1000, 100000);
 type AmpMode = "noninv" | "inv" | "buffer";
 
 export function FeedbackAmpLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<AmpMode>("noninv");
   const [rfIdx, setRfIdx] = useState(FB_R_VALUES.indexOf(47000));
   const [rgIdx, setRgIdx] = useState(FB_R_VALUES.indexOf(10000));
@@ -157,9 +160,9 @@ export function FeedbackAmpLab() {
       560,
       290,
       [
-        { label: `input (±${amp.toFixed(1)} V)`, color: "#5a6b7d", fn: (t) => amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), width: 1.5 },
+        { label: fill(tl("input (±{0} V)"), amp.toFixed(1)), color: "#5a6b7d", fn: (t) => amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), width: 1.5 },
         {
-          label: clipping ? "output — CLIPPING at the rails!" : `output (gain ${gain.toFixed(1)}×)`,
+          label: clipping ? "output — CLIPPING at the rails!" : fill(tl("output (gain {0}×)"), gain.toFixed(1)),
           color: clipping ? "#f26d6d" : "#f6b26b",
           fn: (t) => clamp(gain * amp * Math.sin(2 * Math.PI * 1.5 * t - s.phase), -RAIL, RAIL),
         },
@@ -183,7 +186,8 @@ export function FeedbackAmpLab() {
     D.label(ctx, "out", ox + 122, oy, { color: D.COL.amber, size: 12 });
     if (mode === "noninv") {
       D.wire(ctx, [[20, oy + 16], [ox, oy + 16]]);
-      D.label(ctx, "in →  +", 34, oy + 34, { color: D.COL.accent, size: 11 });
+      // above the input wire, clear of the canvas edge and of the Rg label below it
+      D.label(ctx, "in →  +", 4, oy + 3, { color: D.COL.accent, size: 11, align: "left" });
       // feedback: out → Rf → (−); (−) → Rg → gnd
       D.wire(ctx, [[ox + 92, oy], [ox + 92, oy - 70]]);
       D.resistor(ctx, ox + 92, oy - 70, ox - 40, oy - 70, { label: `Rf ${fmtSI(rf, "Ω")}` });
@@ -192,7 +196,7 @@ export function FeedbackAmpLab() {
       D.ground(ctx, ox - 40, oy + 72);
     } else if (mode === "inv") {
       D.resistor(ctx, 10, oy - 16, ox, oy - 16, { label: `Rin ${fmtSI(rg, "Ω")}` });
-      D.label(ctx, "in", 14, oy - 36, { color: D.COL.accent, size: 11 });
+      D.label(ctx, "in", 4, oy - 36, { color: D.COL.accent, size: 11, align: "left" });
       D.wire(ctx, [[ox - 30, oy + 16], [ox, oy + 16]]);
       D.wire(ctx, [[ox - 30, oy + 16], [ox - 30, oy + 50]]);
       D.ground(ctx, ox - 30, oy + 52);
@@ -202,7 +206,8 @@ export function FeedbackAmpLab() {
       D.node(ctx, ox - 20, oy - 16);
     } else {
       D.wire(ctx, [[20, oy + 16], [ox, oy + 16]]);
-      D.label(ctx, "in →  +", 34, oy + 34, { color: D.COL.accent, size: 11 });
+      // above the input wire, clear of the canvas edge and of the Rg label below it
+      D.label(ctx, "in →  +", 4, oy + 3, { color: D.COL.accent, size: 11, align: "left" });
       D.wire(ctx, [[ox + 92, oy], [ox + 92, oy - 60], [ox - 20, oy - 60], [ox - 20, oy - 16], [ox, oy - 16]]);
       D.label(ctx, "output wired straight back to −", ox + 40, oy - 78, { color: D.COL.muted, size: 11 });
     }

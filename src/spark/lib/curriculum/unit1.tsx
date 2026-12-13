@@ -12,61 +12,63 @@ const WIRE = "#94a3b3";
 export function SymbolLegend() {
   return (
     <div className="diagram">
-      <svg viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="Common schematic symbols">
-        <g stroke={WIRE} strokeWidth="2" fill="none">
-          {/* battery */}
-          <g transform="translate(30,30)">
-            <line x1="0" y1="20" x2="24" y2="20" />
-            <line x1="24" y1="4" x2="24" y2="36" />
-            <line x1="34" y1="12" x2="34" y2="28" strokeWidth="5" />
-            <line x1="34" y1="20" x2="58" y2="20" />
+      <div className="diagram-scroll">
+        <svg viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="Common schematic symbols">
+          <g stroke={WIRE} strokeWidth="2" fill="none">
+            {/* battery */}
+            <g transform="translate(30,30)">
+              <line x1="0" y1="20" x2="24" y2="20" />
+              <line x1="24" y1="4" x2="24" y2="36" />
+              <line x1="34" y1="12" x2="34" y2="28" strokeWidth="5" />
+              <line x1="34" y1="20" x2="58" y2="20" />
+            </g>
+            {/* resistor */}
+            <g transform="translate(150,30)">
+              <polyline points="0,20 12,20 17,8 27,32 37,8 47,32 57,8 62,20 74,20" />
+            </g>
+            {/* switch */}
+            <g transform="translate(270,30)">
+              <line x1="0" y1="20" x2="18" y2="20" />
+              <circle cx="21" cy="20" r="3" fill={WIRE} />
+              <line x1="21" y1="20" x2="48" y2="2" />
+              <circle cx="52" cy="20" r="3" fill={WIRE} />
+              <line x1="55" y1="20" x2="74" y2="20" />
+            </g>
+            {/* lamp */}
+            <g transform="translate(390,30)">
+              <line x1="0" y1="20" x2="18" y2="20" />
+              <circle cx="37" cy="20" r="18" />
+              <line x1="25" y1="8" x2="49" y2="32" />
+              <line x1="49" y1="8" x2="25" y2="32" />
+              <line x1="55" y1="20" x2="74" y2="20" />
+            </g>
+            {/* LED */}
+            <g transform="translate(510,30)">
+              <line x1="0" y1="20" x2="20" y2="20" />
+              <polygon points="20,6 20,34 44,20" fill={WIRE} />
+              <line x1="44" y1="6" x2="44" y2="34" />
+              <line x1="44" y1="20" x2="64" y2="20" />
+              <line x1="34" y1="0" x2="44" y2="-8" />
+              <line x1="42" y1="4" x2="52" y2="-4" />
+            </g>
+            {/* ground */}
+            <g transform="translate(646,30)">
+              <line x1="20" y1="8" x2="20" y2="22" />
+              <line x1="6" y1="22" x2="34" y2="22" />
+              <line x1="11" y1="28" x2="29" y2="28" />
+              <line x1="16" y1="34" x2="24" y2="34" />
+            </g>
           </g>
-          {/* resistor */}
-          <g transform="translate(150,30)">
-            <polyline points="0,20 12,20 17,8 27,32 37,8 47,32 57,8 62,20 74,20" />
+          <g fill="#8fa0b3" fontSize="12" textAnchor="middle" fontFamily="sans-serif">
+            <text x="59" y="95">battery</text>
+            <text x="187" y="95">resistor</text>
+            <text x="307" y="95">switch</text>
+            <text x="427" y="95">lamp</text>
+            <text x="542" y="95">LED</text>
+            <text x="666" y="95">ground</text>
           </g>
-          {/* switch */}
-          <g transform="translate(270,30)">
-            <line x1="0" y1="20" x2="18" y2="20" />
-            <circle cx="21" cy="20" r="3" fill={WIRE} />
-            <line x1="21" y1="20" x2="48" y2="2" />
-            <circle cx="52" cy="20" r="3" fill={WIRE} />
-            <line x1="55" y1="20" x2="74" y2="20" />
-          </g>
-          {/* lamp */}
-          <g transform="translate(390,30)">
-            <line x1="0" y1="20" x2="18" y2="20" />
-            <circle cx="37" cy="20" r="18" />
-            <line x1="25" y1="8" x2="49" y2="32" />
-            <line x1="49" y1="8" x2="25" y2="32" />
-            <line x1="55" y1="20" x2="74" y2="20" />
-          </g>
-          {/* LED */}
-          <g transform="translate(510,30)">
-            <line x1="0" y1="20" x2="20" y2="20" />
-            <polygon points="20,6 20,34 44,20" fill={WIRE} />
-            <line x1="44" y1="6" x2="44" y2="34" />
-            <line x1="44" y1="20" x2="64" y2="20" />
-            <line x1="34" y1="0" x2="44" y2="-8" />
-            <line x1="42" y1="4" x2="52" y2="-4" />
-          </g>
-          {/* ground */}
-          <g transform="translate(646,30)">
-            <line x1="20" y1="8" x2="20" y2="22" />
-            <line x1="6" y1="22" x2="34" y2="22" />
-            <line x1="11" y1="28" x2="29" y2="28" />
-            <line x1="16" y1="34" x2="24" y2="34" />
-          </g>
-        </g>
-        <g fill="#8fa0b3" fontSize="12" textAnchor="middle" fontFamily="sans-serif">
-          <text x="59" y="95">battery</text>
-          <text x="187" y="95">resistor</text>
-          <text x="307" y="95">switch</text>
-          <text x="427" y="95">lamp</text>
-          <text x="542" y="95">LED</text>
-          <text x="666" y="95">ground</text>
-        </g>
-      </svg>
+        </svg>
+      </div>
       <div className="caption">The schematic symbols you&rsquo;ll meet throughout this course.</div>
     </div>
   );

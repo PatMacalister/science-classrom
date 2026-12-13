@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/vector/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/vector/components/controls";
 import { clamp } from "@/vector/lib/sim/helpers";
 import { tl as translate } from "@/vector/lib/labStrings";
 import * as D from "@/vector/lib/sim/draw";
@@ -245,6 +245,7 @@ export function FreeFallLab() {
  * ===================================================================== */
 
 export function ProjectileLab() {
+  const tl = useTl();
   const [speed, setSpeed] = useState(25);
   const [angle, setAngle] = useState(45);
 
@@ -312,7 +313,7 @@ export function ProjectileLab() {
         <Readout label="Range" value={`${range.toFixed(1)} m`} tone="amber" />
         <Readout label="Hang time" value={`${flight.toFixed(2)} s`} />
         <Readout label="Peak height" value={`${hMax.toFixed(1)} m`} />
-        <Readout label="Try it" value={angle === 45 ? "45° — the flat-ground optimum" : `compare with ${90 - angle}°`} tone="good" />
+        <Readout label="Try it" value={angle === 45 ? "45° — the flat-ground optimum" : tl("compare with {a}°").replace("{a}", String(90 - angle))} tone="good" />
       </Readouts>
     </>
   );

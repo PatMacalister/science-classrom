@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Slider, Segmented, Select, useTl } from "@/catalyst/components/controls";
+import { tl as translate } from "@/catalyst/lib/labStrings";
 import { clamp } from "@/catalyst/lib/sim/helpers";
 import * as D from "@/catalyst/lib/sim/draw";
 
@@ -70,7 +71,7 @@ export function RedoxLab() {
       D.label(ctx, "Cu²⁺ is reduced (gains 2 e⁻)", 715, 178, { size: 12.5, color: D.COL.accent });
       D.label(ctx, "zinc is the LESS noble metal:", 715, 218, { size: 12, color: D.COL.muted });
       D.label(ctx, "it gives electrons away first", 715, 236, { size: 12, color: D.COL.muted });
-      D.label(ctx, `blue fading: ${(p * 100).toFixed(0)} % reacted`, 715, 276, { size: 12.5, mono: true, color: D.COL.amber });
+      D.label(ctx, `${tl("blue fading:")} ${(p * 100).toFixed(0)} % ${tl("reacted")}`, 715, 276, { size: 12.5, mono: true, color: D.COL.amber });
     } else {
       D.label(ctx, "Cu + Zn²⁺ → no reaction", 715, 122, { size: 15, mono: true, bold: true, color: D.COL.bad });
       D.label(ctx, "copper is MORE noble than zinc —", 715, 160, { size: 12.5, color: D.COL.muted });
@@ -163,8 +164,8 @@ export function GalvanicLab() {
     ctx.fillRect(200, 120, 40, 210);
     ctx.fillStyle = C.color;
     ctx.fillRect(640, 120, 40, 210);
-    D.label(ctx, `${A.sym} (anode −)`, 220, 108, { size: 12.5, color: D.COL.text });
-    D.label(ctx, `${C.sym} (cathode +)`, 660, 108, { size: 12.5, color: D.COL.text });
+    D.label(ctx, `${A.sym} ${tl("(anode −)")}`, 220, 108, { size: 12.5, color: D.COL.text });
+    D.label(ctx, `${C.sym} ${tl("(cathode +)")}`, 660, 108, { size: 12.5, color: D.COL.text });
     D.label(ctx, `E° = ${A.e0.toFixed(2)} V`, 220, 396, { size: 11.5, mono: true, color: D.COL.muted });
     D.label(ctx, `E° = ${C.e0.toFixed(2)} V`, 660, 396, { size: 11.5, mono: true, color: D.COL.muted });
 
@@ -311,7 +312,7 @@ export function ElectrolysisLab() {
     D.panel(ctx, 660, 130, 200, 180, "#101825");
     D.label(ctx, "power supply", 760, 158, { size: 12, color: D.COL.muted });
     D.label(ctx, `${volts.toFixed(1)} V`, 760, 196, { size: 28, mono: true, bold: true, color: volts >= threshold ? D.COL.good : D.COL.muted });
-    D.label(ctx, volts < threshold ? `below ${threshold.toFixed(1)} V: nothing happens` : "splitting water!", 760, 236, {
+    D.label(ctx, volts < threshold ? tl("below {v} V: nothing happens").replace("{v}", threshold.toFixed(1)) : "splitting water!", 760, 236, {
       size: 12,
       color: volts < threshold ? D.COL.muted : D.COL.good,
     });
@@ -424,7 +425,7 @@ export function LemonLab() {
       14,
       280,
       "verdict",
-      !lit ? `dark — ${cells} lemon${cells > 1 ? "s give" : " gives"} only ${vTotal.toFixed(1)} V` : brightness > 0.5 ? "glowing nicely!" : "a dim but honest glow",
+      !lit ? translate(cells > 1 ? "dark — {n} lemons give only {v} V" : "dark — {n} lemon gives only {v} V").replace("{n}", String(cells)).replace("{v}", vTotal.toFixed(1)) : brightness > 0.5 ? "glowing nicely!" : "a dim but honest glow",
       lit ? D.COL.good : D.COL.bad
     );
     D.label(ctx, "each lemon ≈ 0.9 V but with huge internal resistance — series stacking adds voltage, not muscle", 450, 350, {

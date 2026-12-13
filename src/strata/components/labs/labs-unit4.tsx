@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
+import { pickTarget } from "@/strata/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/strata/components/controls";
 import { fmtInt, rng } from "@/strata/lib/sim/helpers";
 import * as D from "@/strata/lib/sim/draw";
@@ -616,15 +617,19 @@ export function CorrelationLab() {
   const hover = useRef<{ x: number; y: number } | null>(null);
   const rects = bedRects();
 
-  const hit = (p: { x: number; y: number }) => {
-    for (let c = 0; c < 3; c++) for (let i = 0; i < rects[c].length; i++) {
-      const r = rects[c][i];
-      if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) return { c, i };
-    }
-    return null;
+  const hit = (p: PointerInfo) => {
+    const beds = rects.flatMap((col, c) => col.map((r, i) => ({ c, i, x: r.x + r.w / 2, y: r.y + r.h / 2, hw: r.w / 2, hh: r.h / 2 })));
+    // A thin bed (the ash layer) is only a few pixels tall on a phone: it is
+    // given a band at least 20 screen pixels tall, at its thicker neighbours' cost.
+    const thin = beds.filter((b) => b.hh < hitRadius(p, 0, 10)).map((b) => ({ ...b, hh: hitRadius(p, 0, 10) }));
+    const t = thin.findIndex((b) => Math.abs(p.x - b.x) <= b.hw && Math.abs(p.y - b.y) <= b.hh);
+    if (t >= 0) return { c: thin[t].c, i: thin[t].i };
+    // otherwise the bed under the pointer, or the nearest one within a finger's reach
+    const k = pickTarget(p, beds);
+    return k >= 0 ? { c: beds[k].c, i: beds[k].i } : null;
   };
 
-  const click = (p: { x: number; y: number }) => {
+  const click = (p: PointerInfo) => {
     const h = hit(p);
     if (!h) return;
     if (!picked || picked.c === h.c || (picked.c !== 0 && h.c !== 0)) {

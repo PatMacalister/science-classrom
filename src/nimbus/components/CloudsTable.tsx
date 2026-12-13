@@ -11,6 +11,7 @@ import {
   type CloudKind,
 } from "@/nimbus/lib/clouds";
 import { useHashTarget, useTargetState } from "@/shared/hashTarget";
+import RefSheet from "@/shared/RefSheet";
 import { useLang, useT, type UIKey } from "@/nimbus/lib/i18n";
 
 export const KIND_KEYS: Record<CloudKind, UIKey> = {
@@ -78,6 +79,8 @@ export default function CloudsTable() {
   // a deep link (…/clouds#<id>, as /search writes them) opens on that entry
   const target = useHashTarget(entryId);
   const [picked, setPicked] = useTargetState<string>(target, target || "cumulonimbus");
+  // on a phone the detail opens as a bottom sheet after a tap or a deep link
+  const [sheetOpen, setSheetOpen] = useTargetState<boolean>(target, target !== "");
   const entry = CLOUD_ENTRIES.find((e) => e.id === picked) ?? CLOUD_ENTRIES[0];
 
   return (
@@ -93,7 +96,10 @@ export default function CloudsTable() {
                 type="button"
                 className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
-                onClick={() => setPicked(e.id)}
+                onClick={() => {
+                  setPicked(e.id);
+                  setSheetOpen(true);
+                }}
                 title={`${glyphOf(e, lang)} ${lang === "de" ? e.nameDe : e.name}`}
               >
                 <span className="t-codon">{glyphOf(e, lang)}</span>
@@ -103,7 +109,9 @@ export default function CloudsTable() {
           </div>
         </section>
       ))}
-      <CloudDetail entry={entry} />
+      <RefSheet open={sheetOpen} onClose={() => setSheetOpen(false)} lang={lang} anchorKey={picked}>
+        <CloudDetail entry={entry} />
+      </RefSheet>
     </div>
   );
 }
@@ -127,7 +135,7 @@ export function CloudsList({ query }: { query: string }) {
   if (rows.length === 0) return <p className="pt-empty">{t("atlasNoHit", { q: query.trim() })}</p>;
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="pt-list-wrap">
       <table className="pt-list">
         <thead>
           <tr>

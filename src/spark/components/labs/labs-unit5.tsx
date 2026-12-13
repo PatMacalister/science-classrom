@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, drawWaves, e12Range, fmtSI } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -11,6 +13,7 @@ import * as D from "@/spark/lib/sim/draw";
  * ===================================================================== */
 
 export function AcWaveformsLab() {
+  const tl = useTl();
   const [vp, setVp] = useState(9);
   const [freq, setFreq] = useState(50);
   const [showRms, setShowRms] = useState<"show" | "hide">("show");
@@ -29,7 +32,7 @@ export function AcWaveformsLab() {
     if (showRms === "show") {
       hlines.push({
         value: vrms,
-        label: `Vrms = ${vrms.toFixed(2)} V — the “equivalent DC”`,
+        label: fill(tl("Vrms = {0} V — the “equivalent DC”"), vrms.toFixed(2)),
         color: "rgba(71,194,107,0.8)",
       });
     }
@@ -80,7 +83,7 @@ export function AcWaveformsLab() {
         />
       </Controls>
       <Readouts>
-        <Readout label="Why RMS matters" value={`${vp.toFixed(1)} V AC heats a resistor exactly like ${vrms.toFixed(2)} V DC`} tone="good" />
+        <Readout label="Why RMS matters" value={fill(tl("{0} V AC heats a resistor exactly like {1} V DC"), vp.toFixed(1), vrms.toFixed(2))} tone="good" />
         <Readout label="Mains reference" value="“230 V / 120 V mains” are RMS values — the peaks are ×1.41 higher" />
       </Readouts>
     </>
@@ -97,6 +100,7 @@ const RECT_R_VALUES = e12Range(100, 10000);
 type RectMode = "half" | "bridge" | "smooth";
 
 export function RectifierLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<RectMode>("half");
   const [cIdx, setCIdx] = useState(RECT_C_VALUES.indexOf(100e-6));
   const [rIdx, setRIdx] = useState(RECT_R_VALUES.indexOf(1000));
@@ -148,7 +152,7 @@ export function RectifierLab() {
               ? "output — half-wave (1 diode)"
               : mode === "bridge"
                 ? "output — full-wave bridge (4 diodes)"
-                : `output — bridge + ${fmtSI(c, "F")} capacitor`,
+                : fill(tl("output — bridge + {0} capacitor"), fmtSI(c, "F")),
           color: "#f6b26b",
           fn: at(out),
         },
@@ -220,6 +224,7 @@ const FILT_C_VALUES = [1e-9, 10e-9, 100e-9, 1e-6];
 const FILT_F_VALUES = [20, 50, 100, 200, 500, 1000, 1600, 2000, 5000, 10000, 20000];
 
 export function FilterLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<"lp" | "hp">("lp");
   const [rIdx, setRIdx] = useState(FILT_R_VALUES.indexOf(1000));
   const [cIdx, setCIdx] = useState(FILT_C_VALUES.indexOf(100e-9));
@@ -248,10 +253,10 @@ export function FilterLab() {
       560,
       290,
       [
-        { label: `input — ${fmtSI(f, "Hz")} sine`, color: "#5a6b7d", fn: (t) => A * Math.sin(2 * Math.PI * f * t - s.phase), width: 1.5 },
-        { label: `output — ×${gain.toFixed(2)}`, color: "#f6b26b", fn: (t) => A * gain * Math.sin(2 * Math.PI * f * t - s.phase + phase) },
+        { label: fill(tl("input — {0} sine"), fmtSI(f, "Hz")), color: "#5a6b7d", fn: (t) => A * Math.sin(2 * Math.PI * f * t - s.phase), width: 1.5 },
+        { label: fill(tl("output — ×{0}"), gain.toFixed(2)), color: "#f6b26b", fn: (t) => A * gain * Math.sin(2 * Math.PI * f * t - s.phase + phase) },
       ],
-      { tSpan, vMin: -5, vMax: 5, timeLabel: `${fmtSI(tSpan / 6, "s", 2)}/div — 3 cycles` }
+      { tSpan, vMin: -5, vMax: 5, timeLabel: fill(tl("{0}/div — 3 cycles"), fmtSI(tSpan / 6, "s", 2)) }
     );
 
     // frequency-response inset (gain vs log f)

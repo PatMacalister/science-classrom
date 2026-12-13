@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -11,6 +14,7 @@ import * as D from "@/spark/lib/sim/draw";
  * ===================================================================== */
 
 export function HBridgeLab() {
+  const tl = useTl();
   const [sw, setSw] = useState([false, false, false, false]); // Q1 top-left, Q2 bottom-left, Q3 top-right, Q4 bottom-right
   const [duty, setDuty] = useState(80);
   const [blown, setBlown] = useState(false);
@@ -84,7 +88,7 @@ export function HBridgeLab() {
       D.label(ctx, "💥 SHOOT-THROUGH: both switches of one side ON = battery short!", 450, 350, { color: D.COL.bad, size: 14, bold: true });
     }
 
-    D.meter(ctx, 40, 60, 170, "state", blown ? "fuse blown — reset!" : forward ? `forward ${duty}%` : reverse ? `reverse ${duty}%` : braking ? "braking (coil shorted)" : "coasting", blown ? D.COL.bad : forward || reverse ? D.COL.good : D.COL.muted);
+    D.meter(ctx, 40, 60, 170, "state", blown ? "fuse blown — reset!" : forward ? fill(tl("forward {0}%"), duty) : reverse ? fill(tl("reverse {0}%"), duty) : braking ? "braking (coil shorted)" : "coasting", blown ? D.COL.bad : forward || reverse ? D.COL.good : D.COL.muted);
     D.meter(ctx, 40, 125, 170, "motor speed", `${Math.abs(s.speed * 9.55).toFixed(0)} rpm ${s.speed > 0.05 ? "→" : s.speed < -0.05 ? "←" : ""}`, D.COL.amber);
     D.meter(ctx, 40, 190, 170, "current path", forward ? "Q1 → M → Q4" : reverse ? "Q3 → M → Q2" : braking ? "M → M (loop)" : "none", D.COL.accent);
   };
@@ -97,23 +101,19 @@ export function HBridgeLab() {
         draw={draw}
         label="An H-bridge of four clickable switches around a DC motor, showing the current path, motor speed and a blown fuse on shoot-through"
         onClick={(p) => {
-          const hits: Array<[number, number, number]> = [[250, 110, 0], [250, 250, 1], [650, 110, 2], [650, 250, 3]];
-          for (const [x, y, i] of hits) {
-            if (Math.abs(p.x - x) < 36 && Math.abs(p.y - y) < 30) {
-              setSw((old) => old.map((v, k) => (k === i ? !v : v)));
-            }
-          }
+          const i = pickTarget(p, [[250, 110], [250, 250], [650, 110], [650, 250]].map(([x, y]) => ({ x, y, hw: 36, hh: 30 })));
+          if (i >= 0) setSw((old) => old.map((v, k) => (k === i ? !v : v)));
         }}
       />
       <Controls>
         <div className="ctl-row">
-          <label>Presets</label>
+          <label>{tl("Presets")}</label>
           <div className="seg">
-            <button type="button" className="seg-btn" onClick={() => preset("fwd")}>▶ Forward</button>
-            <button type="button" className="seg-btn" onClick={() => preset("rev")}>◀ Reverse</button>
-            <button type="button" className="seg-btn" onClick={() => preset("coast")}>〰 Coast</button>
-            <button type="button" className="seg-btn" onClick={() => preset("brake")}>■ Brake</button>
-            <button type="button" className="seg-btn" onClick={() => { setBlown(false); preset("coast"); }}>🔧 Replace fuse</button>
+            <button type="button" className="seg-btn" onClick={() => preset("fwd")}>{tl("▶ Forward")}</button>
+            <button type="button" className="seg-btn" onClick={() => preset("rev")}>{tl("◀ Reverse")}</button>
+            <button type="button" className="seg-btn" onClick={() => preset("coast")}>{tl("〰 Coast")}</button>
+            <button type="button" className="seg-btn" onClick={() => preset("brake")}>{tl("■ Brake")}</button>
+            <button type="button" className="seg-btn" onClick={() => { setBlown(false); preset("coast"); }}>{tl("🔧 Replace fuse")}</button>
           </div>
         </div>
         <Slider label="PWM duty (speed)" min={10} max={100} step={1} value={duty} onChange={setDuty} fmt={(v) => `${v}%`} />
@@ -131,6 +131,7 @@ export function HBridgeLab() {
  * ===================================================================== */
 
 export function ServoStepperLab() {
+  const tl = useTl();
   const [pulseMs, setPulseMs] = useState(1.5);
   const [autoStep, setAutoStep] = useState(0);
   const sim = useRef({ servoAngle: 0, stepIdx: 0, stepAngle: 0, stepAcc: 0 });
@@ -161,7 +162,7 @@ export function ServoStepperLab() {
     D.label(ctx, `${((s.servoAngle * 180) / Math.PI).toFixed(0)}°`, scx, scy - 60, { color: D.COL.amber, size: 14, bold: true, mono: true });
     // pulse train
     const py = 300;
-    D.label(ctx, `command: ${pulseMs.toFixed(2)} ms pulse, every 20 ms`, 230, py - 24, { color: D.COL.accent, size: 11 });
+    D.label(ctx, fill(tl("command: {0} ms pulse, every 20 ms"), pulseMs.toFixed(2)), 230, py - 24, { color: D.COL.accent, size: 11 });
     ctx.strokeStyle = D.COL.accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -205,7 +206,7 @@ export function ServoStepperLab() {
     const ra = -Math.PI / 2 + s.stepAngle;
     D.arrow(ctx, tcx - Math.cos(ra) * 48, tcy - Math.sin(ra) * 48, tcx + Math.cos(ra) * 52, tcy + Math.sin(ra) * 52, D.COL.accent, 5, 12);
     D.label(ctx, "stepper — the rotor snaps to whichever coil is energised", 650, 290, { color: D.COL.muted, size: 11 });
-    D.label(ctx, `coil sequence position: ${s.stepIdx + 1}/4 · digital motion, no sensor needed`, 650, 312, { color: "rgba(148,163,179,0.6)", size: 10 });
+    D.label(ctx, fill(tl("coil sequence position: {0}/4 · digital motion, no sensor needed"), s.stepIdx + 1), 650, 312, { color: "rgba(148,163,179,0.6)", size: 10 });
   };
 
   return (
@@ -214,13 +215,13 @@ export function ServoStepperLab() {
       <Controls>
         <Slider label="Servo pulse width" min={1.0} max={2.0} step={0.01} value={pulseMs} onChange={setPulseMs} fmt={(v) => `${v.toFixed(2)} ms`} />
         <div className="ctl-row">
-          <label>Stepper</label>
+          <label>{tl("Stepper")}</label>
           <div className="seg">
-            <button type="button" className="seg-btn" onClick={() => stepOnce(-1)}>⟲ step</button>
-            <button type="button" className="seg-btn" onClick={() => stepOnce(1)}>step ⟳</button>
+            <button type="button" className="seg-btn" onClick={() => stepOnce(-1)}>{tl("⟲ step")}</button>
+            <button type="button" className="seg-btn" onClick={() => stepOnce(1)}>{tl("step ⟳")}</button>
           </div>
         </div>
-        <Slider label="Stepper auto-run" min={-30} max={30} step={1} value={autoStep} onChange={setAutoStep} fmt={(v) => (v === 0 ? "stopped" : `${v} steps/s`)} />
+        <Slider label="Stepper auto-run" min={-30} max={30} step={1} value={autoStep} onChange={setAutoStep} fmt={(v) => (v === 0 ? tl("stopped") : fill(tl("{0} steps/s"), v))} />
       </Controls>
       <Readouts>
         <Readout label="Two philosophies" value="servo: analog feedback loop chasing a commanded angle · stepper: open-loop digital clicks you can count" tone="amber" />
@@ -235,6 +236,7 @@ export function ServoStepperLab() {
  * ===================================================================== */
 
 export function EncoderLab() {
+  const tl = useTl();
   const [speed, setSpeed] = useState(1.2);
   const sim = useRef({
     angle: 0,
@@ -294,9 +296,10 @@ export function EncoderLab() {
     D.meter(ctx, 350, 260, 160, "position count", String(s.count), D.COL.accent);
     D.meter(ctx, 525, 260, 170, "direction", speed > 0.02 ? "→ A leads B" : speed < -0.02 ? "← B leads A" : "stopped", speed > 0.02 ? D.COL.good : speed < -0.02 ? D.COL.amber : D.COL.muted);
     D.meter(ctx, 710, 260, 165, "the rule", "count on A's edge, read B for sign", D.COL.muted);
-    D.label(ctx, "reverse the wheel and watch which channel leads — that quarter-slot offset is the whole trick", 615, 330, {
+    D.wrapText(ctx, "reverse the wheel and watch which channel leads — that quarter-slot offset is the whole trick", 612, 322, 500, 15, {
       color: "rgba(148,163,179,0.6)",
       size: 11,
+      align: "center",
     });
   };
 
@@ -304,7 +307,7 @@ export function EncoderLab() {
     <>
       <SimCanvas width={900} height={350} draw={draw} label="A slotted encoder disc with two sensors a quarter slot apart, their A and B signals, and the position count and direction they give" />
       <Controls>
-        <Slider label="Wheel speed" min={-4} max={4} step={0.05} value={speed} onChange={setSpeed} fmt={(v) => `${v.toFixed(2)} rev/s`} />
+        <Slider label="Wheel speed" min={-4} max={4} step={0.05} value={speed} onChange={setSpeed} fmt={(v) => fill(tl("{0} rev/s"), v.toFixed(2))} />
       </Controls>
       <Readouts>
         <Readout label="Digital odometry" value="each slot edge is a click of distance; which channel leads is the direction — flip-flop logic (7.3) decodes it" tone="amber" />
@@ -339,6 +342,7 @@ function lineIntensity(x: number, y: number): number {
 }
 
 export function LineFollowerLab() {
+  const tl = useTl();
   const [base, setBase] = useState(90);
   const [kp, setKp] = useState(60);
   const [kd, setKd] = useState(25);
@@ -424,7 +428,7 @@ export function LineFollowerLab() {
       200,
       170,
       "status",
-      !seeing ? `line lost ${s.lost.toFixed(1)}s…` : "tracking ✓",
+      !seeing ? fill(tl("line lost {0}s…"), s.lost.toFixed(1)) : "tracking ✓",
       !seeing ? D.COL.bad : D.COL.good
     );
   };
@@ -437,9 +441,9 @@ export function LineFollowerLab() {
         <Slider label="Steering Kp" min={0} max={200} step={5} value={kp} onChange={setKp} fmt={(v) => String(v)} />
         <Slider label="Damping Kd" min={0} max={100} step={5} value={kd} onChange={setKd} fmt={(v) => String(v)} />
         <div className="ctl-row">
-          <label>Robot</label>
+          <label>{tl("Robot")}</label>
           <div className="seg">
-            <button type="button" className="seg-btn" onClick={reset}>↺ Back to start</button>
+            <button type="button" className="seg-btn" onClick={reset}>{tl("↺ Back to start")}</button>
           </div>
         </div>
       </Controls>

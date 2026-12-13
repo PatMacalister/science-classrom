@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Slider } from "@/servo/components/controls";
+import { Controls, Readout, Readouts, Slider, useTl } from "@/servo/components/controls";
 import { clamp } from "@/servo/lib/sim/helpers";
 import { tl as translate } from "@/servo/lib/labStrings";
 import * as D from "@/servo/lib/sim/draw";
@@ -22,6 +22,7 @@ function noiseAt(i: number, salt = 0): number {
  * ===================================================================== */
 
 export function BangBangLab() {
+  const tl = useTl();
   const [hyst, setHyst] = useState(0.4);
   const [noise, setNoise] = useState(0.05);
 
@@ -122,7 +123,7 @@ export function BangBangLab() {
       </Controls>
       <Readouts>
         <Readout label="Switching" value={sim.switches > 8 ? "chattering — noise is flipping the decision" : "calm"} tone={sim.switches > 8 ? "warn" : "good"} />
-        <Readout label="Oscillation" value={`±${(sim.amp * 100).toFixed(0)} cm — ${translate("never zero")}`} tone="amber" />
+        <Readout label="Oscillation" value={`±${(sim.amp * 100).toFixed(0)} cm — ${tl("never zero")}`} tone="amber" />
         <Readout label="Rule" value="two settings can bracket a target, never hold it" />
       </Readouts>
     </>
@@ -267,6 +268,7 @@ const LANE = 26; // px of grace either side of the line
 const LOOKAHEAD = 22; // px
 
 export function LineFollowerLab() {
+  const tl = useTl();
   const [speed, setSpeed] = useState(90);
   const [kp, setKp] = useState(2.5);
   const [kd, setKd] = useState(0);
@@ -390,10 +392,10 @@ export function LineFollowerLab() {
       <Readouts>
         <Readout
           label="Verdict"
-          value={clean ? `${translate("clean lap in")} ${sim.lapTime!.toFixed(1)} s` : sim.lapTime === null ? "lost the line for good" : `${translate("lap with")} ${sim.departures} ${translate("departure(s)")}`}
+          value={clean ? `${tl("clean lap in")} ${sim.lapTime!.toFixed(1)} s` : sim.lapTime === null ? "lost the line for good" : `${tl("lap with")} ${sim.departures} ${tl("departure(s)")}`}
           tone={clean ? "good" : "warn"}
         />
-        <Readout label="Ø error" value={`${(sim.avgE * 100).toFixed(0)} % ${translate("of the lane")}`} />
+        <Readout label="Ø error" value={`${(sim.avgE * 100).toFixed(0)} % ${tl("of the lane")}`} />
         <Readout label="Recipe" value="raise speed → wobble → add Kd → repeat" tone="amber" />
       </Readouts>
     </>

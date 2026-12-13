@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -19,6 +21,7 @@ const IF_FREQ = 10.7;
 const IF_BW = 0.25;
 
 export function MixerLab() {
+  const tl = useTl();
   const [lo, setLo] = useState(85.0);
 
   const products = MIX_STATIONS.flatMap((s) => [
@@ -41,7 +44,7 @@ export function MixerLab() {
     // IF filter window
     ctx.fillStyle = "rgba(71,194,107,0.12)";
     ctx.fillRect(fx(IF_FREQ - IF_BW), py, fx(IF_FREQ + IF_BW) - fx(IF_FREQ - IF_BW), ph);
-    D.label(ctx, `IF filter @ ${IF_FREQ} MHz`, fx(IF_FREQ) + 4, py + 14, { color: D.COL.good, size: 10, align: "left" });
+    D.label(ctx, fill(tl("IF filter @ {0} MHz"), IF_FREQ), fx(IF_FREQ) + 4, py + 14, { color: D.COL.good, size: 10, align: "left" });
 
     // original stations
     for (const s of MIX_STATIONS) {
@@ -85,7 +88,7 @@ export function MixerLab() {
       310,
       420,
       "landing in the IF filter",
-      tuned ? `${tuned.s.name} — shifted to ${tuned.f.toFixed(2)} MHz ♪` : "nothing — static. Slide the LO!",
+      tuned ? fill(tl("{0} — shifted to {1} MHz ♪"), tuned.s.name, tuned.f.toFixed(2)) : "nothing — static. Slide the LO!",
       tuned ? D.COL.good : D.COL.muted
     );
   };
@@ -111,6 +114,7 @@ export function MixerLab() {
 type IqMode = "tone" | "am" | "fm";
 
 export function IqLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<IqMode>("tone");
   const [dfreq, setDfreq] = useState(0.6);
   const [amp, setAmp] = useState(0.8);
@@ -160,14 +164,14 @@ export function IqLab() {
     s.scope.draw(ctx, 360, 30, 520, 220, { timeLabel: "1 s/div — two ADCs, 90° apart" });
 
     const magnitude = Math.sqrt(i * i + q * q);
-    D.meter(ctx, 360, 270, 240, "arrow length √(I²+Q²)", `${magnitude.toFixed(2)}  ← AM lives here`, mode === "am" ? D.COL.good : D.COL.muted);
+    D.meter(ctx, 360, 270, 240, "arrow length √(I²+Q²)", fill(tl("{0}  ← AM lives here"), magnitude.toFixed(2)), mode === "am" ? D.COL.good : D.COL.muted);
     D.meter(
       ctx,
       620,
       270,
       260,
       "spin rate (dφ/dt ÷ 2π)",
-      `${instFreq.toFixed(2)} Hz  ← FM lives here`,
+      fill(tl("{0} Hz  ← FM lives here"), instFreq.toFixed(2)),
       mode === "fm" ? D.COL.good : D.COL.muted
     );
     D.label(
@@ -225,6 +229,7 @@ function gauss() {
 }
 
 export function ConstellationLab() {
+  const tl = useTl();
   const [mod, setMod] = useState<ModName>("qpsk");
   const [noise, setNoise] = useState(0.1);
   const sim = useRef({
@@ -277,7 +282,7 @@ export function ConstellationLab() {
       D.wire(ctx, [[x - 6, y], [x + 6, y]], D.COL.accent, 2);
       D.wire(ctx, [[x, y - 6], [x, y + 6]], D.COL.accent, 2);
     }
-    D.label(ctx, `${C.name} — ${C.points.length} symbols, ${C.bits} bit${C.bits > 1 ? "s" : ""} each`, cx, cy + r + 34, { color: D.COL.accent, size: 12, bold: true });
+    D.label(ctx, fill(tl(C.bits > 1 ? "{0} — {1} symbols, {2} bits each" : "{0} — {1} symbols, {2} bit each"), C.name, C.points.length, C.bits), cx, cy + r + 34, { color: D.COL.accent, size: 12, bold: true });
 
     const ser = s.sent ? s.errors / s.sent : 0;
     D.meter(ctx, 480, 60, 190, "bits per symbol", String(C.bits), D.COL.accent);
@@ -289,7 +294,7 @@ export function ConstellationLab() {
       130,
       180,
       "good throughput",
-      `${(C.bits * (1 - ser)).toFixed(2)} bits/sym`,
+      fill(tl("{0} bits/sym"), (C.bits * (1 - ser)).toFixed(2)),
       D.COL.amber
     );
     D.meter(
@@ -320,9 +325,9 @@ export function ConstellationLab() {
         />
         <Slider label="Channel noise" min={0} max={0.35} step={0.01} value={noise} onChange={setNoise} fmt={(v) => v.toFixed(2)} />
         <div className="ctl-row">
-          <label>Statistics</label>
+          <label>{tl("Statistics")}</label>
           <div className="seg">
-            <button type="button" className="seg-btn" onClick={resetStats}>↺ Reset counters</button>
+            <button type="button" className="seg-btn" onClick={resetStats}>{tl("↺ Reset counters")}</button>
           </div>
         </div>
       </Controls>
@@ -349,6 +354,7 @@ const BURST_F = 106.8;
 const MORSE_PATTERN = "101010001110111011100010101000000000";
 
 export function WaterfallLab() {
+  const tl = useTl();
   const [tune, setTune] = useState(98.5);
   const sim = useRef<{ t: number; off: HTMLCanvasElement | null; burstUntil: number; morseText: string; lastSym: number }>({
     t: 0,
@@ -399,12 +405,12 @@ export function WaterfallLab() {
     }
 
     // paint waterfall scaled
-    const wx = 30, wy = 96, ww = 840, wh = 220;
+    const wx = 30, wy = 96, ww = 840, wh = 208;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(off, wx, wy, ww, wh);
     ctx.strokeStyle = "#33445e";
     ctx.strokeRect(wx, wy, ww, wh);
-    D.label(ctx, "newest rows arrive at the TOP — the waterfall remembers the last ~3 s", wx + 170, wy + wh + 14, { color: D.COL.muted, size: 10 });
+    D.label(ctx, "newest rows arrive at the TOP — the waterfall remembers the last ~3 s", wx, wy + wh + 14, { color: D.COL.muted, size: 10, align: "left" });
 
     // live spectrum trace on top
     ctx.strokeStyle = D.COL.accent;
@@ -433,7 +439,7 @@ export function WaterfallLab() {
     let heard = "…static…";
     let tone = D.COL.muted;
     if (station) {
-      heard = `♪ ${station.name} — demodulating FM`;
+      heard = fill(tl("♪ {0} — demodulating FM"), station.name);
       tone = D.COL.good;
     } else if (Math.abs(tune - MORSE_F) < 0.15) {
       const sym = Math.floor(s.t * 6);
@@ -441,7 +447,7 @@ export function WaterfallLab() {
         s.lastSym = sym;
         s.morseText = (s.morseText + (morseOn ? "▮" : "·")).slice(-40);
       }
-      heard = `beacon keying:  ${s.morseText}`;
+      heard = fill(tl("beacon keying:  {0}"), s.morseText);
       tone = D.COL.amber;
     } else if (Math.abs(tune - BURST_F) < 0.3) {
       heard = bursting ? "📡 digital burst — a keyfob just spoke!" : "quiet… press a car key (wait for a burst)";

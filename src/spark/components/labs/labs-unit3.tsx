@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Select, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, e12Range, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -20,6 +22,7 @@ const LED_COLORS: Record<string, { vf: number; hex: string; name: string }> = {
 const LED_R_VALUES = e12Range(47, 10000);
 
 export function DiodeLab() {
+  const tl = useTl();
   const [vs, setVs] = useState(9);
   const [color, setColor] = useState("red");
   const [rIdx, setRIdx] = useState(LED_R_VALUES.indexOf(470));
@@ -129,10 +132,10 @@ export function DiodeLab() {
           ]}
         />
         <div className="ctl-row">
-          <label>Casualties</label>
+          <label>{tl("Casualties")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => setDead(false)} disabled={!dead}>
-              🔧 Replace LED
+              {tl("🔧 Replace LED")}
             </button>
           </div>
         </div>
@@ -156,6 +159,7 @@ export function DiodeLab() {
 const RB_VALUES = e12Range(1000, 1000000);
 
 export function TransistorLab() {
+  const tl = useTl();
   const [vin, setVin] = useState(0);
   const [rbIdx, setRbIdx] = useState(RB_VALUES.indexOf(10000));
 
@@ -194,7 +198,7 @@ export function TransistorLab() {
     D.label(ctx, "E", 580, 300, { color: D.COL.muted, size: 11 });
 
     // base drive
-    D.label(ctx, `signal ${vin.toFixed(1)} V`, 160, 232, { color: D.COL.accent, size: 12 });
+    D.label(ctx, fill(tl("signal {0} V"), vin.toFixed(1)), 160, 232, { color: D.COL.accent, size: 12 });
     D.dot(ctx, 160, 260, 5, D.COL.accent);
     D.wire(ctx, [[160, 260], [220, 260]]);
     D.resistor(ctx, 220, 260, 380, 260, { label: `Rb ${fmtSI(rb, "Ω")}` });
@@ -246,7 +250,7 @@ export function TransistorLab() {
         <Readout label="Current gain β" value="≈ 100 — every µA into the base allows 100 µA through the collector" />
         <Readout
           label="Effective gain now"
-          value={ib > 0 ? `Ic / Ib = ${(ic / ib).toFixed(0)}× ${region === "saturation" ? "(capped: saturated)" : ""}` : "—"}
+          value={ib > 0 ? `Ic / Ib = ${(ic / ib).toFixed(0)}× ${region === "saturation" ? tl("(capped: saturated)") : ""}` : "—"}
           tone={region === "saturation" ? "good" : "amber"}
         />
       </Readouts>
@@ -277,6 +281,7 @@ export function Timer555Lab({
   r2Init?: number;
   cInit?: number;
 }) {
+  const tl = useTl();
   const [r1Idx, setR1Idx] = useState(Math.max(0, r1Options.indexOf(r1Init)));
   const [r2Idx, setR2Idx] = useState(Math.max(0, r2Options.indexOf(r2Init)));
   const [cIdx, setCIdx] = useState(Math.max(0, cOptions.indexOf(cInit)));
@@ -351,7 +356,7 @@ export function Timer555Lab({
 
     // scope
     s.scope.draw(ctx, 470, 40, 410, 290, {
-      timeLabel: `${fmtSI(period / 2, "s", 2)} / div${rate !== 1 ? `  ·  ${rate < 1 ? "slowed" : "sped up"} ${rate < 1 ? (1 / rate).toFixed(1) : rate.toFixed(1)}×` : ""}`,
+      timeLabel: `${fmtSI(period / 2, "s", 2)} / div${rate !== 1 ? `  ·  ${rate < 1 ? tl("slowed") : tl("sped up")} ${rate < 1 ? (1 / rate).toFixed(1) : rate.toFixed(1)}×` : ""}`,
       hlines: [
         { trace: 0, value: 6, label: "⅔ Vcc — flip!" },
         { trace: 0, value: 3, label: "⅓ Vcc — flip!" },
@@ -360,7 +365,7 @@ export function Timer555Lab({
 
     D.meter(ctx, 60, 340, 150, "frequency", fmtSI(freq, "Hz", 2), D.COL.amber);
     D.meter(ctx, 225, 340, 150, "period T", fmtSI(period, "s", 2));
-    D.meter(ctx, 390, 340, 140, "duty cycle", `${(duty * 100).toFixed(0)}% high`);
+    D.meter(ctx, 390, 340, 140, "duty cycle", fill(tl("{0}% high"), (duty * 100).toFixed(0)));
     D.meter(ctx, 545, 340, 160, "t high = 0.693(R1+R2)C", fmtSI(tHigh, "s", 2), D.COL.muted);
     D.meter(ctx, 720, 340, 160, "t low = 0.693·R2·C", fmtSI(tLow, "s", 2), D.COL.muted);
   };

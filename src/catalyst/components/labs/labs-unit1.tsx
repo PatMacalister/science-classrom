@@ -287,7 +287,7 @@ export function CovalentLab() {
         const ang = -Math.PI / 2 + pairIdx * (Math.PI / 1.6) + (within - 0.5) * 0.35 + Math.PI * (i % 2);
         D.dot(ctx, a.x + Math.cos(ang) * r, a.y + Math.sin(ang) * r, 3.5, D.COL.violet);
       }
-      D.label(ctx, `sees ${seen[i]} / ${a.full}`, a.x, a.y + r + 16, {
+      D.label(ctx, `${translate("sees")} ${seen[i]} / ${a.full}`, a.x, a.y + r + 16, {
         size: 11,
         color: seen[i] === a.full ? D.COL.good : D.COL.bad,
         mono: true,
@@ -622,8 +622,8 @@ export function ShapeLab() {
     D.label(ctx, s.formula, bx + 129, 108, { size: 30, bold: true, color: D.COL.accent });
     D.label(ctx, s.name, bx + 129, 138, { size: 14 });
     D.label(ctx, s.geometry, bx + 129, 172, { color: D.COL.amber, size: 13, bold: true });
-    D.label(ctx, `bond angle \u2248 ${s.angle}`, bx + 129, 194, { color: D.COL.muted, size: 12, mono: true });
-    D.label(ctx, `${s.bonds.length} bonding + ${s.lonePairs.length} lone`, bx + 129, 216, {
+    D.label(ctx, `${tl("bond angle")} \u2248 ${s.angle}`, bx + 129, 194, { color: D.COL.muted, size: 12, mono: true });
+    D.label(ctx, `${s.bonds.length} ${tl("bonding")} + ${s.lonePairs.length} ${tl("lone")}`, bx + 129, 216, {
       color: D.COL.muted, size: 12,
     });
     D.label(ctx, s.polar ? "polar molecule" : "nonpolar molecule", bx + 129, 248, {

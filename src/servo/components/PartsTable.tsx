@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode } from "react";
 import { KIND_ORDER, PART_ENTRIES, PART_BY_ID, kindVar, type PartEntry, type PartKind } from "@/servo/lib/parts";
 import { useHashTarget, useTargetState } from "@/shared/hashTarget";
+import RefSheet from "@/shared/RefSheet";
 import { useLang, useT, type UIKey } from "@/servo/lib/i18n";
 
 export const KIND_KEYS: Record<PartKind, UIKey> = {
@@ -70,6 +71,8 @@ export default function PartsTable() {
   // a deep link (…/parts#<id>, as /search writes them) opens on that entry
   const target = useHashTarget(entryId);
   const [picked, setPicked] = useTargetState<string>(target, target || "h-bridge");
+  // on a phone the detail opens as a bottom sheet after a tap or a deep link
+  const [sheetOpen, setSheetOpen] = useTargetState<boolean>(target, target !== "");
   const entry = PART_ENTRIES.find((e) => e.id === picked) ?? PART_ENTRIES[0];
 
   return (
@@ -85,7 +88,10 @@ export default function PartsTable() {
                 type="button"
                 className={`codon-tile${picked === e.id ? " selected" : ""}${target === e.id ? " ref-target" : ""}`}
                 style={entryStyle(e)}
-                onClick={() => setPicked(e.id)}
+                onClick={() => {
+                  setPicked(e.id);
+                  setSheetOpen(true);
+                }}
                 title={`${e.glyph} ${lang === "de" ? e.nameDe : e.name}`}
               >
                 <span className="t-codon">{e.glyph}</span>
@@ -95,7 +101,9 @@ export default function PartsTable() {
           </div>
         </section>
       ))}
-      <PartDetail entry={entry} />
+      <RefSheet open={sheetOpen} onClose={() => setSheetOpen(false)} lang={lang} anchorKey={picked}>
+        <PartDetail entry={entry} />
+      </RefSheet>
     </div>
   );
 }
@@ -118,7 +126,7 @@ export function PartsList({ query }: { query: string }) {
   if (rows.length === 0) return <p className="pt-empty">{t("siNoHit", { q: query.trim() })}</p>;
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="pt-list-wrap">
       <table className="pt-list">
         <thead>
           <tr>

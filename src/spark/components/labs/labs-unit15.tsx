@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -26,6 +29,7 @@ function buildBatch(tol: number, rand: () => number = Math.random): number[] {
 }
 
 export function MonteCarloLab() {
+  const tl = useTl();
   const [tolIdx, setTolIdx] = useState(1);
   // first batch from a seeded LCG so the initializer stays pure; rebuilds
   // (tolerance change, "build another") happen in event handlers with real
@@ -62,7 +66,7 @@ export function MonteCarloLab() {
     ctx.fillRect(px, py, pw, ph);
     ctx.strokeStyle = "#33445e";
     ctx.strokeRect(px, py, pw, ph);
-    D.label(ctx, `${N_BUILD} dividers built with ±${TOLS[tolIdx] * 100}% resistors — the spread of “4.5 V”`, px + pw / 2, py + 16, {
+    D.label(ctx, fill(tl("{0} dividers built with ±{1}% resistors — the spread of “4.5 V”"), N_BUILD, TOLS[tolIdx] * 100), px + pw / 2, py + 16, {
       color: D.COL.accent,
       size: 13,
       bold: true,
@@ -80,7 +84,7 @@ export function MonteCarloLab() {
       ctx.setLineDash([5, 5]);
       D.wire(ctx, [[vx(v), py + 24], [vx(v), py + ph - 6]], "rgba(246,178,107,0.7)", 1.5);
       ctx.setLineDash([]);
-      D.label(ctx, `${name} ${v.toFixed(2)} V`, vx(v), py + ph + 14, { color: D.COL.amber, size: 10 });
+      D.label(ctx, `${tl(name)} ${v.toFixed(2)} V`, vx(v), py + ph + 14, { color: D.COL.amber, size: 10 });
     }
     D.label(ctx, "3.9 V", px + 20, py + ph + 14, { color: D.COL.muted, size: 10 });
     D.label(ctx, "5.1 V", px + pw - 20, py + ph + 14, { color: D.COL.muted, size: 10 });
@@ -102,7 +106,7 @@ export function MonteCarloLab() {
       310,
       290,
       "cost of failure",
-      `${(batch.length - pass)} of ${N_BUILD} boards rejected`,
+      fill(tl("{0} of {1} boards rejected"), (batch.length - pass), N_BUILD),
       pass === batch.length ? D.COL.good : D.COL.bad
     );
   };
@@ -115,13 +119,13 @@ export function MonteCarloLab() {
           label="Resistor tolerance"
           value={String(tolIdx)}
           onChange={(v) => pickTol(Number(v))}
-          options={TOLS.map((t, i) => ({ value: String(i), label: `±${t * 100}%${t === 0.05 ? " (gold band)" : t === 0.1 ? " (silver)" : " (brown)"}` }))}
+          options={TOLS.map((t, i) => ({ value: String(i), label: `±${t * 100}%${t === 0.05 ? ` ${tl("(gold band)")}` : t === 0.1 ? ` ${tl("(silver)")}` : ` ${tl("(brown)")}`}` }))}
         />
         <div className="ctl-row">
-          <label>Production line</label>
+          <label>{tl("Production line")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => setBatch(buildBatch(TOLS[tolIdx]))}>
-              🏭 Build another {N_BUILD} units
+              {tl("🏭 Build another")} {N_BUILD} {tl("units")}
             </button>
           </div>
         </div>
@@ -239,6 +243,7 @@ const FAULTS: Fault[] = [
 ];
 
 export function FaultFinderLab() {
+  const tl = useTl();
   const [faultIdx, setFaultIdx] = useState(0);
   const [lastProbe, setLastProbe] = useState<ProbeNode | null>(null);
   const [probeCount, setProbeCount] = useState(0);
@@ -316,7 +321,7 @@ export function FaultFinderLab() {
       520,
       40,
       350,
-      lastProbe ? `probe: ${lastProbe.label}` : "multimeter — no probe attached",
+      lastProbe ? fill(tl("probe: {0}"), tl(lastProbe.label)) : "multimeter — no probe attached",
       lastProbe ? fault.readings[lastProbe.id] : "—",
       lastProbe ? D.COL.amber : D.COL.muted
     );
@@ -331,17 +336,16 @@ export function FaultFinderLab() {
         draw={draw}
         label="A faulty 555 blinker schematic with glowing probe points; clicking a node shows its multimeter reading so you can find the broken part"
         onClick={(p) => {
-          for (const n of NODES) {
-            if (Math.hypot(p.x - n.x, p.y - n.y) < 20) {
-              setLastProbe(n);
-              if (!solved) setProbeCount((c) => c + 1);
-            }
+          const i = pickTarget(p, NODES.map((n) => ({ x: n.x, y: n.y, r: 20 })));
+          if (i >= 0) {
+            setLastProbe(NODES[i]);
+            if (!solved) setProbeCount((c) => c + 1);
           }
         }}
       />
       <Controls>
         <div className="ctl-row">
-          <label>Your diagnosis</label>
+          <label>{tl("Your diagnosis")}</label>
           <div className="seg">
             {FAULTS.map((f, i) => (
               <button
@@ -350,31 +354,31 @@ export function FaultFinderLab() {
                 className={`seg-btn${solved && i === faultIdx ? " active" : ""}`}
                 onClick={() => guess(i)}
               >
-                {f.name}
+                {tl(f.name)}
               </button>
             ))}
           </div>
         </div>
         <div className="ctl-row">
-          <label>Case file</label>
+          <label>{tl("Case file")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={newFault}>
-              🔧 New broken board
+              {tl("🔧 New broken board")}
             </button>
           </div>
         </div>
       </Controls>
       <Readouts>
         {solved ? (
-          <Readout label={`✓ Solved in ${probeCount} probes${wrong ? ` (${wrong} wrong guesses)` : ""}`} value={fault.explain} tone="good" />
+          <Readout label={fill(tl("✓ Solved in {0} probes"), probeCount) + (wrong ? " " + fill(tl("({0} wrong guesses)"), wrong) : "")} value={fault.explain} tone="good" />
         ) : (
           <Readout
-            label={`Investigating — ${probeCount} probes so far${wrong ? `, ${wrong} wrong guesses` : ""}`}
+            label={fill(tl("Investigating — {0} probes so far"), probeCount) + (wrong ? fill(tl(", {0} wrong guesses"), wrong) : "")}
             value="strategy: symptom first, then power rails, then split the circuit in half with each probe"
             tone="amber"
           />
         )}
-        <Readout label="Career score" value={`${score.solved} boards fixed · ${score.solved ? (score.probes / score.solved).toFixed(1) : "—"} probes per fix (masters average under 3)`} />
+        <Readout label="Career score" value={fill(tl("{0} boards fixed · {1} probes per fix (masters average under 3)"), score.solved, score.solved ? (score.probes / score.solved).toFixed(1) : "—")} />
       </Readouts>
     </>
   );

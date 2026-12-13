@@ -13,6 +13,7 @@ import {
 } from "@/helix/lib/codons";
 import { useLang, useT, type UIKey } from "@/helix/lib/i18n";
 import { useHashTarget, useTargetState } from "@/shared/hashTarget";
+import RefSheet from "@/shared/RefSheet";
 
 export const CLASS_KEYS: Record<string, UIKey> = {
   nonpolar: "aaNonpolar",
@@ -116,6 +117,8 @@ export default function CodonTable() {
   // its first codon is picked and every codon that codes for it is marked
   const target = useHashTarget(entryId);
   const [picked, setPicked] = useTargetState<string>(target, target ? CODON_BY_ANCHOR[target] : START_CODON);
+  // on a phone the detail opens as a bottom sheet after a tap or a deep link
+  const [sheetOpen, setSheetOpen] = useTargetState<boolean>(target, target !== "");
 
   return (
     <div className="codon-wrap">
@@ -153,7 +156,10 @@ export default function CodonTable() {
                             codon === START_CODON ? " start" : ""
                           }${target === aminoAnchor(aa) ? " ref-target" : ""}`}
                           style={aaStyle(aa)}
-                          onClick={() => setPicked(codon)}
+                          onClick={() => {
+                            setPicked(codon);
+                            setSheetOpen(true);
+                          }}
                           title={`${codon} — ${lang === "de" ? aa.nameDe : aa.name}`}
                         >
                           <span className="t-codon">{codon}</span>
@@ -171,7 +177,9 @@ export default function CodonTable() {
       </div>
 
       <AminoLegend />
-      <AminoDetail codon={picked} />
+      <RefSheet open={sheetOpen} onClose={() => setSheetOpen(false)} lang={lang} anchorKey={picked}>
+        <AminoDetail codon={picked} />
+      </RefSheet>
     </div>
   );
 }
@@ -194,7 +202,7 @@ export function AminoList({ query }: { query: string }) {
   if (rows.length === 0) return <p className="pt-empty">{t("codonNoHit", { q: query.trim() })}</p>;
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="pt-list-wrap">
       <table className="pt-list">
         <thead>
           <tr>

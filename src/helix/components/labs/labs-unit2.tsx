@@ -28,6 +28,7 @@ const BASE_COLOR: Record<string, string> = {
  * ===================================================================== */
 
 export function BasePairLab() {
+  const tl = useTl();
   const [strand, setStrand] = useState("ATGCGGATTACA");
 
   const bases = strand.toUpperCase().replace(/[^ATCG]/g, "").slice(0, 18).split("");
@@ -101,18 +102,18 @@ export function BasePairLab() {
       <SimCanvas width={900} height={380} draw={draw} label="A DNA double helix with base pairs and hydrogen bonds" />
       <Controls>
         <div className="ctl-row">
-          <label>Template strand</label>
+          <label>{tl("Template strand")}</label>
           <input
             className="prob-input"
             value={strand}
             maxLength={18}
             onChange={(e) => setStrand(e.target.value.toUpperCase())}
             placeholder="ATGCGGATTACA"
-            aria-label="DNA bases"
+            aria-label={tl("DNA bases")}
           />
         </div>
         <div className="ctl-row">
-          <label>Presets</label>
+          <label>{tl("Presets")}</label>
           <div className="seg">
             {["ATGCGGATTACA", "GGGCCCGGGCCC", "ATATATATATAT"].map((s) => (
               <button key={s} type="button" className="seg-btn" onClick={() => setStrand(s)}>
@@ -138,6 +139,7 @@ export function BasePairLab() {
  * ===================================================================== */
 
 export function ReplicationLab() {
+  const tl = useTl();
   const [progress, setProgress] = useState(0.35);
   const [showLagging, setShowLagging] = useState<"on" | "off">("on");
 
@@ -237,7 +239,7 @@ export function ReplicationLab() {
         />
       </Controls>
       <Readouts>
-        <Readout label="Unzipped" value={`${opened} / ${n} bases`} />
+        <Readout label="Unzipped" value={`${opened} / ${n} ${tl("bases")}`} />
         <Readout label="Each new helix" value="1 old + 1 new strand" tone="good" />
         <Readout label="Called" value="semi-conservative" tone="amber" />
       </Readouts>
@@ -320,7 +322,7 @@ export function TranslationLab() {
       const code = CODON_TABLE[codon];
       const aa = AMINO_BY_CODE[code];
       D.panel(ctx, 620, 356, 260, 56, "#101825");
-      D.label(ctx, `${codon} → ${code === "*" ? "STOP" : aa.name}`, 750, 384, {
+      D.label(ctx, `${codon} → ${translate(code === "*" ? "STOP" : aa.name)}`, 750, 384, {
         size: 15,
         bold: true,
         mono: true,
@@ -338,7 +340,7 @@ export function TranslationLab() {
       <SimCanvas width={900} height={420} draw={draw} label="DNA transcribed to mRNA and translated into a protein" />
       <Controls>
         <div className="ctl-row">
-          <label>DNA template</label>
+          <label>{tl("DNA template")}</label>
           <input
             className="prob-input"
             value={dna}
@@ -347,7 +349,7 @@ export function TranslationLab() {
               setDna(e.target.value.toUpperCase());
               setStep(0);
             }}
-            aria-label="DNA template strand"
+            aria-label={tl("DNA template strand")}
           />
         </div>
         <Slider
@@ -360,13 +362,13 @@ export function TranslationLab() {
           fmt={(v) => `${v}`}
         />
         <div className="ctl-row">
-          <label>Presets</label>
+          <label>{tl("Presets")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => { setDna(DEFAULT_GENE); setStep(0); }}>
-              Start codon
+              {tl("Start codon")}
             </button>
             <button type="button" className="seg-btn" onClick={() => { setDna("TACAAACCCATT"); setStep(0); }}>
-              Met-Phe-Gly-Stop
+              {tl("Met-Phe-Gly-Stop")}
             </button>
           </div>
         </div>
@@ -447,7 +449,7 @@ export function MutationLab() {
         }
       }
       // resulting protein
-      D.label(ctx, prot || "(none)", 60, y + 44, {
+      D.label(ctx, prot || translate("(none)"), 60, y + 44, {
         align: "left",
         size: 15,
         mono: true,

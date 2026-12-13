@@ -190,8 +190,8 @@ export function TeachLab() {
         </div>
       </Controls>
       <Readouts>
-        <Readout label="Success rate" value={rate !== null ? `${rate} % ${translate("over")} ${tally.n} ${translate("fresh targets")}` : "untested"} tone={rate !== null && rate >= 80 ? "good" : "amber"} />
-        <Readout label="Dataset" value={`${demos.length} ${translate("demos — coverage is the program")}`} />
+        <Readout label="Success rate" value={rate !== null ? `${rate} % ${tl("over")} ${tally.n} ${tl("fresh targets")}` : "untested"} tone={rate !== null && rate >= 80 ? "good" : "amber"} />
+        <Readout label="Dataset" value={`${demos.length} ${tl("demos — coverage is the program")}`} />
         <Readout label="Rule" value="failures cluster where demos are missing" tone="amber" />
       </Readouts>
     </>
@@ -315,10 +315,10 @@ export function SimGapLab() {
         </div>
       </Controls>
       <Readouts>
-        <Readout label="Sim score" value={`${simScore.toFixed(0)} / 100 ${rand > 0 ? `${translate("across")} ${OFFSETS.length} ${translate("worlds")}` : ""}`} tone="amber" />
+        <Readout label="Sim score" value={`${simScore.toFixed(0)} / 100 ${rand > 0 ? `${tl("across")} ${OFFSETS.length} ${tl("worlds")}` : ""}`} tone="amber" />
         <Readout
           label="Deployed score"
-          value={deployed ? `${deployed.score.toFixed(0)} / 100${stale ? " " + translate("(stale)") : ""}` : "press DEPLOY"}
+          value={deployed ? `${deployed.score.toFixed(0)} / 100${stale ? " " + tl("(stale)") : ""}` : "press DEPLOY"}
           tone={deployed && deployed.score > 70 ? "good" : deployed ? "warn" : undefined}
         />
         <Readout label="Rule" value="train across many wrong worlds → survive the real one" tone="amber" />

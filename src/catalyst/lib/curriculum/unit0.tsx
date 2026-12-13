@@ -358,7 +358,7 @@ export const unit0: UnitModule = {
           <>
             <p>
               The table is not a list, it is a map — and the map has slopes. The first twenty
-              elements, coloured by whichever property you pick. Hover any tile for the exact value.
+              elements, coloured by whichever property you pick. Tap or hover any tile for the exact value.
             </p>
             <ul>
               <li>Pick <em>Atomic radius</em> and read across period 2: Li to Ne shrinks by a factor of four, even though electrons are being added.</li>

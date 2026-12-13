@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+
+import { useTl } from "@/spark/components/labs/useTl";
 import { fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -77,6 +80,7 @@ function drawGateBody(ctx: CanvasRenderingContext2D, gate: GateName, x: number, 
 }
 
 export function GatesLab() {
+  const tl = useTl();
   const [gate, setGate] = useState<GateName>("AND");
   const [a, setA] = useState(true);
   const [b, setB] = useState(false);
@@ -129,8 +133,9 @@ export function GatesLab() {
         draw={draw}
         label="The symbol of the chosen logic gate with clickable input switches A and B (only A for NOT), wires that light up when they carry a 1, and an output lamp showing 0 or 1"
         onClick={(p) => {
-          if (Math.hypot(p.x - 170, p.y - 100) < 45) setA((v) => !v);
-          else if (twoInputs && Math.hypot(p.x - 170, p.y - 200) < 45) setB((v) => !v);
+          const hit = pickTarget(p, twoInputs ? [{ x: 170, y: 100, r: 45 }, { x: 170, y: 200, r: 45 }] : [{ x: 170, y: 100, r: 45 }]);
+          if (hit === 0) setA((v) => !v);
+          else if (hit === 1) setB((v) => !v);
         }}
       />
       <Controls>
@@ -146,7 +151,7 @@ export function GatesLab() {
           <tr>
             <th>A</th>
             {twoInputs ? <th>B</th> : null}
-            <th>{gate} output</th>
+            <th>{gate} {tl("output")}</th>
           </tr>
         </thead>
         <tbody>
@@ -248,12 +253,12 @@ export function AdderLab() {
         draw={draw}
         label="A 4-bit ripple-carry adder: two rows of clickable bits A and B, the carries between columns and the binary and decimal sum"
         onClick={(p) => {
-          for (let i = 0; i < 4; i++) {
-            if (Math.abs(p.x - colX(i)) < 26) {
-              if (Math.abs(p.y - 70) < 26) setABits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-              if (Math.abs(p.y - 160) < 26) setBBits((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
-            }
-          }
+          // cells 0–3 are the bits of A, 4–7 those of B; the nearest cell within a finger's reach wins
+          const cells = [70, 160].flatMap((y) => [0, 1, 2, 3].map((i) => ({ x: colX(i), y, hw: 26 })));
+          const hit = pickTarget(p, cells);
+          if (hit < 0) return;
+          const i = hit % 4;
+          (hit < 4 ? setABits : setBBits)((bits) => bits.map((v, k) => (k === i ? 1 - v : v)));
         }}
       />
       <Readouts>
@@ -273,6 +278,7 @@ export function AdderLab() {
  * ===================================================================== */
 
 export function CounterLab() {
+  const tl = useTl();
   const [freq, setFreq] = useState(2);
   const [running, setRunning] = useState<"run" | "pause">("run");
   const sim = useRef({
@@ -325,9 +331,11 @@ export function CounterLab() {
     D.meter(ctx, 55, 210, 100, "binary", `${(s.count >> 2) & 1}${(s.count >> 1) & 1}${s.count & 1}`, D.COL.accent);
     D.meter(ctx, 170, 210, 100, "decimal", String(s.count), D.COL.amber);
     D.meter(ctx, 55, 270, 215, "clock", running === "run" ? `${freq.toFixed(1)} Hz` : "paused — use Pulse", running === "run" ? D.COL.amber : D.COL.muted);
-    D.label(ctx, "each stage toggles when the one before it falls: divide-by-two, chained", 165, 335, {
+    // wrapped into the column left of the scope (it used to run off the canvas and into the scope)
+    D.wrapText(ctx, "each stage toggles when the one before it falls: divide-by-two, chained", 163, 328, 290, 15, {
       color: "rgba(148,163,179,0.6)",
       size: 11,
+      align: "center",
     });
   };
 
@@ -346,10 +354,10 @@ export function CounterLab() {
           ]}
         />
         <div className="ctl-row">
-          <label>Manual clock</label>
+          <label>{tl("Manual clock")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={pulse}>
-              ⏫ Pulse once
+              {tl("⏫ Pulse once")}
             </button>
           </div>
         </div>

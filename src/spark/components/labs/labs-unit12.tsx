@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, fmtSI } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -11,6 +13,7 @@ import * as D from "@/spark/lib/sim/draw";
  * LDR → divider → ADC → hysteresis decision → PWM → LED, with live values.
  */
 export function NightLightLab() {
+  const tl = useTl();
   const [light, setLight] = useState(70);
   const [knob, setKnob] = useState(50);
   const [mode, setMode] = useState<"switch" | "fade">("fade");
@@ -39,7 +42,7 @@ export function NightLightLab() {
       { title: "divider voltage → GP26", value: `${vNode.toFixed(2)} V`, color: D.COL.accent },
       { title: "adc.read_u16()", value: String(code), color: D.COL.amber },
       {
-        title: `vs threshold ${thCode} (±${HYST})`,
+        title: fill(tl("vs threshold {0} (±{1})"), thCode, HYST),
         value: s.lampOn ? "DARK → lamp on" : "BRIGHT → lamp off",
         color: s.lampOn ? D.COL.good : D.COL.muted,
       },

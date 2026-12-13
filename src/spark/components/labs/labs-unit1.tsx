@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
+import { pickTarget } from "@/spark/components/labs/touch";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Select, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, e12Range, fmtSI, polyPath, Flow } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -96,7 +99,7 @@ export function FirstCircuitLab() {
         draw={draw}
         label="A battery, switch and lamp in a loop with moving current dots; opening the switch or adding a short-circuit wire changes the flow"
         onClick={(p) => {
-          if (Math.abs(p.x - 450) < 60 && Math.abs(p.y - 80) < 45) {
+          if (pickTarget(p, [{ x: 450, y: 80, hw: 60, hh: 45 }]) === 0) {
             setMode((m) => (m === "open" ? "normal" : "open"));
           }
         }}
@@ -230,6 +233,7 @@ const TOLERANCES = [
 ];
 
 export function ResistorCodeLab() {
+  const tl = useTl();
   const [b1, setB1] = useState(4); // yellow
   const [b2, setB2] = useState(7); // violet
   const [b3, setB3] = useState(2); // red multiplier => 4.7k
@@ -290,7 +294,7 @@ export function ResistorCodeLab() {
     setHidden(true);
   };
 
-  const digitOptions = DIGIT_COLORS.map((c, i) => ({ value: String(i), label: `${c.name} (${i})` }));
+  const digitOptions = DIGIT_COLORS.map((c, i) => ({ value: String(i), label: `${tl(c.name)} (${i})` }));
 
   return (
     <>
@@ -300,7 +304,7 @@ export function ResistorCodeLab() {
         <Select label="Band 2 (2nd digit)" options={digitOptions} value={String(b2)} onChange={(v) => { setB2(Number(v)); setHidden(false); }} />
         <Select
           label="Band 3 (multiplier)"
-          options={DIGIT_COLORS.map((c, i) => ({ value: String(i), label: `${c.name} (×10${["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"][i]})` }))}
+          options={DIGIT_COLORS.map((c, i) => ({ value: String(i), label: `${tl(c.name)} (×10${["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"][i]})` }))}
           value={String(b3)}
           onChange={(v) => { setB3(Number(v)); setHidden(false); }}
         />
@@ -311,13 +315,13 @@ export function ResistorCodeLab() {
           onChange={(v) => { setTol(Number(v)); setHidden(false); }}
         />
         <div className="ctl-row">
-          <label>Practice</label>
+          <label>{tl("Practice")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={randomize}>
-              🎲 Random resistor
+              {tl("🎲 Random resistor")}
             </button>
             <button type="button" className="seg-btn" onClick={() => setHidden(false)} disabled={!hidden}>
-              👁 Reveal value
+              {tl("👁 Reveal value")}
             </button>
           </div>
         </div>
@@ -333,6 +337,7 @@ export function ResistorCodeLab() {
 const HEAT_R_VALUES = e12Range(47, 10000);
 
 export function PowerLab() {
+  const tl = useTl();
   const [volts, setVolts] = useState(6);
   const [amps, setAmps] = useState(0.5);
   const [rIdx, setRIdx] = useState(HEAT_R_VALUES.indexOf(330));
@@ -356,7 +361,7 @@ export function PowerLab() {
     const heat = clamp(frac, 0, 1.6);
     const heatColor = frac < 0.5 ? D.COL.good : frac < 1 ? D.COL.amber : D.COL.bad;
     if (heat > 0.05) D.glow(ctx, 640, 150, 60 + heat * 30, heatColor, clamp(heat * 0.5, 0, 0.85));
-    D.resistor(ctx, 520, 150, 760, 150, { label: `${fmtSI(ohms, "Ω")} across ${volts.toFixed(1)} V` });
+    D.resistor(ctx, 520, 150, 760, 150, { label: fill(tl("{0} across {1} V"), fmtSI(ohms, "Ω"), volts.toFixed(1)) });
     if (frac > 1) {
       D.label(ctx, "🔥 over its ¼ W rating!", 640, 100, { color: D.COL.bad, size: 14, bold: true });
     }
@@ -373,7 +378,7 @@ export function PowerLab() {
     ctx.beginPath();
     ctx.roundRect(bx + 2, 270, clamp(frac, 0.01, 1) * (bw - 4), 18, 4);
     ctx.fill();
-    D.label(ctx, `¼ W rating: ${Math.round(frac * 100)}% used`, bx + bw / 2, 304, { color: D.COL.muted, size: 11 });
+    D.label(ctx, fill(tl("¼ W rating: {0}% used"), Math.round(frac * 100)), bx + bw / 2, 304, { color: D.COL.muted, size: 11 });
   };
 
   return (
@@ -408,6 +413,7 @@ const SP_VALUES = e12Range(100, 4700);
 const BRANCH_X = [380, 560, 740];
 
 export function SeriesParallelLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<"series" | "parallel">("series");
   const [idx, setIdx] = useState<[number, number, number]>([
     SP_VALUES.indexOf(100),
@@ -500,7 +506,7 @@ export function SeriesParallelLab() {
         {[0, 1, 2].map((i) => (
           <PickSlider
             key={i}
-            label={`Resistor R${i + 1}`}
+            label={fill(tl("Resistor R{0}"), i + 1)}
             values={SP_VALUES}
             index={idx[i]}
             onChange={(ni) =>
@@ -522,19 +528,19 @@ export function SeriesParallelLab() {
               <th>R₁</th>
               <th>R₂</th>
               <th>R₃</th>
-              <th>Total</th>
+              <th>{tl("Total")}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Voltage across</td>
+              <td>{tl("Voltage across")}</td>
               {branchV.map((v, i) => (
                 <td key={i}>{fmtSI(v, "V", 2)}</td>
               ))}
               <td>{V} V</td>
             </tr>
             <tr>
-              <td>Current through</td>
+              <td>{tl("Current through")}</td>
               {branchI.map((iv, i) => (
                 <td key={i}>{fmtSI(iv, "A", 2)}</td>
               ))}

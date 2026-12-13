@@ -168,7 +168,7 @@ export function RespirationLab() {
       D.dot(ctx, gx + Math.cos(a) * 26, cy - 60 + i * 26 + Math.sin(a) * 6, 13, "#fbbf24");
     }
     D.label(ctx, "glucose", gx, cy + 110, { color: "#fbbf24", size: 13, bold: true });
-    D.label(ctx, `${glucose} molecules`, gx, cy + 130, { color: D.COL.muted, size: 11 });
+    D.label(ctx, `${glucose} ${translate(glucose === 1 ? "molecule" : "molecules")}`, gx, cy + 130, { color: D.COL.muted, size: 11 });
 
     D.arrow(ctx, gx + 60, cy, gx + 130, cy, D.COL.muted, 3, 10);
 
@@ -226,7 +226,7 @@ export function RespirationLab() {
     if (totalAtp > 60) {
       D.label(ctx, "(showing 60)", ax, cy + 112, { color: D.COL.muted, size: 10 });
     }
-    D.label(ctx, `waste: ${translate(waste)}`, ax, cy + 134, { color: D.COL.amber, size: 12 });
+    D.label(ctx, `${translate("waste:")} ${translate(waste)}`, ax, cy + 134, { color: D.COL.amber, size: 12 });
 
     D.meter(ctx, 20, 14, 190, "ATP per glucose", String(atpPerGlucose), aerobic ? D.COL.good : D.COL.amber);
     D.meter(ctx, 220, 14, 200, "Oxygen available", aerobic ? "yes" : "no", aerobic ? D.COL.good : D.COL.bad);

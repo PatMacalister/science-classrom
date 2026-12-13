@@ -13,6 +13,8 @@
   --amber: #f6b26b;
   --good: #47c26b;
   --bad: #f26d6d;
+  /* height of the sticky top bar; anchors scroll clear of it (see the mobile layer at the end) */
+  --topbar-h: 50px;
   --sans: var(--font-geist-sans), "Segoe UI", -apple-system, Arial, sans-serif;
   --mono: var(--font-geist-mono), "Cascadia Code", Consolas, monospace;
 }
@@ -132,7 +134,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* anchors (deep links, #ids) land below the sticky top bar */
+[id] { scroll-margin-top: calc(var(--topbar-h) + 12px); }
 
 body {
   margin: 0;
@@ -652,6 +658,12 @@ sub, sup { font-size: 0.72em; }
 .diagram { text-align: center; margin: 20px 0; }
 .diagram svg { max-width: 100%; height: auto; }
 .diagram .caption { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+/* A schematic drawn for a wide page: on a phone it keeps its drawn size (labels
+   stay 10–14 px instead of shrinking to 5) and scrolls sideways in its own box. */
+@media (max-width: 640px) {
+  .diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .diagram-scroll svg { max-width: none; vertical-align: top; }
+}
 
 /* ===== interactive lab ===== */
 .interactive {
@@ -678,7 +690,9 @@ sub, sup { font-size: 0.72em; }
   background: #0a0e14;
   border: 1px solid var(--line);
   margin-bottom: 14px;
-  touch-action: none;
+  /* a swipe that starts on the canvas scrolls the page; SimCanvas sets
+     touch-action: none itself on canvases that track the pointer */
+  touch-action: pan-y;
 }
 
 .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
@@ -731,7 +745,7 @@ sub, sup { font-size: 0.72em; }
   border-radius: 10px;
   padding: 10px 14px;
 }
-.ro-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.ro-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
 .ro-val { font-family: var(--mono); font-size: 1.15rem; color: var(--accent); margin-top: 2px; }
 .ro-val.warn { color: var(--bad); }
 .ro-val.good { color: var(--good); }
@@ -1280,7 +1294,7 @@ sub, sup { font-size: 0.72em; }
   color: var(--accent);
   font-weight: 600;
   position: sticky;
-  top: 52px;
+  top: var(--topbar-h);
   background: var(--bg);
 }
 .pt-list td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -1310,6 +1324,8 @@ sub, sup { font-size: 0.72em; }
 .main-wide { max-width: 1180px; margin: 0 auto; }
 @media (max-width: 900px) {
   .pt-detail { flex-direction: column; }
+  /* in a column the flex-basis of the parts is a height, not a width */
+  .pt-detail > * { flex-basis: auto !important; min-width: 0 !important; }
 }
 
 /* ===== landing page (course picker) ===== */
@@ -1684,11 +1700,498 @@ sub, sup { font-size: 0.72em; }
 
 /* A reference entry opened from a link (/…/elements#na): the tile is selected
    by the page and pulses once so the eye finds it. */
-.ref-target { scroll-margin: 90px 16px; animation: ref-target-pulse 2.4s ease-out 1; }
+.ref-target { scroll-margin: calc(var(--topbar-h) + 12px) 16px; animation: ref-target-pulse 2.4s ease-out 1; }
 @keyframes ref-target-pulse {
   0%, 55% { outline: 3px solid var(--accent); outline-offset: 3px; }
   100% { outline: 3px solid transparent; outline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ref-target { animation-duration: 0.01s; }
+}
+
+/* =====================================================================
+ * Phones and small tablets. Everything below only applies at ≤ 900 px
+ * (top bar, tables) or ≤ 640 px (the rest), except the enlarged-lab layer,
+ * which only exists while a lab is enlarged, and the bottom sheet, which
+ * only opens on phones. The desktop layout is untouched.
+ * ===================================================================== */
+
+/* ---- top bar: the shared CourseTopBar (and older bars that lack its parts) ---- */
+.brand-emoji, .brand-name { white-space: nowrap; }
+.pill-short { display: none; }
+.topbar-more { display: none; position: relative; }
+.topbar-more-btn,
+.topbar-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-more-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.topbar-more-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.topbar-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  min-width: 210px;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+}
+.topbar-menu[hidden] { display: none; }
+.topbar-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.topbar-menu a:hover, .topbar-menu a:focus-visible { background: var(--panel2); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .topbar { gap: 10px; }
+  .topbar-left { min-width: 0; flex: 1 1 auto; }
+  .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-right { flex: 0 1 auto; min-width: 0; }
+  .lang-switch { flex-shrink: 0; }
+  .topbar-link { flex-shrink: 0; }
+  /* the progress chip as a count ("3/22"); the full sentence stays for screen readers */
+  .pill { white-space: nowrap; flex-shrink: 0; }
+  .course-topbar .pill-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .course-topbar .pill-short { display: inline; }
+  /* bars without the short count (older markup) shorten the sentence instead */
+  .topbar:not(.course-topbar) .pill { min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 640px) {
+  :root { --topbar-h: 53px; }
+  .topbar { padding: 6px 8px; gap: 4px; min-height: var(--topbar-h); }
+  .topbar-left { gap: 2px; }
+  .topbar-right { gap: 4px; }
+  /* the shared bar's buttons never shrink; the course name gives way (down to its emoji) */
+  .course-topbar .topbar-right { flex-shrink: 0; }
+  .course-topbar .brand { min-width: 40px; }
+  .topbar-home {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .brand { display: block; line-height: 40px; font-size: 1rem; letter-spacing: 0; }
+  .brand-tail { display: none; }
+  .topbar-link { display: none; }
+  .topbar-link.topbar-search { display: inline-flex; width: 40px; height: 40px; font-size: 1.05rem; }
+  .topbar-more { display: block; }
+  .topbar-more-btn { width: 40px; height: 40px; }
+  /* language buttons: separate 40 px pills with a gap, never clipped */
+  .lang-switch { border: 0; border-radius: 0; overflow: visible; gap: 4px; }
+  .lang-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .pill { padding: 3px 8px; font-size: 0.78rem; }
+  /* the music courses' sound toggle: icon only */
+  .sound-btn { width: 40px; padding: 0; overflow: hidden; white-space: nowrap; }
+  .sound-btn .sound-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* an older bar whose sound label is one string: push the word out of the 40 px box */
+  .topbar:not(.course-topbar) .sound-btn { text-align: left; padding-left: 10px; word-spacing: 40px; }
+}
+
+@media (max-width: 380px) {
+  .topbar { padding-left: 6px; padding-right: 6px; }
+  .course-topbar .topbar-right { gap: 2px; }
+  .course-topbar .pill { padding: 3px 6px; }
+}
+
+/* ---- layout and text ---- */
+@media (max-width: 640px) {
+  main { padding: 18px 14px 72px; }
+  .lesson-head h1 { font-size: 1.6rem; }
+  .lesson-head h1, .theory h2, .theory h3, .unit-head h2, .hero h1, .cert-frame h1, .interactive .lab-head h2 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .theory, .callout, .lab-desc, .q-block, .prob-row { overflow-wrap: break-word; }
+  /* wide tables scroll inside themselves instead of widening the page */
+  .theory table, .lab-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .see-also a { white-space: normal; display: inline-flex; align-items: center; min-height: 40px; }
+  .cert-frame { padding: 32px 16px; }
+  .cert-frame .cert-line { max-width: 100%; }
+  .cert-frame .cert-name { overflow-wrap: anywhere; }
+  .cert-name-input { max-width: 100%; }
+  .drill-prompt { font-size: clamp(2rem, 11vw, 3.4rem); overflow-wrap: anywhere; hyphens: auto; }
+  .adv-badge { font-size: 0.75rem; }
+}
+
+/* ---- touch targets and inputs ---- */
+@media (max-width: 640px) {
+  .btn, .btn.small { min-height: 40px; }
+  .btn.small { display: inline-flex; align-items: center; justify-content: center; }
+  .seg { gap: 8px; }
+  .seg-btn { min-height: 40px; min-width: 40px; }
+  .q-choice { min-height: 40px; padding: 9px 10px; }
+  .sync-code { min-height: 40px; }
+  .crumbs { row-gap: 4px; }
+  .crumbs > a { display: inline-flex; align-items: center; min-height: 40px; }
+  .builds-on a { display: inline-flex; align-items: center; min-height: 40px; }
+  /* unit dots: a 40 px target each, the dot drawn in the middle */
+  .unit-dots { gap: 0; flex-wrap: wrap; }
+  .unit-dots a {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .unit-dots a::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--line);
+    border: 2px solid transparent;
+  }
+  .unit-dots a:hover, .unit-dots a.done, .unit-dots a.current { background: none; border-color: transparent; }
+  .unit-dots a:hover::before { background: var(--accent-dim); }
+  .unit-dots a.done::before { background: var(--good); }
+  .unit-dots a.current::before { border-color: var(--accent); background: var(--accent); }
+  .unit-dots .dots-label { margin-left: 4px; }
+  /* 16 px text in fields, so iOS Safari does not zoom in on focus */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea, .ctl-row select { font-size: max(16px, 1em); }
+  .prob-input, .sync-input, .pt-search, .ctl-row select { min-height: 40px; }
+  .prob-input { min-width: 0; }
+  .sync-input { min-width: 0; }
+}
+
+/* ---- lab cards ---- */
+@media (max-width: 640px) {
+  /* the lab card runs to the screen edges, and so does its canvas */
+  .interactive { margin-left: -14px; margin-right: -14px; border-radius: 0; border-left: 0; border-right: 0; }
+  .interactive .lab-head { padding: 12px 14px; }
+  .interactive .lab-desc { padding: 12px 14px 0; }
+  .interactive .lab-body { padding: 12px 12px 16px; }
+  .lab-body > .sim-wrap, .lab-body > div > .sim-wrap:only-child {
+    margin-left: -12px;
+    margin-right: -12px;
+    width: auto;
+  }
+  .lab-body > .sim-wrap .sim-canvas, .lab-body > div > .sim-wrap:only-child .sim-canvas {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  /* control rows: label and value on one line, the slider full width under them;
+     selects, button groups and inputs take the full width and wrap */
+  .ctl-row { flex-wrap: wrap; gap: 2px 10px; }
+  .ctl-row > * { min-width: 0; max-width: 100%; }
+  .ctl-row label { flex: 1 1 50%; font-size: 0.85rem; }
+  .ctl-row .read { flex: 1 1 auto !important; font-size: 0.85rem; overflow-wrap: anywhere; }
+  .ctl-row input[type="range"] {
+    order: 3;
+    flex: 1 1 100%;
+    height: 40px;
+    margin: 0;
+    min-width: 0;
+  }
+  .ctl-row select, .ctl-row .seg, .ctl-row input:not([type="range"]), .ctl-row textarea { flex: 1 1 100%; }
+  .ctl-row .seg { flex-wrap: wrap; }
+  .ctl-row button { max-width: 100%; white-space: normal; }
+  /* readouts two to a row */
+  .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ro { padding: 8px 10px; min-width: 0; }
+  .ro-val { font-size: 1.02rem; overflow-wrap: anywhere; }
+}
+
+/* ---- lab canvas host (SimCanvas) and its enlarged view ---- */
+.sim-wrap { width: 100%; min-width: 0; }
+.sim-stage { position: relative; }
+.sim-bar { display: flex; justify-content: flex-end; gap: 8px; }
+.sim-enlarge, .sim-close, .sim-jump {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.sim-enlarge:hover, .sim-close:hover, .sim-jump:hover { border-color: var(--accent-dim); }
+.sim-enlarge:focus-visible, .sim-close:focus-visible, .sim-jump:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px), (pointer: coarse) {
+  .sim-enlarge { display: inline-flex; margin: -6px 0 10px; }
+  .lab-body > .sim-wrap .sim-enlarge, .lab-body > div > .sim-wrap:only-child .sim-enlarge { margin-right: 12px; }
+}
+[data-sim-full] .sim-enlarge, .sim-enlarge[hidden] { display: none !important; }
+.sim-wrap[data-expanded] .sim-close, .sim-wrap[data-expanded] .sim-jump { display: inline-flex; }
+
+/* the lab card while enlarged: a full-screen layer, the page under it does not scroll */
+html[data-sim-locked], html[data-sim-locked] body { overflow: hidden; }
+[data-sim-full] {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1000;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding-top: 52px;
+}
+/* canvas and controls first, the title and the introduction after them */
+[data-sim-full] > .lab-body { order: 1; padding: 6px 10px 28px !important; }
+[data-sim-full] > .lab-head, [data-sim-full] > .lab-desc { order: 2; }
+[data-sim-full] > .lab-desc { padding-bottom: 24px; }
+.sim-wrap[data-expanded] { margin: 0 !important; width: 100% !important; }
+.sim-wrap[data-expanded] .sim-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 52px;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.sim-wrap[data-expanded] .sim-canvas {
+  width: min(100%, calc((100dvh - 64px) * var(--sim-w) / var(--sim-h)));
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+/* held upright: a wide canvas is turned by 90° so it runs along the long side.
+   L is its length on screen: the screen height under the bar, or less if the
+   turned canvas would be wider than the screen. SimCanvas maps the pointer back. */
+@media (orientation: portrait) {
+  .sim-wrap[data-expanded][data-wide] .sim-stage {
+    --sim-len: min(100dvh - 60px, (100vw - 20px) * var(--sim-w) / var(--sim-h));
+    width: calc(var(--sim-len) * var(--sim-h) / var(--sim-w));
+    height: var(--sim-len);
+    margin: 0 auto 12px;
+  }
+  .sim-wrap[data-expanded][data-wide] .sim-canvas {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--sim-len);
+    max-width: none;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+/* a phone held sideways: the buttons move to a narrow column on the right,
+   so the canvas gets the full screen height */
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-sim-full] { padding-top: 0; padding-right: 60px; }
+  .sim-wrap[data-expanded] .sim-bar {
+    left: auto;
+    bottom: 0;
+    width: 60px;
+    height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 8px 6px;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .sim-wrap[data-expanded] .sim-close, .sim-wrap[data-expanded] .sim-jump {
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-size: 1.1rem;
+  }
+  .sim-wrap[data-expanded] .sim-close { order: -1; }
+  .sim-wrap[data-expanded] .sim-btn-text { display: none; }
+  .sim-wrap[data-expanded] .sim-canvas { width: min(100%, calc((100dvh - 14px) * var(--sim-w) / var(--sim-h))); }
+}
+
+/* ---- reference pages: the detail as a bottom sheet on phones (RefSheet) ---- */
+.ref-sheet-head, .ref-sheet-spacer { display: none; }
+@media (max-width: 640px) {
+  .ref-sheet.open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    max-height: min(62dvh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 10px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg2);
+    border-top: 1px solid var(--accent-dim);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -16px 36px -10px rgba(0, 0, 0, 0.75);
+    animation: ref-sheet-in 0.18s ease-out;
+  }
+  .ref-sheet.open .ref-sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 48px;
+    margin: 0 -10px;
+    padding: 4px 10px;
+    background: var(--bg2);
+  }
+  .ref-sheet-grip {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .ref-sheet-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .ref-sheet.open > :not(.ref-sheet-head) { margin-top: 0; margin-bottom: 0; }
+  .ref-sheet.open + .ref-sheet-spacer { display: block; }
+}
+@keyframes ref-sheet-in {
+  from { transform: translateY(24px); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-sheet.open { animation: none; }
+}
+
+@media (max-width: 640px) {
+  /* inside the sheet: glyph beside the name, so the memory hook is in view too */
+  .ref-sheet.open .codon-detail,
+  .ref-sheet.open .pt-detail,
+  .ref-sheet.open .ctb-detail,
+  .ref-sheet.open .ref-detail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 12px 14px;
+  }
+  .ref-sheet.open .codon-big, .ref-sheet.open .ctb-big { flex: 0 0 64px; height: 64px; font-size: 1.8rem; }
+  .ref-sheet.open .codon-big .c-code { font-size: 1.5rem; }
+  .ref-sheet.open .codon-big .c-triplet { font-size: 0.95rem; }
+  .ref-sheet.open .pt-detail .big-sym { width: 64px; height: 64px; }
+  .ref-sheet.open .pt-detail .big-sym .s { font-size: 1.5rem; }
+  .ref-sheet.open .codon-info,
+  .ref-sheet.open .ctb-info,
+  .ref-sheet.open .pt-detail > .pt-info { flex: 1 1 150px !important; min-width: 0 !important; }
+  .ref-sheet.open .pt-detail > .pt-esel { flex: 1 1 100% !important; }
+  .ref-sheet.open h3 { font-size: 1.12rem; margin-bottom: 4px; }
+  .ref-sheet.open .pt-detail .de-name { margin-bottom: 4px; }
+}
+
+/* ---- reference list view ---- */
+@media (max-width: 900px) {
+  .pt-list-wrap { overflow-x: auto; }
+  /* inside a sideways scroller a sticky header cannot stick to the window */
+  .pt-list th { position: static; }
+}
+@media (max-width: 640px) {
+  /* rows as stacked cards: nothing to scroll sideways, the hook always in view */
+  .pt-list-wrap { overflow-x: visible; }
+  .pt-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pt-list, .pt-list tbody { display: block; width: 100%; }
+  .pt-list tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pt-list td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
+  .pt-list td:nth-child(n + 3) { grid-column: 1 / -1; }
+  .pt-list .cell-esel { margin-top: 4px; }
+  .pt-list tr:hover td { background: none; }
+}
+
+/* ---- periodic table on phones: still a sideways-scrolling grid, but tiles wide
+   enough for 10 px text, and room around it for the selection ring ---- */
+@media (max-width: 640px) {
+  .pt-scroll { padding: 6px 6px 10px; margin: 0 -6px; }
+  .pt-grid { min-width: 1100px; grid-template-columns: repeat(18, minmax(56px, 1fr)); }
+  .pt-tile, .pt-gap, .pt-range { min-height: 60px; }
+  .pt-tile .z, .pt-tile .nm, .pt-range .rng, .pt-fblock-note { font-size: 10px; }
+  .codon-scroll { padding: 4px 4px 8px; }
+  .codon-tile .t-aa { font-size: 0.75rem; }
 }

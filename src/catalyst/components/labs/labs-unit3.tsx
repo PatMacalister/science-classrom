@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Slider, Segmented } from "@/catalyst/components/controls";
+import { tl as translate } from "@/catalyst/lib/labStrings";
 import { clamp, rng } from "@/catalyst/lib/sim/helpers";
 import * as D from "@/catalyst/lib/sim/draw";
 
@@ -105,8 +106,8 @@ export function StatesLab() {
     ctx.fillStyle = t < sub.melt ? D.COL.accent : t < sub.boil ? D.COL.good : D.COL.bad;
     ctx.fillRect(thX, thTop + thH * (1 - frac), 14, thH * frac);
     for (const [val, name] of [
-      [sub.melt, `melts ${sub.melt}°`],
-      [sub.boil, `boils ${sub.boil}°`],
+      [sub.melt, `${translate("melts")} ${sub.melt}°`],
+      [sub.boil, `${translate("boils")} ${sub.boil}°`],
     ] as const) {
       const y = thTop + thH * (1 - (val - sub.min) / (sub.max - sub.min));
       D.wire(ctx, [[thX - 8, y], [thX + 22, y]], D.COL.amber, 1.5);
@@ -301,7 +302,7 @@ export function DissolveLab() {
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      D.label(ctx, s.label.split(" ")[1] ?? s.label, mapX(88), mapY(s.solubility(88)) - 14, {
+      D.label(ctx, translate(s.label).split(" (")[0], mapX(88), mapY(s.solubility(88)) - 14, {
         size: 11,
         color: s.id === solId ? D.COL.text : "rgba(148,163,179,0.4)",
       });
@@ -313,7 +314,7 @@ export function DissolveLab() {
     ctx.setLineDash([5, 5]);
     D.wire(ctx, [[mapX(0), mapY(added)], [mapX(100), mapY(added)]], saturated ? D.COL.bad : D.COL.good, 1.5);
     ctx.setLineDash([]);
-    D.label(ctx, `you added ${added} g`, mapX(18), mapY(added) - 10, { size: 11, color: saturated ? D.COL.bad : D.COL.good });
+    D.label(ctx, translate("you added {n} g").replace("{n}", String(added)), mapX(18), mapY(added) - 10, { size: 11, color: saturated ? D.COL.bad : D.COL.good });
     D.label(ctx, "temperature →", g.x + g.w / 2, g.y + g.h - 12, { size: 11, color: D.COL.muted });
     D.label(ctx, "solubility (g / 100 mL)", g.x + 14, g.y + 16, { size: 11, color: D.COL.muted, align: "left" });
 

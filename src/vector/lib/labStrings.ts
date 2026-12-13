@@ -349,6 +349,24 @@ export const LAB_DE: Record<string, string> = {
   "Two blocks exchanging heat until they meet at a weighted equilibrium temperature": "Zwei Blöcke tauschen Wärme aus, bis sie sich bei einer gewichteten Gleichgewichtstemperatur treffen",
   "Photons striking a metal plate, ejecting electrons only above a threshold frequency": "Photonen treffen auf eine Metallplatte und schlagen nur oberhalb einer Schwellenfrequenz Elektronen heraus",
   "A radioactive population halving on schedule despite individually random decays": "Eine radioaktive Population, die sich trotz einzeln zufälliger Zerfälle nach Fahrplan halbiert",
+
+  /* ---- strings found untranslated by the German lab scan ---- */
+  "compare with {a}°": "vergleiche mit {a}°",
+  "push": "Schub",
+  "friction": "Reibung",
+  "net": "netto",
+  "escape:": "Flucht:",
+  "heat & dents": "Wärme & Dellen",
+  "harmonic n = {n} — {a} nodes, {b} antinodes": "Harmonische n = {n} — {a} Knoten, {b} Bäuche",
+  "standing wave": "stehende Welle",
+  "escape costs": "Austritt kostet",
+  "after {k}·T½": "nach {k}·T½",
+  "ideal:": "ideal:",
+  "time units": "Zeiteinheiten",
+  "water": "Wasser",
+  "iron": "Eisen",
+  "copper": "Kupfer",
+  "3 half-lives ≈ {n} units old": "3 Halbwertszeiten ≈ {n} Einheiten alt",
 };
 
 let active: Record<string, string> | null = null;

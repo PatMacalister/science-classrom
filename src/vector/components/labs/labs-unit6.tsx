@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/vector/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/vector/components/controls";
+import { tl as translate } from "@/vector/lib/labStrings";
 import { clamp } from "@/vector/lib/sim/helpers";
 import * as D from "@/vector/lib/sim/draw";
 
@@ -47,8 +48,8 @@ export function HeatFlowLab() {
     ctx.fillRect(draw1.x - draw1.w / 2, 130, draw1.w, 120);
     ctx.fillStyle = tempColor(t2Now);
     ctx.fillRect(draw2.x - draw2.w / 2, 130, draw2.w, 120);
-    D.label(ctx, `${m1} kg ${mat1}`, draw1.x, 270, { size: 11, color: D.COL.muted });
-    D.label(ctx, `${m2} kg ${mat2}`, draw2.x, 270, { size: 11, color: D.COL.muted });
+    D.label(ctx, `${m1} kg ${translate(mat1)}`, draw1.x, 270, { size: 11, color: D.COL.muted });
+    D.label(ctx, `${m2} kg ${translate(mat2)}`, draw2.x, 270, { size: 11, color: D.COL.muted });
     D.label(ctx, `${t1Now.toFixed(1)} °C`, draw1.x, 190, { size: 15, bold: true, mono: true, color: "#ffffff" });
     D.label(ctx, `${t2Now.toFixed(1)} °C`, draw2.x, 190, { size: 15, bold: true, mono: true, color: "#ffffff" });
 
@@ -148,7 +149,7 @@ export function PhotoelectricLab() {
     D.panel(ctx, 640, 110, 240, 190);
     D.label(ctx, "one photon's offer", 760, 134, { color: D.COL.muted, size: 11 });
     D.label(ctx, `E = hf = ${(photonE * 1e19).toFixed(2)} ×10⁻¹⁹ J`, 760, 164, { size: 11, mono: true, color: D.COL.text });
-    D.label(ctx, `escape costs ${(WORK * 1e19).toFixed(2)} ×10⁻¹⁹ J`, 760, 192, { size: 11, mono: true, color: D.COL.amber });
+    D.label(ctx, `${translate("escape costs")} ${(WORK * 1e19).toFixed(2)} ×10⁻¹⁹ J`, 760, 192, { size: 11, mono: true, color: D.COL.amber });
     D.label(ctx, escapes ? "paid — surplus becomes speed" : "insufficient — no sale", 760, 226, {
       size: 12,
       bold: true,
@@ -184,6 +185,7 @@ export function PhotoelectricLab() {
  * ===================================================================== */
 
 export function DecayLab() {
+  const tl = useTl();
   const [n0, setN0] = useState(10000);
   const [halfLife, setHalfLife] = useState(10);
   const [seed, setSeed] = useState(1);
@@ -276,10 +278,10 @@ export function DecayLab() {
     D.label(ctx, "the census", 775, 74, { color: D.COL.muted, size: 11 });
     [1, 2, 3].forEach((k) => {
       const idx = Math.min(60, k * halfLife);
-      D.label(ctx, `after ${k}·T½`, 692, 100 + k * 34, { align: "left", size: 11, color: D.COL.muted });
+      D.label(ctx, translate("after {k}·T½").replace("{k}", String(k)), 692, 100 + k * 34, { align: "left", size: 11, color: D.COL.muted });
       D.label(ctx, `${series.out[idx]}`, 858, 100 + k * 34, { align: "right", size: 12, mono: true, color: D.COL.text });
     });
-    D.label(ctx, `ideal: ${Math.round(series.start / 2)}, ${Math.round(series.start / 4)}, ${Math.round(series.start / 8)}`, 775, 244, { size: 10, mono: true, color: D.COL.amber });
+    D.label(ctx, `${translate("ideal:")} ${Math.round(series.start / 2)}, ${Math.round(series.start / 4)}, ${Math.round(series.start / 8)}`, 775, 244, { size: 10, mono: true, color: D.COL.amber });
     D.label(ctx, series.start < 100 ? "small sample: ragged" : "big sample: metronomic", 775, 290, {
       size: 11,
       bold: true,
@@ -287,9 +289,9 @@ export function DecayLab() {
     });
 
     D.meter(ctx, 20, 8, 180, "population", String(series.start), D.COL.accent);
-    D.meter(ctx, 210, 8, 180, "half-life", `${halfLife} time units`, D.COL.amber);
+    D.meter(ctx, 210, 8, 180, "half-life", `${halfLife} ${translate("time units")}`, D.COL.amber);
     if (sample === "ancient") {
-      D.meter(ctx, 400, 8, 230, "implied age (1/8 left)", `${impliedAge.toFixed(0)} time units`, D.COL.good);
+      D.meter(ctx, 400, 8, 230, "implied age (1/8 left)", `${impliedAge.toFixed(0)} ${translate("time units")}`, D.COL.good);
     }
   };
 
@@ -315,7 +317,7 @@ export function DecayLab() {
         <Readout label="Any single nucleus" value="genuinely unpredictable" />
         <Readout
           label={sample === "ancient" ? "Dating: 1/8 left means" : "The crowd"}
-          value={sample === "ancient" ? `3 half-lives ≈ ${impliedAge.toFixed(0)} units old` : "halves on schedule"}
+          value={sample === "ancient" ? tl("3 half-lives ≈ {n} units old").replace("{n}", impliedAge.toFixed(0)) : "halves on schedule"}
           tone="good"
         />
       </Readouts>

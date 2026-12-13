@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/helix/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/helix/components/controls";
 import { clamp, rng } from "@/helix/lib/sim/helpers";
 import { tl as translate } from "@/helix/lib/labStrings";
 import * as D from "@/helix/lib/sim/draw";
@@ -20,6 +20,7 @@ interface Bug {
 }
 
 export function SelectionLab() {
+  const tl = useTl();
   const [background, setBackground] = useState(0.75);
   const [pressure, setPressure] = useState(0.6);
   const [gen, setGen] = useState(0);
@@ -158,17 +159,17 @@ export function SelectionLab() {
           fmt={(v) => `${Math.round(v * 100)} %`}
         />
         <div className="ctl-row">
-          <label>{translate("Generation")}</label>
+          <label>{tl("Generation")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={step}>
-              next generation →
+              {tl("next generation →")}
             </button>
             <button
               type="button"
               className="seg-btn"
               onClick={reset}
             >
-              {translate("Reset")}
+              {tl("Reset")}
             </button>
           </div>
         </div>
@@ -213,6 +214,7 @@ const SPECIES: Species[] = [
 ];
 
 export function PhylogenyLab() {
+  const tl = useTl();
   const [picked, setPicked] = useState("Horse");
   const s = SPECIES.find((x) => x.name === picked)!;
 
@@ -231,14 +233,14 @@ export function PhylogenyLab() {
         D.wire(ctx, [[bx, y], [bx, 80]], on ? "rgba(45,212,191,0.5)" : "rgba(148,163,179,0.2)", on ? 2 : 1);
         D.dot(ctx, bx, y, 4, on ? D.COL.accent : D.COL.muted);
       }
-      D.label(ctx, `${sp.emoji} ${sp.name}`, xEnd + 12, y, {
+      D.label(ctx, `${sp.emoji} ${translate(sp.name)}`, xEnd + 12, y, {
         align: "left",
         size: 12,
         bold: on,
         color: on ? D.COL.text : D.COL.muted,
       });
       if (on && sp.mya > 0) {
-        D.label(ctx, `${sp.mya} Mya`, bx, y - 14, { size: 10, color: D.COL.amber });
+        D.label(ctx, `${sp.mya} ${translate("Mya")}`, bx, y - 14, { size: 10, color: D.COL.amber });
       }
     });
     D.label(ctx, "← further back in time", 200, 400, { color: D.COL.muted, size: 11 });
@@ -247,10 +249,10 @@ export function PhylogenyLab() {
     const px = 640;
     D.panel(ctx, px, 200, 240, 180);
     D.label(ctx, "cytochrome c", px + 120, 226, { color: D.COL.muted, size: 11 });
-    D.label(ctx, `${s.emoji} ${s.name}`, px + 120, 252, { size: 15, bold: true });
+    D.label(ctx, `${s.emoji} ${translate(s.name)}`, px + 120, 252, { size: 15, bold: true });
     D.label(ctx, `${s.diff} %`, px + 120, 292, { size: 30, bold: true, mono: true, color: D.COL.accent });
     D.label(ctx, "different from human", px + 120, 316, { color: D.COL.muted, size: 11 });
-    D.barGauge(ctx, px + 25, 336, 190, 18, s.diff / 50, D.COL.amber, `${s.mya} Mya apart`);
+    D.barGauge(ctx, px + 25, 336, 190, 18, s.diff / 50, D.COL.amber, `${s.mya} ${translate("Mya apart")}`);
 
     D.meter(ctx, 20, 14, 260, "same protein, all species", "cytochrome c", D.COL.good);
     D.meter(ctx, 290, 14, 250, "more difference means", "longer since they split", D.COL.accent);
@@ -264,13 +266,13 @@ export function PhylogenyLab() {
           label="Compare with"
           value={picked}
           onChange={setPicked}
-          options={SPECIES.filter((x) => x.mya > 0).map((x) => ({ value: x.name, label: `${x.emoji} ${x.name}` }))}
+          options={SPECIES.filter((x) => x.mya > 0).map((x) => ({ value: x.name, label: `${x.emoji} ${tl(x.name)}` }))}
         />
       </Controls>
       <Readouts>
-        <Readout label="Species" value={`${s.emoji} ${s.name}`} />
+        <Readout label="Species" value={`${s.emoji} ${tl(s.name)}`} />
         <Readout label="Sequence difference" value={`${s.diff} %`} tone="amber" />
-        <Readout label="Lineages split" value={`≈ ${s.mya} million years ago`} />
+        <Readout label="Lineages split" value={tl("≈ {n} million years ago").replace("{n}", String(s.mya))} />
         <Readout label="Pattern" value="difference tracks time" tone="good" />
       </Readouts>
     </>

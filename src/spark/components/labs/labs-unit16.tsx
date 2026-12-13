@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, fmtSI } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 import LiveScope from "./LiveScope";
@@ -68,6 +70,7 @@ const SOURCES: Record<
 const RATES = [50, 200, 1000, 5000, 20000];
 
 export function ScopeTwinLab() {
+  const tl = useTl();
   const [view, setView] = useState<"twin" | "live">("twin");
   const [source, setSource] = useState<Source>("sawtooth");
   const [rateIdx, setRateIdx] = useState(2);
@@ -146,7 +149,7 @@ export function ScopeTwinLab() {
     }
 
     const nyquistBad = source === "pwm" && fs < 2800;
-    D.meter(ctx, 20, 330, 200, "sample rate", `${fmtSI(fs, "Hz")} · ${samplesInWindow > 4000 ? ">4k" : samplesInWindow} samples`, D.COL.amber);
+    D.meter(ctx, 20, 330, 200, "sample rate", fill(tl("{0} · {1} samples"), fmtSI(fs, "Hz"), samplesInWindow > 4000 ? ">4k" : samplesInWindow), D.COL.amber);
     D.meter(
       ctx,
       235,

@@ -1,8 +1,11 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { pickTarget, TouchHint, useTightTouch } from "@/spark/components/labs/touch";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import * as D from "@/spark/lib/sim/draw";
 
 /* =====================================================================
@@ -43,6 +46,7 @@ const TRACES_BOT: Array<Array<[number, number]>> = [
 ];
 
 export function LayerExplorerLab() {
+  const tl = useTl();
   const [visible, setVisible] = useState<Record<LayerName, boolean>>({
     silkTop: true,
     maskTop: true,
@@ -148,18 +152,18 @@ export function LayerExplorerLab() {
       <Controls>
         {LAYER_INFO.map((l) => (
           <div className="ctl-row" key={l.id}>
-            <label>{l.label}</label>
+            <label>{tl(l.label)}</label>
             <div className="seg">
               <button
                 type="button"
                 className={`seg-btn${visible[l.id] ? " active" : ""}`}
                 onClick={() => setVisible((v) => ({ ...v, [l.id]: !v[l.id] }))}
               >
-                {visible[l.id] ? "visible" : "hidden"}
+                {tl(visible[l.id] ? "visible" : "hidden")}
               </button>
             </div>
             <span className="read" style={{ flex: 1, textAlign: "left", color: "var(--muted)" }}>
-              {l.blurb}
+              {tl(l.blurb)}
             </span>
           </div>
         ))}
@@ -201,10 +205,12 @@ for (let x = 6; x <= 9; x++) for (let y = 3; y <= 5; y++) BLOCKED.add(`${x},${y}
 type Cell = { x: number; y: number; layer: 0 | 1 };
 
 export function RoutePuzzleLab() {
+  const tl = useTl();
   const [paths, setPaths] = useState<Record<string, Cell[]>>({});
   const [activeNet, setActiveNet] = useState(0);
   const [layer, setLayer] = useState<0 | 1>(0);
   const drawing = useRef(false);
+  const [tight, watchTouch] = useTightTouch(CELL);
 
   const key = (x: number, y: number) => `${x},${y}`;
   const cellAt = (px: number, py: number): [number, number] | null => {
@@ -231,9 +237,28 @@ export function RoutePuzzleLab() {
     return occ;
   };
 
-  const tryExtend = (px: number, py: number) => {
+  /**
+   * The cell a pointer means. A press has to begin on a pad (new trace), and a
+   * via is placed by pressing the end of the trace after switching layers:
+   * both snap to that cell when it is within a finger's reach, because one
+   * cell is smaller than a fingertip on a phone. Everything else is simply the
+   * cell under the pointer — the trace walks towards it from wherever it ends.
+   */
+  const cellFor = (p: PointerInfo, start: boolean): [number, number] | null => {
+    if (start) {
+      const net = NETS[activeNet];
+      const path = paths[net.name] ?? [];
+      const head = path[path.length - 1];
+      const anchors: Array<[number, number]> = !head ? [net.a, net.b] : head.layer !== layer ? [[head.x, head.y]] : [];
+      const i = pickTarget(p, anchors.map(([x, y]) => ({ x: GX + x * CELL + CELL / 2, y: GY + y * CELL + CELL / 2, hw: CELL / 2 })));
+      if (i >= 0) return anchors[i];
+    }
+    return cellAt(p.x, p.y);
+  };
+
+  const tryExtend = (p: PointerInfo, start = false) => {
     const net = NETS[activeNet];
-    const cell = cellAt(px, py);
+    const cell = cellFor(p, start);
     if (!cell) return;
     const [tx, ty] = cell;
     setPaths((old) => {
@@ -308,7 +333,8 @@ export function RoutePuzzleLab() {
     return acc + v;
   }, 0);
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
+    watchTouch(view);
     // board + grid
     ctx.fillStyle = "#14340f";
     ctx.beginPath();
@@ -408,13 +434,14 @@ export function RoutePuzzleLab() {
         label="A board grid with a chip in the middle and four pairs of pads; you drag from pad to pad to draw each net's trace on two copper layers, where traces on the same layer may not cross and the chip blocks the top layer"
         onPointerDown={(p) => {
           drawing.current = true;
-          tryExtend(p.x, p.y);
+          tryExtend(p, true);
         }}
         onPointerMove={(p) => {
-          if (drawing.current) tryExtend(p.x, p.y);
+          if (drawing.current) tryExtend(p);
         }}
         onPointerUp={() => (drawing.current = false)}
       />
+      <TouchHint show={tight} />
       <Controls>
         <Segmented
           label="Routing net"
@@ -432,17 +459,17 @@ export function RoutePuzzleLab() {
           ]}
         />
         <div className="ctl-row">
-          <label>Tools</label>
+          <label>{tl("Tools")}</label>
           <div className="seg">
             <button
               type="button"
               className="seg-btn"
               onClick={() => setPaths((old) => ({ ...old, [NETS[activeNet].name]: [] }))}
             >
-              ✂ Rip up this net
+              {tl("✂ Rip up this net")}
             </button>
             <button type="button" className="seg-btn" onClick={() => setPaths({})}>
-              ↺ Clear board
+              {tl("↺ Clear board")}
             </button>
           </div>
         </div>
@@ -452,8 +479,8 @@ export function RoutePuzzleLab() {
           label={allDone ? "🎉 Board routed!" : "Progress"}
           value={
             allDone
-              ? `all four nets connected with ${viaCount} via${viaCount === 1 ? "" : "s"} — a real autorouter would be proud`
-              : `${NETS.filter(netDone).length} / 4 nets routed · ${viaCount} vias used`
+              ? fill(tl(viaCount === 1 ? "all four nets connected with {0} via — a real autorouter would be proud" : "all four nets connected with {0} vias — a real autorouter would be proud"), viaCount)
+              : fill(tl("{0} / 4 nets routed · {1} vias used"), NETS.filter(netDone).length, viaCount)
           }
           tone={allDone ? "good" : "amber"}
         />
@@ -543,6 +570,7 @@ const MISTAKES: Mistake[] = [
 ];
 
 export function LayoutMistakesLab() {
+  const tl = useTl();
   const [found, setFound] = useState<Set<string>>(new Set());
   const [lastMsg, setLastMsg] = useState<LogEntry | null>(null);
   const [amps, setAmps] = useState(1);
@@ -621,7 +649,7 @@ export function LayoutMistakesLab() {
       344,
       580,
       "inspector's log",
-      lastMsg ? (lastMsg.miss ? "nothing wrong there" : `found: ${lastMsg.label} — details below`) : "click anywhere on the board that looks wrong to you",
+      lastMsg ? (lastMsg.miss ? "nothing wrong there" : fill(tl("found: {0} — details below"), lastMsg.label)) : "click anywhere on the board that looks wrong to you",
       lastMsg?.miss ? D.COL.muted : D.COL.accent
     );
   };
@@ -634,12 +662,12 @@ export function LayoutMistakesLab() {
         draw={draw}
         label="A circuit board layout with hidden design mistakes; clicking a suspicious spot marks it and logs what is wrong"
         onClick={(p) => {
-          for (const m of MISTAKES) {
-            if (Math.hypot(p.x - m.x, p.y - m.y) <= m.r) {
-              setFound((f) => new Set(f).add(m.id));
-              setLastMsg({ label: m.label, detail: m.explain });
-              return;
-            }
+          const hit = pickTarget(p, MISTAKES);
+          if (hit >= 0) {
+            const m = MISTAKES[hit];
+            setFound((f) => new Set(f).add(m.id));
+            setLastMsg({ label: m.label, detail: m.explain });
+            return;
           }
           setLastMsg({ label: "—", detail: "Nothing wrong there — that part of the layout is honest work.", miss: true });
         }}
@@ -700,6 +728,7 @@ const PARTS: Part[] = [
 ];
 
 export function AssemblyOrderLab() {
+  const tl = useTl();
   const [placed, setPlaced] = useState<Set<string>>(new Set());
   const [message, setMessage] = useState<string | null>(null);
   const [slips, setSlips] = useState(0);
@@ -710,13 +739,13 @@ export function AssemblyOrderLab() {
     if (placed.has(part.id)) return;
     if (part.height === nextHeight) {
       setPlaced((s) => new Set(s).add(part.id));
-      setMessage(`✓ ${part.name} — ${part.note}`);
+      setMessage(`✓ ${tl(part.name)} — ${tl(part.note)}`);
     } else {
       setSlips((n) => n + 1);
       const shouldDo = PARTS.filter((p) => !placed.has(p.id) && p.height === nextHeight)
-        .map((p) => p.name)
+        .map((p) => tl(p.name))
         .join(", ");
-      setMessage(`✗ Not yet — ${part.name} is taller than what's left. Lowest profile first: ${shouldDo}.`);
+      setMessage(fill(tl("✗ Not yet — {0} is taller than what's left. Lowest profile first: {1}."), tl(part.name), shouldDo));
     }
   };
 
@@ -760,7 +789,7 @@ export function AssemblyOrderLab() {
       D.label(ctx, parts.map((p) => p.name).join(" · "), 740, y, { color: allIn ? D.COL.good : D.COL.muted, size: 10, align: "left" });
     });
 
-    D.meter(ctx, 50, 354, 200, "progress", done ? "board populated! 🎉" : `${placed.size} / ${PARTS.length} placed · ${slips} slip${slips === 1 ? "" : "s"}`, done ? D.COL.good : D.COL.amber);
+    D.meter(ctx, 50, 354, 200, "progress", done ? "board populated! 🎉" : fill(tl(slips === 1 ? "{0} / {1} placed · {2} slip" : "{0} / {1} placed · {2} slips"), placed.size, PARTS.length, slips), done ? D.COL.good : D.COL.amber);
     D.meter(ctx, 270, 354, 610, "bench notes", message ?? "click the part you would solder next", D.COL.accent);
   };
 
@@ -772,17 +801,17 @@ export function AssemblyOrderLab() {
         draw={draw}
         label="The blinker circuit board with its part outlines and a height ladder; you click the parts in soldering order from lowest to tallest"
         onClick={(p) => {
-          for (const part of PARTS) {
-            if (p.x >= part.x && p.x <= part.x + part.w && p.y >= part.y && p.y <= part.y + part.h) {
-              clickPart(part);
-              return;
-            }
-          }
+          // The chip's outline lies inside the socket's: the socket is the target
+          // until it is soldered in, the chip after that. Parts already placed
+          // no longer take a click, so a near miss goes to a part still open.
+          const open = PARTS.filter((part) => !placed.has(part.id) && (part.id !== "chip" || placed.has("socket")));
+          const hit = pickTarget(p, open.map((part) => ({ x: part.x + part.w / 2, y: part.y + part.h / 2, hw: part.w / 2, hh: part.h / 2 })));
+          if (hit >= 0) clickPart(open[hit]);
         }}
       />
       <Controls>
         <div className="ctl-row">
-          <label>Bench</label>
+          <label>{tl("Bench")}</label>
           <div className="seg">
             <button
               type="button"
@@ -793,7 +822,7 @@ export function AssemblyOrderLab() {
                 setSlips(0);
               }}
             >
-              ↺ Empty board
+              {tl("↺ Empty board")}
             </button>
           </div>
         </div>

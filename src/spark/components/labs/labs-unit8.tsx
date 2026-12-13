@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Slider } from "@/spark/components/controls";
+import { useTl } from "@/spark/components/labs/useTl";
+import { fill } from "@/spark/lib/labStrings";
 import { clamp, drawWaves, fmtSI } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -12,6 +14,7 @@ import * as D from "@/spark/lib/sim/draw";
  * Pot = 100 kΩ, C = 10 nF → f ≈ 1.4 kHz, far above flicker fusion.
  */
 export function PwmDimmerLab() {
+  const tl = useTl();
   const [pos, setPos] = useState(50); // pot wiper %
   const sim = useRef({ phase: 0 });
 
@@ -37,7 +40,7 @@ export function PwmDimmerLab() {
       270,
       [
         {
-          label: `OUT (pin 3) — ${(duty * 100).toFixed(0)}% duty at ${fmtSI(freq, "Hz", 2)}`,
+          label: fill(tl("OUT (pin 3) — {0}% duty at {1}"), (duty * 100).toFixed(0), fmtSI(freq, "Hz", 2)),
           color: "#f6b26b",
           fn: (t) => {
             const ph = (t / period + s.phase) % 1;
@@ -49,7 +52,7 @@ export function PwmDimmerLab() {
         tSpan: period * 3,
         vMin: -1,
         vMax: 10.5,
-        timeLabel: `${fmtSI(period / 2, "s", 2)}/div — shown in slow motion`,
+        timeLabel: fill(tl("{0}/div — shown in slow motion"), fmtSI(period / 2, "s", 2)),
         samples: 900,
       }
     );
@@ -67,9 +70,9 @@ export function PwmDimmerLab() {
     ctx.beginPath();
     ctx.arc(750, 240, 19, 0, Math.PI * 2);
     ctx.fill();
-    D.label(ctx, `${(duty * 100).toFixed(0)}% brightness`, 750, 282, { color: D.COL.amber, size: 12, bold: true });
+    D.label(ctx, fill(tl("{0}% brightness"), (duty * 100).toFixed(0)), 750, 282, { color: D.COL.amber, size: 12, bold: true });
 
-    D.meter(ctx, 20, 310, 150, "duty cycle", `${(duty * 100).toFixed(0)}% high`, D.COL.amber);
+    D.meter(ctx, 20, 310, 150, "duty cycle", fill(tl("{0}% high"), (duty * 100).toFixed(0)), D.COL.amber);
     D.meter(ctx, 185, 310, 160, "frequency (≈ constant)", fmtSI(freq, "Hz", 2));
     D.meter(ctx, 360, 310, 160, "t high = 0.693·Ra·C", fmtSI(tHigh, "s", 2), D.COL.muted);
     D.meter(ctx, 535, 310, 160, "t low = 0.693·Rb·C", fmtSI(tLow, "s", 2), D.COL.muted);

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, drawWaves, fmtSI, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -11,6 +13,7 @@ import * as D from "@/spark/lib/sim/draw";
  * ===================================================================== */
 
 export function SamplingLab() {
+  const tl = useTl();
   const [sigF, setSigF] = useState(200);
   const [fs, setFs] = useState(1000);
   const sim = useRef({ phase: 0 });
@@ -39,11 +42,11 @@ export function SamplingLab() {
       860,
       280,
       [
-        { label: `the real signal — ${fmtSI(sigF, "Hz")}`, color: "#44536a", width: 1.5, fn: sig },
+        { label: fill(tl("the real signal — {0}"), fmtSI(sigF, "Hz")), color: "#44536a", width: 1.5, fn: sig },
         {
           label: nyquistOk
-            ? `what the samples reconstruct — ${fmtSI(folded, "Hz")} ✓`
-            : `⚠ ALIAS — the samples swear it's ${fmtSI(folded, "Hz")}`,
+            ? fill(tl("what the samples reconstruct — {0} ✓"), fmtSI(folded, "Hz"))
+            : fill(tl("⚠ ALIAS — the samples swear it's {0}"), fmtSI(folded, "Hz")),
           color: nyquistOk ? "#47c26b" : "#f26d6d",
           dash: nyquistOk ? undefined : [6, 4],
           fn: alias,
@@ -108,6 +111,7 @@ export function SamplingLab() {
 type WaveShape = "square" | "triangle" | "sawtooth";
 
 export function FourierLab() {
+  const tl = useTl();
   const [shape, setShape] = useState<WaveShape>("square");
   const [nHarm, setNHarm] = useState(3);
   const sim = useRef({ phase: 0 });
@@ -140,7 +144,7 @@ export function FourierLab() {
       [
         { label: "the target shape", color: "#44536a", width: 1.4, dash: [5, 4], fn: (t) => 3.2 * ideal(t + off) },
         {
-          label: `sum of ${nHarm} harmonic${nHarm > 1 ? "s" : ""}`,
+          label: (nHarm > 1 ? fill(tl("sum of {0} harmonics"), nHarm) : tl("sum of 1 harmonic")),
           color: "#f6b26b",
           fn: (t) => {
             let v = 0;
@@ -216,6 +220,7 @@ export function FourierLab() {
 type DFMode = "none" | "avg" | "ema";
 
 export function DigitalFilterLab() {
+  const tl = useTl();
   const [mode, setMode] = useState<DFMode>("ema");
   const [avgN, setAvgN] = useState(8);
   const [alpha, setAlpha] = useState(0.15);
@@ -262,7 +267,7 @@ export function DigitalFilterLab() {
       340,
       250,
       "the filter",
-      mode === "none" ? "bypassed — raw chaos" : mode === "avg" ? `mean of the last ${avgN} samples` : `y += ${alpha.toFixed(2)} · (x − y)`,
+      mode === "none" ? "bypassed — raw chaos" : mode === "avg" ? fill(tl("mean of the last {0} samples"), avgN) : `y += ${alpha.toFixed(2)} · (x − y)`,
       D.COL.amber
     );
     D.meter(
@@ -271,7 +276,7 @@ export function DigitalFilterLab() {
       340,
       280,
       "equivalent time constant",
-      mode === "ema" ? `≈ ${(s.dtAvg / alpha).toFixed(2)} s — an RC made of arithmetic` : mode === "avg" ? `≈ ${((avgN * s.dtAvg) / 2).toFixed(2)} s of lag` : "—",
+      mode === "ema" ? fill(tl("≈ {0} s — an RC made of arithmetic"), (s.dtAvg / alpha).toFixed(2)) : mode === "avg" ? fill(tl("≈ {0} s of lag"), ((avgN * s.dtAvg) / 2).toFixed(2)) : "—",
       D.COL.accent
     );
     D.meter(
@@ -300,16 +305,16 @@ export function DigitalFilterLab() {
           ]}
         />
         {mode === "avg" ? (
-          <Slider label="Window size N" min={2} max={48} step={1} value={avgN} onChange={setAvgN} fmt={(v) => `${v} samples`} />
+          <Slider label="Window size N" min={2} max={48} step={1} value={avgN} onChange={setAvgN} fmt={(v) => fill(tl("{0} samples"), v)} />
         ) : null}
         {mode === "ema" ? (
           <Slider label="Smoothing α" min={0.02} max={0.8} step={0.01} value={alpha} onChange={setAlpha} fmt={(v) => v.toFixed(2)} />
         ) : null}
         <div className="ctl-row">
-          <label>Disturbance</label>
+          <label>{tl("Disturbance")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={() => (sim.current.stepAt = sim.current.t)}>
-              ⚡ Inject a step
+              {tl("⚡ Inject a step")}
             </button>
           </div>
         </div>

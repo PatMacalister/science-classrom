@@ -71,7 +71,7 @@ export function PHLab() {
     D.beaker(ctx, 90, 100, 180, 260, 0.7, phColor(ph));
     D.label(ctx, sub.label, 180, 390, { size: 13, color: D.COL.text });
     if (dilution > 0) {
-      D.label(ctx, `diluted ×10${dilution > 1 ? `^${dilution}` : ""}`, 180, 410, { size: 11, color: D.COL.muted });
+      D.label(ctx, `${tl("diluted")} ×10${dilution > 1 ? `^${dilution}` : ""}`, 180, 410, { size: 11, color: D.COL.muted });
     }
 
     // pH scale bar
@@ -103,7 +103,7 @@ export function PHLab() {
     const steps = Math.round(Math.abs(7 - ph));
     D.label(
       ctx,
-      ph === 7 ? "exactly neutral" : `${fmtSci(Math.pow(10, steps), 1).replace(" × 10⁰", "")}× ${ph < 7 ? "more" : "less"} H⁺ than pure water`,
+      ph === 7 ? "exactly neutral" : `${fmtSci(Math.pow(10, steps), 1).replace(" × 10⁰", "")}× ${tl(ph < 7 ? "more H⁺ than pure water" : "less H⁺ than pure water")}`,
       600,
       340,
       { size: 13, color: ph === 7 ? D.COL.good : D.COL.text }

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Slider } from "@/spark/components/controls";
+import { fill } from "@/spark/lib/labStrings";
+import { useTl } from "@/spark/components/labs/useTl";
 import { clamp, Scope } from "@/spark/lib/sim/helpers";
 import * as D from "@/spark/lib/sim/draw";
 
@@ -40,6 +42,7 @@ function stepPlant(s: PlantState, u: number, dt: number): number {
  * ===================================================================== */
 
 export function PControlLab() {
+  const tl = useTl();
   const [kp, setKp] = useState(2);
   const [setpoint, setSetpoint] = useState(60);
   const sim = useRef<{ plant: PlantState; scope: Scope }>({
@@ -65,7 +68,7 @@ export function PControlLab() {
 
     s.scope.draw(ctx, 20, 20, 860, 290, {
       timeLabel: "3.3 s/div (sim runs 2× real time)",
-      hlines: [{ trace: 0, value: setpoint, label: `setpoint ${setpoint} °C` }],
+      hlines: [{ trace: 0, value: setpoint, label: fill(tl("setpoint {0} °C"), setpoint) }],
     });
 
     D.meter(ctx, 30, 330, 160, "temperature", `${s.plant.temp.toFixed(1)} °C`, D.COL.amber);
@@ -85,7 +88,7 @@ export function PControlLab() {
       330,
       255,
       "P-only offset (theory)",
-      `stuck ≈ ${ssError.toFixed(1)} °C short`,
+      fill(tl("stuck ≈ {0} °C short"), ssError.toFixed(1)),
       D.COL.muted
     );
   };
@@ -97,7 +100,7 @@ export function PControlLab() {
         <Slider label="Setpoint" min={30} max={90} step={1} value={setpoint} onChange={setSetpoint} fmt={(v) => `${v} °C`} />
         <Slider label="Gain Kp" min={0.2} max={20} step={0.2} value={kp} onChange={setKp} fmt={(v) => v.toFixed(1)} />
         <div className="ctl-row">
-          <label>Disturbance</label>
+          <label>{tl("Disturbance")}</label>
           <div className="seg">
             <button
               type="button"
@@ -107,7 +110,7 @@ export function PControlLab() {
                 sim.current.plant.ambUntil = sim.current.plant.t + 6;
               }}
             >
-              🌬 Open a window (6 s)
+              {tl("🌬 Open a window (6 s)")}
             </button>
           </div>
         </div>
@@ -125,6 +128,7 @@ export function PControlLab() {
  * ===================================================================== */
 
 export function PidLab() {
+  const tl = useTl();
   const [kp, setKp] = useState(3);
   const [ki, setKi] = useState(0.5);
   const [kd, setKd] = useState(1.5);
@@ -175,7 +179,7 @@ export function PidLab() {
 
     s.scope.draw(ctx, 20, 20, 860, 290, {
       timeLabel: "3.3 s/div (sim runs 2× real time)",
-      hlines: [{ trace: 0, value: setpoint, label: `setpoint ${setpoint} °C` }],
+      hlines: [{ trace: 0, value: setpoint, label: fill(tl("setpoint {0} °C"), setpoint) }],
     });
 
     D.meter(ctx, 30, 330, 150, "temperature", `${s.plant.temp.toFixed(1)} °C`, D.COL.amber);
@@ -217,10 +221,10 @@ export function PidLab() {
         <Slider label="Ki (integral)" min={0} max={3} step={0.05} value={ki} onChange={setKi} fmt={(v) => v.toFixed(2)} />
         <Slider label="Kd (derivative)" min={0} max={8} step={0.1} value={kd} onChange={setKd} fmt={(v) => v.toFixed(1)} />
         <div className="ctl-row">
-          <label>Experiment</label>
+          <label>{tl("Experiment")}</label>
           <div className="seg">
             <button type="button" className="seg-btn" onClick={restart}>
-              ↺ Restart from cold
+              {tl("↺ Restart from cold")}
             </button>
             <button
               type="button"
@@ -230,7 +234,7 @@ export function PidLab() {
                 sim.current.plant.ambUntil = sim.current.plant.t + 6;
               }}
             >
-              🌬 Open a window (6 s)
+              {tl("🌬 Open a window (6 s)")}
             </button>
           </div>
         </div>

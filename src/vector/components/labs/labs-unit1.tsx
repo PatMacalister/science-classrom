@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider } from "@/vector/components/controls";
+import { tl as translate } from "@/vector/lib/labStrings";
 import { clamp } from "@/vector/lib/sim/helpers";
 import * as D from "@/vector/lib/sim/draw";
 
@@ -42,17 +43,17 @@ export function ForceCartLab() {
     const fScale = 1.1;
     if (force > 0) {
       D.wire(ctx, [[cx + w / 2, trackY - 26], [cx + w / 2 + force * fScale, trackY - 26]], D.COL.good, 4);
-      D.label(ctx, `push ${force} N`, cx + w / 2 + force * fScale + 8, trackY - 26, { align: "left", size: 11, color: D.COL.good });
+      D.label(ctx, `${translate("push")} ${force} N`, cx + w / 2 + force * fScale + 8, trackY - 26, { align: "left", size: 11, color: D.COL.good });
     }
     if (effFriction > 0) {
       D.wire(ctx, [[cx - w / 2, trackY - 12], [cx - w / 2 - effFriction * fScale, trackY - 12]], D.COL.bad, 4);
-      D.label(ctx, `friction ${effFriction} N`, cx - w / 2 - effFriction * fScale - 8, trackY - 12, { align: "right", size: 11, color: D.COL.bad });
+      D.label(ctx, `${translate("friction")} ${effFriction} N`, cx - w / 2 - effFriction * fScale - 8, trackY - 12, { align: "right", size: 11, color: D.COL.bad });
     }
 
     // the ledger
     D.panel(ctx, 300, 300, 300, 80);
-    D.label(ctx, `net = ${force} − ${effFriction} = ${net} N`, 450, 328, { size: 13, mono: true, color: net === 0 ? D.COL.muted : D.COL.accent });
-    D.label(ctx, `a = net / m = ${a.toFixed(2)} m/s²`, 450, 358, { size: 13, mono: true, bold: true, color: net === 0 ? D.COL.muted : D.COL.amber });
+    D.label(ctx, `${translate("net")} = ${force} − ${effFriction} = ${net} N`, 450, 328, { size: 13, mono: true, color: net === 0 ? D.COL.muted : D.COL.accent });
+    D.label(ctx, `a = ${translate("net")} / m = ${a.toFixed(2)} m/s²`, 450, 358, { size: 13, mono: true, bold: true, color: net === 0 ? D.COL.muted : D.COL.amber });
 
     if (overpowered) {
       D.label(ctx, "static friction only ever matches the push — it sits still at net zero", 450, 90, { size: 12, color: D.COL.bad });
@@ -269,7 +270,7 @@ export function OrbitLab() {
     D.panel(ctx, 690, 250, 190, 130);
     D.label(ctx, "the speeds", 785, 274, { color: D.COL.muted, size: 11 });
     D.label(ctx, "circular: 7.9", 785, 306, { size: 12, mono: true, color: D.COL.accent });
-    D.label(ctx, `escape: ${vEsc.toFixed(1)}`, 785, 332, { size: 12, mono: true, color: D.COL.amber });
+    D.label(ctx, `${translate("escape:")} ${vEsc.toFixed(1)}`, 785, 332, { size: 12, mono: true, color: D.COL.amber });
     D.label(ctx, "(km/s)", 785, 358, { size: 10, color: D.COL.muted });
 
     D.meter(ctx, 20, 8, 200, "launch speed", `${speed.toFixed(1)} km/s`, D.COL.accent);

@@ -61,85 +61,87 @@ export function BuildBoard() {
   }
   return (
     <div className="diagram">
-      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Breadboard layout of the 555 blinker">
-        <rect x="10" y="14" width="740" height="370" rx="10" fill="#2b3440" />
-        <rect x="28" y={RAIL_P - 5} width="704" height="10" rx="5" fill="rgba(242,109,109,0.3)" />
-        <rect x="28" y={RAIL_N - 5} width="704" height="10" rx="5" fill="rgba(76,201,240,0.3)" />
-        <text x="20" y={RAIL_P + 5} fill="#f26d6d" fontSize="14" fontWeight="bold">+</text>
-        <text x="20" y={RAIL_N + 5} fill="#4cc9f0" fontSize="14" fontWeight="bold">−</text>
-        <rect x="10" y="212" width="740" height="24" fill="#232c39" />
-        {holes.map(([x, y], k) => (
-          <circle key={k} cx={x} cy={y} r="3.4" fill="#151d29" />
-        ))}
+      <div className="diagram-scroll">
+        <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Breadboard layout of the 555 blinker">
+          <rect x="10" y="14" width="740" height="370" rx="10" fill="#2b3440" />
+          <rect x="28" y={RAIL_P - 5} width="704" height="10" rx="5" fill="rgba(242,109,109,0.3)" />
+          <rect x="28" y={RAIL_N - 5} width="704" height="10" rx="5" fill="rgba(76,201,240,0.3)" />
+          <text x="20" y={RAIL_P + 5} fill="#f26d6d" fontSize="14" fontWeight="bold">+</text>
+          <text x="20" y={RAIL_N + 5} fill="#4cc9f0" fontSize="14" fontWeight="bold">−</text>
+          <rect x="10" y="212" width="740" height="24" fill="#232c39" />
+          {holes.map(([x, y], k) => (
+            <circle key={k} cx={x} cy={y} r="3.4" fill="#151d29" />
+          ))}
 
-        {/* ---- the 555 across the gap, pins on columns 8..11 ---- */}
-        <rect x={X(8) - 12} y="206" width={X(11) - X(8) + 24} height="36" rx="4" fill="#1c2635" stroke="#3d4f6b" strokeWidth="2" />
-        <circle cx={X(8) - 2} cy="224" r="4" fill="#0c1017" stroke="#3d4f6b" />
-        <text x={(X(8) + X(11)) / 2 + 6} y="229" fill="#dde6f0" fontSize="13" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
-        {/* pin stubs into rows f (top block bottom row) and e (bottom block top row) */}
-        {[8, 9, 10, 11].map((i) => (
-          <g key={`p${i}`}>
-            <rect x={X(i) - 3} y="196" width="6" height="12" fill="#3d4f6b" />
-            <rect x={X(i) - 3} y="240" width="6" height="12" fill="#3d4f6b" />
-          </g>
-        ))}
-        {/* pin numbers (names are in the pinout diagram + wiring table) */}
-        {(["8", "7", "6", "5"] as const).map((t, k) => (
-          <text key={t} x={X(8 + k)} y="190" fill="#dde6f0" fontSize="11" fontWeight="bold" textAnchor="middle">{t}</text>
-        ))}
-        {(["1", "2", "3", "4"] as const).map((t, k) => (
-          <text key={t} x={X(8 + k)} y="266" fill="#dde6f0" fontSize="11" fontWeight="bold" textAnchor="middle">{t}</text>
-        ))}
+          {/* ---- the 555 across the gap, pins on columns 8..11 ---- */}
+          <rect x={X(8) - 12} y="206" width={X(11) - X(8) + 24} height="36" rx="4" fill="#1c2635" stroke="#3d4f6b" strokeWidth="2" />
+          <circle cx={X(8) - 2} cy="224" r="4" fill="#0c1017" stroke="#3d4f6b" />
+          <text x={(X(8) + X(11)) / 2 + 6} y="229" fill="#dde6f0" fontSize="13" fontWeight="bold" textAnchor="middle" fontFamily="monospace">555</text>
+          {/* pin stubs into rows f (top block bottom row) and e (bottom block top row) */}
+          {[8, 9, 10, 11].map((i) => (
+            <g key={`p${i}`}>
+              <rect x={X(i) - 3} y="196" width="6" height="12" fill="#3d4f6b" />
+              <rect x={X(i) - 3} y="240" width="6" height="12" fill="#3d4f6b" />
+            </g>
+          ))}
+          {/* pin numbers (names are in the pinout diagram + wiring table) */}
+          {(["8", "7", "6", "5"] as const).map((t, k) => (
+            <text key={t} x={X(8 + k)} y="190" fill="#dde6f0" fontSize="11" fontWeight="bold" textAnchor="middle">{t}</text>
+          ))}
+          {(["1", "2", "3", "4"] as const).map((t, k) => (
+            <text key={t} x={X(8 + k)} y="266" fill="#dde6f0" fontSize="11" fontWeight="bold" textAnchor="middle">{t}</text>
+          ))}
 
-        {/* ---- battery clip ---- */}
-        <path d={`M 16 96 C 30 96 ${X(1) - 10} ${RAIL_P + 20} ${X(1)} ${RAIL_P}`} stroke="#f26d6d" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d={`M 16 116 C 40 116 ${X(2) - 10} ${RAIL_N + 24} ${X(2)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <text x="14" y="86" fill="#8fa0b3" fontSize="10">9 V battery clip</text>
+          {/* ---- battery clip ---- */}
+          <path d={`M 16 96 C 30 96 ${X(1) - 10} ${RAIL_P + 20} ${X(1)} ${RAIL_P}`} stroke="#f26d6d" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d={`M 16 116 C 40 116 ${X(2) - 10} ${RAIL_N + 24} ${X(2)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <text x="14" y="86" fill="#8fa0b3" fontSize="10">9 V battery clip</text>
 
-        {/* ---- jumper: pin 8 column (top strip) to + rail ---- */}
-        <path d={`M ${X(8)} 148 Q ${X(8) - 26} 94 ${X(8)} ${RAIL_P}`} stroke="#d94040" strokeWidth="4" fill="none" strokeLinecap="round" />
-        {/* ---- jumper: pin 4 column (bottom strip) around the chip to + rail ---- */}
-        <path d={`M ${X(11)} 320 C ${X(14) + 30} 320 ${X(14) + 20} 70 ${X(14)} ${RAIL_P}`} stroke="#d94040" strokeWidth="4" fill="none" strokeLinecap="round" />
-        {/* ---- jumper: pin 1 column (bottom strip) to − rail ---- */}
-        <path d={`M ${X(8)} 320 C ${X(4) - 20} 320 ${X(4) - 16} 100 ${X(4)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* ---- jumper: pin 8 column (top strip) to + rail ---- */}
+          <path d={`M ${X(8)} 148 Q ${X(8) - 26} 94 ${X(8)} ${RAIL_P}`} stroke="#d94040" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* ---- jumper: pin 4 column (bottom strip) around the chip to + rail ---- */}
+          <path d={`M ${X(11)} 320 C ${X(14) + 30} 320 ${X(14) + 20} 70 ${X(14)} ${RAIL_P}`} stroke="#d94040" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* ---- jumper: pin 1 column (bottom strip) to − rail ---- */}
+          <path d={`M ${X(8)} 320 C ${X(4) - 20} 320 ${X(4) - 16} 100 ${X(4)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
 
-        {/* ---- R1: + rail to pin 7 column (top strip) ---- */}
-        <line x1={X(9)} y1={RAIL_P} x2={X(9)} y2="100" stroke="#94a3b3" strokeWidth="2" />
-        <rect x={X(9) - 7} y="56" width="14" height="30" rx="7" fill="#c9a876" stroke="#8a7350" />
-        <line x1={X(9) - 7} y1="64" x2={X(9) + 7} y2="64" stroke="#7a4a21" strokeWidth="3" />
-        <line x1={X(9) - 7} y1="70" x2={X(9) + 7} y2="70" stroke="#1c1c1c" strokeWidth="3" />
-        <line x1={X(9) - 7} y1="76" x2={X(9) + 7} y2="76" stroke="#d94040" strokeWidth="3" />
-        <text x={X(9) + 14} y="66" fill="#8fa0b3" fontSize="10">R1 1 kΩ</text>
+          {/* ---- R1: + rail to pin 7 column (top strip) ---- */}
+          <line x1={X(9)} y1={RAIL_P} x2={X(9)} y2="100" stroke="#94a3b3" strokeWidth="2" />
+          <rect x={X(9) - 7} y="56" width="14" height="30" rx="7" fill="#c9a876" stroke="#8a7350" />
+          <line x1={X(9) - 7} y1="64" x2={X(9) + 7} y2="64" stroke="#7a4a21" strokeWidth="3" />
+          <line x1={X(9) - 7} y1="70" x2={X(9) + 7} y2="70" stroke="#1c1c1c" strokeWidth="3" />
+          <line x1={X(9) - 7} y1="76" x2={X(9) + 7} y2="76" stroke="#d94040" strokeWidth="3" />
+          <text x={X(9) + 14} y="66" fill="#8fa0b3" fontSize="10">R1 1 kΩ</text>
 
-        {/* ---- R2: pin 7 column to pin 6 column (top strips) ---- */}
-        <line x1={X(9)} y1="124" x2={X(9)} y2="112" stroke="#94a3b3" strokeWidth="2" />
-        <line x1={X(10)} y1="124" x2={X(10)} y2="112" stroke="#94a3b3" strokeWidth="2" />
-        <rect x={X(9) - 4} y="102" width={X(10) - X(9) + 8} height="12" rx="6" fill="#c9a876" stroke="#8a7350" />
-        <text x={(X(9) + X(10)) / 2 + 40} y="106" fill="#8fa0b3" fontSize="10">R2 47 kΩ</text>
+          {/* ---- R2: pin 7 column to pin 6 column (top strips) ---- */}
+          <line x1={X(9)} y1="124" x2={X(9)} y2="112" stroke="#94a3b3" strokeWidth="2" />
+          <line x1={X(10)} y1="124" x2={X(10)} y2="112" stroke="#94a3b3" strokeWidth="2" />
+          <rect x={X(9) - 4} y="102" width={X(10) - X(9) + 8} height="12" rx="6" fill="#c9a876" stroke="#8a7350" />
+          <text x={(X(9) + X(10)) / 2 + 40} y="106" fill="#8fa0b3" fontSize="10">R2 47 kΩ</text>
 
-        {/* ---- jumper: pin 6 column (top) around the chip to pin 2 column (bottom) ---- */}
-        <path d={`M ${X(10)} 100 C ${X(17)} 100 ${X(17)} 344 ${X(9)} 344`} stroke="#ef8420" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <text x={X(17) + 8} y="230" fill="#ef8420" fontSize="10">pin 6 → pin 2</text>
+          {/* ---- jumper: pin 6 column (top) around the chip to pin 2 column (bottom) ---- */}
+          <path d={`M ${X(10)} 100 C ${X(17)} 100 ${X(17)} 344 ${X(9)} 344`} stroke="#ef8420" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <text x={X(17) + 8} y="230" fill="#ef8420" fontSize="10">pin 6 → pin 2</text>
 
-        {/* ---- capacitor: pin 2 column to a free column, then to − rail ---- */}
-        <line x1={X(9)} y1="344" x2={X(8) + 8} y2="360" stroke="#94a3b3" strokeWidth="2" />
-        <line x1={X(7)} y1="344" x2={X(7) + 10} y2="360" stroke="#94a3b3" strokeWidth="2" />
-        <circle cx={(X(7) + X(9)) / 2} cy="364" r="15" fill="#324055" stroke="#4a5b74" strokeWidth="2" />
-        <rect x={(X(7) + X(9)) / 2 - 15} y="356" width="7" height="16" fill="#c9d4e0" />
-        <text x={(X(7) + X(9)) / 2 + 24} y="368" fill="#8fa0b3" fontSize="10">C 10 µF (stripe = −)</text>
-        <path d={`M ${X(7)} 320 C ${X(6) - 30} 320 ${X(6) - 20} 100 ${X(6)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* ---- capacitor: pin 2 column to a free column, then to − rail ---- */}
+          <line x1={X(9)} y1="344" x2={X(8) + 8} y2="360" stroke="#94a3b3" strokeWidth="2" />
+          <line x1={X(7)} y1="344" x2={X(7) + 10} y2="360" stroke="#94a3b3" strokeWidth="2" />
+          <circle cx={(X(7) + X(9)) / 2} cy="364" r="15" fill="#324055" stroke="#4a5b74" strokeWidth="2" />
+          <rect x={(X(7) + X(9)) / 2 - 15} y="356" width="7" height="16" fill="#c9d4e0" />
+          <text x={(X(7) + X(9)) / 2 + 24} y="368" fill="#8fa0b3" fontSize="10">C 10 µF (stripe = −)</text>
+          <path d={`M ${X(7)} 320 C ${X(6) - 30} 320 ${X(6) - 20} 100 ${X(6)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
 
-        {/* ---- 470 Ω from pin 3 column to LED, LED to − rail ---- */}
-        <line x1={X(10)} y1="296" x2={X(11) + 6} y2="306" stroke="#94a3b3" strokeWidth="2" />
-        <rect x={X(11) + 2} y="300" width={X(13) - X(11)} height="12" rx="6" fill="#c9a876" stroke="#8a7350" />
-        <line x1={X(13) + 2} y1="306" x2={X(14)} y2="296" stroke="#94a3b3" strokeWidth="2" />
-        <text x={(X(11) + X(13)) / 2 + 6} y="330" fill="#8fa0b3" fontSize="10">470 Ω</text>
-        <circle cx={X(15)} cy="290" r="11" fill="#f26d6d" opacity="0.9" />
-        <line x1={X(14)} y1="296" x2={X(15) - 6} y2="293" stroke="#94a3b3" strokeWidth="2" />
-        <line x1={X(15) + 6} y1="293" x2={X(16)} y2="296" stroke="#94a3b3" strokeWidth="2" />
-        <text x={X(15)} y="272" fill="#f26d6d" fontSize="10" textAnchor="middle">LED</text>
-        <path d={`M ${X(16)} 296 C ${X(19)} 296 ${X(19) - 6} 96 ${X(19)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
-      </svg>
+          {/* ---- 470 Ω from pin 3 column to LED, LED to − rail ---- */}
+          <line x1={X(10)} y1="296" x2={X(11) + 6} y2="306" stroke="#94a3b3" strokeWidth="2" />
+          <rect x={X(11) + 2} y="300" width={X(13) - X(11)} height="12" rx="6" fill="#c9a876" stroke="#8a7350" />
+          <line x1={X(13) + 2} y1="306" x2={X(14)} y2="296" stroke="#94a3b3" strokeWidth="2" />
+          <text x={(X(11) + X(13)) / 2 + 6} y="330" fill="#8fa0b3" fontSize="10">470 Ω</text>
+          <circle cx={X(15)} cy="290" r="11" fill="#f26d6d" opacity="0.9" />
+          <line x1={X(14)} y1="296" x2={X(15) - 6} y2="293" stroke="#94a3b3" strokeWidth="2" />
+          <line x1={X(15) + 6} y1="293" x2={X(16)} y2="296" stroke="#94a3b3" strokeWidth="2" />
+          <text x={X(15)} y="272" fill="#f26d6d" fontSize="10" textAnchor="middle">LED</text>
+          <path d={`M ${X(16)} 296 C ${X(19)} 296 ${X(19) - 6} 96 ${X(19)} ${RAIL_N}`} stroke="#222" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </svg>
+      </div>
       <div className="caption">
         The finished blinker. Colours: red = to +, black = to −, orange = the pin 6 → pin 2 signal
         jumper. Exact columns don&rsquo;t matter — <em>connections</em> do; use the wiring table as

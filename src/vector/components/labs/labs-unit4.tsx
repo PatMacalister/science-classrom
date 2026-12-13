@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SimCanvas from "@/shared/SimCanvas";
-import { Controls, Readout, Readouts, Segmented, Slider } from "@/vector/components/controls";
+import { Controls, Readout, Readouts, Segmented, Slider, useTl } from "@/vector/components/controls";
 import { tl as translate } from "@/vector/lib/labStrings";
 import * as D from "@/vector/lib/sim/draw";
 
@@ -157,6 +157,7 @@ export function DopplerLab() {
  * ===================================================================== */
 
 export function StandingWaveLab() {
+  const tl = useTl();
   const [freq, setFreq] = useState(2.0);
   const [lengthPct, setLengthPct] = useState(100);
 
@@ -204,7 +205,7 @@ export function StandingWaveLab() {
       for (let k = 0; k <= nNear; k++) {
         D.dot(ctx, gx + (k / nNear) * gw, midY, 4, D.COL.amber);
       }
-      D.label(ctx, `harmonic n = ${nNear} — ${nNear + 1} nodes, ${nNear} antinodes`, 430, 90, {
+      D.label(ctx, translate("harmonic n = {n} — {a} nodes, {b} antinodes").replace("{n}", String(nNear)).replace("{a}", String(nNear + 1)).replace("{b}", String(nNear)), 430, 90, {
         size: 13,
         bold: true,
         color: D.COL.accent,
@@ -229,7 +230,7 @@ export function StandingWaveLab() {
         <Slider label="String length" min={50} max={100} step={5} value={lengthPct} onChange={setLengthPct} fmt={(v) => `${v}%`} />
       </Controls>
       <Readouts>
-        <Readout label="Status" value={resonant ? `standing wave, n = ${nNear}` : "not in the family"} tone={resonant ? "good" : undefined} />
+        <Readout label="Status" value={resonant ? `${tl("standing wave")}, n = ${nNear}` : "not in the family"} tone={resonant ? "good" : undefined} />
         <Readout label="This string's family" value={`${f1.toFixed(2)}, ${(2 * f1).toFixed(2)}, ${(3 * f1).toFixed(2)}… Hz`} tone="amber" />
         <Readout label="Shorten the string" value="the whole family shifts up — that's fretting" />
       </Readouts>
