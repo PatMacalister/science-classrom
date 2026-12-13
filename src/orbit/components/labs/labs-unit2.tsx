@@ -92,6 +92,15 @@ export function KeplerLab() {
     ctx.stroke();
     D.dashed(ctx, [[cx - A, cy], [cx + A, cy]], "rgba(143,160,179,0.35)", 1);
 
+    // A stretched orbit runs off the left edge. A label whose point is still on
+    // the canvas stays whole (left-aligned at the edge instead of centred on the
+    // point); one whose point has left the canvas is not drawn.
+    const edgeLabel = (text: string, x: number, y: number, size: number, color: string) => {
+      if (x < 0) return;
+      if (x < 48) D.label(ctx, text, Math.max(4, x - 20), y, { size, color, align: "left" });
+      else D.label(ctx, text, x, y, { size, color });
+    };
+
     // Sun, empty focus, perihelion and aphelion
     D.glow(ctx, fx, cy, 26, D.COL.sun, 0.7);
     D.dot(ctx, fx, cy, 8, D.COL.sun);
@@ -99,10 +108,10 @@ export function KeplerLab() {
       const ex = cx - A * e;
       D.wire(ctx, [[ex - 4, cy - 4], [ex + 4, cy + 4]], D.COL.muted, 1.5);
       D.wire(ctx, [[ex - 4, cy + 4], [ex + 4, cy - 4]], D.COL.muted, 1.5);
-      D.label(ctx, "empty focus", ex, cy + 16, { size: 9, color: D.COL.muted });
+      edgeLabel("empty focus", ex, cy + 16, 9, D.COL.muted);
     }
     D.label(ctx, "perihelion", cx + A, cy + 18, { size: 10, color: D.COL.amber });
-    D.label(ctx, "aphelion", cx - A, cy + 18, { size: 10, color: D.COL.sky });
+    edgeLabel("aphelion", cx - A, cy + 18, 10, D.COL.sky);
 
     // the planet and its velocity arrow
     const E = solveKepler(M, e);

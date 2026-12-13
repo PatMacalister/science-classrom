@@ -371,8 +371,8 @@ export const unit6De: Record<string, LessonContentDe> = {
       <>
         <h2>Was gemessen wurde</h2>
         <p>
-          <strong>Kohlendioxid.</strong> Fortlaufende Messungen am Mauna Loa auf Hawaii begannen 1958 bei 315
-          Teilen pro Million (ppm). Der Jahresmittelwert überschritt 2023 die Marke von 420 ppm und steigt
+          <strong>Kohlendioxid.</strong> Fortlaufende Messungen am Mauna Loa auf Hawaii begannen 1958 bei etwa
+          315 Teilen pro Million (ppm). Der Jahresmittelwert überschritt 2023 die Marke von 420 ppm und steigt
           weiter um 2–3 ppm pro Jahr. Luftbläschen im antarktischen Eis zeigen, dass CO₂ vor der
           Industrialisierung mindestens 800.000 Jahre lang zwischen etwa 180 ppm in Eiszeiten und 300 ppm in
           Warmzeiten schwankte; 1850 lag es bei etwa 280 ppm. Der heutige Wert liegt rund 50 % höher.
@@ -380,8 +380,9 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           <strong>Temperatur.</strong> Tausende Wetterstationen, Schiffe und Bojen, unabhängig voneinander von
           mehreren Forschungsgruppen ausgewertet, zeigen die globale mittlere Oberflächentemperatur im
-          Jahrzehnt 2015–2024 etwa 1,2–1,3 °C über dem Mittel von 1850–1900. 2024 war das erste Kalenderjahr
-          mehr als 1,5 °C darüber. Jedes der letzten vier Jahrzehnte war wärmer als jedes Jahrzehnt davor.
+          Jahrzehnt 2015–2024 etwa 1,2–1,3 °C über dem Mittel von 1850–1900. 2024 war nach der
+          Schätzung der Weltorganisation für Meteorologie (etwa 1,55 °C) das erste Kalenderjahr mehr als
+          1,5 °C darüber. Jedes der letzten vier Jahrzehnte war wärmer als jedes Jahrzehnt davor.
         </p>
         <p>
           <strong>Alles andere passt dazu.</strong> Die Ozeane nehmen den größten Teil der zusätzlichen Wärme

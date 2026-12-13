@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties } from "react";
+import { installTextBoost } from "./simText";
 
 /**
  * The lab dictionary of the course a canvas sits in (English → the language
@@ -69,6 +70,12 @@ interface SimCanvasProps {
    * is a live region and announces changes.
    */
   label?: string;
+  /**
+   * On a phone the canvas is shown scaled down, and the text sizes a lab sets
+   * are raised as far as its drawing has room for (see simText.ts). Set this
+   * to false for a lab whose text must keep its logical size.
+   */
+  boostText?: boolean;
 }
 
 /* Strings of the enlarged view. The course's lab dictionary (SimDictionary)
@@ -150,7 +157,8 @@ function clientToLogical(canvas: HTMLCanvasElement, clientX: number, clientY: nu
  * runs along the long side of the screen. Pointer coordinates are mapped back
  * through that rotation here, so labs always receive logical coordinates.
  * PointerInfo.scale, hitRadius() and the draw callback's `view` tell a lab
- * how large one logical pixel is on screen.
+ * how large one logical pixel is on screen. Canvas text is drawn larger on a
+ * scaled-down canvas where the drawing has room for it (simText.ts).
  */
 export default function SimCanvas({
   width = 900,
@@ -161,6 +169,7 @@ export default function SimCanvas({
   onPointerUp,
   onClick,
   label,
+  boostText = true,
 }: SimCanvasProps) {
   const dict = useContext(SimDictionary);
   const say = (s: string) => dict?.[s] ?? s;
@@ -202,6 +211,7 @@ export default function SimCanvas({
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(canvas);
+    const text = boostText ? installTextBoost(ctx, () => viewRef.current.scale) : null;
 
     let running = true;
     let raf = 0;
@@ -210,8 +220,10 @@ export default function SimCanvas({
       if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      text?.begin();
       ctx.clearRect(0, 0, width, height);
       handlers.current.draw(ctx, dt, now / 1000, viewRef.current);
+      text?.end();
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -307,6 +319,7 @@ export default function SimCanvas({
       running = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      text?.remove();
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
@@ -314,7 +327,7 @@ export default function SimCanvas({
       canvas.removeEventListener("keydown", key);
       canvas.removeEventListener("blur", blur);
     };
-  }, [width, height]);
+  }, [width, height, boostText]);
 
   /* ---- the enlarged view: the lab card becomes a full-screen layer ---- */
   useEffect(() => {

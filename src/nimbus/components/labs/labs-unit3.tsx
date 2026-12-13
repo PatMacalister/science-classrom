@@ -399,7 +399,8 @@ export function IsobarLab() {
       ctx.stroke();
       if (segs.length > 6) {
         const [a] = segs[Math.floor(segs.length * 0.3)];
-        D.label(ctx, `${l}`, a[0], a[1], { size: 9, color: D.COL.muted, mono: true });
+        // an isobar that starts at the map's edge keeps its number inside the map
+        D.label(ctx, `${l}`, clamp(a[0], 16, MAP_W - 16), clamp(a[1], 8, MAP_H - 8), { size: 9, color: D.COL.muted, mono: true });
       }
     }
     D.label(ctx, P("low"), LOW.x, LOW.y, { size: 26, bold: true, color: D.COL.bad });
