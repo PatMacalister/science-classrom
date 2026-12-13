@@ -481,6 +481,8 @@ export const LAB_DE_TRENDS: Record<string, string> = {
   "down a group": "eine Gruppe hinunter",
   "grey = no accepted value": "grau = kein anerkannter Wert",
   "no accepted value": "kein anerkannter Wert",
+  "Selected element": "Ausgewähltes Element",
+  "pick an element in the table": "Element in der Tabelle auswählen",
   "shrinks left to right (more pull, same shell), grows down a group (a whole new shell)":
     "schrumpft von links nach rechts (mehr Zug, gleiche Schale), wächst nach unten (eine ganz neue Schale)",
   "grows left to right, shrinks down a group - fluorine is the greediest atom there is":

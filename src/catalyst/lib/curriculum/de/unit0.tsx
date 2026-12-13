@@ -332,8 +332,8 @@ export const unit0De: Record<string, LessonContentDe> = {
         <>
           <p>
             Das Periodensystem ist keine Liste, sondern eine Landkarte — und die Landkarte hat
-            Gefälle. Die ersten zwanzig Elemente, eingefärbt nach der Eigenschaft deiner Wahl. Fahre
-            über eine Kachel für den genauen Wert.
+            Gefälle. Die ersten zwanzig Elemente, eingefärbt nach der Eigenschaft deiner Wahl. Tippe
+            eine Kachel an oder fahre mit der Maus darüber, um den genauen Wert zu sehen.
           </p>
           <ul>
             <li>Wähle <em>Atomradius</em> und lies Periode 2 entlang: Von Li zu Ne schrumpft er um den Faktor vier — obwohl Elektronen dazukommen.</li>
