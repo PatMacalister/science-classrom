@@ -524,7 +524,7 @@ export const LAB_DE: Record<string, string> = {
   "exponential": "exponentiell",
   "no environment is unlimited — this curve is a fiction after a while": "keine Umwelt ist unbegrenzt — diese Kurve wird nach einer Weile zur Fiktion",
   "lag": "Anlauf",
-  "slow start, few breeders": "langsamer Start, wenige Eltern",
+  "slow start, few breeders": "langsam, wenige Eltern",
   "resources plentiful": "Ressourcen reichlich",
   "slowing": "Abflachen",
   "competition bites": "Konkurrenz greift",

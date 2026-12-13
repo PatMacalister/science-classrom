@@ -249,7 +249,9 @@ export function CapacitorLab() {
     D.wire(ctx, [[60, 110], [90, 110]], batteryOn ? D.COL.wire : "#3a4757");
     D.wire(ctx, [[60, 110], [60, 160]], batteryOn ? D.COL.wire : "#3a4757");
     D.wire(ctx, [[60, 280], [60, 330], [280, 330], [280, 260]]);
-    D.battery(ctx, 60, 280, 60, 160, { label: batteryOn ? "9 V" : "out of circuit" });
+    D.battery(ctx, 60, 280, 60, 160, { label: batteryOn ? "9 V" : undefined });
+    // too long for the narrow margin left of the battery: it goes inside the loop instead
+    if (!batteryOn) D.label(ctx, "out of circuit", 86, 221, { color: D.COL.muted, size: 12, align: "left" });
     D.switchSym(ctx, 90, 110, 160, 110, true);
     D.resistor(ctx, 160, 110, 250, 110, { label: `R ${fmtSI(r, "Ω")}` });
     D.wire(ctx, [[250, 110], [280, 110], [280, 190]]);

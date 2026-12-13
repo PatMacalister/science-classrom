@@ -621,7 +621,7 @@ export const LABS_DE_B: Record<string, string> = {
   "show A on the output display": "A auf der Ausgabeanzeige zeigen",
   "stop the clock": "den Takt anhalten",
   "FETCH: PC says {0} → address bus → the instruction returns into IR while PC steps forward": "HOLEN: PC sagt {0} → Adressbus → der Befehl kommt ins IR zurück, während der PC weiterzählt",
-  "DECODE: IR holds {0} — top 4 bits pick the operation, bottom 4 the address (note: PC already points at {1})": "DEKODIEREN: Im IR steht {0} — die oberen 4 Bits wählen die Operation, die unteren 4 die Adresse (beachte: PC zeigt schon auf {1})",
+  "DECODE: IR holds {0} — top 4 bits pick the operation, bottom 4 the address (note: PC already points at {1})": "DEKODIEREN: IR enthält {0} — obere 4 Bits: Operation, untere 4: Adresse (PC zeigt schon auf {1})",
   "EXECUTE: {0}": "AUSFÜHREN: {0}",
   "FETCH": "HOLEN",
   "DECODE": "DEKODIEREN",
