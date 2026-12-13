@@ -250,6 +250,7 @@ export const LAB_DE: Record<string, string> = {
     "Die Jahreszeiten sind für die Nordhalbkugel gezeichnet: Der Juli ist der wärmste Monat.",
 
   /* ---- unit 2: succession ---- */
+  fire: "Brand",
   "bare rock": "nackter Fels",
   "lichens and mosses": "Flechten und Moose",
   "bare soil": "offener Boden",
@@ -490,7 +491,7 @@ export const LAB_DE: Record<string, string> = {
   arrivals: "Ankünfte",
   extinctions: "Aussterben",
   "area (km²)": "Fläche (km²)",
-  "species against area (both axes logarithmic)": "Arten gegen Fläche (beide Achsen logarithmisch)",
+  "species against area (both axes logarithmic)": "Arten gegen Fläche (doppelt logarithmisch)",
   "Arrival and extinction rates against the number of species on an island, crossing at the equilibrium, and the resulting species–area curve on logarithmic axes with a fitted power law":
     "Ankunfts- und Aussterberate gegen die Artenzahl einer Insel, die sich im Gleichgewicht kreuzen, und die daraus folgende Arten-Areal-Kurve auf logarithmischen Achsen mit angepasstem Potenzgesetz",
   "Island area": "Inselfläche",

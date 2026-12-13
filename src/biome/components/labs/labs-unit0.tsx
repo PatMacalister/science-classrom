@@ -351,8 +351,11 @@ export function FoodWebLab() {
   };
 
   const others = end.map((v, i) => ({ i, v })).filter((o) => o.i !== picked && alive[o.i]);
-  const winner = others.reduce((m, o) => (o.v > m.v ? o : m), others[0]);
-  const loser = others.reduce((m, o) => (o.v < m.v ? o : m), others[0]);
+  // with the complete web at rest nobody has gained or lost, so nobody is named
+  const top = others.reduce((m, o) => (o.v > m.v ? o : m), others[0]);
+  const bottom = others.reduce((m, o) => (o.v < m.v ? o : m), others[0]);
+  const winner = top && top.v > 1.005 ? top : undefined;
+  const loser = bottom && bottom.v < 0.995 ? bottom : undefined;
   const pct = (v: number) => `${Math.round(v * 100)} %`;
 
   const draw = (ctx: CanvasRenderingContext2D) => {

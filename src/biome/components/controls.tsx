@@ -173,6 +173,7 @@ export function Toggle({
         type="button"
         className={`seg-btn${value ? " active" : ""}`}
         aria-pressed={value}
+        aria-label={tl(label)}
         onClick={() => onChange(!value)}
       >
         {tl(value ? on : off)}

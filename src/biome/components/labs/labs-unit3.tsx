@@ -132,7 +132,9 @@ export function SelectionLab() {
       const curve: Array<[number, number]> = [];
       for (let z = 0; z <= 100; z += 1) curve.push([z, 60 * (0.05 + 0.95 * overlooked(z, ground, shade, width))]);
       P.line(ctx, SEL_HIST, curve, D.COL.amber, 2, [5, 4]);
-      D.label(ctx, "chance of being overlooked", 866, 60, { size: 12, color: D.COL.amber, align: "right" });
+      // the label goes to the side the curve is low on
+      const low = overlooked(10, ground, shade, width) < overlooked(90, ground, shade, width);
+      D.label(ctx, "chance of being overlooked", low ? 526 : 866, 62, { size: 12, color: D.COL.amber, align: low ? "left" : "right" });
     }
     P.vline(ctx, SEL_HIST, mu, D.COL.text);
 
@@ -290,7 +292,7 @@ function drawTree(ctx: CanvasRenderingContext2D, tree: Cluster, x: number, y: nu
     const cx = xOf(c.height);
     c.kids.forEach((k, n) => D.wire(ctx, [[xOf(k.height), ys[n]], [cx, ys[n]]], color, 2));
     D.wire(ctx, [[cx, ys[0]], [cx, ys[1]]], color, 2);
-    D.label(ctx, fmt(c.height), cx + 5, (ys[0] + ys[1]) / 2, { size: 12, color: D.COL.amber, align: "left", mono: true });
+    D.label(ctx, fmt(c.height), cx + 5, (ys[0] + ys[1]) / 2 - 10, { size: 12, color: D.COL.amber, align: "left", mono: true });
     return (ys[0] + ys[1]) / 2;
   };
   place(tree);

@@ -64,7 +64,7 @@ function driftRun(seed: number, N: number, p0: number, neck: boolean): DriftRun 
 }
 
 const DR_FRAME: P.Frame = { x: 70, y: 50, w: 480, h: 310, x0: 0, x1: DR_GENS, y0: 0, y1: 1 };
-const DR_HET: P.Frame = { x: 650, y: 50, w: 220, h: 310, x0: 0, x1: DR_GENS, y0: 0, y1: 0.5 };
+const DR_HET: P.Frame = { x: 650, y: 50, w: 220, h: 285, x0: 0, x1: DR_GENS, y0: 0, y1: 0.5 };
 const DR_COLORS = [D.COL.s1, D.COL.s2, D.COL.s3, D.COL.s4, D.COL.s5, D.COL.s6];
 
 export function DriftLab() {
@@ -320,7 +320,7 @@ export function SpeciationLab() {
   const { rows, atLift, end } = speciationRun(seed, barrier / 100, theta, apart);
   const total = apart + SP_AFTER;
   const outcome = end.w > 0.8 ? "merged back into one population" : end.w < 0.2 ? "two species: hybrids rarely survive" : "partly isolated: a hybrid zone";
-  const frame: P.Frame = { x: 70, y: 240, w: 800, h: 130, x0: 0, x1: total, y0: -2.5, y1: 2.5 };
+  const frame: P.Frame = { x: 70, y: 240, w: 800, h: 130, x0: 0, x1: total, y0: -2.5, y1: 3.4 };
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     ctx.fillStyle = D.COL.space;

@@ -495,7 +495,7 @@ export function IslandLab() {
     P.line(ctx, rates, [[0, 0], [IS_POOL, e * IS_POOL]], D.COL.s4, 2.5);
     P.vline(ctx, rates, S, "rgba(221,230,240,0.7)");
     P.mark(ctx, rates, S, turnover, D.COL.accent, 6);
-    D.label(ctx, `S* = ${S.toFixed(0)}`, P.px(rates, S), P.py(rates, turnover) - 18, { size: 13, color: D.COL.accent, bold: true });
+    D.label(ctx, `S* = ${S.toFixed(0)}`, P.px(rates, S) + (S > IS_POOL * 0.7 ? -8 : 8), rates.y + 14, { size: 13, color: D.COL.accent, bold: true, align: S > IS_POOL * 0.7 ? "right" : "left" });
     P.legend(ctx, 80, 412, [[D.COL.s1, "arrivals"], [D.COL.s4, "extinctions"]]);
 
     D.panel(ctx, 490, 10, 400, 420);

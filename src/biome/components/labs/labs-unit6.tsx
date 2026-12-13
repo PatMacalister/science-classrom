@@ -346,7 +346,7 @@ function tallyRun(seed: number, cloth: "green" | "brown", bySight: boolean): num
   for (let g = 0; g < TA_GENS; g++) {
     const left = counts.slice();
     for (let pick = 0; pick < 50; pick++) {
-      const weights = left.map((n, k) => n * (bySight ? TA_CONTRAST[cloth][k] ** 2 : 1));
+      const weights = left.map((n, k) => n * (bySight ? 0.3 + TA_CONTRAST[cloth][k] : 1));
       const sum = weights.reduce((s, v) => s + v, 0);
       let x = rand() * sum;
       let k = 0;

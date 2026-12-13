@@ -209,8 +209,8 @@ function biomeAt(T: number, Pmm: number, season: RainSeason): string {
   if (T < 18) {
     if (Pmm < 250) return "coldDesert";
     if (season === "winter" && T >= 10 && Pmm < 900) return "mediterranean";
-    if (Pmm < 350 + 25 * (T - 3)) return "grassland";
-    if (Pmm < 550 + 35 * (T - 3)) return "woodland";
+    if (Pmm < 300 + 20 * (T - 3)) return "grassland";
+    if (Pmm < 380 + 22 * (T - 3)) return "woodland";
     if (Pmm < 1300 + 60 * (T - 3)) return "temperateForest";
     return "temperateRain";
   }
@@ -312,9 +312,9 @@ export function BiomeLab() {
       yTicks: [0, 1000, 2000, 3000, 4000],
       fmtY: (v) => fmtInt(v),
       xLabel: "mean annual temperature (°C)",
-      yLabel: "precipitation (mm per year)",
       grid: false,
     });
+    D.label(ctx, "precipitation (mm per year)", 22, 26, { size: 12, color: D.COL.muted, align: "left" });
     D.label(ctx, "no such climate", 170, 110, { size: 12, color: D.COL.muted });
     const bx = P.px(BM_FRAME, clamp(T, -15, 30));
     const by = P.py(BM_FRAME, rain);
@@ -413,7 +413,7 @@ const STAGES = [
   { name: "late forest", color: "#1f6a3a" },
 ];
 /** Yearly probability of moving on from each stage. Rock must first be colonised and grow a soil. */
-const ADVANCE = [0.1, 0.02, 0.6, 0.12, 0.08, 0.025, 0];
+const ADVANCE = [0.1, 0.02, 0.6, 0.1, 0.05, 0.0125, 0];
 const NEXT = [1, 3, 3, 4, 5, 6, 6];
 const SU_COLS = 40;
 const SU_ROWS = 10;

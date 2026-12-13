@@ -111,6 +111,7 @@ export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, str
     D.wire(ctx, [[cx, y], [cx + 18, y]], color, 3);
     D.label(ctx, text, cx + 23, y, { size: 12, color: D.COL.text, align: "left" });
     ctx.font = "12px 'Segoe UI', sans-serif";
-    cx += 23 + ctx.measureText(tl(text)).width + gap;
+    // room for the larger text a phone draws (see shared/simText)
+    cx += 23 + ctx.measureText(tl(text)).width * 1.45 + gap;
   }
 }
