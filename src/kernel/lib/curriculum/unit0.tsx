@@ -243,7 +243,8 @@ export const unit0: UnitModule = {
           <h2>A table everyone agrees on</h2>
           <p>
             To store text, people only had to agree which number stands for which character. The
-            agreement that stuck was <strong>ASCII</strong>, published in the United States in 1963.
+            agreement that stuck was <strong>ASCII</strong>, first published in the United States in
+            1963; the small letters were added in the revision of 1967.
             It uses seven bits, so it has 128 entries: the capital letters from 65 (A) to 90 (Z), the
             small letters from 97 to 122, the digits 0 to 9 at 48 to 57, punctuation, and 33 control
             codes such as &ldquo;new line&rdquo;.
@@ -457,9 +458,10 @@ export const unit0: UnitModule = {
           <h2>Huffman coding: short codes for common symbols</h2>
           <p>
             A different source of redundancy is that some symbols are simply more frequent than others.
-            Samuel Morse used this in the 1830s: in Morse code E is a single dot and Q is four signs
-            long. In 1952 David Huffman, then a student at MIT, found the method that gives the best
-            possible code of this kind for any given set of frequencies:
+            Alfred Vail, who worked with Samuel Morse, built this into Morse code around 1840: E is a
+            single dot and Q is four signs long. In 1952 David Huffman published a method he had
+            found the year before as a student at MIT. It gives the best possible code of this kind
+            for any given set of frequencies:
           </p>
           <ol>
             <li>Count how often each symbol occurs. Make each symbol a small tree of its own, labelled with its count.</li>

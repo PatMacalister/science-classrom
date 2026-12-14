@@ -419,7 +419,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <tbody>
             <tr><td>8</td><td>28</td><td>19</td><td>16</td></tr>
             <tr><td>16</td><td>120</td><td>73</td><td>46</td></tr>
-            <tr><td>32</td><td>496</td><td>277</td><td>121</td></tr>
+            <tr><td>32</td><td>496</td><td>276</td><td>121</td></tr>
           </tbody>
         </table>
         <p>

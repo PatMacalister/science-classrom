@@ -231,8 +231,8 @@ scheme       host       port   path       query    fragment`}</pre>
             the internet&rsquo;s directory. The browser asks a <strong>resolver</strong>, usually run
             by the internet provider, &ldquo;which address belongs to shop.example.com?&rdquo; The
             resolver finds out by asking a chain of name servers, each responsible for one part of
-            the name, read from the right: first for <code>.com</code>, then for
-            <code> example.com</code>. Answers are remembered for a while (<em>cached</em>) at every
+            the name, read from the right: first a root server, then one for <code>.com</code>, then
+            one for <code>example.com</code>. Answers are remembered for a while (<em>cached</em>) at every
             stage, so most questions are answered at once.
           </p>
 

@@ -33,8 +33,8 @@ export const unit6: UnitModule = {
           <p>
             With one processor core, the scheduler lets each thread run for a few milliseconds and
             then switches to the next, so quickly that it looks simultaneous. With several cores,
-            which every phone and laptop has had since the mid-2000s, threads really do run at the
-            same instant. For the programmer both cases pose the same difficulty. Between any two
+            which became usual in PCs in the second half of the 2000s and reached phones in 2011,
+            threads really do run at the same instant. For the programmer both cases pose the same difficulty. Between any two
             instructions of one thread, another thread may get its turn, and nobody can predict
             where. A program whose parts may overlap in time like this is <strong>concurrent</strong>.
           </p>

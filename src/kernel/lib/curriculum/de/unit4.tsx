@@ -252,7 +252,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             <em> überschätzt</em>. Eine solche Heuristik heißt <strong>zulässig</strong>. Die
             Manhattan-Distanz ist zulässig, solange jeder Schritt mindestens 1 kostet. Mit h = 0
             überall ist A* genau der Dijkstra-Algorithmus. Eine Heuristik, die überschätzt, macht die
-            Suche noch schneller, aber der gelieferte Weg ist dann womöglich nicht mehr der beste.
+            Suche oft noch schneller, aber der gelieferte Weg ist dann womöglich nicht mehr der beste.
           </p>
         </div>
         <p>

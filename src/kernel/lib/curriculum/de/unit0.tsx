@@ -223,7 +223,8 @@ export const unit0De: Record<string, LessonContentDe> = {
         <h2>Eine Tabelle, auf die sich alle einigen</h2>
         <p>
           Um Text zu speichern, musste man sich nur einigen, welche Zahl für welches Zeichen steht. Die
-          Vereinbarung, die sich hielt, war <strong>ASCII</strong>, 1963 in den USA veröffentlicht.
+          Vereinbarung, die sich hielt, war <strong>ASCII</strong>, 1963 in den USA erstmals
+          veröffentlicht; die Kleinbuchstaben kamen mit der Überarbeitung von 1967 hinzu.
           ASCII verwendet sieben Bits und hat daher 128 Einträge: die Großbuchstaben von 65 (A) bis
           90 (Z), die Kleinbuchstaben von 97 bis 122, die Ziffern 0 bis 9 auf 48 bis 57, Satzzeichen
           und 33 Steuerzeichen wie &bdquo;neue Zeile&ldquo;.
@@ -437,9 +438,10 @@ export const unit0De: Record<string, LessonContentDe> = {
         <h2>Huffman-Kodierung: kurze Codes für häufige Symbole</h2>
         <p>
           Eine andere Quelle von Redundanz: Manche Symbole kommen schlicht häufiger vor als andere.
-          Samuel Morse nutzte das in den 1830er-Jahren: Im Morsecode ist E ein einzelner Punkt, und Q
-          ist vier Zeichen lang. 1952 fand David Huffman, damals Student am MIT, das Verfahren, das
-          für beliebige Häufigkeiten den bestmöglichen Code dieser Art liefert:
+          Alfred Vail, der Mitarbeiter von Samuel Morse, baute das um 1840 in den Morsecode ein: E ist
+          ein einzelner Punkt, und Q ist vier Zeichen lang. 1952 veröffentlichte David Huffman ein
+          Verfahren, das er im Jahr zuvor als Student am MIT gefunden hatte. Es liefert für
+          beliebige Häufigkeiten den bestmöglichen Code dieser Art:
         </p>
         <ol>
           <li>Zähle, wie oft jedes Symbol vorkommt. Mach aus jedem Symbol einen eigenen kleinen Baum, beschriftet mit seiner Anzahl.</li>

@@ -271,8 +271,8 @@ export const unit4: UnitModule = {
               <em> overestimates</em> the true remaining cost. Such a heuristic is called
               <strong> admissible</strong>. The Manhattan distance is admissible as long as every
               step costs at least 1. With h = 0 everywhere, A* is exactly Dijkstra&rsquo;s algorithm.
-              A heuristic that overestimates makes the search faster still, but the route it
-              returns may no longer be the best.
+              A heuristic that overestimates often makes the search faster still, but the route
+              it returns may no longer be the best.
             </p>
           </div>
           <p>

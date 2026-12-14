@@ -16,8 +16,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           Mit einem Prozessorkern lässt der Scheduler jeden Thread einige Millisekunden laufen und
           wechselt dann zum nächsten, so schnell, dass es gleichzeitig aussieht. Mit mehreren Kernen,
-          wie sie jedes Telefon und jeder Laptop seit Mitte der 2000er-Jahre hat, laufen Threads
-          wirklich im selben Augenblick. Für die Programmiererin stellen beide Fälle dieselbe
+          wie sie in PCs in der zweiten Hälfte der 2000er-Jahre üblich wurden und 2011 die Telefone
+          erreichten, laufen Threads wirklich im selben Augenblick. Für die Programmiererin stellen beide Fälle dieselbe
           Schwierigkeit. Zwischen zwei beliebigen Befehlen eines Threads kann ein anderer Thread an
           die Reihe kommen, und niemand kann vorhersagen, wo. Ein Programm, dessen Teile sich so
           zeitlich überlappen können, ist <strong>nebenläufig</strong>; das Gebiet heißt

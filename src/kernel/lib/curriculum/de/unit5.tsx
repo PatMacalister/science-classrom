@@ -214,8 +214,8 @@ Schema       Host       Port   Pfad      Query   Fragment`}</pre>
           ist das Verzeichnis des Internets. Der Browser fragt einen <strong>Resolver</strong>, meist
           vom Internetanbieter betrieben: &bdquo;Welche Adresse gehört zu shop.example.com?&ldquo; Der
           Resolver findet es heraus, indem er eine Kette von Nameservern fragt, jeder zuständig für
-          einen Teil des Namens, von rechts gelesen: erst für <code>.com</code>, dann für
-          <code> example.com</code>. Antworten werden auf jeder Stufe eine Weile gemerkt
+          einen Teil des Namens, von rechts gelesen: erst einen Root-Server, dann einen für
+          <code> .com</code>, dann einen für <code>example.com</code>. Antworten werden auf jeder Stufe eine Weile gemerkt
           (<em>gecacht</em>), sodass die meisten Fragen sofort beantwortet sind.
         </p>
 
