@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
+import SimCanvas, { type SimView } from "@/shared/SimCanvas";
 import { Controls, PickSlider, Readout, Readouts, Segmented, Slider, T, TextField, useTl } from "@/kernel/components/controls";
 import { pickTarget } from "@/kernel/components/labs/touch";
+import { focusFrame, useCanvasKeys } from "@/kernel/components/labs/keys";
 import { StepBar, useStepper } from "@/kernel/components/labs/stepper";
 import { addBytes, asSigned, bitsOf, hex, utf8Encode } from "@/kernel/lib/algo/bits";
 import { depthOf, huffman, leaves, runLength, type HNode } from "@/kernel/lib/algo/huffman";
@@ -22,6 +23,10 @@ const BIT_X = (i: number) => 150 + i * 62;
 const BIT_W = 50;
 const ROW_Y = { a: 112, b: 190, sum: 290 };
 
+const BITS_SCENE =
+  "Two bytes A and B as rows of eight bits that can be toggled, each read as an unsigned number, a signed number and two hexadecimal digits, and their sum below with the carries above the columns";
+const BITS_KEYS = "Arrow keys move the frame from bit to bit and between A and B, Space or Enter flips the framed bit, 0 and 1 set it";
+
 function asChar(v: number): string {
   if (v >= 33 && v <= 126) return String.fromCharCode(v);
   if (v === 32) return "space";
@@ -32,6 +37,41 @@ export function BitsLab() {
   const [a, setA] = useState(100);
   const [b, setB] = useState(50);
   const sum = addBytes(a, b);
+  // the keyboard cursor: bit 0…7 of A, 8…15 of B, in the order they are drawn
+  const [cursor, setCursor] = useState(7);
+  const flip = (hit: number) => {
+    const mask = 1 << (7 - (hit % 8));
+    if (hit < 8) setA(a ^ mask);
+    else setB(b ^ mask);
+  };
+  const keys = useCanvasKeys(BITS_SCENE, BITS_KEYS, (key) => {
+    const col = cursor % 8;
+    const bit = ((cursor < 8 ? a : b) >> (7 - col)) & 1;
+    switch (key) {
+      case "arrowleft":
+        setCursor(cursor - col + Math.max(0, col - 1));
+        return true;
+      case "arrowright":
+        setCursor(cursor - col + Math.min(7, col + 1));
+        return true;
+      case "arrowup":
+        setCursor(col);
+        return true;
+      case "arrowdown":
+        setCursor(8 + col);
+        return true;
+      case " ":
+      case "enter":
+        flip(cursor);
+        return true;
+      case "0":
+      case "1":
+        if (bit !== Number(key)) flip(cursor);
+        return true;
+      default:
+        return false;
+    }
+  });
 
   const row = (ctx: CanvasRenderingContext2D, name: string, v: number, y: number, color: string) => {
     D.label(ctx, name, 80, y + 25, { size: 15, bold: true, color, maxW: 120 });
@@ -49,7 +89,7 @@ export function BitsLab() {
     D.label(ctx, hex(v), 846, y + 25, { size: 18, bold: true, mono: true, color: D.COL.amber });
   };
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
     ctx.fillStyle = D.COL.space;
     ctx.fillRect(0, 0, 900, 440);
     D.panel(ctx, 10, 10, 880, 420);
@@ -67,6 +107,7 @@ export function BitsLab() {
     });
     row(ctx, "A", a, ROW_Y.a, D.COL.s1);
     row(ctx, "B", b, ROW_Y.b, D.COL.s3);
+    if (keys.focused) focusFrame(ctx, BIT_X(cursor % 8) - 3, (cursor < 8 ? ROW_Y.a : ROW_Y.b) - 3, BIT_W + 6, 56, view.scale, 7);
     D.label(ctx, "+", 118, ROW_Y.b + 25, { size: 22, bold: true, color: D.COL.muted });
     D.wire(ctx, [[110, 264], [880, 264]], D.COL.line, 2);
     row(ctx, "A + B", sum.sum, ROW_Y.sum, D.COL.accent);
@@ -82,24 +123,27 @@ export function BitsLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
-        draw={draw}
-        label="Two bytes A and B as rows of eight bits that can be toggled, each read as an unsigned number, a signed number and two hexadecimal digits, and their sum below with the carries above the columns"
-        onClick={(p) => {
-          const hit = pickTarget(p, targets);
-          if (hit < 0) return;
-          const mask = 1 << (7 - (hit % 8));
-          if (hit < 8) setA(a ^ mask);
-          else setB(b ^ mask);
-        }}
-      />
+      <div {...keys.wrap}>
+        <SimCanvas
+          width={900}
+          height={440}
+          draw={draw}
+          label={BITS_SCENE}
+          onClick={(p) => {
+            const hit = pickTarget(p, targets);
+            if (hit < 0) return;
+            setCursor(hit);
+            flip(hit);
+          }}
+        />
+      </div>
       <Controls>
         <Slider label="Byte A (as unsigned number)" min={0} max={255} step={1} value={a} onChange={setA} />
         <Slider label="Byte B (as unsigned number)" min={0} max={255} step={1} value={b} onChange={setB} />
       </Controls>
       <Readouts>
+        <Readout label="A in bits" value={bitsOf(a).join("").replace(/(.{4})/, "$1 ")} />
+        <Readout label="B in bits" value={bitsOf(b).join("").replace(/(.{4})/, "$1 ")} />
         <Readout label="A: unsigned, signed, hex" value={`${a} · ${asSigned(a)} · ${hex(a)}`} />
         <Readout label="A as a character" value={asChar(a)} />
         <Readout label="B: unsigned, signed, hex" value={`${b} · ${asSigned(b)} · ${hex(b)}`} />

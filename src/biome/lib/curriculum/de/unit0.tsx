@@ -491,7 +491,8 @@ export const unit0De: Record<string, LessonContentDe> = {
             <li>Entferne die Wölfe. Was geschieht mit den Hirschen und dann mit den Sträuchern?</li>
             <li>Entferne die Singvögel. Welche Pflanze leidet, obwohl kein Vogel sie je berührt hat?</li>
             <li>Entferne die Füchse. Warum gewinnen die Habichte?</li>
-            <li>Entferne die Sträucher. Welche Arten verschwinden mit ihnen?</li>
+            <li>Entferne die Sträucher. Welche Art stirbt mit ihnen aus, und welchen Grund nennt die Anzeige?</li>
+            <li>Setz zurück und entferne dann die Hirsche, die Hauptbeute der Wölfe. Warum geht der Bestand der Wölfe stark zurück, ohne dass sie aussterben?</li>
             <li>Bring die Wölfe nach dem Entfernen zurück. Kehrt das Netz zum alten Zustand zurück?</li>
           </ul>
         </>

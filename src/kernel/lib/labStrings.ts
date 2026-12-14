@@ -64,6 +64,10 @@ export const LAB_DE: Record<string, string> = {
   "control code": "Steuerzeichen",
   "not ASCII": "kein ASCII",
   "place value": "Stellenwert",
+  "Arrow keys move the frame from bit to bit and between A and B, Space or Enter flips the framed bit, 0 and 1 set it":
+    "Pfeiltasten bewegen den Rahmen von Bit zu Bit und zwischen A und B, Leertaste oder Enter kippt das eingerahmte Bit, 0 und 1 setzen es",
+  "A in bits": "A in Bits",
+  "B in bits": "B in Bits",
   unsigned: "vorzeichenlos",
   signed: "mit Vorzeichen",
   hex: "hex",
@@ -281,6 +285,7 @@ export const LAB_DE: Record<string, string> = {
   "call stack (newest frame on top)": "Aufrufstapel (neuester Rahmen oben)",
   empty: "leer",
   "empty again": "wieder leer",
+  "Nothing has been called yet.": "Noch wurde nichts aufgerufen.",
   "calls made so far": "bisherige Aufrufe",
   returned: "gab zurück:",
   "On the left the call stack with one frame per unfinished call; on the right the tree of all calls made so far, the calls still on the stack highlighted and the finished ones marked":
@@ -454,6 +459,16 @@ export const LAB_DE: Record<string, string> = {
   "Steps along the route": "Schritte auf dem Weg",
   "Cost of the route": "Kosten des Wegs",
   "All four searches on this map": "Alle vier Suchen auf dieser Karte",
+  "Arrow keys move the cursor square, Space or Enter builds or removes a wall there, M changes the ground from free to mud to wall, E erases, S puts the start there and G the goal":
+    "Pfeiltasten bewegen das Cursorfeld, Leertaste oder Enter baut dort eine Mauer oder reißt sie ab, M wechselt den Untergrund von frei über Schlamm zu Mauer, E löscht, S setzt den Start dorthin und G das Ziel",
+  "Cursor square": "Cursorfeld",
+  "Walls · mud squares": "Mauern · Schlammfelder",
+  column: "Spalte",
+  row: "Zeile",
+  wall: "Mauer",
+  mud: "Schlamm",
+  start: "Start",
+  goal: "Ziel",
 
   /* ---- unit 4: edit distance ---- */
   "the last letters match": "die letzten Buchstaben stimmen überein",
@@ -476,6 +491,10 @@ export const LAB_DE: Record<string, string> = {
   "Edit distance": "Editierdistanz",
   "Cells in the whole table": "Zellen der ganzen Tabelle",
   "Calls the plain recursion would make": "Aufrufe der einfachen Rekursion",
+  "fills in the first cell": "füllt die erste Zelle",
+  "Cell in row": "Zelle in Zeile",
+  "The green cells are the route traced back from the bottom-right corner. On the right the two words are aligned along it: | same letter, × replace, − delete, + insert.":
+    "Die grünen Zellen sind der Weg, von der Ecke unten rechts zurückverfolgt. Rechts sind die beiden Wörter daran ausgerichtet: | gleicher Buchstabe, × ersetzen, − löschen, + einfügen.",
 
   /* ---- unit 5: packets ---- */
   sender: "Absender",
@@ -516,6 +535,13 @@ export const LAB_DE: Record<string, string> = {
   "Cookie from an earlier visit": "Cookie von einem früheren Besuch",
   "One-way delay to each server": "Verzögerung pro Richtung zu jedem Server",
   "The URL": "Die URL",
+  "Message now": "Nachricht jetzt",
+  "Protocol phase": "Protokollphase",
+  "not started": "nicht begonnen",
+  "exchange finished": "Austausch beendet",
+  "Who is talking to whom": "Wer spricht mit wem",
+  "nobody yet": "noch niemand",
+  "Round trips completed so far": "Bisher abgeschlossene Umläufe",
   "A sequence diagram with three vertical lines for the browser, the name server and the web server; each message sent so far is an arrow between two of them, labelled with its protocol":
     "Ein Sequenzdiagramm mit drei senkrechten Linien für den Browser, den Nameserver und den Webserver; jede bisher gesendete Nachricht ist ein Pfeil zwischen zweien davon, beschriftet mit ihrem Protokoll",
   "Messages sent": "Gesendete Nachrichten",
@@ -637,6 +663,16 @@ export const LAB_DE: Record<string, string> = {
   "A map with numbered cities that can be dragged and the chosen round trip drawn through them, next to bars comparing the length of the best possible route, the nearest-neighbour route and the route after 2-opt":
     "Eine Karte mit nummerierten, verschiebbaren Städten und der gewählten Rundreise hindurch, daneben Balken, die die Länge der bestmöglichen Route, der Nächster-Nachbar-Route und der Route nach 2-opt vergleichen",
   "Number of cities": "Anzahl der Städte",
+  "Arrow keys move the selected city, with Shift in small steps; N or Enter selects the next city, P the previous one, a digit selects that city":
+    "Pfeiltasten verschieben die gewählte Stadt, mit Umschalt in kleinen Schritten; N oder Enter wählt die nächste Stadt, P die vorige, eine Ziffer wählt diese Stadt",
+  "Selected city": "Gewählte Stadt",
+  "Move the selected city": "Gewählte Stadt verschieben",
+  "← left": "← links",
+  "→ right": "→ rechts",
+  "↑ up": "↑ hoch",
+  "↓ down": "↓ runter",
+  "Add a city": "Stadt hinzufügen",
+  "Remove the selected city": "Gewählte Stadt entfernen",
   "Route shown": "Gezeigte Route",
   "Best of all (brute force)": "Beste von allen (Durchprobieren)",
   "Nearest neighbour": "Nächster Nachbar",

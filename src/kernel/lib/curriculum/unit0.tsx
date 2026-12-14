@@ -128,10 +128,15 @@ export const unit0: UnitModule = {
         intro: (
           <>
             <p>
-              Two bytes, A and B. Click a bit to flip it, or use the sliders. Each row shows the same
-              eight bits read as an unsigned number, as a signed number in two&rsquo;s complement and
-              as two hex digits. Below the line the two bytes are added column by column, with every
-              carry shown above the column it is carried into.
+              Two bytes, A and B. Click or tap a bit to flip it, or use the sliders. Each row shows the
+              same eight bits read as an unsigned number, as a signed number in two&rsquo;s complement
+              and as two hex digits. Below the line the two bytes are added column by column, with
+              every carry shown above the column it is carried into.
+            </p>
+            <p>
+              With the keyboard: move the focus onto the picture, then the arrow keys move a white
+              frame from bit to bit and between A and B, Space or Enter flips the framed bit, and 0
+              and 1 set it.
             </p>
             <ul>
               <li>Set A to 1111 1111. What is it unsigned, and what signed? Add B = 1 and explain the result both ways.</li>

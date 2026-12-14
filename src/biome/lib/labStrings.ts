@@ -114,6 +114,9 @@ export const LAB_DE: Record<string, string> = {
   removed: "entfernt",
   "Largest gain": "Größter Gewinn",
   "Largest loss": "Größter Verlust",
+  "Died out as a result": "In der Folge ausgestorben",
+  "no species": "keine Art",
+  "too little food left": "zu wenig Nahrung übrig",
   "Species left": "Verbliebene Arten",
 
   /* ---- unit 1: logistic ---- */
@@ -171,8 +174,8 @@ export const LAB_DE: Record<string, string> = {
   "species 1": "Art 1",
   "species 2": "Art 2",
   "where each stops growing": "wo jede Art nicht mehr wächst",
-  "Two competing species: their diets as overlapping bell curves along a food-size axis, their numbers over eighty years, and their zero-growth lines in a plot of one species against the other":
-    "Zwei konkurrierende Arten: ihre Nahrungsspektren als überlappende Glockenkurven entlang einer Achse der Nahrungsgröße, ihre Bestände über achtzig Jahre und ihre Nullwachstumslinien in einem Diagramm der einen Art gegen die andere",
+  "Two competing species: their diets as overlapping bell curves along a food-size axis, their numbers through time, and their zero-growth lines in a plot of one species against the other":
+    "Zwei konkurrierende Arten: ihre Nahrungsspektren als überlappende Glockenkurven entlang einer Achse der Nahrungsgröße, ihre Bestände im Zeitverlauf und ihre Nullwachstumslinien in einem Diagramm der einen Art gegen die andere",
   "Distance between the diets": "Abstand der Nahrungsspektren",
   "niche widths": "Nischenbreiten",
   "Capacity of species 2": "Kapazität von Art 2",
@@ -181,7 +184,10 @@ export const LAB_DE: Record<string, string> = {
   "Both persist if K₂ lies between": "Beide bestehen bei K₂ zwischen",
   "Species 1 in the long run": "Art 1 auf lange Sicht",
   "Species 2 in the long run": "Art 2 auf lange Sicht",
-  "After 80 years": "Nach 80 Jahren",
+  about: "etwa",
+  "Time to settle": "Zeit bis zum Einpendeln",
+  "more than 640 years": "mehr als 640 Jahre",
+  "Time span of the chart": "Zeitspanne des Diagramms",
 
   /* ---- unit 2: carbon ---- */
   atmosphere: "Atmosphäre",
@@ -326,6 +332,9 @@ export const LAB_DE: Record<string, string> = {
   "Split estimated from the clock": "Aufspaltung laut molekularer Uhr",
   "million years": "Millionen Jahre",
   "Tree matches the fossil tree": "Baum stimmt mit dem Fossilbaum überein",
+  "yes: same branching order": "ja: gleiche Reihenfolge der Äste",
+  "no: too few sites, chance misplaced a branch": "nein: zu wenige Stellen, der Zufall hat einen Ast versetzt",
+  "no: even 2,000 sites can mislead": "nein: auch 2.000 Stellen können täuschen",
   "Sequence set": "Sequenzsatz",
 
   /* ---- unit 3: diversity ---- */
@@ -402,6 +411,10 @@ export const LAB_DE: Record<string, string> = {
   "hybrid fitness (0 at the bottom, 1 at the top)": "Hybridfitness (0 unten, 1 oben)",
   "Two populations in valleys separated by a ridge, coloured by a trait, with the trait of each population and the fitness of their hybrids through time, before and after the barrier lifts":
     "Zwei Populationen in Tälern, die ein Bergrücken trennt, gefärbt nach einem Merkmal, mit dem Merkmal jeder Population und der Fitness ihrer Hybriden im Zeitverlauf, bevor und nachdem die Schranke fällt: ein Modell der Artbildung",
+  Examples: "Beispiele",
+  "Long separation": "Lange Trennung",
+  "Short separation": "Kurze Trennung",
+  "Similar habitats": "Ähnliche Lebensräume",
   "Barrier strength": "Stärke der Schranke",
   "Difference between the habitats": "Unterschied der Lebensräume",
   "Time apart": "Dauer der Trennung",

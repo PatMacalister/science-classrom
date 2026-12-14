@@ -19,15 +19,15 @@ export interface Stepper {
   setStep: (n: number) => void;
   setRunning: (on: boolean) => void;
   setSpeedIdx: (i: number) => void;
-  /** Back to the start and paused; call it when an input changes. */
+  /** Back to the start (step `home`, normally 0) and paused; call it when an input changes. */
   reset: () => void;
 }
 
 /** Steps per second. */
 const SPEEDS = [1, 2, 4, 8, 16, 32];
 
-export function useStepper(max: number, startSpeed = 1): Stepper {
-  const [raw, setRaw] = useState(0);
+export function useStepper(max: number, startSpeed = 1, home = 0): Stepper {
+  const [raw, setRaw] = useState(home);
   const [wantRun, setWantRun] = useState(false);
   const [speedIdx, setSpeedIdx] = useState(startSpeed);
   const step = Math.min(raw, max);
@@ -42,7 +42,7 @@ export function useStepper(max: number, startSpeed = 1): Stepper {
     setRunning: setWantRun,
     setSpeedIdx,
     reset: () => {
-      setRaw(0);
+      setRaw(home);
       setWantRun(false);
     },
   };

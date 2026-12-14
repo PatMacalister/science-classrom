@@ -555,14 +555,16 @@ export const unit4: UnitModule = {
               you choose; then it lifts. Each population&rsquo;s trait is pulled towards the optimum of
               its own valley, migrants pull the two together, and while few migrants cross, genetic
               incompatibilities accumulate, which lower the fitness of hybrids. After the barrier
-              lifts, genes can flow only as well as hybrids survive. This is a toy model with invented
-              rates, meant to show how the pieces interact; no real species pair is being simulated.
+              lifts, genes can flow only as well as hybrids survive. This is a toy model: every rate in
+              it is invented for illustration, chosen to show how the pieces interact, and no real
+              species pair is being simulated.
             </p>
             <ul>
-              <li>Set a complete barrier and different habitats. How long must the separation last for the two to stay apart afterwards?</li>
-              <li>With 20,000 generations apart, lower the barrier strength. How leaky may the barrier be before speciation fails?</li>
+              <li>The lab opens with a long separation, and the readout names the outcome: two species. Press the other two examples. What did each one change, and how does it end?</li>
+              <li>Keep a complete barrier and a habitat difference of 3.0. How long must the separation last for the two to stay apart afterwards?</li>
+              <li>With 20,000 generations apart, lower the barrier strength one step at a time. How leaky may the barrier be before speciation fails?</li>
               <li>Make the habitats identical with a complete barrier. Can the populations still become separate species? What is driving it then?</li>
-              <li>Find settings that end with a hybrid fitness between 0.2 and 0.8. What would you see in the field?</li>
+              <li>A hybrid zone ends with a hybrid fitness between 0.2 and 0.8. Which habitat differences can hold one, and what would you see in the field?</li>
             </ul>
           </>
         ),

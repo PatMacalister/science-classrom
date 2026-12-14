@@ -307,7 +307,8 @@ one:    DAT 1`}</pre>
         <>
           <p>
             Die beiden Funktionen aus dem Text laufen wirklich, und jeder Aufruf und jede Rückkehr
-            wird aufgezeichnet. Geh die Aufzeichnung schrittweise durch: Links wird für jeden Aufruf
+            wird aufgezeichnet. Das Labor beginnt bei Schritt 1, der erste Aufruf liegt also schon auf
+            dem Stapel. Geh den Rest der Aufzeichnung schrittweise durch: Links wird für jeden Aufruf
             ein Rahmen aufgelegt und bei jeder Rückkehr abgenommen; rechts wächst der Baum der
             bisherigen Aufrufe. Aufrufe, die noch auf dem Stapel warten, sind rosa, fertige grün. Der
             letzte Regler und die zwei Anzeigen daneben zählen Aufrufe für größere Fibonacci-Zahlen,

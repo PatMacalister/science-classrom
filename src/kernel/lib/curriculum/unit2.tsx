@@ -323,9 +323,9 @@ one:    DAT 1`}</pre>
         intro: (
           <>
             <p>
-              The two functions from the text really run, and every call and return is recorded. Step
-              through the record: on the left a frame is pushed for each call and popped at each
-              return; on the right the tree of calls made so far grows. Calls still waiting on the
+              The two functions from the text really run, and every call and return is recorded. The
+              lab opens at step 1, with the first call already on the stack. Step through the rest of
+              the record: on the left a frame is pushed for each call and popped at each return; on the right the tree of calls made so far grows. Calls still waiting on the
               stack are rose, finished ones green. The last slider and the two readouts next to it
               count calls for larger Fibonacci numbers without drawing them.
             </p>

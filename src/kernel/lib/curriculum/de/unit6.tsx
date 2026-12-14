@@ -333,7 +333,11 @@ unlock L`}</pre>
       intro: (
         <>
           <p>
-            Eine Karte mit einer Handvoll Städte, die du verschieben kannst. Für bis zu neun Städte
+            Eine Karte mit einer Handvoll Städte, die du mit der Maus oder dem Finger verschieben
+            kannst. Mit der Tastatur setzt du den Fokus auf die Karte: Die Pfeiltasten verschieben die
+            gewählte Stadt (mit Umschalt in kleinen Schritten), N oder Enter wählt die nächste Stadt
+            und P die vorige. Dasselbe geht mit den Reglern und Knöpfen unter der Karte; dort kannst du
+            auch eine Stadt hinzufügen oder die gewählte entfernen. Für bis zu neun Städte
             probiert das Labor wirklich jede Rundreise und zeigt die beste. Für jede Anzahl führt es
             zwei echte Heuristiken aus: nächster Nachbar, und 2-opt, angewandt auf dessen Ergebnis.
             Die Anzeigen nennen die Längen, die Zahl der existierenden Rundreisen und wie lange es

@@ -198,6 +198,9 @@ export function SelectionLab() {
  * (the Jukes–Cantor model). The lab then counts differences, corrects them
  * for repeated changes at one site, and joins the species into a tree by
  * average distance (UPGMA), to set beside the tree dated from fossils.
+ * The lab opens with 2,000 sites, where the two trees nearly always agree;
+ * the short sequences, where chance often misplaces a branch, are a step
+ * the learner takes on purpose.
  * ===================================================================== */
 
 const SQ_SPECIES = ["Human", "Mouse", "Chicken", "Frog", "Zebrafish"];
@@ -301,7 +304,7 @@ function drawTree(ctx: CanvasRenderingContext2D, tree: Cluster, x: number, y: nu
 export function SequenceLab() {
   const tl = useTl();
   const [seed, setSeed] = useState(1);
-  const [len, setLen] = useState(200);
+  const [len, setLen] = useState(2000);
   const [a, setA] = useState(0);
   const [b, setB] = useState(1);
 
@@ -375,7 +378,11 @@ export function SequenceLab() {
         <Readout label="Difference" value={`${(p * 100).toFixed(1)} %`} tone="amber" />
         <Readout label="Changes per site, corrected" value={isFinite(d) ? d.toFixed(3) : "saturated"} />
         <Readout label="Split estimated from the clock" value={a === b ? "—" : isFinite(estimate) ? `${estimate.toFixed(0)} ${tl("million years")}` : "—"} />
-        <Readout label="Tree matches the fossil tree" value={same ? "yes" : "no"} tone={same ? "good" : "warn"} />
+        <Readout
+          label="Tree matches the fossil tree"
+          value={same ? "yes: same branching order" : len < 2000 ? "no: too few sites, chance misplaced a branch" : "no: even 2,000 sites can mislead"}
+          tone={same ? "good" : "warn"}
+        />
         <Readout label="Sequence set" value={String(seed)} />
       </Readouts>
     </>

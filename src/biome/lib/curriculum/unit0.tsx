@@ -509,7 +509,8 @@ export const unit0: UnitModule = {
               <li>Remove the wolves. What happens to the deer, and then to the shrubs?</li>
               <li>Remove the songbirds. Which plant suffers, though no bird ever touched it?</li>
               <li>Remove the foxes. Why do the hawks gain?</li>
-              <li>Remove the shrubs. Which species disappear with them?</li>
+              <li>Remove the shrubs. Which species dies out with them, and what does the readout give as the reason?</li>
+              <li>Reset, then remove the deer, the wolves&rsquo; main prey. Why do the wolves decline steeply but not die out?</li>
               <li>After removing the wolves, bring them back. Does the web return to where it was?</li>
             </ul>
           </>

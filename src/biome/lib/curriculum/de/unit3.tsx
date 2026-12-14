@@ -349,8 +349,9 @@ export const unit3De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Welches Paar unterscheidet sich am wenigsten, welches am meisten? Passt das zu dem, was du über die Tiere weißt?</li>
-            <li>Zieh mit 40 Stellen mehrmals neue Sequenzen. Wie oft kommt der Baum falsch heraus?</li>
-            <li>Wechsle zu 2.000 Stellen. Was ändert sich, und warum helfen mehr Daten?</li>
+            <li>Das Labor beginnt mit 2.000 Stellen, und die Anzeige bestätigt, dass der Sequenzbaum sich in derselben Reihenfolge verzweigt wie der Fossilbaum. Versuch es jetzt mit nur 200 Stellen. Welches Tier landet am falschen Ast?</li>
+            <li>Zieh mit 40 oder 200 Stellen mehrmals neue Sequenzen. Wie oft kommt der Baum falsch heraus?</li>
+            <li>Geh zurück zu 2.000 Stellen und zieh wieder neue Sequenzen. Was ändert sich, und warum helfen mehr Daten?</li>
             <li>Vergleiche die Schätzung der Uhr für Mensch und Maus mit den 90 Millionen Jahren, mit denen die Daten erzeugt wurden. Wie weit liegt sie bei jeder Sequenzlänge daneben?</li>
           </ul>
         </>

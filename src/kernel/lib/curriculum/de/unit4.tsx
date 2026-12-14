@@ -272,6 +272,13 @@ export const unit4De: Record<string, LessonContentDe> = {
             ist; der Schrittregler spielt die Reihenfolge ab, in der die gewählte Suche ihre Felder
             abgeschlossen hat, und die Tabelle darunter vergleicht alle vier.
           </p>
+          <p>
+            Mit der Tastatur: Setz den Fokus auf die Karte, dann bewegen die Pfeiltasten einen weißen
+            Rahmen von Feld zu Feld. Leertaste oder Enter baut auf dem eingerahmten Feld eine Mauer
+            oder reißt sie ab, M wechselt den Untergrund von frei über Schlamm zu Mauer und zurück, E
+            löscht, S setzt den Start dorthin und G das Ziel. Die Anzeige &bdquo;Cursorfeld&ldquo;
+            nennt, wo der Rahmen steht und was dort liegt.
+          </p>
           <ul>
             <li>Geh auf dem offenen Feld die Breitensuche und dann A* schrittweise durch. Beschreibe die beiden Formen. Wie viele Felder schließt jede ab?</li>
             <li>Vergleiche bei &bdquo;Mauer mit einer Lücke&ldquo; den Weg der Tiefensuche mit den anderen. Ist es ein Weg? Ist es ein guter?</li>
@@ -437,8 +444,8 @@ export const unit4De: Record<string, LessonContentDe> = {
           <p>
             Tippe zwei Wörter mit bis zu neun Buchstaben. Die Tabelle ist die echte Tabelle der
             dynamischen Programmierung für sie, aufgedeckt mit einer Zelle pro Schritt. Für die
-            aktuelle Zelle zeigt das Feld rechts die drei Kandidaten und welcher der kleinste ist.
-            Nach der letzten Zelle wird der Weg zurückverfolgt, und die beiden Wörter erscheinen
+            aktuelle Zelle zeigt das Feld rechts die drei Kandidaten und welcher der kleinste ist, und
+            der Satz unter der Tabelle beschreibt denselben Schritt in Worten. Nach der letzten Zelle wird der Weg zurückverfolgt, und die beiden Wörter erscheinen
             aneinander ausgerichtet.
           </p>
           <ul>

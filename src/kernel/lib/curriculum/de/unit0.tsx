@@ -116,10 +116,15 @@ export const unit0De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Zwei Bytes, A und B. Klicke ein Bit an, um es zu kippen, oder nimm die Regler. Jede Zeile
-            zeigt dieselben acht Bits als vorzeichenlose Zahl, als Zahl im Zweierkomplement und als
-            zwei Hex-Ziffern. Unter dem Strich werden die beiden Bytes spaltenweise addiert; jeder
-            Übertrag steht über der Spalte, in die er übertragen wird.
+            Zwei Bytes, A und B. Klicke oder tippe ein Bit an, um es zu kippen, oder nimm die Regler.
+            Jede Zeile zeigt dieselben acht Bits als vorzeichenlose Zahl, als Zahl im Zweierkomplement
+            und als zwei Hex-Ziffern. Unter dem Strich werden die beiden Bytes spaltenweise addiert;
+            jeder Übertrag steht über der Spalte, in die er übertragen wird.
+          </p>
+          <p>
+            Mit der Tastatur: Setz den Fokus auf das Bild, dann bewegen die Pfeiltasten einen weißen
+            Rahmen von Bit zu Bit und zwischen A und B, Leertaste oder Enter kippt das eingerahmte
+            Bit, und 0 und 1 setzen es.
           </p>
           <ul>
             <li>Stelle A auf 1111 1111. Was ist das vorzeichenlos, was mit Vorzeichen? Addiere B = 1 und erkläre das Ergebnis in beiden Lesarten.</li>

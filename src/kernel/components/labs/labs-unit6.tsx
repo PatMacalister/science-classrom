@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas, { hitRadius } from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type SimView } from "@/shared/SimCanvas";
 import { Actions, Controls, Readout, Readouts, Segmented, Select, Slider, useTl } from "@/kernel/components/controls";
 import { seeded } from "@/kernel/lib/algo/bits";
 import { allDone, canStep, deadlocked, explore, finished, incrementsPerThread, programsOf, runSchedule, type Scenario, type ThreadOp } from "@/kernel/lib/algo/threads";
 import { bruteForce, nearestNeighbour, routeCount, tourLength, twoOpt, type City } from "@/kernel/lib/algo/tsp";
 import { clamp, fmtDuration, fmtInt, fmtSci } from "@/kernel/lib/sim/helpers";
+import { focusRing, useCanvasKeys } from "@/kernel/components/labs/keys";
 import { tl as ctl } from "@/kernel/lib/labStrings";
 import * as D from "@/kernel/lib/sim/draw";
 
@@ -142,11 +143,34 @@ export function ThreadsLab() {
 /* =====================================================================
  * Lab 6.2 — The travelling salesman on a handful of cities. Brute force
  * really tries every round trip (up to nine cities); nearest neighbour
- * and 2-opt are the real heuristics. Cities can be dragged.
+ * and 2-opt are the real heuristics. Cities can be dragged, moved with
+ * the arrow keys, added and removed.
  * ===================================================================== */
 
 const BRUTE_MAX = 9;
+const TSP_MIN = 4;
+const TSP_MAX = 14;
 const MAP = { x: 20, y: 20, w: 580, h: 400 };
+const TSP_SCENE =
+  "A map with numbered cities that can be dragged and the chosen round trip drawn through them, next to bars comparing the length of the best possible route, the nearest-neighbour route and the route after 2-opt";
+const TSP_KEYS =
+  "Arrow keys move the selected city, with Shift in small steps; N or Enter selects the next city, P the previous one, a digit selects that city";
+
+/** A place for one more city: of 40 reproducible candidates the one farthest from every city there is. */
+function freeSpot(cities: City[]): City {
+  const rand = seeded(cities.length * 131 + Math.round(cities.reduce((sum, c) => sum + c.x + 2 * c.y, 0)));
+  let best: City = { x: MAP.x + MAP.w / 2, y: MAP.y + MAP.h / 2 };
+  let bestD = -1;
+  for (let k = 0; k < 40; k++) {
+    const c = { x: MAP.x + 30 + rand() * (MAP.w - 60), y: MAP.y + 30 + rand() * (MAP.h - 60) };
+    const d = Math.min(...cities.map((o) => Math.hypot(o.x - c.x, o.y - c.y)));
+    if (d > bestD) {
+      bestD = d;
+      best = c;
+    }
+  }
+  return best;
+}
 
 function scatter(n: number, seed: number): City[] {
   const rand = seeded(seed * 97 + 5);
@@ -159,9 +183,52 @@ export function TspLab() {
   const [cities, setCities] = useState<City[]>(() => scatter(7, 1));
   const [seed, setSeed] = useState(1);
   const [show, setShow] = useState<TourKind>("nn");
+  const [picked, setPicked] = useState(0);
   const drag = useRef(-1);
   const tl = useTl();
   const n = cities.length;
+  const sel = Math.min(picked, n - 1);
+  const moveTo = (i: number, x: number, y: number) =>
+    setCities(cities.map((c, k) => (k === i ? { x: clamp(x, MAP.x + 14, MAP.x + MAP.w - 14), y: clamp(y, MAP.y + 14, MAP.y + MAP.h - 14) } : c)));
+  const resize = (v: number) => {
+    let next = cities.slice(0, v);
+    while (next.length < v) next = [...next, freeSpot(next)];
+    setCities(next);
+  };
+  const keys = useCanvasKeys(TSP_SCENE, TSP_KEYS, (key, shift) => {
+    const d = shift ? 2 : 12;
+    const c = cities[sel];
+    switch (key) {
+      case "arrowleft":
+        moveTo(sel, c.x - d, c.y);
+        return true;
+      case "arrowright":
+        moveTo(sel, c.x + d, c.y);
+        return true;
+      case "arrowup":
+        moveTo(sel, c.x, c.y - d);
+        return true;
+      case "arrowdown":
+        moveTo(sel, c.x, c.y + d);
+        return true;
+      case "n":
+      case "enter":
+      case " ":
+      case "pagedown":
+        setPicked((sel + 1) % n);
+        return true;
+      case "p":
+      case "pageup":
+        setPicked((sel + n - 1) % n);
+        return true;
+      default:
+        if (/^[1-9]$/.test(key) && Number(key) <= n) {
+          setPicked(Number(key) - 1);
+          return true;
+        }
+        return false;
+    }
+  });
   const nn = nearestNeighbour(cities);
   const opt = twoOpt(cities, nn);
   const brute = n <= BRUTE_MAX ? bruteForce(cities) : null;
@@ -172,7 +239,7 @@ export function TspLab() {
   const over = (len: number) => (brute ? `${fmtInt(len)} (+${((len / brute.length - 1) * 100).toFixed(1)} %)` : fmtInt(len));
   const [durNum, durUnit] = fmtDuration(routes * 1e-6);
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
     ctx.fillStyle = D.COL.space;
     ctx.fillRect(0, 0, 900, 440);
     D.panel(ctx, 10, 10, 600, 420);
@@ -185,6 +252,10 @@ export function TspLab() {
       D.ring(ctx, c.x, c.y, 13, D.COL.text, 1.5);
       D.label(ctx, String(i + 1), c.x, c.y + 1, { size: 13, bold: true, mono: true, color: i === 0 ? "#0a0e14" : D.COL.text });
     });
+    // the selected city: a thin amber ring always, the full focus ring while the keyboard is on the map
+    const s = cities[sel];
+    if (keys.focused) focusRing(ctx, s.x, s.y, 19, view.scale);
+    else D.ring(ctx, s.x, s.y, 18, D.COL.amber, Math.max(2, 1.5 / Math.max(0.05, view.scale)));
     D.panel(ctx, 620, 10, 270, 420);
     D.label(ctx, "length of the round trip", 755, 34, { size: 13, color: D.COL.muted, bold: true, maxW: 250 });
     const bars: Array<[string, number | null, string]> = [["every route tried", brute ? brute.length : null, D.COL.good], ["nearest neighbour", lenNN, D.COL.s2], ["then 2-opt", lenOpt, D.COL.s1]];
@@ -205,11 +276,12 @@ export function TspLab() {
 
   return (
     <>
+      <div {...keys.wrap}>
       <SimCanvas
         width={900}
         height={440}
         draw={draw}
-        label="A map with numbered cities that can be dragged and the chosen round trip drawn through them, next to bars comparing the length of the best possible route, the nearest-neighbour route and the route after 2-opt"
+        label={TSP_SCENE}
         onPointerDown={(p) => {
           let best = -1;
           let bestD = Infinity;
@@ -221,21 +293,39 @@ export function TspLab() {
             }
           });
           drag.current = best;
+          if (best >= 0) setPicked(best);
         }}
         onPointerMove={(p) => {
           const i = drag.current;
-          if (i < 0) return;
-          setCities(cities.map((c, k) => (k === i ? { x: clamp(p.x, MAP.x + 14, MAP.x + MAP.w - 14), y: clamp(p.y, MAP.y + 14, MAP.y + MAP.h - 14) } : c)));
+          if (i >= 0) moveTo(i, p.x, p.y);
         }}
         onPointerUp={() => (drag.current = -1)}
       />
+      </div>
       <Controls>
-        <Slider label="Number of cities" min={4} max={14} step={1} value={n} onChange={(v) => setCities(scatter(v, seed))} />
+        <Slider label="Number of cities" min={TSP_MIN} max={TSP_MAX} step={1} value={n} onChange={resize} />
+        <Slider label="Selected city" min={1} max={n} step={1} value={sel + 1} onChange={(v) => setPicked(v - 1)} />
+        <Actions
+          label="Move the selected city"
+          actions={[
+            { label: "← left", onClick: () => moveTo(sel, cities[sel].x - 12, cities[sel].y) },
+            { label: "→ right", onClick: () => moveTo(sel, cities[sel].x + 12, cities[sel].y) },
+            { label: "↑ up", onClick: () => moveTo(sel, cities[sel].x, cities[sel].y - 12) },
+            { label: "↓ down", onClick: () => moveTo(sel, cities[sel].x, cities[sel].y + 12) },
+          ]}
+        />
+        <Actions
+          actions={[
+            { label: "Add a city", onClick: () => { setPicked(n); resize(n + 1); }, disabled: n >= TSP_MAX },
+            { label: "Remove the selected city", onClick: () => setCities(cities.filter((_, k) => k !== sel)), disabled: n <= TSP_MIN },
+          ]}
+        />
         <Segmented label="Route shown" options={[{ value: "brute", label: "Best of all (brute force)" }, { value: "nn", label: "Nearest neighbour" }, { value: "opt", label: "After 2-opt" }]} value={show} onChange={setShow} />
         <Actions actions={[{ label: "New map", onClick: () => { setSeed(seed + 1); setCities(scatter(n, seed + 1)); } }, { label: "Map 1 again", onClick: () => { setSeed(1); setCities(scatter(n, 1)); } }]} />
       </Controls>
       <Readouts>
         <Readout label="Cities" value={String(n)} />
+        <Readout label="Selected city" value={`${sel + 1} · x ${Math.round(cities[sel].x - MAP.x)} · y ${Math.round(cities[sel].y - MAP.y)}`} />
         <Readout label="Different round trips" value={routes < 1e12 ? fmtInt(routes) : fmtSci(routes)} tone="amber" />
         <Readout label="Shortest possible (all tried)" value={brute ? fmtInt(brute.length) : "not attempted"} tone={brute ? "good" : "warn"} />
         <Readout label="Nearest neighbour" value={over(lenNN)} />

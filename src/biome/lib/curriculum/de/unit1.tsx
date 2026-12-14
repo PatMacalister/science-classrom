@@ -521,9 +521,12 @@ export const unit1De: Record<string, LessonContentDe> = {
             Zwei Arten fressen entlang einer Achse der Nahrungsgröße; jedes Nahrungsspektrum ist eine
             Glockenkurve gleicher Breite. Der erste Schieberegler rückt die Spektren auseinander, und
             das Labor berechnet aus ihrer Überlappung den Konkurrenzkoeffizienten α. Der zweite stellt
-            die Kapazitätsgrenze von Art 2 ein (Art 1 hat 100). Darunter rechnet das Modell beide über
-            achtzig Jahre, beginnend mit je zehn Individuen; rechts hat jede Art eine Linie, auf der ihr
-            Wachstum null ist. Ob und wo sich die Linien kreuzen, entscheidet über den Ausgang.
+            die Kapazitätsgrenze von Art 2 ein (Art 1 hat 100). Darunter rechnet das Modell beide,
+            beginnend mit je zehn Individuen. Manche Einstellungen pendeln sich in wenigen Jahren ein,
+            andere brauchen Jahrhunderte; deshalb passt das Zeitdiagramm seine Spanne an die Zeit an,
+            die die beiden brauchen, und eine Anzeige nennt diese Zeit in Jahren. Rechts hat jede Art
+            eine Linie, auf der ihr Wachstum null ist. Ob und wo sich die Linien kreuzen, entscheidet
+            über den Ausgang.
           </p>
           <ul>
             <li>Leg beide Spektren an dieselbe Stelle und gib Art 2 eine Kapazität von 110. Wer gewinnt, und wie lange dauert es?</li>

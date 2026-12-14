@@ -189,7 +189,8 @@ export function StackLab() {
   const tl = useTl();
   const arg = fn === "fib" ? Math.min(n, 7) : n;
   const events = traceCalls(fn, arg);
-  const st = useStepper(events.length, 1);
+  // the lab opens, and resets, with the first call already made, so the stack is never blank
+  const st = useStepper(events.length, 1, 1);
   const view = stackAfter(events, st.step);
   const name = fn === "fact" ? "fact" : "fib";
   const done = st.step === st.max;
@@ -267,6 +268,10 @@ export function StackLab() {
       D.ring(ctx, sx(id), sy(id), r, color, active.has(id) ? 2.5 : 1.5);
       D.label(ctx, String(argOf.get(id)), sx(id), sy(id) + 1, { size: 12, bold: true, mono: true });
       if (finished && fn === "fact") D.label(ctx, `→ ${valueOf.get(id)}`, sx(id) + 28, sy(id), { size: 13, color: D.COL.good, mono: true, align: "left" });
+    }
+    if (st.step === 0) {
+      D.label(ctx, "Nothing has been called yet.", 585, 200, { size: 20, bold: true, color: D.COL.muted, maxW: 560 });
+      D.label(ctx, `${ctl("Step ▶")}  →  ${name}(${arg})`, 585, 240, { size: 22, bold: true, mono: true, color: D.COL.accent, maxW: 560 });
     }
     if (view.returned) D.label(ctx, `${name}(${view.returned.arg}) ${ctl("returned")} ${view.returned.value}`, 585, 412, { size: 14, color: D.COL.good, bold: true, maxW: 580 });
   };

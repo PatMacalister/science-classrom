@@ -312,10 +312,19 @@ export function PredatorPreyLab() {
  * from how far apart the two diets lie (MacArthur and Levins): for equal
  * widths w and a distance d, α = exp(−d² / 4w²). Coexistence needs
  * α < K₁/K₂ < 1/α.
+ *
+ * How long the two take to settle depends strongly on the settings: a few
+ * years when both persist, centuries when one slowly displaces a near
+ * equal. The model always runs CO_YEARS; the time chart shows the shortest
+ * span from CO_SPANS in which the approach to the long-run numbers still
+ * takes up most of the width.
  * ===================================================================== */
 
 const CO_K1 = 100;
-const CO_YEARS = 80;
+const CO_YEARS = 640;
+const CO_SPANS = [10, 20, 40, 80, 160, 320, 640];
+/** Both species within this many individuals of their long-run numbers counts as settled. */
+const CO_NEAR = 2;
 const CO_DT = 0.02;
 
 function competitionRun(alpha: number, K2: number): Array<[number, number, number]> {
@@ -331,13 +340,12 @@ function competitionRun(alpha: number, K2: number): Array<[number, number, numbe
     const [k4a, k4b] = f(n1 + CO_DT * k3a, n2 + CO_DT * k3b);
     n1 += (CO_DT / 6) * (k1a + 2 * k2a + 2 * k3a + k4a);
     n2 += (CO_DT / 6) * (k1b + 2 * k2b + 2 * k3b + k4b);
-    if (s % 10 === 0) pts.push([s * CO_DT, n1, n2]);
+    if (s % 5 === 0) pts.push([s * CO_DT, n1, n2]);
   }
   return pts;
 }
 
 const CO_DIET: P.Frame = { x: 70, y: 45, w: 420, h: 120, x0: -3.5, x1: 6.5, y0: 0, y1: 1.1 };
-const CO_TIME: P.Frame = { x: 70, y: 230, w: 420, h: 140, x0: 0, x1: CO_YEARS, y0: 0, y1: 180 };
 const CO_PHASE: P.Frame = { x: 590, y: 50, w: 280, h: 310, x0: 0, x1: 180, y0: 0, y1: 180 };
 
 export function CompetitionLab() {
@@ -369,6 +377,15 @@ export function CompetitionLab() {
     end2 = K2;
   }
   const [, sim1, sim2] = run[run.length - 1];
+  // the last moment at which either species is still further than CO_NEAR from its long-run number
+  let last = run.length - 1;
+  while (last >= 0 && Math.abs(run[last][1] - end1) <= CO_NEAR && Math.abs(run[last][2] - end2) <= CO_NEAR) last--;
+  const settled = last < run.length - 1;
+  const settle = last < 0 ? 0 : run[Math.min(last + 1, run.length - 1)][0];
+  const span = settled ? CO_SPANS.find((y) => y >= settle / 0.8) ?? CO_YEARS : CO_YEARS;
+  const shown = run.filter(([t]) => t <= span + 1e-9);
+  const timeFrame: P.Frame = { x: 70, y: 230, w: 420, h: 140, x0: 0, x1: span, y0: 0, y1: 180 };
+  const timeTicks = span === 10 ? [0, 2, 4, 6, 8, 10] : [0, span / 4, span / 2, (3 * span) / 4, span];
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     ctx.fillStyle = D.COL.space;
@@ -384,9 +401,9 @@ export function CompetitionLab() {
     P.line(ctx, CO_DIET, xs.map((x) => [x, g(x, c2)]), D.COL.s2, 2.5);
     D.label(ctx, `${tl("overlap")} α = ${alpha.toFixed(2)}`, 480, 58, { size: 13, color: D.COL.bad, align: "right", bold: true });
 
-    P.axes(ctx, CO_TIME, { xTicks: [0, 20, 40, 60, 80], yTicks: [0, 60, 120, 180], xLabel: "years", title: "numbers through time" });
-    P.line(ctx, CO_TIME, run.map(([t, n]) => [t, n]), D.COL.s1, 2.5);
-    P.line(ctx, CO_TIME, run.map(([t, , n]) => [t, n]), D.COL.s2, 2.5);
+    P.axes(ctx, timeFrame, { xTicks: timeTicks, yTicks: [0, 60, 120, 180], xLabel: "years", title: "numbers through time" });
+    P.line(ctx, timeFrame, shown.map(([t, n]) => [t, n]), D.COL.s1, 2.5);
+    P.line(ctx, timeFrame, shown.map(([t, , n]) => [t, n]), D.COL.s2, 2.5);
     P.legend(ctx, 80, 416, [[D.COL.s1, "species 1"], [D.COL.s2, "species 2"]]);
 
     D.panel(ctx, 520, 10, 370, 420);
@@ -404,7 +421,7 @@ export function CompetitionLab() {
         width={900}
         height={440}
         draw={draw}
-        label="Two competing species: their diets as overlapping bell curves along a food-size axis, their numbers over eighty years, and their zero-growth lines in a plot of one species against the other"
+        label="Two competing species: their diets as overlapping bell curves along a food-size axis, their numbers through time, and their zero-growth lines in a plot of one species against the other"
       />
       <Controls>
         <Slider label="Distance between the diets" min={0} max={3} step={0.1} value={dist} onChange={setDist} fmt={(v) => `${v.toFixed(1)} ${tl("niche widths")}`} />
@@ -417,7 +434,8 @@ export function CompetitionLab() {
         <Readout label="Outcome" value={outcome} tone={outcome === "both persist" ? "good" : "warn"} />
         <Readout label="Species 1 in the long run" value={end1.toFixed(0)} />
         <Readout label="Species 2 in the long run" value={end2.toFixed(0)} />
-        <Readout label="After 80 years" value={`${sim1.toFixed(0)} · ${sim2.toFixed(0)}`} />
+        <Readout label="Time to settle" value={settled ? `${tl("about")} ${Math.max(1, Math.round(settle))} ${tl("years")}` : "more than 640 years"} tone="amber" />
+        <Readout label="Time span of the chart" value={`${span} ${tl("years")}`} />
       </Readouts>
     </>
   );

@@ -1587,6 +1587,36 @@ sub, sup { font-size: 0.72em; }
 }
 .landing-start { text-align: center; color: var(--muted); margin: 22px 0 0; }
 .landing-start a { color: var(--course-accent); font-weight: 600; white-space: nowrap; }
+/* suggested orders through several courses */
+.path-section { margin-top: 38px; }
+.path-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.path-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.path-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.path-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.path-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: center; }
+.path-steps li { display: flex; align-items: center; }
+.path-steps li + li::before { content: "→"; color: var(--muted); margin-right: 4px; }
+.path-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.path-step:hover { text-decoration: none; border-color: var(--course-accent); }
+.path-step.started { border-color: var(--course-accent); }
+.path-step.done { border-color: var(--course-accent); color: var(--course-accent); }
 .landing-foot { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 44px; }
 
 /* =====================================================================
