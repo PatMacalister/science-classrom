@@ -91,7 +91,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <span className="co-title">Wenn zu spät schlimmer ist als verloren</span>
           <p>
             Zuverlässigkeit kostet Zeit: Ein verlorenes Paket hält alles dahinter auf, bis die
-            Wiederholung ankommt. Für ein Videogespräch ist das der falsche Handel, denn ein Wort,
+            Wiederholung ankommt. Für ein Videogespräch ist das ein schlechter Tausch, denn ein Wort,
             das eine Sekunde zu spät kommt, ist nutzlos. Solche Anwendungen verwenden oft
             <strong> UDP</strong>, das IP nur um Portnummern ergänzt und einzelne Pakete ohne Garantie
             verschickt, und kommen mit den Lücken selbst zurecht.
@@ -116,7 +116,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             <li>Stell den Verlust auf 20 %, ohne Bestätigungen, und starte mehrere neue Läufe. Wie oft kommt die ganze Nachricht an?</li>
             <li>Schalte bei denselben Einstellungen die Bestätigungen ein. Wie viele Datenpakete werden insgesamt gesendet, und wie viele davon sind Wiederholungen?</li>
             <li>Finde einen Lauf, in dem eine <em>Bestätigung</em> verloren geht. Was tut der Absender, und was tut der Empfänger mit dem Paket, das er doppelt bekommt?</li>
-            <li>Vergleiche, wie viele Uhrticks eine zuverlässige Übertragung bei 0 %, 20 % und 40 % Verlust braucht.</li>
+            <li>Vergleiche, wie viele Ticks der Uhr eine zuverlässige Übertragung bei 0 %, 20 % und 40 % Verlust braucht.</li>
           </ul>
         </>
       ),
@@ -429,7 +429,7 @@ Accept: text/html`}</pre>
         <p>
           Potenzen sind dann durch wiederholtes Quadrieren leicht. Für 5⁶ mod 23: 5² = 25, das ist 2;
           also ist 5⁴ gleich 2² = 4; und 5⁶ = 5⁴ · 5² ist 4 · 2 = 8. Die Gegenrichtung ist die
-          schwere. Gegeben, dass 5ˣ mod 23 = 8 ist: Welches x war es? Die Ergebnisse von 5¹, 5², 5³, …
+          schwere. Bekannt ist nur, dass 5ˣ mod 23 = 8 ist: Welches x war es? Die Ergebnisse von 5¹, 5², 5³, …
           mod 23 springen ohne sichtbare Ordnung umher, und niemand kennt ein Verfahren, das bei sehr
           großen Zahlen schnell ist. Das ist das Problem des <strong>diskreten Logarithmus</strong>.
           Eine Rechnung, die in einer Richtung leicht und schwer umzukehren ist, heißt
@@ -491,7 +491,7 @@ Accept: text/html`}</pre>
             in der mittleren Spalte reist offen. Mit dem Schrittregler probiert die Lauscherin Eve
             einen Exponenten nach dem anderen, bis sie den öffentlichen Wert von Alice trifft. In der
             Caesar-Ansicht wird ein Text mit der gewählten Verschiebung verschlüsselt, und ein echter
-            Knacker vergleicht für alle 26 Schlüssel die Buchstabenzahlen mit den üblichen Anteilen
+            Codeknacker vergleicht für alle 26 Schlüssel die Buchstabenzahlen mit den üblichen Anteilen
             jedes Buchstabens. Beides sind Spielzeugfassungen zum Verstehen, mit Zahlen, die viel zu
             klein sind, um irgendetwas zu schützen.
           </p>
@@ -499,8 +499,8 @@ Accept: text/html`}</pre>
             <li>Prüfe bei p = 23 den Wert A von Alice von Hand durch wiederholtes Quadrieren. Erhalten beide Seiten dasselbe Geheimnis?</li>
             <li>Lass Eve ihre Suche schrittweise machen. Wähle dann p = 467 und Geheimzahlen nahe dem oberen Rand. Wie wachsen ihre Versuche mit p?</li>
             <li>Echte Primzahlen haben mehr als 600 Stellen. Warum lässt sich Eves Verfahren nicht hochskalieren, die Rechnung von Alice aber schon?</li>
-            <li>Kürze in der Caesar-Ansicht den Klartext Wort für Wort. Ab welcher Länge irrt sich der Knacker beim Schlüssel?</li>
-            <li>Tippe einen deutschen Satz und lass den Knacker Englisch annehmen. Klappt es trotzdem? Warum ist das nicht überraschend?</li>
+            <li>Kürze in der Caesar-Ansicht den Klartext Wort für Wort. Ab welcher Länge irrt sich der Codeknacker beim Schlüssel?</li>
+            <li>Tippe einen deutschen Satz und lass den Codeknacker Englisch annehmen. Klappt es trotzdem? Warum ist das nicht überraschend?</li>
           </ul>
         </>
       ),

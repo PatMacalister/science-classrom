@@ -272,8 +272,8 @@ export const unit0De: Record<string, LessonContentDe> = {
           Ein digitales Bild ist ein Raster aus <strong>Pixeln</strong>, und jedes Pixel ist eine Zahl,
           die sagt, welche Farbe zu zeigen ist. Die Anzahl der Bits pro Pixel, die
           <strong> Farbtiefe</strong>, entscheidet, wie viele Farben möglich sind: 1 Bit ergibt Schwarz
-          oder Weiß, 8 Bits ergeben 256 Abstufungen, und die üblichen 24 Bits je ein Byte für Rot,
-          Grün und Blau, rund 16,7 Millionen Farben.
+          oder Weiß, 8 Bits ergeben 256 Abstufungen, und die üblichen 24 Bits, je ein Byte für Rot,
+          Grün und Blau, ergeben rund 16,7 Millionen Farben.
         </p>
         <div className="formula">
           Rohgröße in Bits = Breite × Höhe × Bits pro Pixel
@@ -548,7 +548,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         explain: "Verbunden werden die beiden leichtesten; so landen die seltensten Symbole am tiefsten im Baum und bekommen die längsten Codes.",
       },
       {
-        q: "Warum lässt sich eine Huffman-kodierte Nachricht ohne Trennzeichen zwischen den Codes entschlüsseln?",
+        q: "Warum lässt sich eine Huffman-kodierte Nachricht ohne Trennzeichen zwischen den Codes dekodieren?",
         choices: [
           "Weil alle Codes gleich lang sind",
           "Weil kein Code der Anfang eines anderen Codes ist",

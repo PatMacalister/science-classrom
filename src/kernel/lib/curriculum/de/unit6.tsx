@@ -16,9 +16,9 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           Mit einem Prozessorkern lässt der Scheduler jeden Thread einige Millisekunden laufen und
           wechselt dann zum nächsten, so schnell, dass es gleichzeitig aussieht. Mit mehreren Kernen,
-          wie sie in PCs in der zweiten Hälfte der 2000er-Jahre üblich wurden und 2011 die Telefone
-          erreichten, laufen Threads wirklich im selben Augenblick. Für die Programmiererin stellen beide Fälle dieselbe
-          Schwierigkeit. Zwischen zwei beliebigen Befehlen eines Threads kann ein anderer Thread an
+          wie sie in PCs in der zweiten Hälfte der 2000er-Jahre üblich wurden und 2011 die Smartphones
+          erreichten, laufen Threads wirklich im selben Augenblick. Für die Programmiererin bringen beide Fälle dieselbe
+          Schwierigkeit mit sich. Zwischen zwei beliebigen Befehlen eines Threads kann ein anderer Thread an
           die Reihe kommen, und niemand kann vorhersagen, wo. Ein Programm, dessen Teile sich so
           zeitlich überlappen können, ist <strong>nebenläufig</strong>; das Gebiet heißt
           <strong> Nebenläufigkeit</strong>.
@@ -60,7 +60,7 @@ counter ← r      (das Ergebnis zurückspeichern)`}</pre>
           vom Timing der Threads abhängt. Das macht ihn zur unangenehmsten Sorte Fehler. Das Programm
           besteht vielleicht tausend Tests, weil die unglückliche Reihenfolge auf der Testmaschine
           zufällig nicht vorkommt, und versagt dann einmal im Monat bei einer Kundin. Ein neuer Lauf
-          stellt den Fehler nicht wieder her. Ihn genau zu betrachten, mit einem Debugger, der einen
+          bringt den Fehler nicht wieder zum Vorschein. Ihn genau zu betrachten, mit einem Debugger, der einen
           Thread verlangsamt, kann ihn verschwinden lassen.
         </p>
         <p>
@@ -232,7 +232,7 @@ unlock L`}</pre>
 
         <h2>P und NP</h2>
         <p>
-          Um Probleme genau zu vergleichen, fasst man sie als Ja-Nein-Fragen
+          Um Probleme genau zu vergleichen, formuliert man sie als Ja-Nein-Fragen
           (<em>Entscheidungsprobleme</em>). Beim Handlungsreisenden: &bdquo;Gibt es eine Rundreise
           der Länge höchstens L?&ldquo;
         </p>
@@ -266,7 +266,7 @@ unlock L`}</pre>
           1971 formulierte (Leonid Levin kam unabhängig auf dieselben Ideen), und sie ist eines der
           sieben Millennium-Probleme, für die das Clay Mathematics Institute im Jahr 2000 je eine
           Million Dollar auslobte. Die meisten Forschenden erwarten, dass P ≠ NP gilt. Das ist eine
-          Überzeugung, kein Satz.
+          Überzeugung, kein bewiesener Satz.
         </p>
 
         <h2>Die schwersten Probleme in NP</h2>
@@ -291,7 +291,7 @@ unlock L`}</pre>
         <ul>
           <li>Eine <strong>Heuristik</strong> ist eine Faustregel, die schnell und meist gut ist, ohne Garantie. Für den Handlungsreisenden: Fahre immer zur nächstgelegenen noch nicht besuchten Stadt.</li>
           <li><strong>Lokale Verbesserung</strong> nimmt irgendeine Route und repariert sie. Das Verfahren 2-opt entfernt zwei Strecken, die sich kreuzen, und verbindet die Route ohne die Kreuzung neu, solange sie dadurch kürzer wird.</li>
-          <li><strong>Approximationsalgorithmen</strong> kommen mit einem Beweis, dass die Antwort höchstens um einen bestimmten Faktor schlechter ist als die beste.</li>
+          <li><strong>Approximationsalgorithmen</strong> bringen einen Beweis mit, dass die Antwort höchstens um einen bestimmten Faktor schlechter ist als die beste.</li>
         </ul>
         <p>
           Auf diese Weise findet man für viele Tausend Städte Routen, die nur wenige Prozent über der
@@ -491,7 +491,7 @@ x:      DAT 0`}</pre>
 
         <h2>Testen als Versuch, es kaputtzumachen</h2>
         <p>
-          Ein Test, von dem du erwartest, dass er besteht, lehrt wenig. Wähle Eingaben an den
+          Ein Test, von dem du erwartest, dass dein Programm ihn besteht, lehrt wenig. Wähle Eingaben an den
           Rändern: null, gleiche Werte, die kleinsten und größten sinnvollen Zahlen, eine leere
           Liste. Für die Division: Was, wenn a kleiner ist als b? Was, wenn sie gleich sind? Was
           sollte bei b = 0 geschehen, und was tut dein Programm tatsächlich? Eine ehrliche Notiz
