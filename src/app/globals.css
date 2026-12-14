@@ -131,6 +131,131 @@
 .theme-biome .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-biome .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 
+.theme-kernel {
+  --accent: #fb7185;
+  --accent-dim: #a8324a;
+  --btn-fg: #2a060d;
+  /* entry kinds, used by the toolbox and its drill */
+  --kn-structure: #38bdf8;
+  --kn-algorithm: #fb7185;
+  --kn-machine: #fbbf24;
+  --kn-network: #86efac;
+}
+/* toolbox tiles: short codes such as "O(n²)" are wider than the single
+   glyphs the shared tile styles were sized for */
+.theme-kernel .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-kernel .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+/* text entry in labs: 16 px so phones do not zoom, 40 px tall to tap */
+.kn-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.kn-field.mono { font-family: var(--mono); }
+.kn-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.kn-code-field { margin-bottom: 14px; }
+.kn-code-field label { display: block; }
+.kn-code-field label > span { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.kn-code-field textarea {
+  display: block;
+  width: 100%;
+  line-height: 1.4;
+  resize: vertical;
+  overflow: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+.kn-mono { font-family: var(--mono); }
+/* program listings and protocol messages; long lines scroll in their box */
+.kn-code {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+ol.kn-code { list-style: none; margin: 0; padding: 8px 0; counter-reset: kn-line; }
+ol.kn-code li {
+  counter-increment: kn-line;
+  padding: 1px 12px 1px 0;
+  white-space: pre;
+  border-left: 3px solid transparent;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+ol.kn-code li::before {
+  content: counter(kn-line);
+  display: inline-block;
+  width: 2.2em;
+  margin-right: 10px;
+  text-align: right;
+  color: var(--muted);
+}
+ol.kn-code li code { font: inherit; background: none; padding: 0; color: inherit; white-space: pre; }
+ol.kn-code li.current {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+pre.kn-code { margin: 0 0 14px; padding: 10px 14px; white-space: pre; }
+pre.kn-message { min-height: 7.5em; }
+.kn-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+.kn-scroll { overflow-x: auto; max-width: 100%; }
+.kn-scroll table { margin: 0; }
+.kn-trace td, .kn-trace th { text-align: right; white-space: nowrap; }
+.kn-errors {
+  margin: 0 0 14px;
+  padding: 8px 14px 8px 30px;
+  border: 1px solid var(--bad);
+  border-radius: 8px;
+  color: var(--bad);
+  font-size: 0.9rem;
+}
+.kn-details { margin-top: 14px; }
+.kn-details summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--accent); }
+.kn-details summary::before { content: "▸"; margin-right: 8px; }
+.kn-details[open] summary::before { content: "▾"; }
+.kn-tally { margin-bottom: 14px; }
+.kn-tally td { padding: 4px 6px; }
+.kn-tally .kn-field { width: 5.2em; flex: none; text-align: right; }
+.kn-note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+.kn-url {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .kn-split { grid-template-columns: minmax(0, 1fr); }
+  .kn-code { font-size: 0.82rem; }
+  .kn-tally th, .kn-tally td { padding: 4px 5px; }
+  .kn-tally .kn-field { width: 3.6em; padding: 6px 4px; }
+}
+
 /* ---- units & constants reference (Vector) ---- */
 .si-section { margin: 18px 0; }
 .si-kind-head {
