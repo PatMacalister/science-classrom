@@ -128,7 +128,7 @@ export const LAB_DE: Record<string, string> = {
   "Fixed-length code, bits per symbol:": "Code fester Länge, Bits pro Symbol:",
   "8 bits per character": "8 Bits pro Zeichen",
   "Lower bound (entropy)": "Untere Schranke (Entropie)",
-  "Runs for run-length encoding": "Läufe für die Lauflängenkodierung",
+  "Runs for run-length encoding": "Läufe (für Lauflängen-Kodierung)",
   Symbol: "Symbol",
   Count: "Anzahl",
   "Bits used": "Verbrauchte Bits",

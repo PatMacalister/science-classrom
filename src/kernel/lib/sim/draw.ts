@@ -198,7 +198,7 @@ export function barGauge(
     ctx.roundRect(x + 1.5, y + 1.5, (w - 3) * f, h - 3, 3);
     ctx.fill();
   }
-  if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: 11, color: COL.text, bold: true, maxW: w - 6 });
+  if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: 12, color: COL.text, bold: true, maxW: w - 6 });
 }
 
 /**

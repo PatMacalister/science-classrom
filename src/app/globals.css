@@ -252,6 +252,8 @@ pre.kn-message { min-height: 7.5em; }
 @media (max-width: 640px) {
   .kn-split { grid-template-columns: minmax(0, 1fr); }
   .kn-code { font-size: 0.82rem; }
+  .kn-tally th, .kn-tally td { padding: 4px 5px; }
+  .kn-tally .kn-field { width: 3.6em; padding: 6px 4px; }
 }
 
 /* ---- units & constants reference (Vector) ---- */

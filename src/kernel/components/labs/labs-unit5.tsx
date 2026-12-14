@@ -161,7 +161,7 @@ export function WebLab() {
       const x2 = lanes[s.to];
       D.arrow(ctx, x1 + (x2 > x1 ? 6 : -6), y, x2 + (x2 > x1 ? -6 : 6), y, color, k === st.step - 1 ? 3 : 1.8, 9);
       const mid = s.from + s.to === 1 ? 300 : s.from + s.to === 2 ? 450 : 600;
-      D.label(ctx, `${s.proto} · ${ctl(s.title)}${s.title === "HTTP response" ? " " + s.lines[0].split(" ")[1] : ""}`, s.from + s.to === 2 ? 600 : mid, y - 10, { size: 12, color: k === st.step - 1 ? D.COL.text : D.COL.muted, maxW: s.from + s.to === 2 ? 290 : 280 });
+      D.label(ctx, `${ctl(s.title)}${s.title === "HTTP response" ? " " + s.lines[0].split(" ")[1] : ""}`, s.from + s.to === 2 ? 600 : mid, y - 10, { size: 12, color: k === st.step - 1 ? D.COL.text : D.COL.muted, maxW: s.from + s.to === 2 ? 290 : 280 });
     });
   };
 

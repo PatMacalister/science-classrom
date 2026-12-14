@@ -52,7 +52,7 @@ function MachineBench({ start }: { start: keyof typeof SAMPLE_PROGRAMS }) {
     const outShown = m.out.slice(-6);
     outShown.forEach((v, i) => D.cell(ctx, 30 + i * 35, 330, 32, 30, String(v), { size: 13, fill: D.alpha(D.COL.good, 0.2), stroke: D.COL.good }));
     if (!outShown.length) D.label(ctx, "nothing yet", 135, 345, { size: 13, color: D.COL.muted });
-    D.label(ctx, m.fault ? "stopped with a fault" : m.halted ? "halted" : runnable ? "ready" : "no program", 135, 400, { size: 14, bold: true, color: m.fault ? D.COL.bad : m.halted ? D.COL.good : D.COL.muted, maxW: 220 });
+    D.label(ctx, m.fault ? "stopped with a fault" : m.halted ? "halted" : runnable ? (m.cycles > 0 ? "running" : "ready") : "no program", 135, 400, { size: 14, bold: true, color: m.fault ? D.COL.bad : m.halted ? D.COL.good : D.COL.muted, maxW: 220 });
 
     D.panel(ctx, 270, 10, 620, 420);
     D.label(ctx, "memory: 32 cells, addresses 0 to 31", 580, 32, { size: 13, color: D.COL.muted, bold: true, maxW: 580 });
@@ -362,8 +362,8 @@ export function BigOLab() {
   const n = BO_NS[nIdx];
   const bigN = BO_BIG[bigIdx];
   const frame: P.Frame = logScale
-    ? { x: 80, y: 50, w: 560, h: 320, x0: 2, x1: 1024, y0: 1, y1: 1e6, logX: true, logY: true }
-    : { x: 80, y: 50, w: 560, h: 320, x0: 0, x1: 1024, y0: 0, y1: 20000 };
+    ? { x: 80, y: 50, w: 520, h: 320, x0: 2, x1: 1024, y0: 1, y1: 1e6, logX: true, logY: true }
+    : { x: 80, y: 50, w: 520, h: 320, x0: 0, x1: 1024, y0: 0, y1: 20000 };
   const dur = (steps: number) => {
     const [num, unit] = fmtDuration(steps * 1e-9);
     return num ? `${tl(num)} ${tl(unit)}` : tl(unit);
@@ -382,9 +382,9 @@ export function BigOLab() {
       P.line(ctx, frame, s.pts, s.color, 2.5);
       const at = s.pts.find((p) => p[0] === n);
       if (at && at[1] <= frame.y1) P.mark(ctx, frame, at[0], at[1], s.color, 4.5);
-      D.wire(ctx, [[668, 80 + i * 64], [692, 80 + i * 64]], s.color, 3.5);
-      D.label(ctx, s.name, 700, 80 + i * 64, { size: 13, align: "left", maxW: 180 });
-      D.label(ctx, at ? fmtInt(at[1]) : n > 24 && i === 4 ? "off the chart" : "–", 700, 100 + i * 64, { size: 14, align: "left", mono: true, bold: true, color: s.color, maxW: 180 });
+      D.wire(ctx, [[626, 80 + i * 64], [648, 80 + i * 64]], s.color, 3.5);
+      D.label(ctx, s.name, 656, 80 + i * 64, { size: 13, align: "left", maxW: 200 });
+      D.label(ctx, at ? fmtInt(at[1]) : n > 24 && i === 4 ? "off the chart" : "–", 656, 100 + i * 64, { size: 14, align: "left", mono: true, bold: true, color: s.color, maxW: 200 });
     });
   };
 
