@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LESSON_ORDER } from "@/shared/lessonOrder.generated";
-import { COURSES, COURSE_GROUPS, type CourseInfo } from "@/shared/courses";
+import {
+  COURSES,
+  COURSE_GROUPS,
+  COURSE_PATHS,
+  type CourseInfo,
+} from "@/shared/courses";
 
 /** Suggested first courses for someone new (course ids). */
 const STARTERS = ["vector", "spark"];
@@ -28,6 +33,7 @@ const T = {
     done: "done",
     cont: "Continue",
     contHead: "Pick up where you left off",
+    paths: "Paths through several courses",
     newHere: "New here? Start with",
     or: "or",
     foot: "Progress is saved per course in this browser — with optional cross-device sync inside each course.",
@@ -40,6 +46,7 @@ const T = {
     done: "fertig",
     cont: "Weiter",
     contHead: "Mach weiter, wo du aufgehört hast",
+    paths: "Wege durch mehrere Kurse",
     newHere: "Neu hier? Fang an mit",
     or: "oder",
     foot: "Der Fortschritt wird je Kurs in diesem Browser gespeichert — mit optionalem Geräte-Sync in jedem Kurs.",
@@ -250,6 +257,44 @@ export default function Landing() {
             </section>
           ))}
         </div>
+
+        <section className="path-section" aria-labelledby="paths-head">
+          <h2 id="paths-head" className="group-head">
+            {t.paths}
+          </h2>
+          <div className="path-list">
+            {COURSE_PATHS.map((path) => (
+              <div key={path.id} className="path-card">
+                <h3>{path.title[lang]}</h3>
+                <p>{path.blurb[lang]}</p>
+                <ol className="path-steps">
+                  {path.courses.map((id) => {
+                    const c = COURSES.find((x) => x.id === id);
+                    if (!c) return null;
+                    const d = doneOf(c);
+                    const state =
+                      d >= c.lessonsTotal ? "done" : d > 0 ? "started" : "open";
+                    return (
+                      <li key={id}>
+                        <Link
+                          href={`/${id}`}
+                          className={`path-step ${state}`}
+                          style={accentOf(c)}
+                        >
+                          <span aria-hidden="true">{c.emoji}</span>{" "}
+                          {c.name.replace(" Academy", "")}
+                          {state === "done" ? (
+                            <span className="path-check"> ✓</span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <p className="landing-foot">{t.foot}</p>
       </main>

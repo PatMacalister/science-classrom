@@ -270,6 +270,42 @@ export const COURSES: CourseInfo[] = [
   },
 ];
 
+/** Suggested orders through several courses, shown on the landing page. */
+export const COURSE_PATHS: {
+  id: string;
+  title: { en: string; de: string };
+  blurb: { en: string; de: string };
+  courses: string[];
+}[] = [
+  {
+    id: "maker",
+    title: { en: "From forces to robots", de: "Von Kräften zu Robotern" },
+    blurb: {
+      en: "Physics first, then circuits, then machines that move, then the code inside them.",
+      de: "Erst Physik, dann Schaltungen, dann Maschinen, die sich bewegen, dann der Code in ihnen.",
+    },
+    courses: ["vector", "spark", "servo", "kernel"],
+  },
+  {
+    id: "living",
+    title: { en: "From atoms to ecosystems", de: "Von Atomen zu Ökosystemen" },
+    blurb: {
+      en: "The chemistry life runs on, then the cell, then whole populations and how they change.",
+      de: "Die Chemie, auf der Leben beruht, dann die Zelle, dann ganze Populationen und ihr Wandel.",
+    },
+    courses: ["catalyst", "helix", "biome"],
+  },
+  {
+    id: "planet",
+    title: { en: "The ground, the air, the sky", de: "Boden, Luft und Himmel" },
+    blurb: {
+      en: "The rock under your feet, the weather above it, and everything beyond.",
+      de: "Das Gestein unter deinen Füßen, das Wetter darüber und alles dahinter.",
+    },
+    courses: ["strata", "nimbus", "orbit"],
+  },
+];
+
 export function getCourse(id: string): CourseInfo | undefined {
   return COURSES.find((c) => c.id === id);
 }
