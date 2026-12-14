@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
+import { LESSON_ORDER } from "@/shared/lessonOrder.generated";
 import { COURSES, COURSE_GROUPS, type CourseInfo } from "@/shared/courses";
 
 /** Suggested first courses for someone new (course ids). */
@@ -45,21 +46,28 @@ const T = {
   },
 };
 
-/** Passed lessons and the time of the latest quiz, straight from a
- *  course's localStorage blob. */
-function readProgress(courseId: string): { done: number; last: number } {
+interface CourseProgress {
+  done: number;
+  last: number;
+  /** First lesson in curriculum order that is not passed yet. */
+  next?: string;
+}
+
+/** Passed lessons, the time of the latest quiz and the next open lesson,
+ *  straight from a course's localStorage blob. */
+function readProgress(courseId: string): CourseProgress {
   try {
     const raw = localStorage.getItem(`${courseId}-academy-progress-v1`);
     if (!raw) return { done: 0, last: 0 };
-    const quiz = Object.values(
-      (JSON.parse(raw)?.quiz ?? {}) as Record<
-        string,
-        { passed?: boolean; ts?: number }
-      >,
-    );
+    const quiz = (JSON.parse(raw)?.quiz ?? {}) as Record<
+      string,
+      { passed?: boolean; ts?: number }
+    >;
+    const records = Object.values(quiz);
     return {
-      done: quiz.filter((q) => q?.passed).length,
-      last: Math.max(0, ...quiz.map((q) => Number(q?.ts) || 0)),
+      done: records.filter((q) => q?.passed).length,
+      last: Math.max(0, ...records.map((q) => Number(q?.ts) || 0)),
+      next: (LESSON_ORDER[courseId] ?? []).find((slug) => !quiz[slug]?.passed),
     };
   } catch {
     return { done: 0, last: 0 };
@@ -73,9 +81,7 @@ const pct = (d: number, c: CourseInfo) =>
 
 export default function Landing() {
   const [lang, setLang] = useState<Lang>("en");
-  const [progress, setProgress] = useState<
-    Record<string, { done: number; last: number }>
-  >({});
+  const [progress, setProgress] = useState<Record<string, CourseProgress>>({});
 
   useEffect(() => {
     try {
@@ -153,7 +159,11 @@ export default function Landing() {
               {started.map((c) => (
                 <Link
                   key={c.id}
-                  href={`/${c.id}`}
+                  href={
+                    progress[c.id]?.next
+                      ? `/${c.id}/lesson/${progress[c.id].next}`
+                      : `/${c.id}`
+                  }
                   className="continue-card"
                   style={accentOf(c)}
                 >
