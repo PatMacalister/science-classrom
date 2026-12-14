@@ -188,6 +188,23 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "kernel",
+    name: "Kernel Academy",
+    emoji: "💾",
+    accent: "#fb7185",
+    field: { en: "Computing", de: "Informatik" },
+    tagline: {
+      en: "Computing from the bit up — binary, text and compression, searching and sorting, the machine under every program, data structures, graphs and dynamic programming, the internet and cryptography, and the limits of what can be computed, plus a toolbox with a memory hook for every structure, algorithm and idea.",
+      de: "Informatik vom Bit aufwärts — Binärzahlen, Text und Kompression, Suchen und Sortieren, die Maschine unter jedem Programm, Datenstrukturen, Graphen und dynamische Programmierung, Internet und Kryptografie und die Grenzen des Berechenbaren, plus ein Werkzeugkasten mit einer Eselsbrücke für jede Struktur, jeden Algorithmus und jede Idee.",
+    },
+    capstone: {
+      en: "Ends at the table and at the machine: a sorting race with real playing cards, counted comparison by comparison against the theory, and programs of your own written in the instruction codes of a tiny computer and run cycle by cycle.",
+      de: "Endet am Tisch und an der Maschine: ein Sortierrennen mit echten Spielkarten, Vergleich für Vergleich gegen die Theorie gezählt, und eigene Programme in den Befehlscodes eines winzigen Computers, Takt für Takt ausgeführt.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
 ];
 
 export function getCourse(id: string): CourseInfo | undefined {
