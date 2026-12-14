@@ -23,9 +23,10 @@ export const unit5De: Record<string, LessonContentDe> = {
           </li>
         </ul>
         <p>
-          Verwandtschaft bedeutet nur eines: vor wie kurzer Zeit zwei Spitzen zuletzt einen Vorfahren
-          teilten. Forelle und Mensch teilen einen Vorfahren vor etwa 430 Millionen Jahren, Frosch und
-          Mensch einen vor etwa 350 Millionen Jahren. Frösche sind also mit Menschen näher verwandt als
+          Verwandtschaft bedeutet nur eines: wie kurz es her ist, dass zwei Spitzen zuletzt einen
+          gemeinsamen Vorfahren hatten. Der letzte gemeinsame Vorfahr von Forelle und Mensch lebte vor
+          etwa 430 Millionen Jahren, der von Frosch und Mensch vor etwa 350 Millionen Jahren. Frösche
+          sind also mit Menschen näher verwandt als
           mit Forellen, wie immer sie aussehen.
         </p>
 
@@ -41,7 +42,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             <strong>Eine Stufenleiter des Fortschritts sehen.</strong> Keine lebende Art ist
             &bdquo;niedriger&ldquo; oder &bdquo;ursprünglicher&ldquo; als eine andere. Ein Neunauge ist
-            kein Vorfahr der Forelle; beide sind lebende Arten mit genau so viel Evolution hinter sich
+            kein Vorfahr der Forelle; beide sind lebende Arten mit genauso viel Evolution hinter sich
             wie du. Eine Linie, die früh abzweigte, hat seither nicht aufgehört, sich zu verändern.
           </p>
           <p>
@@ -59,8 +60,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           Systematik versucht, nur Kladen zu benennen.
         </p>
         <p>
-          Manche vertraute Gruppe besteht die Probe nicht. Krokodile teilen einen jüngeren Vorfahren
-          mit den Vögeln als mit den Eidechsen, also sind die &bdquo;Reptilien&ldquo; nur dann eine
+          Manche vertraute Gruppe besteht die Probe nicht. Krokodile haben mit den Vögeln einen jüngeren
+          gemeinsamen Vorfahren als mit den Eidechsen, also sind die &bdquo;Reptilien&ldquo; nur dann eine
           Klade, wenn man die Vögel dazuzählt. Ebenso ist ein Lungenfisch mit dir näher verwandt als
           mit einer Forelle, also sind die &bdquo;Fische&ldquo; keine Klade, solange nicht alle
           Landwirbeltiere dazugehören. Im Alltag bleiben solche Gruppen nützlich. Sie beschreiben eine
@@ -72,7 +73,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Ähnlichkeit allein genügt nicht, denn sie hat zwei Quellen, die in die Irre führen.
           Konvergenz macht nicht verwandte Arten ähnlich, wie bei Hai und Delfin. Und Merkmale, die von
           weit zurück ererbt sind, teilen viele Gruppen, sodass sie nichts über die Verzweigung
-          innerhalb sagen: Eine Wirbelsäule zu haben verrät nicht, ob die Maus der Eidechse oder dem
+          innerhalb der Gruppe sagen: Eine Wirbelsäule zu haben verrät nicht, ob die Maus der Eidechse oder dem
           Frosch nähersteht.
         </p>
         <p>
@@ -144,7 +145,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         ],
         answer: 0,
         explain:
-          "Ein Knoten markiert eine Population, die sich aufspaltete. Alles, was aus ihm herauswächst, teilt diesen Vorfahren, der meist ausgestorben und unbekannt ist.",
+          "Ein Knoten markiert eine Population, die sich aufspaltete. Alles, was aus ihm herauswächst, geht auf diesen Vorfahren zurück, der meist ausgestorben und unbekannt ist.",
       },
       {
         q: "Zwei Zeichnungen eines Baums unterscheiden sich nur darin, dass einige Knoten gedreht wurden und die Spitzen in anderer Reihenfolge stehen. Was folgt?",
@@ -156,7 +157,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         ],
         answer: 2,
         explain:
-          "Äste können sich um jeden Knoten drehen wie ein Mobile. Information ist nur, wer mit wem welchen Knoten teilt.",
+          "Äste können sich um jeden Knoten drehen wie ein Mobile. Information steckt nur darin, wer mit wem welchen Knoten teilt.",
       },
       {
         q: "Welche dieser Gruppen ist eine Klade?",
@@ -273,7 +274,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <li>
             <strong>Müller&rsquo;sche Mimikry</strong>, 1878 von Fritz Müller erklärt: Mehrere
             geschützte Arten teilen ein Warnmuster. Jeder Vogel muss nur ein Muster lernen, also
-            verteilen sich die Kosten des Lehrgelds auf mehr Individuen, und alle profitieren. Die
+            verteilt sich das Lehrgeld auf mehr Individuen, und alle profitieren. Die
             <em> Heliconius</em>-Falter Südamerikas bilden solche Ringe von Doppelgängern, ebenso viele
             Wespen und Bienen.
           </li>

@@ -8,7 +8,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <h2>Ebenen der belebten Welt</h2>
         <p>
           Ökologie ist die Wissenschaft davon, wie Lebewesen mit ihrer Umgebung und miteinander
-          zurechtkommen. Sie arbeitet auf mehreren Maßstäben zugleich, und es lohnt sich, die Begriffe
+          zurechtkommen. Sie arbeitet auf mehreren Maßstabsebenen zugleich, und es lohnt sich, die Begriffe
           auseinanderzuhalten:
         </p>
         <table>
@@ -547,7 +547,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Das Nährstoffangebot begrenzt die Algen, die Algen begrenzen das Zooplankton und so weiter aufwärts: Kontrolle von der Basis des Netzes her.",
       },
       {
-        q: "Was fasst die Belege zu den Wölfen von Yellowstone am fairsten zusammen?",
+        q: "Was fasst die Belege zu den Wölfen von Yellowstone am treffendsten zusammen?",
         choices: [
           "Die Wapitis nahmen ab und manche Vegetation erholte sich, doch mehrere Ursachen wirkten mit",
           "Die Wölfe allein haben die Flüsse wiederhergestellt, wie sorgfältige Experimente inzwischen beweisen",

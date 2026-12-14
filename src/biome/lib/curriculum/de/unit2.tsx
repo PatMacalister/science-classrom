@@ -178,7 +178,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Worin liegt der grundlegende Unterschied zwischen Energie und Stoffen in einem Ökosystem?",
         choices: [
-          "Energie läuft einmal hindurch und geht als Wärme; Stoffe kreisen",
+          "Energie läuft einmal hindurch und entweicht als Wärme; Stoffe kreisen",
           "Energie kreist zwischen den Lebewesen; Stoffe gehen als Wärme verloren",
           "Beide kreisen, aber Energie kreist schneller als Stoffe",
           "Beide laufen einmal hindurch und müssen von der Sonne nachgeliefert werden",
@@ -228,7 +228,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Weil die Fünf-Jahres-Angabe ein Messfehler ist",
           "Weil Pflanzen mehr CO₂ abgeben, als sie aufnehmen",
-          "Weil Moleküle getauscht, nicht entfernt werden; der Überschuss geht erst, wenn die Tiefsee ihn aufnimmt",
+          "Weil Moleküle getauscht, nicht entfernt werden; der Überschuss verschwindet erst, wenn die Tiefsee ihn aufnimmt",
           "Weil CO₂-Moleküle mit dem Alter schwerer werden und langsamer absinken",
         ],
         answer: 2,
@@ -261,7 +261,7 @@ export const unit2De: Record<string, LessonContentDe> = {
             <tr>
               <th>Biom</th>
               <th>Klima</th>
-              <th>Typisches Leben</th>
+              <th>Typische Lebewesen</th>
             </tr>
           </thead>
           <tbody>
@@ -294,7 +294,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <p>
           Die Länge der <strong>Vegetationszeit</strong>, meist gezählt als Monate mit einem Mittel von
           5 °C oder mehr, ist das Zweite, was man abliest. Laubbäume brauchen etwa vier bis sechs
-          solcher Monate; Nadelbäume kommen mit weniger aus und übernehmen deshalb nach Norden hin.
+          solcher Monate; Nadelbäume kommen mit weniger aus und herrschen deshalb nach Norden hin vor.
         </p>
 
         <h2>Einen Berg hinauf ist wie eine Reise zum Pol</h2>
@@ -549,7 +549,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Schattenverträgliche Keimlinge, langsames Wachstum, ein langes Leben",
           "Große Samen, die nahe der Mutterpflanze zu Boden fallen",
-          "Leichte, weit fliegende Samen oder Sporen, schnelles Wachstum, Härte gegen raue Bedingungen",
+          "Leichte, weit fliegende Samen oder Sporen, schnelles Wachstum, Unempfindlichkeit gegen raue Bedingungen",
           "Ein Bedarf an tiefem, stickstoffreichem Boden und gleichmäßiger Feuchte",
         ],
         answer: 2,
