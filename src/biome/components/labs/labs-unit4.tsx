@@ -260,10 +260,16 @@ export function HardyWeinbergLab() {
  * with time. Hybrid fitness falls with the trait gap and with the number
  * of incompatibilities. When the barrier lifts, genes can only flow as
  * far as hybrids survive. The rates are illustrative, not measured.
+ *
+ * The pull towards the local optimum (SP_PULL) is set close to the
+ * migration rate (SP_M0). With a much weaker pull the model knows only two
+ * endings, fusion or complete isolation; with the two rates of similar
+ * size, strongly different habitats hold the traits apart against gene
+ * flow, and the third ending, a lasting hybrid zone, appears as well.
  * ===================================================================== */
 
 const SP_STEP = 10; // generations per step
-const SP_PULL = 0.002;
+const SP_PULL = 0.009;
 const SP_M0 = 0.01;
 const SP_MC = 0.0005;
 const SP_RHO = 0.001;
@@ -271,6 +277,12 @@ const SP_I0 = 4;
 const SP_C = 1.5;
 const SP_AFTER = 5000;
 const SP_TIMES = [500, 1000, 2000, 5000, 10000, 20000];
+/** One setting for each of the three endings: [label, barrier %, habitat difference, index into SP_TIMES]. */
+const SP_PRESETS: Array<[string, number, number, number]> = [
+  ["Long separation", 100, 3, 4],
+  ["Short separation", 100, 3, 1],
+  ["Similar habitats", 100, 1, 4],
+];
 
 interface SpRow {
   t: number;
@@ -313,8 +325,8 @@ export function SpeciationLab() {
   const tl = useTl();
   const [seed, setSeed] = useState(1);
   const [barrier, setBarrier] = useState(100);
-  const [theta, setTheta] = useState(2);
-  const [timeIdx, setTimeIdx] = useState(3);
+  const [theta, setTheta] = useState(SP_PRESETS[0][2]);
+  const [timeIdx, setTimeIdx] = useState(SP_PRESETS[0][3]);
 
   const apart = SP_TIMES[timeIdx];
   const { rows, atLift, end } = speciationRun(seed, barrier / 100, theta, apart);
@@ -366,8 +378,20 @@ export function SpeciationLab() {
         label="Two populations in valleys separated by a ridge, coloured by a trait, with the trait of each population and the fitness of their hybrids through time, before and after the barrier lifts"
       />
       <Controls>
-        <Slider label="Barrier strength" min={0} max={100} step={5} value={barrier} onChange={setBarrier} fmt={(v) => `${v} %`} />
-        <Slider label="Difference between the habitats" min={0} max={4} step={0.25} value={theta} onChange={setTheta} fmt={(v) => v.toFixed(2)} />
+        <Actions
+          label="Examples"
+          actions={SP_PRESETS.map(([label, b, th, ti]) => ({
+            label,
+            active: barrier === b && theta === th && timeIdx === ti,
+            onClick: () => {
+              setBarrier(b);
+              setTheta(th);
+              setTimeIdx(ti);
+            },
+          }))}
+        />
+        <Slider label="Barrier strength" min={0} max={100} step={1} value={barrier} onChange={setBarrier} fmt={(v) => `${v} %`} />
+        <Slider label="Difference between the habitats" min={0} max={3.5} step={0.5} value={theta} onChange={setTheta} fmt={(v) => v.toFixed(1)} />
         <PickSlider label="Time apart" values={SP_TIMES} index={timeIdx} onChange={setTimeIdx} fmt={(v) => `${fmtInt(v)} ${tl("generations")}`} />
         <Actions actions={[{ label: "New run", onClick: () => setSeed(seed + 1) }]} />
       </Controls>

@@ -536,9 +536,11 @@ export const unit1: UnitModule = {
               Two species feed along one food-size axis; each diet is a bell curve of the same width. The
               first slider moves the diets apart, and the lab computes the competition coefficient α
               from their overlap. The second slider sets the carrying capacity of species 2 (species 1
-              has 100). Below, the model runs both for eighty years from ten individuals each; on the
-              right, each species has a line along which its growth is zero. Where and whether the lines
-              cross decides the outcome.
+              has 100). Below, the model runs both from ten individuals each. Some settings settle
+              within a few years and others take centuries, so the time chart adjusts its span to the
+              time the two need, and a readout gives that time in years. On the right, each species
+              has a line along which its growth is zero. Where and whether the lines cross decides the
+              outcome.
             </p>
             <ul>
               <li>Put both diets in the same place and give species 2 a capacity of 110. Who wins, and how long does it take?</li>

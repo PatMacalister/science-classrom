@@ -530,14 +530,16 @@ export const unit4De: Record<string, LessonContentDe> = {
             Tals gezogen, Zuwanderer ziehen die beiden zusammen, und solange wenige hinübergelangen,
             sammeln sich genetische Unverträglichkeiten an, die die Fitness der Hybriden senken.
             Nachdem die Schranke gefallen ist, können Gene nur so gut fließen, wie Hybride überleben.
-            Das ist ein Spielzeugmodell mit erfundenen Raten, das zeigen soll, wie die Teile
-            zusammenwirken; kein wirkliches Artenpaar wird simuliert.
+            Das ist ein Spielzeugmodell: Alle Raten darin sind zur Veranschaulichung erfunden und
+            so gewählt, dass man sieht, wie die Teile zusammenwirken; kein wirkliches Artenpaar wird
+            simuliert.
           </p>
           <ul>
-            <li>Stell eine vollständige Schranke und verschiedene Lebensräume ein. Wie lange muss die Trennung dauern, damit die beiden danach getrennt bleiben?</li>
-            <li>Verringere bei 20.000 Generationen Trennung die Stärke der Schranke. Wie durchlässig darf sie sein, ehe die Artbildung scheitert?</li>
+            <li>Das Labor beginnt mit einer langen Trennung, und die Anzeige nennt das Ergebnis: zwei Arten. Drück die beiden anderen Beispiele. Was hat jedes verändert, und wie endet es?</li>
+            <li>Lass die Schranke vollständig und den Unterschied der Lebensräume bei 3,0. Wie lange muss die Trennung dauern, damit die beiden danach getrennt bleiben?</li>
+            <li>Verringere bei 20.000 Generationen Trennung die Stärke der Schranke Schritt für Schritt. Wie durchlässig darf sie sein, ehe die Artbildung scheitert?</li>
             <li>Mach die Lebensräume bei vollständiger Schranke gleich. Können die Populationen trotzdem getrennte Arten werden? Was treibt die Artbildung dann an?</li>
-            <li>Finde Einstellungen, die mit einer Hybridfitness zwischen 0,2 und 0,8 enden. Was sähe man im Gelände?</li>
+            <li>Eine Hybridzone endet mit einer Hybridfitness zwischen 0,2 und 0,8. Bei welchen Unterschieden der Lebensräume hält sie sich, und was sähe man im Gelände?</li>
           </ul>
         </>
       ),

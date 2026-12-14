@@ -362,8 +362,9 @@ export const unit3: UnitModule = {
             </p>
             <ul>
               <li>Which pair differs least, and which most? Does that fit what you know of the animals?</li>
-              <li>With 40 sites, draw new sequences several times. How often does the tree come out wrong?</li>
-              <li>Switch to 2,000 sites. What changes, and why does more data help?</li>
+              <li>The lab opens with 2,000 sites, and the readout confirms that the sequence tree branches in the same order as the fossil tree. Now try only 200 sites. Which animal ends up on the wrong branch?</li>
+              <li>With 40 or 200 sites, draw new sequences several times. How often does the tree come out wrong?</li>
+              <li>Go back to 2,000 sites and draw new sequences again. What changes, and why does more data help?</li>
               <li>Compare the clock&rsquo;s estimate for human and mouse with the 90 million years used to make the data. How far off is it at each sequence length?</li>
             </ul>
           </>

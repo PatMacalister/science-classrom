@@ -268,6 +268,11 @@ export function PyramidLab() {
  * so that the complete web rests at 1 (100 %) for every species. Removing
  * or returning a species and integrating forward (fourth-order Runge–Kutta)
  * shows the direct and the indirect effects.
+ *
+ * Wolves live mostly on deer but gain enough from hares to hang on at a
+ * low number when the deer are gone and the hares multiply. A consumer
+ * dies out only when its foods are gone or too scarce to support it, and
+ * the readouts then name it and its missing food.
  * ===================================================================== */
 
 const WEB = [
@@ -286,7 +291,7 @@ const WEB_Y = [372, 262, 166, 70];
 /** [consumer, food, loss to the food, gain to the consumer] */
 const WEB_LINKS: Array<[number, number, number, number]> = [
   [2, 0, 0.4, 1.3], [3, 0, 0.4, 1.2], [4, 0, 0.25, 0.6], [4, 1, 0.25, 0.5], [5, 1, 0.6, 1.0], [5, 0, 0.15, 0.3], [6, 2, 0.7, 0.9],
-  [7, 3, 0.45, 0.45], [7, 4, 0.3, 0.3], [7, 6, 0.15, 0.15], [8, 3, 0.35, 0.4], [8, 6, 0.4, 0.4], [9, 5, 0.7, 0.6], [9, 4, 0.2, 0.2],
+  [7, 3, 0.45, 0.45], [7, 4, 0.3, 0.3], [7, 6, 0.15, 0.15], [8, 3, 0.35, 0.4], [8, 6, 0.4, 0.4], [9, 5, 0.7, 0.5], [9, 4, 0.2, 0.3],
 ];
 const WEB_SELF = [1, 1, 0.25, 0.25, 0.25, 0.25, 0.25, 0.3, 0.3, 0.3];
 const WEB_N = WEB.length;
@@ -357,6 +362,16 @@ export function FoodWebLab() {
   const winner = top && top.v > 1.005 ? top : undefined;
   const loser = bottom && bottom.v < 0.995 ? bottom : undefined;
   const pct = (v: number) => `${Math.round(v * 100)} %`;
+  // species that were not removed by hand but died out in the run; a consumer whose remaining
+  // foods cannot even balance its own losses has starved, and the readout says so
+  const gone = WEB.map((_, i) => i).filter((i) => alive[i] && end[i] <= 0);
+  const starved = gone.filter((i) => WEB_R[i] < 0 && WEB_R[i] + WEB_A[i].reduce((sum, a, j) => sum + (j !== i && a > 0 ? a * end[j] : 0), 0) <= 0);
+  const listed = (ids: number[]) => ids.map((i) => tl(WEB[i].name)).join(" · ");
+  const hunted = gone.filter((i) => !starved.includes(i));
+  const goneText =
+    gone.length === 0
+      ? tl("no species")
+      : [starved.length ? `${listed(starved)}: ${tl("too little food left")}` : "", hunted.length ? listed(hunted) : ""].filter(Boolean).join(" · ");
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     ctx.fillStyle = D.COL.space;
@@ -425,6 +440,7 @@ export function FoodWebLab() {
         <Readout label={WEB[picked].name} value={alive[picked] ? pct(end[picked]) : "removed"} tone={alive[picked] ? undefined : "warn"} />
         <Readout label="Largest gain" value={winner ? `${tl(WEB[winner.i].name)}: ${pct(winner.v)}` : "—"} tone="good" />
         <Readout label="Largest loss" value={loser ? `${tl(WEB[loser.i].name)}: ${pct(loser.v)}` : "—"} tone="warn" />
+        <Readout label="Died out as a result" value={goneText} tone={gone.length ? "warn" : undefined} />
         <Readout label="Grass" value={pct(end[0])} />
         <Readout label="Shrubs" value={pct(end[1])} />
         <Readout label="Species left" value={`${end.filter((v) => v > 0).length} / ${WEB_N}`} />
