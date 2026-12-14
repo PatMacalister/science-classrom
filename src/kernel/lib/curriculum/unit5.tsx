@@ -319,9 +319,14 @@ Accept: text/html`}</pre>
             <p>
               Put a URL together from its parts and step through everything that is sent before the
               page arrives. Each arrow is one message between the browser, a name server and the web
-              server; the box below the diagram shows the message itself. The servers are a small
-              model with three host names and five paths, not the real internet, and the addresses
-              come from ranges reserved for examples.
+              server; the box below the diagram shows the message itself. The first four readouts
+              follow along: which message of how many you are at, the protocol phase (DNS, TCP, TLS
+              or HTTP), who is talking to whom, and how many round trips are complete.
+            </p>
+            <p>
+              This is a scripted model of the sequence, not live traffic: nothing is sent over your
+              network while you step. The servers are a small model with three host names and five
+              paths, not the real internet, and the addresses come from ranges reserved for examples.
             </p>
             <ul>
               <li>Load https://example.org/about and count the messages of each protocol. Which of them could an eavesdropper read?</li>

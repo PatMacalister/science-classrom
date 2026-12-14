@@ -306,8 +306,15 @@ Accept: text/html`}</pre>
             Setz eine URL aus ihren Teilen zusammen und geh schrittweise durch alles, was gesendet
             wird, bevor die Seite ankommt. Jeder Pfeil ist eine Nachricht zwischen dem Browser, einem
             Nameserver und dem Webserver; der Kasten unter dem Diagramm zeigt die Nachricht selbst.
-            Die Server sind ein kleines Modell mit drei Hostnamen und fünf Pfaden, nicht das echte
-            Internet, und die Adressen stammen aus Bereichen, die für Beispiele reserviert sind.
+            Die ersten vier Anzeigen gehen mit: bei welcher von wie vielen Nachrichten du bist, die
+            Protokollphase (DNS, TCP, TLS oder HTTP), wer mit wem spricht und wie viele Umläufe
+            abgeschlossen sind.
+          </p>
+          <p>
+            Das ist ein festgelegtes Modell des Ablaufs, kein echter Datenverkehr: Beim Durchschalten
+            wird nichts über dein Netz gesendet. Die Server sind ein kleines Modell mit drei Hostnamen
+            und fünf Pfaden, nicht das echte Internet, und die Adressen stammen aus Bereichen, die für
+            Beispiele reserviert sind.
           </p>
           <ul>
             <li>Lade https://example.org/about und zähle die Nachrichten jedes Protokolls. Welche davon könnte ein Lauscher mitlesen?</li>

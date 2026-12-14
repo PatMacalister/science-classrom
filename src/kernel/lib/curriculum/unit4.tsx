@@ -292,6 +292,13 @@ export const unit4: UnitModule = {
               the order in which the chosen one finished its squares, and the table underneath
               compares all four.
             </p>
+            <p>
+              With the keyboard: move the focus onto the map, then the arrow keys move a white frame
+              from square to square. Space or Enter builds a wall on the framed square or removes it,
+              M changes the ground from free to mud to wall and back, E erases, S puts the start there
+              and G the goal. The readout &ldquo;Cursor square&rdquo; says where the frame is and what
+              lies there.
+            </p>
             <ul>
               <li>On the open field, step through breadth-first search and then A*. Describe the two shapes. How many squares does each finish?</li>
               <li>On &ldquo;Wall with one gap&rdquo;, compare the route of depth-first search with the others. Is it a route? Is it a good one?</li>
@@ -462,8 +469,9 @@ export const unit4: UnitModule = {
             <p>
               Type two words of up to nine letters. The table is the real dynamic-programming table
               for them, revealed one cell per step. For the current cell the panel on the right shows
-              the three candidates and which is smallest. After the last cell the route is traced
-              back and the two words are shown aligned.
+              the three candidates and which is smallest, and the sentence under the table spells the
+              same step out in words. After the last cell the route is traced back and the two words
+              are shown aligned.
             </p>
             <ul>
               <li>Before stepping, work out the first row of inner cells for &ldquo;kitten&rdquo; and &ldquo;sitting&rdquo; by hand, then check.</li>

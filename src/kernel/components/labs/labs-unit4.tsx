@@ -5,6 +5,7 @@ import SimCanvas, { type PointerInfo } from "@/shared/SimCanvas";
 import { Actions, Controls, Readout, Readouts, Segmented, Select, Slider, T, TextField, Toggle, useTl } from "@/kernel/components/controls";
 import { StepBar, useStepper } from "@/kernel/components/labs/stepper";
 import { TouchHint, useTightTouch } from "@/kernel/components/labs/touch";
+import { focusFrame, useCanvasKeys } from "@/kernel/components/labs/keys";
 import { shuffled } from "@/kernel/lib/algo/bits";
 import { buildTree, layout, lookupPath, meanDepth, traverse, treeHeight, type Order } from "@/kernel/lib/algo/tree";
 import { FREE, MUD, WALL, findPath, type PathAlgo } from "@/kernel/lib/algo/grid";
@@ -149,12 +150,18 @@ const PATH_ALGOS: Array<{ value: PathAlgo; label: string }> = [
 
 type Tool = "wall" | "mud" | "erase" | "start" | "goal";
 
+const GRID_SCENE =
+  "A grid of squares with walls and mud, a start and a goal; the squares the chosen search has settled so far are shaded in the order it took them, and the route it found is drawn when it finishes";
+const GRID_KEYS =
+  "Arrow keys move the cursor square, Space or Enter builds or removes a wall there, M changes the ground from free to mud to wall, E erases, S puts the start there and G the goal";
+
 export function GridLab() {
   const [cells, setCells] = useState<number[]>(() => gridPreset("wall"));
   const [start, setStart] = useState(G_START);
   const [goal, setGoal] = useState(G_GOAL);
   const [algo, setAlgo] = useState<PathAlgo>("bfs");
   const [tool, setTool] = useState<Tool>("wall");
+  const [cursor, setCursor] = useState(4 * G_COLS + 7);
   const painting = useRef(false);
   const [tight, watch] = useTightTouch(G_CELL);
   const tl = useTl();
@@ -164,22 +171,69 @@ export function GridLab() {
   const done = st.step === st.max;
   const rank = new Map(res.order.map((c, i) => [c, i]));
 
+  /** What the tool does to square c; shared by the pointer and the keyboard. */
+  const apply = (c: number, what: Tool) => {
+    if (what === "start") {
+      if (c !== goal && cells[c] !== WALL) setStart(c);
+    } else if (what === "goal") {
+      if (c !== start && cells[c] !== WALL) setGoal(c);
+    } else {
+      if (c === start || c === goal) return;
+      const v = what === "wall" ? WALL : what === "mud" ? MUD : FREE;
+      if (cells[c] !== v) setCells(cells.map((old, i) => (i === c ? v : old)));
+    }
+    st.reset();
+  };
+
   const paint = (p: PointerInfo) => {
     const x = Math.floor((p.x - 50) / G_CELL);
     const y = Math.floor(p.y / G_CELL);
     if (x < 0 || x >= G_COLS || y < 0 || y >= G_ROWS) return;
     const c = y * G_COLS + x;
-    if (tool === "start") {
-      if (c !== goal && cells[c] !== WALL) setStart(c);
-    } else if (tool === "goal") {
-      if (c !== start && cells[c] !== WALL) setGoal(c);
-    } else {
-      if (c === start || c === goal) return;
-      const v = tool === "wall" ? WALL : tool === "mud" ? MUD : FREE;
-      if (cells[c] !== v) setCells(cells.map((old, i) => (i === c ? v : old)));
-    }
-    st.reset();
+    if (c !== cursor) setCursor(c);
+    apply(c, tool);
   };
+
+  const cx = cursor % G_COLS;
+  const cy = Math.floor(cursor / G_COLS);
+  const keys = useCanvasKeys(GRID_SCENE, GRID_KEYS, (key) => {
+    switch (key) {
+      case "arrowleft":
+        setCursor(cy * G_COLS + Math.max(0, cx - 1));
+        return true;
+      case "arrowright":
+        setCursor(cy * G_COLS + Math.min(G_COLS - 1, cx + 1));
+        return true;
+      case "arrowup":
+        setCursor(Math.max(0, cy - 1) * G_COLS + cx);
+        return true;
+      case "arrowdown":
+        setCursor(Math.min(G_ROWS - 1, cy + 1) * G_COLS + cx);
+        return true;
+      case " ":
+      case "enter":
+        apply(cursor, cells[cursor] === WALL ? "erase" : "wall");
+        return true;
+      case "m":
+      case "t":
+        apply(cursor, cells[cursor] === FREE ? "mud" : cells[cursor] === MUD ? "wall" : "erase");
+        return true;
+      case "e":
+      case "delete":
+      case "backspace":
+        apply(cursor, "erase");
+        return true;
+      case "s":
+        apply(cursor, "start");
+        return true;
+      case "g":
+        apply(cursor, "goal");
+        return true;
+      default:
+        return false;
+    }
+  });
+  const cursorKind = cursor === start ? "start" : cursor === goal ? "goal" : cells[cursor] === WALL ? "wall" : cells[cursor] === MUD ? "mud" : "free";
 
   const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: Parameters<typeof watch>[0]) => {
     watch(view);
@@ -209,24 +263,27 @@ export function GridLab() {
     };
     mark(start, "S", D.COL.good);
     mark(goal, "G", D.COL.amber);
+    if (keys.focused) focusFrame(ctx, 50 + cx * G_CELL + 2, cy * G_CELL + 2, G_CELL - 4, G_CELL - 4, view.scale, 4);
   };
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={450}
-        draw={draw}
-        label="A grid of squares with walls and mud, a start and a goal; the squares the chosen search has settled so far are shaded in the order it took them, and the route it found is drawn when it finishes"
-        onPointerDown={(p) => {
-          painting.current = true;
-          paint(p);
-        }}
-        onPointerMove={(p) => {
-          if (painting.current && tool !== "start" && tool !== "goal") paint(p);
-        }}
-        onPointerUp={() => (painting.current = false)}
-      />
+      <div {...keys.wrap}>
+        <SimCanvas
+          width={900}
+          height={450}
+          draw={draw}
+          label={GRID_SCENE}
+          onPointerDown={(p) => {
+            painting.current = true;
+            paint(p);
+          }}
+          onPointerMove={(p) => {
+            if (painting.current && tool !== "start" && tool !== "goal") paint(p);
+          }}
+          onPointerUp={() => (painting.current = false)}
+        />
+      </div>
       <TouchHint show={tight} />
       <Controls>
         <Segmented
@@ -248,6 +305,8 @@ export function GridLab() {
         <StepBar s={st} unit="Squares settled" />
       </Controls>
       <Readouts>
+        <Readout label="Cursor square" value={`${tl("column")} ${cx + 1} · ${tl("row")} ${cy + 1} · ${tl(cursorKind)}`} />
+        <Readout label="Walls · mud squares" value={`${cells.filter((v) => v === WALL).length} · ${cells.filter((v) => v === MUD).length}`} />
         <Readout label="Squares settled so far" value={`${st.step} / ${res.order.length}`} />
         <Readout label="Route found" value={!done ? "still searching" : res.found ? "yes" : "no route exists"} tone={done ? (res.found ? "good" : "warn") : undefined} />
         <Readout label="Steps along the route" value={done && res.found ? String(res.path.length - 1) : "–"} />
@@ -282,7 +341,10 @@ export function GridLab() {
  * bottom-right corner gives the alignment.
  * ===================================================================== */
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function EditLab() {
+  const tl = useTl();
   const [a, setA] = useState("kitten");
   const [b, setB] = useState("sitting");
   const wa = [...a].slice(0, 9);
@@ -350,9 +412,28 @@ export function EditLab() {
       D.label(ctx, "| same   × replace   − delete   + insert", 705, 226, { size: 13, color: D.COL.muted, maxW: 340 });
       D.label(ctx, `${ctl("edit distance:")} ${res.distance}`, 705, 290, { size: 22, bold: true, color: D.COL.accent, maxW: 340 });
     } else {
-      D.wrapText(ctx, "Row 0 and column 0 are known at once: turning a word into nothing, or nothing into a word, costs one edit per letter. Step to fill in the rest.", 540, 50, 330, 21, { size: 14, color: D.COL.muted });
+      D.label(ctx, "Step ▶", 705, 200, { size: 30, bold: true, color: D.COL.muted, maxW: 330 });
+      D.label(ctx, "fills in the first cell", 705, 240, { size: 18, color: D.COL.muted, maxW: 330 });
     }
   };
+
+  // the same explanation as text under the canvas: readable on a phone, and by a screen reader
+  let explain: string;
+  if (ci > 0) {
+    const same = wa[ci - 1] === wb[cj - 1];
+    const diag = res.d[ci - 1][cj - 1] + (same ? 0 : 1);
+    explain =
+      `${tl("Cell in row")} ${ci}, ${tl("column")} ${cj}: „${wa.slice(0, ci).join("")}“ → „${wb.slice(0, cj).join("")}“. ` +
+      `${cap(tl(same ? "the last letters match" : "the last letters differ"))} (${wa[ci - 1]}, ${wb[cj - 1]}). ` +
+      `${cap(tl(same ? "keep the letter: diagonal + 0" : "replace the letter: diagonal + 1"))} = ${diag}; ` +
+      `${tl("delete a letter: above + 1")} = ${res.d[ci - 1][cj] + 1}; ` +
+      `${tl("insert a letter: left + 1")} = ${res.d[ci][cj - 1] + 1}. ` +
+      `${cap(tl("smallest:"))} ${res.d[ci][cj]}.`;
+  } else if (done) {
+    explain = `${cap(tl("edit distance:"))} ${res.distance}. ${tl("The green cells are the route traced back from the bottom-right corner. On the right the two words are aligned along it: | same letter, × replace, − delete, + insert.")}`;
+  } else {
+    explain = tl("Row 0 and column 0 are known at once: turning a word into nothing, or nothing into a word, costs one edit per letter. Step to fill in the rest.");
+  }
 
   return (
     <>
@@ -362,6 +443,7 @@ export function EditLab() {
         draw={draw}
         label="The edit-distance table for the two words, filled in cell by cell, with the three neighbouring cells that the current cell is computed from highlighted; at the end the traced-back route and the alignment of the two words"
       />
+      <p className="kn-note kn-explain" aria-live="polite">{explain}</p>
       <Controls>
         <TextField label="From this word" value={a} onChange={set(setA)} maxLength={9} mono />
         <TextField label="To this word" value={b} onChange={set(setB)} maxLength={9} mono />

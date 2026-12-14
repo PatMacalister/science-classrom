@@ -144,6 +144,9 @@ export function WebLab() {
     st.reset();
   };
   const lanes = [150, 450, 750];
+  const who = ["browser", "name server", "web server"];
+  // an answer that has reached the browser closes one round trip
+  const tripsSoFar = load.steps.slice(0, st.step).filter((s) => s.to === 0).length;
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     ctx.fillStyle = D.COL.space;
@@ -186,10 +189,14 @@ export function WebLab() {
         <StepBar s={st} unit="Messages sent" />
       </Controls>
       <pre className="kn-code kn-message" aria-live="polite" aria-label={tl("The message just sent")}>
-        {now ? `${now.proto}  ${tl(["browser", "name server", "web server"][now.from])} → ${tl(["browser", "name server", "web server"][now.to])}\n${now.lines.join("\n")}` : tl("No message sent yet. Press Step.")}
+        {now ? `${now.proto}  ${tl(who[now.from])} → ${tl(who[now.to])}\n${now.lines.join("\n")}` : tl("No message sent yet. Press Step.")}
       </pre>
       {now?.note ? <p className="kn-note">{tl(now.note)}</p> : null}
       <Readouts>
+        <Readout label="Message now" value={`${st.step} / ${load.steps.length}`} />
+        <Readout label="Protocol phase" value={now ? (done ? `${now.proto} · ${tl("exchange finished")}` : now.proto) : "not started"} tone={done ? "good" : undefined} />
+        <Readout label="Who is talking to whom" value={now ? `${tl(who[now.from])} → ${tl(who[now.to])}` : "nobody yet"} />
+        <Readout label="Round trips completed so far" value={String(tripsSoFar)} tone="amber" />
         <Readout label="Host" value={load.parts.host} />
         <Readout label="Port" value={String(load.parts.port)} />
         <Readout label="Path and query" value={load.parts.path + (load.parts.query ? `?${load.parts.query}` : "")} />

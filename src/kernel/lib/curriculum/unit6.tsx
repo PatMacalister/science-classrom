@@ -345,7 +345,11 @@ unlock L`}</pre>
         intro: (
           <>
             <p>
-              A map with a handful of cities, which you can drag. For up to nine cities the lab
+              A map with a handful of cities, which you can drag with the mouse or a finger. With the
+              keyboard, move the focus onto the map: the arrow keys move the selected city (with
+              Shift in small steps), N or Enter selects the next city and P the previous one. The
+              same can be done with the controls below the map, where you can also add a city or
+              remove the selected one. For up to nine cities the lab
               really tries every round trip and shows the best. For any number it runs two real
               heuristics: nearest neighbour, and 2-opt applied to its result. The readouts give the
               lengths, the number of round trips that exist, and how long trying them all would take
@@ -353,7 +357,7 @@ unlock L`}</pre>
             </p>
             <ul>
               <li>With 7 cities, compare the three routes. By what percentage does nearest neighbour miss the best? Try several maps.</li>
-              <li>Drag cities until the nearest-neighbour route crosses itself. What does 2-opt do with the crossing?</li>
+              <li>Move cities until the nearest-neighbour route crosses itself. What does 2-opt do with the crossing?</li>
               <li>Can you find a map with nine cities on which 2-opt does not reach the best route?</li>
               <li>Raise the number of cities one at a time from 9 to 14. Write down the number of round trips and the time to try them all.</li>
               <li>The heuristics still answer at once for 14 cities. What have you given up in exchange for that speed?</li>
