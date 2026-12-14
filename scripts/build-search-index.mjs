@@ -389,7 +389,11 @@ const germanBodies = (course) => all.filter((r) => r.course === course && bodies
  * "covers all N lessons" of the /search sentence, and the "all N lessons in
  * German" notes of the layout section.
  * ---------------------------------------------------------------------- */
-{
+/* The Docker build leaves README.md out (.dockerignore), so the check runs
+ * only where the file exists: locally and in CI. */
+if (!existsSync(path.join(ROOT, "README.md"))) {
+  console.log("[search-index] README.md not present (Docker build) — totals check skipped");
+} else {
   const readme = readFileSync(path.join(ROOT, "README.md"), "utf8");
   const wrong = [];
   let checked = 0;
