@@ -456,6 +456,8 @@ const REFERENCES = {
   strata: { file: "cabinet.ts", route: "cabinet", page: "Cabinet", pageDe: "Sammlung", idKey: "id" },
   orbit: { file: "atlas.ts", route: "atlas", page: "Sky atlas", pageDe: "Himmelsatlas", idKey: "id" },
   nimbus: { file: "clouds.ts", route: "clouds", page: "Cloud atlas", pageDe: "Wolkenatlas", idKey: "id" },
+  biome: { file: "fieldGuide.ts", route: "field-guide", page: "Field guide", pageDe: "Feldführer", idKey: "id" },
+  kernel: { file: "toolbox.ts", route: "toolbox", page: "Toolbox", pageDe: "Werkzeugkasten", idKey: "id" },
   saga: { file: "devices.ts", route: "devices", page: "Story Toolbox", pageDe: "Erzähl-Werkzeugkasten", idKey: "id" },
 };
 

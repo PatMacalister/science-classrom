@@ -25,6 +25,11 @@ export interface CourseInfo {
   accent: string;
   /** The scientific field, shown as the card's kicker line. */
   field: { en: string; de: string };
+  /** One short line for the landing card; the longer tagline and capstone
+   *  are for places with more room. */
+  blurb: { en: string; de: string };
+  /** Landing-page section this course is listed under (see COURSE_GROUPS). */
+  group: string;
   tagline: { en: string; de: string };
   capstone: { en: string; de: string };
   /** Total lessons, shown on the landing card and used for the progress bar.
@@ -34,6 +39,14 @@ export interface CourseInfo {
   unitsTotal: number;
 }
 
+/** Landing-page sections, in display order. A group with no course is not shown. */
+export const COURSE_GROUPS: { id: string; label: { en: string; de: string } }[] = [
+  { id: "matter", label: { en: "Matter and energy", de: "Materie und Energie" } },
+  { id: "life", label: { en: "Life", de: "Leben" } },
+  { id: "earth", label: { en: "Earth and sky", de: "Erde und Himmel" } },
+  { id: "machines", label: { en: "Machines and code", de: "Maschinen und Code" } },
+];
+
 export const COURSES: CourseInfo[] = [
   {
     id: "spark",
@@ -41,6 +54,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "⚡",
     accent: "#4cc9f0",
     field: { en: "Electrical Engineering", de: "Elektrotechnik" },
+    blurb: {
+      en: "Electronics from the electron up: circuits, signals, semiconductors and logic.",
+      de: "Elektronik vom Elektron aufwärts: Schaltungen, Signale, Halbleiter und Logik.",
+    },
+    group: "machines",
     tagline: {
       en: "Electrical engineering from the electron up — circuits, signals, semiconductors, control and computation, with a lab in every lesson.",
       de: "Elektrotechnik vom Elektron aufwärts — Schaltungen, Signale, Halbleiter, Regelung und Computer, mit Labor in jeder Lektion.",
@@ -58,6 +76,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "⚗️",
     accent: "#2dd4bf",
     field: { en: "Chemistry", de: "Chemie" },
+    blurb: {
+      en: "Chemistry from the atom up: bonds, reactions, moles, acids and electrochemistry.",
+      de: "Chemie vom Atom aufwärts: Bindungen, Reaktionen, Mol, Säuren und Elektrochemie.",
+    },
+    group: "matter",
     tagline: {
       en: "Chemistry from the atom up — bonds, reactions, moles, acids and electrochemistry, plus a memory hook for each of the 118 elements.",
       de: "Chemie vom Atom aufwärts — Bindungen, Reaktionen, Mol, Säuren und Elektrochemie, plus alle 118 Elemente mit je einer Eselsbrücke.",
@@ -75,6 +98,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "🧬",
     accent: "#a78bfa",
     field: { en: "Biology", de: "Biologie" },
+    blurb: {
+      en: "Biology from one cell up: enzymes, DNA, heredity, evolution and ecology.",
+      de: "Biologie von der Zelle aufwärts: Enzyme, DNA, Vererbung, Evolution und Ökologie.",
+    },
+    group: "life",
     tagline: {
       en: "Biology from one cell up — membranes, enzymes, DNA, heredity, evolution and ecology, plus the genetic code with a memory hook for every amino acid.",
       de: "Biologie von einer Zelle aufwärts — Membranen, Enzyme, DNA, Vererbung, Evolution und Ökologie, plus der genetische Code mit einer Eselsbrücke für jede Aminosäure.",
@@ -92,6 +120,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "🪐",
     accent: "#38bdf8",
     field: { en: "Physics", de: "Physik" },
+    blurb: {
+      en: "Physics from the ground up: motion, forces, energy, waves, light and heat.",
+      de: "Physik von Grund auf: Bewegung, Kräfte, Energie, Wellen, Licht und Wärme.",
+    },
+    group: "matter",
     tagline: {
       en: "Physics from the ground up — motion, forces, energy, waves, light and heat to the first quantum cracks, plus every SI unit, prefix and constant with a memory hook.",
       de: "Physik von Grund auf — Bewegung, Kräfte, Energie, Wellen, Licht und Wärme bis zu den ersten Quantenrissen, plus jede SI-Einheit, jedes Präfix und jede Konstante mit Eselsbrücke.",
@@ -109,6 +142,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "🤖",
     accent: "#f59e0b",
     field: { en: "Robotics", de: "Robotik" },
+    blurb: {
+      en: "Robotics from the control loop up: motors, sensors, PID and navigation.",
+      de: "Robotik vom Regelkreis aufwärts: Motoren, Sensoren, PID und Navigation.",
+    },
+    group: "machines",
     tagline: {
       en: "Robotics from the loop up — motors, sensors, PID control, kinematics, navigation and robot learning, plus the whole parts bench with a memory hook for every component.",
       de: "Robotik von der Schleife aufwärts — Motoren, Sensoren, PID-Regelung, Kinematik, Navigation und Robot Learning, plus die ganze Teile-Werkbank mit einer Eselsbrücke für jedes Bauteil.",
@@ -126,6 +164,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "🪨",
     accent: "#a3e635",
     field: { en: "Geology", de: "Geologie" },
+    blurb: {
+      en: "Geology from deep time up: minerals, rocks, plate tectonics and landscapes.",
+      de: "Geologie von der Tiefenzeit aufwärts: Minerale, Gesteine, Plattentektonik und Landschaften.",
+    },
+    group: "earth",
     tagline: {
       en: "Geology from deep time up — minerals, the rock cycle, plate tectonics, dating, landscapes and geological maps, plus a cabinet of rocks and minerals with a memory hook for each.",
       de: "Geologie von der Tiefenzeit aufwärts — Minerale, Gesteinskreislauf, Plattentektonik, Datierung, Landschaftsformen und geologische Karten, plus eine Gesteins- und Mineraliensammlung mit einer Eselsbrücke für jedes Stück.",
@@ -143,6 +186,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "🔭",
     accent: "#e879f9",
     field: { en: "Astronomy", de: "Astronomie" },
+    blurb: {
+      en: "Astronomy from the turning sky up: Moon, planets, stars, galaxies and the Big Bang.",
+      de: "Astronomie vom drehenden Himmel aufwärts: Mond, Planeten, Sterne, Galaxien und Urknall.",
+    },
+    group: "earth",
     tagline: {
       en: "Astronomy from the turning sky up — the Moon and seasons, the Solar System, orbits, telescopes, the lives of stars, galaxies, the Big Bang and other worlds, plus a sky atlas with a memory hook for every object.",
       de: "Astronomie vom drehenden Himmel aufwärts — Mond und Jahreszeiten, das Sonnensystem, Bahnen, Teleskope, Leben der Sterne, Galaxien, der Urknall und andere Welten, plus ein Himmelsatlas mit einer Eselsbrücke für jedes Objekt.",
@@ -160,6 +208,11 @@ export const COURSES: CourseInfo[] = [
     emoji: "⛅",
     accent: "#fde047",
     field: { en: "Weather & Climate", de: "Wetter & Klima" },
+    blurb: {
+      en: "Weather and climate: pressure, clouds, fronts, storms and forecasting.",
+      de: "Wetter und Klima: Luftdruck, Wolken, Fronten, Stürme und Vorhersage.",
+    },
+    group: "earth",
     tagline: {
       en: "Meteorology from the air above your roof up — pressure, humidity and clouds, wind and fronts, thunderstorms and hurricanes, forecasting and the physics of climate, plus a cloud atlas with a memory hook for every cloud and sky sign.",
       de: "Meteorologie von der Luft über deinem Dach aufwärts — Luftdruck, Feuchte und Wolken, Wind und Fronten, Gewitter und Hurrikane, Wettervorhersage und die Physik des Klimas, plus ein Wolkenatlas mit einer Eselsbrücke für jede Wolke und jedes Himmelszeichen.",
@@ -167,6 +220,50 @@ export const COURSES: CourseInfo[] = [
     capstone: {
       en: "Ends with your own instruments: a home-made weather station logged twice a day for two weeks, and ten days of your own forecasts scored against reality, persistence and the professionals.",
       de: "Endet mit eigenen Instrumenten: eine selbstgebaute Wetterstation, zwei Wochen lang zweimal täglich abgelesen, und zehn Tage eigener Vorhersagen, bewertet gegen die Wirklichkeit, die Persistenz und die Profis.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
+  {
+    id: "biome",
+    name: "Biome Academy",
+    emoji: "🌿",
+    accent: "#4ade80",
+    field: { en: "Ecology & Evolution", de: "Ökologie & Evolution" },
+    blurb: {
+      en: "Ecology and evolution: food webs, populations, biomes, selection and drift.",
+      de: "Ökologie und Evolution: Nahrungsnetze, Populationen, Biome, Selektion und Gendrift.",
+    },
+    group: "life",
+    tagline: {
+      en: "How living things share a place and change over generations — energy pyramids and food webs, population growth and predator–prey cycles, biomes and succession, selection, drift and the origin of species, plus a field guide with a memory hook for every interaction, pattern and mechanism.",
+      de: "Wie Lebewesen einen Ort teilen und sich über Generationen verändern — Energiepyramiden und Nahrungsnetze, Populationswachstum und Räuber-Beute-Zyklen, Biome und Sukzession, Selektion, Gendrift und die Entstehung der Arten, plus ein Feldführer mit einer Eselsbrücke für jede Wechselbeziehung, jedes Muster und jeden Mechanismus.",
+    },
+    capstone: {
+      en: "Ends outdoors and at the kitchen table: a survey of your own patch of ground with sample plots, a diversity index and a food web, and a selection experiment with paper dots on patterned cloth, run against a blindfolded control.",
+      de: "Endet draußen und am Küchentisch: eine Bestandsaufnahme deines eigenen Stücks Boden mit Probeflächen, Diversitätsindex und Nahrungsnetz und ein Selektionsexperiment mit Papierpunkten auf gemustertem Stoff, verglichen mit einer Kontrolle mit verbundenen Augen.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
+  {
+    id: "kernel",
+    name: "Kernel Academy",
+    emoji: "💾",
+    accent: "#fb7185",
+    field: { en: "Computing", de: "Informatik" },
+    blurb: {
+      en: "Computing from the bit up: algorithms, data structures, the machine and networks.",
+      de: "Informatik vom Bit aufwärts: Algorithmen, Datenstrukturen, die Maschine und Netze.",
+    },
+    group: "machines",
+    tagline: {
+      en: "Computing from the bit up — binary, text and compression, searching and sorting, the machine under every program, data structures, graphs and dynamic programming, the internet and cryptography, and the limits of what can be computed, plus a toolbox with a memory hook for every structure, algorithm and idea.",
+      de: "Informatik vom Bit aufwärts — Binärzahlen, Text und Kompression, Suchen und Sortieren, die Maschine unter jedem Programm, Datenstrukturen, Graphen und dynamische Programmierung, Internet und Kryptografie und die Grenzen des Berechenbaren, plus ein Werkzeugkasten mit einer Eselsbrücke für jede Struktur, jeden Algorithmus und jede Idee.",
+    },
+    capstone: {
+      en: "Ends at the table and at the machine: a sorting race with real playing cards, counted comparison by comparison against the theory, and programs of your own written in the instruction codes of a tiny computer and run cycle by cycle.",
+      de: "Endet am Tisch und an der Maschine: ein Sortierrennen mit echten Spielkarten, Vergleich für Vergleich gegen die Theorie gezählt, und eigene Programme in den Befehlscodes eines winzigen Computers, Takt für Takt ausgeführt.",
     },
     lessonsTotal: 21,
     unitsTotal: 7,

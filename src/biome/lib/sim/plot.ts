@@ -1,0 +1,117 @@
+/**
+ * A small plotting layer for the labs: a frame maps data to canvas
+ * coordinates (linear or logarithmic), draws its axes with ticks, and clips
+ * the curves drawn into it. All text goes through draw.ts, so captions are
+ * translated and numbers appear in the reader's notation.
+ */
+
+import * as D from "./draw";
+import { tl } from "@/biome/lib/labStrings";
+
+type Ctx = CanvasRenderingContext2D;
+
+export interface Frame {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  logX?: boolean;
+  logY?: boolean;
+}
+
+const unit = (v: number, a: number, b: number, log?: boolean) =>
+  log ? (Math.log(Math.max(v, 1e-12)) - Math.log(a)) / (Math.log(b) - Math.log(a)) : (v - a) / (b - a);
+
+/** Data x → canvas x. */
+export const px = (f: Frame, v: number) => f.x + unit(v, f.x0, f.x1, f.logX) * f.w;
+/** Data y → canvas y (up is larger). */
+export const py = (f: Frame, v: number) => f.y + f.h - unit(v, f.y0, f.y1, f.logY) * f.h;
+/** Canvas x → data x. */
+export const ux = (f: Frame, x: number) => {
+  const t = (x - f.x) / f.w;
+  return f.logX ? Math.exp(Math.log(f.x0) + t * (Math.log(f.x1) - Math.log(f.x0))) : f.x0 + t * (f.x1 - f.x0);
+};
+/** Canvas y → data y. */
+export const uy = (f: Frame, y: number) => {
+  const t = (f.y + f.h - y) / f.h;
+  return f.logY ? Math.exp(Math.log(f.y0) + t * (Math.log(f.y1) - Math.log(f.y0))) : f.y0 + t * (f.y1 - f.y0);
+};
+
+export interface AxesOpts {
+  xTicks?: number[];
+  yTicks?: number[];
+  xLabel?: string;
+  yLabel?: string;
+  title?: string;
+  fmtX?: (v: number) => string;
+  fmtY?: (v: number) => string;
+  grid?: boolean;
+}
+
+/** Axes, tick numbers, optional grid lines, captions and a title above the frame. */
+export function axes(ctx: Ctx, f: Frame, o: AxesOpts = {}) {
+  const fx = o.fmtX ?? ((v: number) => String(v));
+  const fy = o.fmtY ?? ((v: number) => String(v));
+  for (const t of o.yTicks ?? []) {
+    const y = py(f, t);
+    if (o.grid !== false) D.wire(ctx, [[f.x, y], [f.x + f.w, y]], "rgba(51,68,94,0.45)", 1);
+    D.label(ctx, fy(t), f.x - 7, y, { size: 12, color: D.COL.muted, align: "right", mono: true });
+  }
+  for (const t of o.xTicks ?? []) {
+    const x = px(f, t);
+    D.wire(ctx, [[x, f.y + f.h], [x, f.y + f.h + 4]], D.COL.line, 1);
+    D.label(ctx, fx(t), x, f.y + f.h + 13, { size: 12, color: D.COL.muted, mono: true });
+  }
+  D.axes(ctx, f.x, f.y, f.w, f.h, o.xLabel, o.yLabel);
+  if (o.title) D.label(ctx, o.title, f.x + f.w / 2, f.y - 13, { size: 13, color: D.COL.text, bold: true, maxW: f.w + 40 });
+}
+
+/** A data series as a polyline, clipped to the frame. */
+export function line(ctx: Ctx, f: Frame, pts: Array<[number, number]>, color: string, width = 2.5, dash?: number[]) {
+  if (pts.length < 2) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(f.x, f.y - 1, f.w + 1, f.h + 2);
+  ctx.clip();
+  if (dash) ctx.setLineDash(dash);
+  D.wire(ctx, pts.map(([a, b]) => [px(f, a), py(f, b)]), color, width);
+  ctx.restore();
+}
+
+/** A horizontal reference line across the frame, with an optional caption at its right end. */
+export function hline(ctx: Ctx, f: Frame, v: number, color: string, text?: string) {
+  if (v < Math.min(f.y0, f.y1) || v > Math.max(f.y0, f.y1)) return;
+  const y = py(f, v);
+  D.dashed(ctx, [[f.x, y], [f.x + f.w, y]], color, 1.2, [5, 4]);
+  if (text) D.label(ctx, text, f.x + f.w - 4, y - 9, { size: 12, color, align: "right", maxW: f.w - 10 });
+}
+
+/** A vertical reference line. */
+export function vline(ctx: Ctx, f: Frame, v: number, color: string, text?: string) {
+  if (v < Math.min(f.x0, f.x1) || v > Math.max(f.x0, f.x1)) return;
+  const x = px(f, v);
+  D.dashed(ctx, [[x, f.y], [x, f.y + f.h]], color, 1.2, [5, 4]);
+  if (text) D.label(ctx, text, x + 5, f.y + 9, { size: 12, color, align: "left", maxW: f.w });
+}
+
+/** A marker on a series. */
+export function mark(ctx: Ctx, f: Frame, x: number, y: number, color: string, r = 5) {
+  D.dot(ctx, px(f, x), py(f, y), r, color);
+  D.ring(ctx, px(f, x), py(f, y), r + 2.5, "rgba(7,11,20,0.9)", 1.5);
+}
+
+/** A legend: coloured strokes with captions, laid out in a row from (x, y). */
+export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, string]>, gap = 16) {
+  let cx = x;
+  for (const [color, text] of items) {
+    D.wire(ctx, [[cx, y], [cx + 18, y]], color, 3);
+    D.label(ctx, text, cx + 23, y, { size: 12, color: D.COL.text, align: "left" });
+    ctx.font = "12px 'Segoe UI', sans-serif";
+    // room for the larger text a phone draws (see shared/simText)
+    cx += 23 + ctx.measureText(tl(text)).width * 1.45 + gap;
+  }
+}
