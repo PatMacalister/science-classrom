@@ -8,13 +8,13 @@ export const unit3De: Record<string, LessonContentDe> = {
         <h2>Drei Beobachtungen und ein Schluss</h2>
         <p>
           1858 stellten Charles Darwin und Alfred Russel Wallace gemeinsam eine Erklärung dafür vor,
-          wie Lebewesen zu ihrer Umgebung passend werden. Ihre Logik braucht nur drei Beobachtungen,
+          wie es dazu kommt, dass Lebewesen zu ihrer Umgebung passen. Ihre Logik braucht nur drei Beobachtungen,
           und jede kannst du nachprüfen:
         </p>
         <ol>
           <li>
             <strong>Variation.</strong> Die Individuen einer Population unterscheiden sich, in Größe,
-            Farbe, Kälteresistenz, Zeitpunkt, Verhalten.
+            Farbe, Kälteresistenz, Zeitpunkt der Fortpflanzung, Verhalten.
           </li>
           <li>
             <strong>Vererbung.</strong> Ein Teil dieser Variation wird weitergegeben; Nachkommen
@@ -62,7 +62,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <h2>Finken in der Dürre</h2>
         <p>
           Auf der kleinen Galápagos-Insel Daphne Major vermessen Peter und Rosemary Grant seit 1973
-          jedes Jahr die Mittel-Grundfinken. In der Dürre von 1977 setzten fast keine Pflanzen Samen
+          jedes Jahr die Mittelgrundfinken. In der Dürre von 1977 setzten fast keine Pflanzen Samen
           an. Die kleinen, weichen Samen waren bald gefressen; übrig blieben große, harte, die nur
           Vögel mit hohem Schnabel knacken konnten. Etwa 85 % der Finken starben. Die Überlebenden
           hatten im Mittel etwa einen halben Millimeter höhere Schnäbel als die Population vor der
@@ -192,7 +192,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         ],
         answer: 1,
         explain:
-          "Es zählt nur, was weitergegeben wird. Überleben ist so weit wichtig, wie es zu Nachkommen führt; ein langes Leben ohne Nachkommen trägt nichts zur nächsten Generation bei.",
+          "Es zählt nur, was weitergegeben wird. Überleben ist nur insoweit wichtig, als es zu Nachkommen führt; ein langes Leben ohne Nachkommen trägt nichts zur nächsten Generation bei.",
       },
       {
         q: "Nach der Dürre von 1977 hatten die Finken von Daphne Major im Mittel höhere Schnäbel. Welche Aussage stimmt?",
@@ -439,7 +439,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <span className="co-title">Sicherheit und Rücksicht auf den Ort</span>
           <ul>
             <li>Bitte die Eigentümer um Erlaubnis, bevor du auf einem Grundstück arbeitest, das nicht deiner Familie gehört. In Naturschutzgebieten brauchen Erhebungen eine Genehmigung: Wähle einen anderen Ort.</li>
-            <li>Probiere keine Pflanze, Beere oder keinen Pilz, und fass Pilze oder Pflanzen, die du nicht benennen kannst, nicht mit bloßen Händen an; mehrere häufige Arten sind giftig oder reizen die Haut.</li>
+            <li>Probiere keine Pflanzen, Beeren oder Pilze, und fass Pilze oder Pflanzen, die du nicht benennen kannst, nicht mit bloßen Händen an; mehrere häufige Arten sind giftig oder reizen die Haut.</li>
             <li>Trag in Zeckengebieten lange Hosen, die in den Socken stecken, such danach Haut und Kleidung ab und entferne jede Zecke umgehend.</li>
             <li>Wasch dir die Hände, wenn du fertig bist, und vor dem Essen.</li>
             <li>An Teich, Bach oder Graben arbeitest du nur, wenn ein Erwachsener dabei ist.</li>
@@ -454,7 +454,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           ab. Erst die feste Fläche macht die beiden vergleichbar. Skizziere jede Fläche und notiere
           die abiotischen Faktoren, die du einschätzen kannst: Stunden direkter Sonne, Temperatur an
           der Bodenoberfläche, ob der Boden trocken, feucht oder nass ist, wenn du einen Finger
-          hineindrückst, wie fest er ist, die Hangneigung. Nimm die Werte beider Flächen innerhalb
+          hineindrückst, wie fest er ist, die Hangneigung. Erhebe die Werte beider Flächen innerhalb
           derselben halben Stunde.
         </p>
 
@@ -490,7 +490,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Er ist die Wahrscheinlichkeit, dass zwei zufällig aus deiner Liste gezogene Tiere zu
-          verschiedenen Gruppen gehören. Das Übungslabor unten rechnet, damit du deine eigene Rechnung
+          verschiedenen Gruppen gehören. Das Übungslabor unten rechnet mit, damit du deine eigene Rechnung
           prüfen kannst. Die Aufbaueinheit zur Artenvielfalt kommt auf diesen Index und seine
           Verwandten zurück.
         </p>
@@ -500,7 +500,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           Ordne die Lebewesen einer Fläche auf einem Blatt nach Trophieebenen an: Pflanzen unten,
           Pflanzenfresser darüber, Räuber oben, Destruenten an der Seite. Zeichne einen Pfeil von jeder
           Nahrung zu ihrem Konsumenten, wo du das Fressen gesehen hast oder nachschlagen kannst.
-          Zeichne Verbindungen, die du nur vermutest, gestrichelt; die Ehrlichkeit darüber gehört zur
+          Zeichne Verbindungen, die du nur vermutest, gestrichelt; diese Ehrlichkeit gehört zur
           Arbeit.
         </p>
 

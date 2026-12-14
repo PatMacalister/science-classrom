@@ -104,14 +104,18 @@ export function mark(ctx: Ctx, f: Frame, x: number, y: number, color: string, r 
   D.ring(ctx, px(f, x), py(f, y), r + 2.5, "rgba(7,11,20,0.9)", 1.5);
 }
 
-/** A legend: coloured strokes with captions, laid out in a row from (x, y). */
-export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, string]>, gap = 16) {
+/**
+ * A legend: coloured strokes with captions, laid out in a row from (x, y).
+ * `grow` is the room kept for the larger text a phone draws, as a multiple of
+ * the caption's width at its own size.
+ */
+export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, string]>, gap = 16, grow = 1.45) {
   let cx = x;
   for (const [color, text] of items) {
     D.wire(ctx, [[cx, y], [cx + 18, y]], color, 3);
     D.label(ctx, text, cx + 23, y, { size: 12, color: D.COL.text, align: "left" });
     ctx.font = "12px 'Segoe UI', sans-serif";
     // room for the larger text a phone draws (see shared/simText)
-    cx += 23 + ctx.measureText(tl(text)).width * 1.45 + gap;
+    cx += 23 + ctx.measureText(tl(text)).width * grow + gap;
   }
 }

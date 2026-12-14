@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas, { hitRadius, type PointerInfo } from "@/shared/SimCanvas";
+import SimCanvas, { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Slider, useTl } from "@/biome/components/controls";
 import { useAutoStep } from "@/biome/components/labs/run";
 import { clamp, fmtInt, rng } from "@/biome/lib/sim/helpers";
@@ -294,7 +294,7 @@ export function BiomeLab() {
     setRain(clamp(Math.round(P.uy(BM_FRAME, p.y) / 50) * 50, 0, 4500));
   };
 
-  const draw = (ctx: CanvasRenderingContext2D) => {
+  const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
     ctx.fillStyle = D.COL.space;
     ctx.fillRect(0, 0, 900, 440);
     D.panel(ctx, 10, 10, 480, 420);
@@ -326,7 +326,10 @@ export function BiomeLab() {
     D.label(ctx, biome.name, 695, 30, { size: 15, bold: true, color: D.COL.accent, maxW: 370 });
     drawVegetation(ctx, biome, 515, 46, 360, 120);
     // climate chart: 10 °C on the left scale equals 20 mm on the right one
-    const cf: P.Frame = { x: 560, y: 196, w: 270, h: 170, x0: 0, x1: 12, y0: -20, y1: 50 };
+    // On a scaled-down canvas (a phone) the texts are drawn larger and the three legend entries no
+    // longer fit in one row: the chart is then a little lower and the legend takes two rows.
+    const narrow = view.scale < 0.8;
+    const cf: P.Frame = { x: 560, y: 196, w: 270, h: narrow ? 140 : 170, x0: 0, x1: 12, y0: -20, y1: 50 };
     P.axes(ctx, cf, { yTicks: [-20, 0, 20, 40], xLabel: "January → December", title: "climate chart" });
     const rainY = (mm: number) => (mm <= 100 ? mm / 2 : 50 + (mm - 100) / 20); // squeezed above 100 mm, as in Walter–Lieth charts
     months.forEach((m, i) => {
@@ -341,7 +344,15 @@ export function BiomeLab() {
     D.label(ctx, "°C", 548, 184, { size: 12, color: D.COL.warm, align: "right" });
     D.label(ctx, "mm", 836, 184, { size: 12, color: D.COL.s1, align: "left" });
     for (const mm of [0, 40, 80]) D.label(ctx, String(mm), 836, P.py(cf, mm / 2), { size: 12, color: D.COL.s1, align: "left", mono: true });
-    P.legend(ctx, 515, 418, [["rgba(76,201,240,0.8)", "rain"], ["rgba(246,178,107,0.9)", "dry month"], [D.COL.warm, "temperature"]], 10);
+    const rainKey: [string, string] = ["rgba(76,201,240,0.8)", "rain"];
+    const dryKey: [string, string] = ["rgba(246,178,107,0.9)", "dry month"];
+    const tempKey: [string, string] = [D.COL.warm, "temperature"];
+    if (narrow) {
+      P.legend(ctx, 515, 392, [rainKey, dryKey], 14, 2);
+      P.legend(ctx, 515, 416, [tempKey], 14, 2);
+    } else {
+      P.legend(ctx, 515, 418, [rainKey, dryKey, tempKey], 10);
+    }
   };
 
   return (

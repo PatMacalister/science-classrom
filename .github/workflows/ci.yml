@@ -31,7 +31,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Search index is committed up to date
-        run: git diff --exit-code -- src/shared/searchIndex.generated.ts
+        run: git diff --exit-code -- src/shared/searchIndex.generated.ts src/shared/lessonOrder.generated.ts
 
   # Deploy only what passed the check above, and only from main. Coolify's
   # deploy webhook (the URL from the application's Webhooks tab) and an API

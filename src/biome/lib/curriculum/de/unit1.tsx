@@ -304,7 +304,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           wird, und gibt der Beute kein Versteck. Als der russische Biologe Georgi Gause die Idee in
           den 1930er-Jahren mit dem einzelligen Räuber <em>Didinium</em> und seiner Beute
           <em> Paramecium</em> im Glasröhrchen prüfte, gab es überhaupt keine dauerhaften Zyklen: Der
-          Räuber fraß die letzte Beute und verhungerte dann. Die Beute überlebte nur, wenn er ihr ein
+          Räuber fraß die letzte Beute und verhungerte dann. Die Beute überlebte nur, wenn Gause ihr ein
           Versteck bot oder von Zeit zu Zeit neue Tiere zusetzte.
         </p>
         <p>
@@ -474,7 +474,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           begrenzen als die andere.
         </p>
 
-        <h2>Auf-, mit- und füreinander leben</h2>
+        <h2>Von-, mit- und füreinander leben</h2>
         <table>
           <thead>
             <tr>

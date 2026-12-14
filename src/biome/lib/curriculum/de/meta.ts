@@ -71,12 +71,12 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "predator-prey": {
     title: "Räuber und Beute: Die Jagd in Zahlen",
     subtitle:
-      "Mehr Beute ernährt mehr Räuber, die weniger Beute übrig lassen, woran die Räuber hungern. Ein Modell aus zwei Zeilen macht aus dieser Schleife Zyklen, und neunzig Jahre Pelzstatistik zeigen, wie weit man ihm trauen kann.",
+      "Mehr Beute ernährt mehr Räuber, die weniger Beute übrig lassen, sodass die Räuber hungern. Ein Modell aus zwei Zeilen macht aus dieser Schleife Zyklen, und neunzig Jahre Pelzstatistik zeigen, wie weit man ihm trauen kann.",
   },
   "living-together": {
     title: "Zusammenleben: Konkurrenz und Partnerschaft",
     subtitle:
-      "Zwei Arten, die dasselbe knappe Gut brauchen, können nicht beide gewinnen. Sieh, wie ökologische Nischen Konkurrenten trennen und wie andere Arten mit-, auf- und füreinander leben.",
+      "Zwei Arten, die dasselbe knappe Gut brauchen, können nicht beide gewinnen. Sieh, wie ökologische Nischen Konkurrenten trennen und wie andere Arten mit-, von- und füreinander leben.",
   },
   /* ---- unit 2 ---- */
   "nutrient-cycles": {
@@ -103,7 +103,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "reading-the-evidence": {
     title: "Die Belege lesen",
     subtitle:
-      "Fossilien, Körperbau, Verbreitung und DNA wurden von verschiedenen Leuten mit verschiedenen Methoden untersucht und erzählen dieselbe Geschichte der Abstammung. Sieh, wie jede Beleglinie arbeitet und wie sie einander prüfen.",
+      "Fossilien, Körperbau, Verbreitung und DNA wurden von verschiedenen Leuten mit verschiedenen Methoden untersucht und erzählen dieselbe Geschichte der Abstammung. Sieh, was jede Art von Belegen leistet und wie sie einander prüfen.",
   },
   "patch-survey": {
     title: "Abschlussprojekt: Untersuche dein Stück Natur",
@@ -119,7 +119,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "hardy-weinberg": {
     title: "Hardy-Weinberg: Die Population, die stillsteht",
     subtitle:
-      "Um zu sehen, dass sich etwas ändert, muss man wissen, wie keine Änderung aussieht. Eine kurze Gleichung beschreibt eine Population, in der nichts evolviert, und misst damit alles, was es doch tut.",
+      "Um zu sehen, dass sich etwas ändert, muss man wissen, wie keine Änderung aussieht. Eine kurze Gleichung beschreibt eine Population, in der nichts evolviert, und wird so zum Maßstab für alles, was sich doch verändert.",
   },
   speciation: {
     title: "Artbildung: Wie aus einer zwei werden",
@@ -130,7 +130,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "reading-trees": {
     title: "Stammbäume lesen",
     subtitle:
-      "Ein Stammbaum ist ein Diagramm davon, wer mit wem einen Vorfahren teilt. Er ist leicht zu zeichnen und erstaunlich leicht falsch zu lesen. Lerne, was die Verzweigungen bedeuten und wie solche Bäume erarbeitet werden.",
+      "Ein Stammbaum ist ein Diagramm davon, wer mit wem einen gemeinsamen Vorfahren hat. Er ist leicht zu zeichnen und erstaunlich leicht falsch zu lesen. Lerne, was die Verzweigungen bedeuten und wie solche Bäume erarbeitet werden.",
   },
   coevolution: {
     title: "Koevolution: Evolution im Gleichschritt",

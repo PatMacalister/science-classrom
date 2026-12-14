@@ -26,7 +26,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         </p>
         <p>Vier Eigenschaften der Gendrift solltest du dir merken:</p>
         <ul>
-          <li>Sie hat keine Richtung. Ein Allel steigt so wahrscheinlich, wie es fällt, gleichgültig, was es seinem Träger bringt.</li>
+          <li>Sie hat keine Richtung. Ein Allel wird ebenso wahrscheinlich häufiger wie seltener, gleichgültig, was es seinem Träger bringt.</li>
           <li>Sie ist in kleinen Populationen stark und in großen schwach.</li>
           <li>
             Sie endet mit <strong>Fixierung</strong> oder Verlust. Früher oder später erreicht ein Allel
@@ -35,7 +35,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           </li>
           <li>
             Sie entfernt Variation innerhalb einer Population und macht getrennte Populationen
-            voneinander verschieden, denn jede driftet ihren eigenen Weg.
+            voneinander verschieden, denn jede driftet in ihre eigene Richtung.
           </li>
         </ul>
         <p>
@@ -197,7 +197,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       <>
         <h2>Ein Rätsel aus dem Jahr 1908</h2>
         <p>
-          Nach der Wiederentdeckung der Mendelschen Regeln meinten manche Biologen, ein dominantes
+          Nach der Wiederentdeckung der mendelschen Regeln meinten manche Biologen, ein dominantes
           Allel müsse sich von selbst in einer Population ausbreiten, bis drei Viertel aller Individuen
           es zeigen. Der englische Mathematiker G. H. Hardy und der deutsche Arzt Wilhelm Weinberg
           zeigten 1908 unabhängig voneinander, dass das falsch ist. Vererbung allein ändert nichts.
@@ -536,7 +536,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <ul>
             <li>Stell eine vollständige Schranke und verschiedene Lebensräume ein. Wie lange muss die Trennung dauern, damit die beiden danach getrennt bleiben?</li>
             <li>Verringere bei 20.000 Generationen Trennung die Stärke der Schranke. Wie durchlässig darf sie sein, ehe die Artbildung scheitert?</li>
-            <li>Mach die Lebensräume bei vollständiger Schranke gleich. Können die Populationen trotzdem getrennte Arten werden? Was treibt es dann an?</li>
+            <li>Mach die Lebensräume bei vollständiger Schranke gleich. Können die Populationen trotzdem getrennte Arten werden? Was treibt die Artbildung dann an?</li>
             <li>Finde Einstellungen, die mit einer Hybridfitness zwischen 0,2 und 0,8 enden. Was sähe man im Gelände?</li>
           </ul>
         </>

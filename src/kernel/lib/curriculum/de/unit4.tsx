@@ -225,7 +225,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Umweg durch weiter entfernte Knoten nicht billiger erreicht werden, <em>sofern keine Kante
           ein negatives Gewicht hat</em>. Mit negativen Gewichten versagt die Begründung, und man
           braucht andere Verfahren. &bdquo;Nimm den kleinsten&ldquo; erledigt eine
-          Vorrangwarteschlange, meist ein Heap, und das ergibt eine Laufzeit von O((V + E) · log V).
+          Prioritätswarteschlange, meist ein Heap, und das ergibt eine Laufzeit von O((V + E) · log V).
         </p>
 
         <h2>A*: Suchen mit Richtungssinn</h2>
@@ -267,7 +267,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <>
           <p>
             Ein Raster mit einem Start S und einem Ziel G. Mauern sind unpassierbar; ein Feld mit
-            Schlamm zu betreten kostet 5 statt 1. Zeichne mit dem Zeiger oder dem Finger auf die Karte
+            Schlamm zu betreten kostet 5 statt 1. Zeichne mit dem Mauszeiger oder dem Finger auf die Karte
             oder lade eine fertige. Alle vier Suchen laufen wirklich auf der Karte, wie sie gezeichnet
             ist; der Schrittregler spielt die Reihenfolge ab, in der die gewählte Suche ihre Felder
             abgeschlossen hat, und die Tabelle darunter vergleicht alle vier.

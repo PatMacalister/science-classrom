@@ -106,7 +106,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
       "Aus einem Schlüssel direkt eine Adresse machen: Hashfunktionen, Kollisionen, der Füllgrad und warum „konstante Zeit“ Kleingedrucktes hat.",
   },
   "card-sort-race": {
-    title: "Abschlussprojekt: Das Karten-Sortierrennen",
+    title: "Abschlussprojekt: Das Kartensortier-Rennen",
     subtitle:
       "Sortiere echte Spielkarten nach drei Verfahren, zähle jeden Vergleich und sieh mit eigenen Händen, wie n² und n log n auseinanderlaufen.",
   },
@@ -156,6 +156,6 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "machine-program": {
     title: "Abschlussprojekt: Programme für die kleine Maschine",
     subtitle:
-      "Entwirf, verfolge, teste und vermiss eigene Programme auf einer Maschine mit 32 Zellen und zehn Befehlen, bis hin zu einem Programm, das sich selbst umschreibt.",
+      "Entwirf eigene Programme für eine Maschine mit 32 Zellen und zehn Befehlen, vollzieh sie von Hand nach, teste sie und miss ihren Aufwand, bis hin zu einem Programm, das sich selbst umschreibt.",
   },
 };

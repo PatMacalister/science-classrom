@@ -78,7 +78,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Der <strong>Shannon-Index</strong> stammt aus der Informationstheorie und misst, wie unsicher
-          du über die Art des nächsten Individuums bist, das du aufhebst:
+          du über die Art des nächsten Individuums bist, das du herausgreifst:
         </p>
         <div className="formula">
           H′ = − Σ pᵢ · ln pᵢ
@@ -97,7 +97,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           Artenreichtum und mindestens einen Index und sagt, wie die Stichprobe gewonnen wurde.
         </p>
 
-        <h2>Vielfalt auf verschiedenen Maßstäben</h2>
+        <h2>Vielfalt auf verschiedenen Maßstabsebenen</h2>
         <p>
           Die Vielfalt eines Standorts heißt <strong>Alpha-Diversität</strong>, die Gesamtvielfalt
           einer ganzen Region <strong>Gamma-Diversität</strong>. Der Unterschied in der
@@ -338,8 +338,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         <h2>Was wirkt</h2>
         <ul>
           <li>
-            <strong>Schutzgebiete</strong>, wenn sie groß genug, vernetzt und tatsächlich durchgesetzt
-            sind. 2022 vereinbarten die Vertragsstaaten des UN-Übereinkommens über die biologische
+            <strong>Schutzgebiete</strong>, wenn sie groß genug und vernetzt sind und ihr Schutz
+            tatsächlich durchgesetzt wird. 2022 vereinbarten die Vertragsstaaten des UN-Übereinkommens über die biologische
             Vielfalt, bis 2030 30 % der Land- und Meeresfläche unter Schutz zu stellen.
           </li>
           <li>
@@ -561,9 +561,9 @@ export const unit6De: Record<string, LessonContentDe> = {
           <span className="co-title">Ein Durchgang ist ein Durchgang</span>
           <p>
             Bei 100 Punkten spielt der Zufall auch im Selektionsdurchgang eine echte Rolle.
-            Wissenschaftlerinnen und Wissenschaftler würden beide Behandlungen mehrmals wiederholen und
+            Wissenschaftlerinnen und Wissenschaftler würden beide Varianten mehrmals wiederholen und
             die Streuung der Ergebnisse vergleichen. Leg deine Daten wenn möglich mit denen anderer
-            zusammen, die den Versuch gemacht haben, oder führe jede Behandlung zweimal durch.
+            zusammen, die den Versuch gemacht haben, oder führe jede Variante zweimal durch.
             Berichte ehrlich, was geschah, auch ein Ergebnis, das deiner Hypothese widerspricht.
           </p>
         </div>

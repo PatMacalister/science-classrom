@@ -215,7 +215,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           Es gibt weit mehr mögliche Schlüssel als Plätze, also bekommen zwei verschiedene Schlüssel
           manchmal denselben Index. Das ist eine <strong>Kollision</strong>, und sie tritt viel früher
           auf, als die Intuition meint. In einer Gruppe von nur 23 Personen liegt die
-          Wahrscheinlichkeit, dass zwei am selben Tag Geburtstag haben, schon über einhalb, obwohl es
+          Wahrscheinlichkeit, dass zwei am selben Tag Geburtstag haben, schon über 50 Prozent, obwohl es
           365 &bdquo;Plätze&ldquo; gibt. Eine Hashtabelle braucht also einen Plan. Zwei sind üblich:
         </p>
         <ul>
@@ -404,7 +404,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           kleiner ist oder ganz vorn angekommen ist. Dann nimm die nächste Karte.
         </p>
         <p>
-          <strong>Mergesort.</strong> Behandle jede Karte als sortierten Stapel aus einer Karte. Mische
+          <strong>Mergesort.</strong> Behandle jede Karte als sortierten Stapel aus einer Karte. Führe
           die Stapel paarweise zusammen: Vergleiche die beiden obersten Karten (die kleinste jedes
           Stapels), lege die kleinere auf den neuen Stapel und wiederhole das, bis ein Stapel leer
           ist; dann leg den Rest ohne Vergleich dazu. Aus 8 Einerstapeln werden 4 Zweierstapel, dann
