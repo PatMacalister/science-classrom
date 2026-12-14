@@ -155,7 +155,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Im Byte steht 150, denn 150 ist kleiner als 255",
           "Der Computer hält mit einer Fehlermeldung an",
           "Das Ergebnis liest sich als −106: Die Summe hat den Vorzeichenbereich überschritten",
-          "Ein Übertrag verlässt das Byte, und das Ergebnis liest sich als 22",
+          "Ein Übertrag verlässt das Byte nach links, und das Ergebnis liest sich stattdessen als 22",
         ],
         answer: 2,
         explain: "Das Bitmuster ist das von 150, aber ein Byte mit Vorzeichen reicht nur bis 127; das oberste Bit ist gesetzt, also liest man 150 − 256 = −106. Es verlässt kein Übertrag das Byte, und von selbst hält nichts an.",
@@ -166,7 +166,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Weil Prozessoren jede Addition runden, um Zeit zu sparen",
           "Weil 0,1 und 0,2 keine endliche Binärdarstellung haben und nur genähert gespeichert werden",
           "Weil Gleitkommazahlen nur ganze und halbe Zahlen aufnehmen können",
-          "Weil das Ergebnis die größte darstellbare Zahl des Formats überschreitet",
+          "Weil das Ergebnis die größte darstellbare Zahl des Formats überschreitet und abgeschnitten wird",
         ],
         answer: 1,
         explain: "Ein Zehntel ist binär, was ein Drittel dezimal ist: Es hört nie auf. Gespeichert werden die nächstliegenden darstellbaren Werte, und die kleinen Fehler zeigen sich in der Summe.",
@@ -329,7 +329,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Wie wird das Zeichen „7“ in ASCII und UTF-8 gespeichert?",
         choices: [
-          "Als die Zahl 7, wie jede andere Sieben",
+          "Als die Zahl 7, genau wie jede andere Sieben in einer Rechnung",
           "Als das Bitmuster 0111, vier Bits lang",
           "Als die Zahl 55, der Eintrag dieses Zeichens in der Tabelle",
           "Gar nicht; nur Buchstaben haben Codes",
@@ -515,7 +515,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Was garantiert ein verlustfreies Kompressionsverfahren?",
         choices: [
-          "Dass jede Datei wenigstens ein bisschen kleiner wird",
+          "Dass jede Datei dabei wenigstens ein kleines bisschen kleiner wird",
           "Dass das Ergebnis immer weniger als halb so groß ist",
           "Dass Menschen keinen Unterschied sehen oder hören",
           "Dass sich das Original Bit für Bit wiederherstellen lässt",
@@ -528,7 +528,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Ein Schwarz-Weiß-Scan einer Textseite mit breiten Rändern",
           "Eine Datei voller Zufallszahlen",
-          "Ein Roman, als reiner Text gespeichert",
+          "Ein langer Roman, als reiner Text ohne Formatierung gespeichert",
           "Eine Datei, die schon gezippt wurde",
         ],
         answer: 0,
@@ -550,7 +550,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Weil alle Codes gleich lang sind",
           "Weil kein Code der Anfang eines anderen Codes ist",
-          "Weil die Codes alphabetisch geordnet sind",
+          "Weil die Codes in alphabetischer Reihenfolge vergeben sind",
           "Weil jeder Code mit einer 1 endet",
         ],
         answer: 1,

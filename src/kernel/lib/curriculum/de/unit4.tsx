@@ -155,7 +155,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       },
       {
         q: "Ein balancierter Suchbaum enthält eine Million Schlüssel. Wie viele Vergleiche braucht ein Nachschlagen ungefähr höchstens?",
-        choices: ["Etwa 1.000", "Etwa 500.000", "Etwa 20 bis 30", "Genau 2"],
+        choices: ["Etwa 1.000", "Etwa eine halbe Million", "Etwa 20 bis 30", "Genau 2"],
         answer: 2,
         explain: "Die Höhe liegt nahe bei log₂ von einer Million, also etwa 20; ein AVL-Baum ist höchstens etwa 1,44-mal so hoch.",
       },
@@ -315,7 +315,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Was fügt A* dem Dijkstra-Algorithmus hinzu?",
         choices: [
           "Es ignoriert die Gewichte der Kanten",
-          "Es sucht gleichzeitig vom Ziel und vom Start aus",
+          "Es sucht gleichzeitig vom Ziel und vom Start aus und trifft sich in der Mitte",
           "Eine Schätzung der Restkosten bis zum Ziel, addiert zu den bisherigen Kosten",
           "Es besucht die Knoten in zufälliger Reihenfolge",
         ],
@@ -458,7 +458,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Seine Eingabe ist sortiert",
           "Es hat keine rekursive Beschreibung",
           "Dieselben Teilprobleme treten immer wieder auf",
-          "Es lässt sich nur näherungsweise lösen",
+          "Es lässt sich nur näherungsweise lösen, nie exakt",
         ],
         answer: 2,
         explain: "Überlappende Teilprobleme: Jedes einmal zu lösen und die Antwort zu speichern beseitigt die wiederholte Arbeit.",
@@ -490,7 +490,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Von welchen Zellen hängt eine innere Zelle der Editierdistanz-Tabelle ab?",
         choices: [
           "Von allen Zellen der Zeile darüber",
-          "Nur von der Zelle direkt links daneben",
+          "Nur von der einen Zelle direkt links daneben in der Zeile",
           "Von jeder bisher gefüllten Zelle",
           "Von den Zellen oben, links und schräg links oben",
         ],

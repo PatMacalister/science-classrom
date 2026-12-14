@@ -141,7 +141,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Was bewirkt die Zeile n ← n + 1?",
         choices: [
-          "Sie behauptet eine Gleichung, die nie wahr sein kann",
+          "Sie behauptet eine Gleichung, die nie wahr sein kann, und ist ein Fehler",
           "Sie vergleicht n mit n + 1 und liefert „falsch“",
           "Sie legt eine zweite Variable namens n + 1 an",
           "Sie rechnet n + 1 aus und speichert das Ergebnis wieder in n",
@@ -320,7 +320,7 @@ Ausgabe "nicht gefunden"`}</pre>
         q: "Du musst einen Namen ein einziges Mal in einer unsortierten Liste mit 500 Namen nachschlagen. Welches Verfahren ist vernünftig?",
         choices: [
           "Die Liste sortieren, dann binär suchen",
-          "Direkt binär suchen, das braucht höchstens 9 Vergleiche",
+          "Direkt binär suchen, denn das braucht in jedem Fall höchstens 9 Vergleiche",
           "Lineare Suche: Vorher zu sortieren würde mehr kosten, als es spart",
           "Ohne Sortieren ist es nicht möglich",
         ],
@@ -516,7 +516,7 @@ Ausgabe "nicht gefunden"`}</pre>
         q: "Was bedeutet es, dass ein Sortierverfahren stabil ist?",
         choices: [
           "Es braucht nie mehr als n log n Vergleiche",
-          "Es liefert bei jedem Lauf dasselbe Ergebnis",
+          "Es liefert bei jedem neuen Lauf mit denselben Daten exakt dasselbe Ergebnis",
           "Elemente mit gleichem Schlüssel behalten ihre ursprüngliche Reihenfolge",
           "Es braucht keinen zusätzlichen Speicher",
         ],
@@ -528,7 +528,7 @@ Ausgabe "nicht gefunden"`}</pre>
         choices: [
           "Jeden Fall",
           "Den mittleren Fall; mit unglücklichen Pivots braucht es etwa n²",
-          "Nur den besten Fall; im Mittel braucht es etwa n²",
+          "Nur den besten Fall; im Mittel braucht es etwa n² Vergleiche, also viel mehr",
           "Nur Listen, die schon sortiert sind",
         ],
         answer: 1,

@@ -145,7 +145,7 @@ export const unit3: UnitModule = {
           choices: [
             "Because it keeps its items sorted",
             "Because the address of the item can be calculated from i",
-            "Because every item stores a pointer to all the others",
+            "Because every item stores a pointer to each of the other items",
             "Because arrays are always small",
           ],
           answer: 1,
@@ -320,7 +320,7 @@ export const unit3: UnitModule = {
         {
           q: "What does a hash function do in a hash table?",
           choices: [
-            "It sorts the keys so that binary search can be used",
+            "It sorts the keys so that binary search can be used on the table",
             "It encrypts the keys so that nobody can read them",
             "It turns a key into a number from which the slot is calculated",
             "It counts how many keys the table holds",
@@ -359,7 +359,7 @@ export const unit3: UnitModule = {
         {
           q: "For which task is a hash table a poor choice?",
           choices: [
-            "Checking whether a user name is already taken",
+            "Checking whether one particular user name has already been taken or not",
             "Counting how often each word occurs in a text",
             "Listing all entries with keys between two given values, in order",
             "Looking up the price for an article number",
@@ -434,8 +434,8 @@ export const unit3: UnitModule = {
             </thead>
             <tbody>
               <tr><td>8</td><td>28</td><td>19</td><td>16</td></tr>
-              <tr><td>16</td><td>120</td><td>70</td><td>46</td></tr>
-              <tr><td>32</td><td>496</td><td>270</td><td>121</td></tr>
+              <tr><td>16</td><td>120</td><td>72</td><td>46</td></tr>
+              <tr><td>32</td><td>496</td><td>277</td><td>121</td></tr>
             </tbody>
           </table>
           <p>

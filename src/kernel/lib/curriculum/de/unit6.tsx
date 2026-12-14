@@ -167,7 +167,7 @@ unlock L`}</pre>
         q: "Was garantiert eine Sperre?",
         choices: [
           "Dass höchstens ein Thread zur selben Zeit in dem Abschnitt ist, den sie schützt",
-          "Dass die Threads in alphabetischer Reihenfolge laufen",
+          "Dass die Threads immer einer nach dem anderen in alphabetischer Reihenfolge laufen",
           "Dass das Programm schneller läuft",
           "Dass kein Thread je warten muss",
         ],
@@ -189,7 +189,7 @@ unlock L`}</pre>
         q: "Welche Regel verhindert die Verklemmung aus der vorigen Frage?",
         choices: [
           "Mehr Threads verwenden",
-          "Jede Sperre so lange wie möglich halten",
+          "Jeder Thread hält jede seiner Sperren so lange wie irgend möglich",
           "Nie mehr als eine Variable benutzen",
           "Alle Threads nehmen die Sperren in derselben festen Reihenfolge",
         ],
@@ -353,7 +353,7 @@ unlock L`}</pre>
       {
         q: "Was bedeutet es, dass ein Entscheidungsproblem in NP liegt?",
         choices: [
-          "Es lässt sich nicht in polynomieller Zeit lösen",
+          "Es ist bewiesen, dass es sich niemals in polynomieller Zeit lösen lässt",
           "Es lässt sich von keinem Algorithmus lösen",
           "Eine vorgeschlagene Lösung lässt sich in polynomieller Zeit überprüfen",
           "Es braucht einen Quantencomputer",
@@ -367,7 +367,7 @@ unlock L`}</pre>
           "Sie ist offen: Niemand hat P = NP oder P ≠ NP bewiesen",
           "1971 wurde bewiesen, dass P ≠ NP gilt",
           "2000 wurde bewiesen, dass P = NP gilt",
-          "Sie hat sich als sinnlos herausgestellt",
+          "Sie hat sich inzwischen als sinnlose Frage herausgestellt",
         ],
         answer: 0,
         explain: "Die meisten Forschenden erwarten P ≠ NP, aber es gibt keinen Beweis in die eine oder andere Richtung. Es ist ein Millennium-Problem.",
@@ -382,7 +382,7 @@ unlock L`}</pre>
         q: "Was gibst du auf, wenn du für das Problem des Handlungsreisenden eine Heuristik wie „nächster Nachbar“ verwendest?",
         choices: [
           "Die Route besucht nicht mehr jede Stadt",
-          "Das Verfahren funktioniert nur für weniger als zehn Städte",
+          "Das Verfahren funktioniert überhaupt nur für weniger als zehn Städte",
           "Das Ergebnis ändert sich bei jedem Lauf",
           "Die Garantie, dass die gefundene Route die kürzestmögliche ist",
         ],

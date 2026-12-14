@@ -162,7 +162,7 @@ one:    DAT 1`}</pre>
           q: "What does the program counter hold?",
           choices: [
             "The address of the next instruction to fetch",
-            "The number of instructions executed so far",
+            "The number of instructions executed since the start",
             "The result of the last calculation",
             "The number of memory cells still free",
           ],
@@ -171,7 +171,7 @@ one:    DAT 1`}</pre>
         },
         {
           q: "In the tiny machine, what does the number 314 mean when it is fetched as an instruction?",
-          choices: ["Load cell 3 and add 14", "Jump to cell 314", "Add the contents of cell 14 to the accumulator", "Store 3 in cell 14"],
+          choices: ["Load the contents of cell 3 and add the number 14", "Jump to cell 314", "Add the contents of cell 14 to the accumulator", "Store 3 in cell 14"],
           answer: 2,
           explain: "Code 3 is ADD, and the last two digits are the address: add cell 14.",
         },
@@ -180,7 +180,7 @@ one:    DAT 1`}</pre>
           choices: [
             "It has a hidden eleventh instruction for loops",
             "A jump writes an earlier address into the program counter",
-            "The assembler copies the block as often as needed",
+            "The assembler copies the block into memory as often as it is needed",
             "The accumulator counts the repetitions on its own",
           ],
           answer: 1,
@@ -190,7 +190,7 @@ one:    DAT 1`}</pre>
           q: "What is the stored-program principle?",
           choices: [
             "Programs are stored on a disk and data in memory",
-            "Each program is wired permanently into the processor",
+            "Each program is wired permanently into the processor when it is built",
             "Programs must be saved before they can be run",
             "Instructions are kept as numbers in the same memory as the data",
           ],
@@ -201,7 +201,7 @@ one:    DAT 1`}</pre>
           q: "A program has no HALT, and the program counter reaches a cell that was meant as data. What happens?",
           choices: [
             "The processor tries to execute the data as an instruction",
-            "The processor notices that it is data and stops",
+            "The processor notices that it is data and stops with a warning",
             "The processor skips the cell and carries on",
             "The program starts again from cell 0",
           ],
@@ -346,7 +346,7 @@ one:    DAT 1`}</pre>
           choices: [
             "The whole program, so that it can be restarted",
             "Only the result of the function",
-            "The contents of every memory cell at the time of the call",
+            "A complete copy of the contents of every memory cell at the time of the call",
             "The return address, the parameters and the local variables of one call",
           ],
           answer: 3,
@@ -364,7 +364,7 @@ one:    DAT 1`}</pre>
             "At least two calls of itself",
             "A loop around the recursive call",
             "A base case that is reached without a further call",
-            "A parameter that grows with every call",
+            "A parameter that grows by one with every further call",
           ],
           answer: 2,
           explain: "Without a base case that is eventually reached the calls never end. The recursive case must move towards it.",
@@ -374,7 +374,7 @@ one:    DAT 1`}</pre>
           choices: [
             "The frames pile up until the stack's memory is used up: a stack overflow",
             "It returns 0 after the first call",
-            "The processor notices the mistake before running it",
+            "The processor notices the mistake before running it and refuses to start",
             "It runs for ever without using more memory",
           ],
           answer: 0,
@@ -385,7 +385,7 @@ one:    DAT 1`}</pre>
           choices: [
             "Because addition is a slow operation",
             "Because the stack becomes extremely deep",
-            "Because recursion is always slower than a loop",
+            "Because recursion is always much slower than a loop, whatever it computes",
             "Because it computes the same small values again and again",
           ],
           answer: 3,

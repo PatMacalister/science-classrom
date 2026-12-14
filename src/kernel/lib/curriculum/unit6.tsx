@@ -177,7 +177,7 @@ unlock L`}</pre>
           q: "What does a lock guarantee?",
           choices: [
             "That at most one thread at a time is inside the section it protects",
-            "That the threads run in alphabetical order",
+            "That the threads always run one after another in alphabetical order",
             "That the program runs faster",
             "That no thread ever has to wait",
           ],
@@ -199,7 +199,7 @@ unlock L`}</pre>
           q: "Which rule prevents the deadlock of the previous question?",
           choices: [
             "Use more threads",
-            "Hold every lock for as long as possible",
+            "Every thread holds each lock for as long as possible",
             "Never use more than one variable",
             "All threads take the locks in the same fixed order",
           ],
@@ -366,7 +366,7 @@ unlock L`}</pre>
         {
           q: "What does it mean that a decision problem is in NP?",
           choices: [
-            "It cannot be solved in polynomial time",
+            "It has been proved impossible to solve in polynomial time",
             "It cannot be solved by any algorithm",
             "A proposed solution can be checked in polynomial time",
             "It needs a quantum computer",
@@ -380,7 +380,7 @@ unlock L`}</pre>
             "It is open: nobody has proved P = NP or P ≠ NP",
             "It was proved in 1971 that P ≠ NP",
             "It was proved in 2000 that P = NP",
-            "It has been shown to be meaningless",
+            "It has been shown to be a meaningless question to ask",
           ],
           answer: 0,
           explain: "Most researchers expect P ≠ NP, but there is no proof either way. It is a Millennium Prize Problem.",
@@ -395,7 +395,7 @@ unlock L`}</pre>
           q: "What do you give up when you use a heuristic such as “nearest neighbour” for the travelling salesman problem?",
           choices: [
             "The route no longer visits every city",
-            "The method only works for fewer than ten cities",
+            "The method stops working as soon as there are more than ten cities",
             "The result changes every time it is run",
             "The guarantee that the route found is the shortest possible",
           ],

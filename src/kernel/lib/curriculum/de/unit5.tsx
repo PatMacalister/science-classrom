@@ -170,7 +170,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Warum verwenden viele Videogespräche UDP statt TCP?",
         choices: [
           "UDP verliert nie Pakete",
-          "UDP verschlüsselt die Daten automatisch",
+          "UDP verschlüsselt die Daten automatisch und ist deshalb sicherer",
           "UDP-Pakete dürfen größer sein",
           "Ein spät wiederholtes Paket ist in einem Live-Gespräch nutzlos",
         ],
@@ -343,7 +343,7 @@ Accept: text/html`}</pre>
         choices: [
           "Die Anfrage war erfolgreich",
           "Der Server hat unter dem angefragten Pfad nichts gefunden",
-          "Die Seite ist an eine neue Adresse umgezogen",
+          "Die Seite ist dauerhaft an eine andere, neue Adresse umgezogen",
           "Der Server selbst ist abgestürzt",
         ],
         answer: 1,
@@ -352,7 +352,7 @@ Accept: text/html`}</pre>
       {
         q: "Was kann jemand, der die Leitung anzapft, bei https immer noch herausfinden?",
         choices: [
-          "Das Passwort, das in ein Formular getippt wird",
+          "Das Passwort, das auf der Seite in ein Formular getippt und abgeschickt wird",
           "Den vollen Text der Seite",
           "Den Pfad und die Query der URL",
           "Welcher Server kontaktiert wird und ungefähr wie viele Daten fließen",
@@ -364,7 +364,7 @@ Accept: text/html`}</pre>
         q: "HTTP ist zustandslos. Wie erkennt eine Website trotzdem, dass du angemeldet bist?",
         choices: [
           "Der Browser schickt mit jeder Anfrage ein Cookie des Servers mit",
-          "Der Server merkt sich deine IP-Adresse für immer",
+          "Der Server merkt sich deine IP-Adresse für immer und erkennt dich allein daran",
           "Die TCP-Verbindung bleibt tagelang offen",
           "Der DNS-Resolver sagt dem Server, wer du bist",
         ],
@@ -520,7 +520,7 @@ Accept: text/html`}</pre>
       {
         q: "Was besagt das Kerckhoffs’sche Prinzip?",
         choices: [
-          "Eine Chiffre ist nur sicher, solange ihr Verfahren geheim bleibt",
+          "Eine Chiffre ist nur so lange sicher, wie das Verfahren dahinter vollständig geheim bleibt",
           "Ein System soll sicher bleiben, auch wenn alles außer dem Schlüssel bekannt ist",
           "Längere Nachrichten sind schwerer zu entschlüsseln",
           "Jeder Schlüssel darf nur einmal benutzt werden",
@@ -539,7 +539,7 @@ Accept: text/html`}</pre>
         choices: [
           "Beide Geheimzahlen a und b",
           "Das gemeinsame Geheimnis, aber nicht p und g",
-          "Gar nichts, weil die Leitung verschlüsselt ist",
+          "Gar nichts, weil die Leitung schon vor dem Austausch verschlüsselt ist und bleibt",
           "p, g und die beiden öffentlichen Werte A und B, aber keine der Geheimzahlen",
         ],
         answer: 3,

@@ -146,7 +146,7 @@ one:    DAT 1`}</pre>
         q: "Was enthält der Befehlszähler?",
         choices: [
           "Die Adresse des nächsten zu holenden Befehls",
-          "Die Anzahl der bisher ausgeführten Befehle",
+          "Die Anzahl der seit dem Start ausgeführten Befehle",
           "Das Ergebnis der letzten Rechnung",
           "Die Anzahl der noch freien Speicherzellen",
         ],
@@ -155,14 +155,14 @@ one:    DAT 1`}</pre>
       },
       {
         q: "Was bedeutet in der kleinen Maschine die Zahl 314, wenn sie als Befehl geholt wird?",
-        choices: ["Zelle 3 laden und 14 addieren", "Nach Zelle 314 springen", "Den Inhalt von Zelle 14 zum Akkumulator addieren", "3 in Zelle 14 speichern"],
+        choices: ["Den Inhalt von Zelle 3 laden und die Zahl 14 addieren", "Nach Zelle 314 springen", "Den Inhalt von Zelle 14 zum Akkumulator addieren", "3 in Zelle 14 speichern"],
         answer: 2,
         explain: "Code 3 ist ADD, und die letzten beiden Ziffern sind die Adresse: addiere Zelle 14.",
       },
       {
         q: "Wie wiederholt eine Maschine mit nur diesen zehn Befehlen einen Block von Befehlen?",
         choices: [
-          "Sie hat einen versteckten elften Befehl für Schleifen",
+          "Sie hat einen versteckten elften Befehl, der nur für Schleifen da ist",
           "Ein Sprung schreibt eine frühere Adresse in den Befehlszähler",
           "Der Assembler kopiert den Block so oft wie nötig",
           "Der Akkumulator zählt die Wiederholungen von selbst",
@@ -329,7 +329,7 @@ one:    DAT 1`}</pre>
         choices: [
           "Das ganze Programm, damit man es neu starten kann",
           "Nur das Ergebnis der Funktion",
-          "Der Inhalt aller Speicherzellen zum Zeitpunkt des Aufrufs",
+          "Eine vollständige Kopie des Inhalts aller Speicherzellen zum Zeitpunkt des Aufrufs",
           "Die Rücksprungadresse, die Parameter und die lokalen Variablen eines Aufrufs",
         ],
         answer: 3,
@@ -347,7 +347,7 @@ one:    DAT 1`}</pre>
           "Mindestens zwei Aufrufe ihrer selbst",
           "Eine Schleife um den rekursiven Aufruf",
           "Einen Basisfall, der ohne weiteren Aufruf erreicht wird",
-          "Einen Parameter, der mit jedem Aufruf wächst",
+          "Einen Parameter, der mit jedem weiteren Aufruf um eins wächst",
         ],
         answer: 2,
         explain: "Ohne einen Basisfall, der irgendwann erreicht wird, enden die Aufrufe nie. Der rekursive Fall muss sich auf ihn zubewegen.",
@@ -368,7 +368,7 @@ one:    DAT 1`}</pre>
         choices: [
           "Weil die Addition eine langsame Operation ist",
           "Weil der Stapel extrem tief wird",
-          "Weil Rekursion immer langsamer ist als eine Schleife",
+          "Weil Rekursion grundsätzlich immer langsamer ist als eine Schleife",
           "Weil es dieselben kleinen Werte immer wieder berechnet",
         ],
         answer: 3,

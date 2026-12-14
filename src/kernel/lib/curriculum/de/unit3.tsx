@@ -153,7 +153,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Ein Element und die Adresse des nächsten Knotens",
           "Ein Element und seinen Index",
           "Nur die Adresse des nächsten Knotens",
-          "Alle Elemente der Liste ab dieser Position",
+          "Alle Elemente der Liste von dieser Position bis zum Ende",
         ],
         answer: 0,
         explain: "Wert plus Zeiger. Der Index ist nirgends gespeichert; deshalb muss man zum i-ten Knoten hinlaufen.",
@@ -308,7 +308,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Was tut eine Hashfunktion in einer Hashtabelle?",
         choices: [
           "Sie sortiert die Schlüssel, damit binär gesucht werden kann",
-          "Sie verschlüsselt die Schlüssel, damit niemand sie lesen kann",
+          "Sie verschlüsselt die Schlüssel, damit niemand außer dem Besitzer sie lesen kann",
           "Sie macht aus einem Schlüssel eine Zahl, aus der der Platz berechnet wird",
           "Sie zählt, wie viele Schlüssel die Tabelle enthält",
         ],
@@ -347,7 +347,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Für welche Aufgabe ist eine Hashtabelle eine schlechte Wahl?",
         choices: [
           "Prüfen, ob ein Benutzername schon vergeben ist",
-          "Zählen, wie oft jedes Wort in einem Text vorkommt",
+          "Zählen, wie oft jedes einzelne Wort in einem sehr langen Text vorkommt",
           "Alle Einträge mit Schlüsseln zwischen zwei Werten geordnet auflisten",
           "Den Preis zu einer Artikelnummer nachschlagen",
         ],
@@ -418,8 +418,8 @@ export const unit3De: Record<string, LessonContentDe> = {
           </thead>
           <tbody>
             <tr><td>8</td><td>28</td><td>19</td><td>16</td></tr>
-            <tr><td>16</td><td>120</td><td>70</td><td>46</td></tr>
-            <tr><td>32</td><td>496</td><td>270</td><td>121</td></tr>
+            <tr><td>16</td><td>120</td><td>72</td><td>46</td></tr>
+            <tr><td>32</td><td>496</td><td>277</td><td>121</td></tr>
           </tbody>
         </table>
         <p>

@@ -153,7 +153,7 @@ export const unit1: UnitModule = {
         {
           q: "What does the line n ← n + 1 do?",
           choices: [
-            "It states an equation that can never be true",
+            "It states an equation that can never be true, so it is an error",
             "It compares n with n + 1 and gives “false”",
             "It creates a second variable called n + 1",
             "It works out n + 1 and stores the result back in n",
@@ -326,7 +326,7 @@ output "not found"`}</pre>
         {
           q: "A sorted list grows from 1,000 to 2,000 items. How does the worst case of binary search change?",
           choices: [
-            "It doubles, from 10 to 20 comparisons",
+            "It doubles as well, from 10 to 20 comparisons",
             "It grows by one comparison, from 10 to 11",
             "It stays exactly the same",
             "It grows by a thousand comparisons",
@@ -527,7 +527,7 @@ output "not found"`}</pre>
             "Insertion sort, because each item only moves a short way",
             "Selection sort, because it makes few swaps",
             "Selection sort, because it ignores the input order",
-            "None: all simple methods need about n² comparisons here",
+            "None: all the simple methods need about n² comparisons here",
           ],
           answer: 0,
           explain: "Insertion sort does work in proportion to how far items are from their place. On nearly sorted input it needs only about n comparisons.",
@@ -536,7 +536,7 @@ output "not found"`}</pre>
           q: "What does it mean that a sorting method is stable?",
           choices: [
             "It never needs more than n log n comparisons",
-            "It gives the same result every time it is run",
+            "It gives exactly the same result every time it is run",
             "Items with equal keys keep their original order",
             "It needs no extra memory",
           ],
@@ -548,7 +548,7 @@ output "not found"`}</pre>
           choices: [
             "Every case",
             "The average case; with unlucky pivots it needs about n²",
-            "Only the best case; on average it needs about n²",
+            "Only the best case; on average it needs about n² comparisons",
             "Only lists that are already sorted",
           ],
           answer: 1,

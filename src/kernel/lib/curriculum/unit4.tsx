@@ -168,7 +168,7 @@ export const unit4: UnitModule = {
         },
         {
           q: "A balanced search tree holds one million keys. About how many comparisons does a lookup need at most?",
-          choices: ["About 1,000", "About 500,000", "About 20 to 30", "Exactly 2"],
+          choices: ["About 1,000", "About half a million", "About 20 to 30", "Exactly 2"],
           answer: 2,
           explain: "The height is close to log₂ of a million, which is about 20; an AVL tree is at most about 1.44 times higher.",
         },
@@ -336,7 +336,7 @@ export const unit4: UnitModule = {
           q: "What does A* add to Dijkstra's algorithm?",
           choices: [
             "It ignores the weights of the edges",
-            "It searches from the goal and the start at the same time",
+            "It searches from the goal and from the start at the same time and meets in the middle",
             "An estimate of the remaining cost to the goal, added to the cost so far",
             "It visits the nodes in random order",
           ],
@@ -483,7 +483,7 @@ export const unit4: UnitModule = {
             "Its input is sorted",
             "It has no recursive description",
             "The same subproblems occur again and again",
-            "It can only be solved approximately",
+            "It can only be solved approximately, never exactly",
           ],
           answer: 2,
           explain: "Overlapping subproblems: solving each once and storing the answer removes the repeated work.",
@@ -515,7 +515,7 @@ export const unit4: UnitModule = {
           q: "In the edit-distance table, which cells does one inner cell depend on?",
           choices: [
             "All cells of the row above",
-            "Only the cell directly to its left",
+            "Only the single cell directly to its left in the same row",
             "Every cell filled in so far",
             "The cells above, to the left, and diagonally above-left",
           ],

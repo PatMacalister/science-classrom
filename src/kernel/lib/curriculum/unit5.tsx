@@ -147,7 +147,7 @@ export const unit5: UnitModule = {
         {
           q: "Which of these does the Internet Protocol (IP) itself guarantee?",
           choices: [
-            "That packets arrive in the order they were sent",
+            "That packets arrive in the same order in which they were sent",
             "That every packet arrives exactly once",
             "That lost packets are sent again",
             "None of these: it delivers on a best-effort basis",
@@ -170,7 +170,7 @@ export const unit5: UnitModule = {
           q: "What are sequence numbers used for in TCP?",
           choices: [
             "To encrypt the data",
-            "To find the shortest route through the network",
+            "To find the shortest route through the network for each one",
             "To put the data back in order and recognise duplicates",
             "To name the program the data is meant for",
           ],
@@ -358,7 +358,7 @@ Accept: text/html`}</pre>
           choices: [
             "The request succeeded",
             "The server found nothing at the requested path",
-            "The page has moved to a new address",
+            "The page has moved permanently to a new address",
             "The server itself has crashed",
           ],
           answer: 1,
@@ -379,7 +379,7 @@ Accept: text/html`}</pre>
           q: "HTTP is stateless. How does a site nevertheless recognise that you are logged in?",
           choices: [
             "The browser sends a cookie from the server along with every request",
-            "The server remembers your IP address for ever",
+            "The server remembers your IP address for ever and recognises you by it alone",
             "The TCP connection is kept open for days",
             "The DNS resolver tells the server who you are",
           ],
@@ -532,7 +532,7 @@ Accept: text/html`}</pre>
         {
           q: "What does Kerckhoffs's principle say?",
           choices: [
-            "A cipher is secure only as long as its method stays secret",
+            "A cipher is secure only as long as the method behind it stays completely secret",
             "A system should remain secure even if everything except the key is known",
             "Longer messages are harder to decrypt",
             "Every key may be used only once",
@@ -551,7 +551,7 @@ Accept: text/html`}</pre>
           choices: [
             "Both secret numbers a and b",
             "The shared secret, but not p and g",
-            "Nothing at all, because the line is encrypted",
+            "Nothing at all, because the line is already encrypted before the exchange",
             "p, g and the two public values A and B, but neither secret number",
           ],
           answer: 3,
