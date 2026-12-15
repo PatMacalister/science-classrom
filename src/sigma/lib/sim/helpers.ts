@@ -83,3 +83,14 @@ export const fmtNum = (v: number, digits = 2) => (isFinite(v) ? v.toFixed(digits
 
 /** A p-value: three decimals, or "< 0.001". */
 export const fmtP = (p: number) => (isFinite(p) ? (p < 0.001 ? "< 0.001" : p.toFixed(3)) : "–");
+
+/** About `target` round tick values covering lo … hi. */
+export function niceTicks(lo: number, hi: number, target = 6): number[] {
+  if (!(hi > lo)) return [lo];
+  const raw = (hi - lo) / target;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map((m) => m * pow).find((st) => st >= raw) ?? 10 * pow;
+  const out: number[] = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(Number(v.toPrecision(12)));
+  return out;
+}
