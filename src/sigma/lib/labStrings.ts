@@ -79,17 +79,17 @@ export const LAB_DE: Record<string, string> = {
   "Left and right arrows move the selected point by 1, with Shift by 10; N or Enter selects the next point, P the previous one":
     "Pfeil links und rechts verschieben den gewählten Punkt um 1, mit Umschalt um 10; N oder Enter wählt den nächsten Punkt, P den vorigen",
   "box plot": "Boxplot",
-  "mean ± 1 standard deviation": "Mittelwert ± 1 Standardabweichung",
+  "mean ± 1 standard deviation": "Mittelwert ±\u00a01 Standardabweichung",
   median: "Median",
   "mean (balance point)": "Mittelwert (Gleichgewichtspunkt)",
-  "Send it far out (100)": "Weit hinausschicken (100)",
+  "Send it far out (100)": "Weit hinausschieben (100)",
   "Outliers (1.5 × IQR rule)": "Ausreißer (Regel 1,5 × IQR)",
 
   /* ---- 0.3 honest graphs ---- */
   "Brand A": "Marke A",
   "Brand B": "Marke B",
   "Satisfied customers in per cent (invented data)": "Zufriedene Kunden in Prozent (erfundene Daten)",
-  "the axis starts at 80 %": "die Achse beginnt bei 80 %",
+  "the axis starts at 80 %": "die Achse beginnt bei 80\u00a0%",
   "Visitors per month in thousands (invented data)": "Besucher pro Monat in Tausend (erfundene Daten)",
   "only months 14 to 19 are shown": "gezeigt werden nur die Monate 14 bis 19",
   "Apple harvest in tonnes (invented data)": "Apfelernte in Tonnen (erfundene Daten)",
@@ -100,7 +100,8 @@ export const LAB_DE: Record<string, string> = {
   Chart: "Diagramm",
   "Two bars": "Zwei Säulen",
   "Trend line": "Trendlinie",
-  Pictures: "Bilder",
+    Pictures: "Bilder",
+  month: "Monat",
   "Value axis starts at zero": "Werteachse beginnt bei null",
   "no (cut off)": "nein (abgeschnitten)",
   "Range shown": "Gezeigter Ausschnitt",
@@ -130,7 +131,7 @@ export const LAB_DE: Record<string, string> = {
   "this run": "diese Reihe",
   "at each point, about 95 of 100 runs": "an jeder Stelle etwa 95 von 100 Reihen",
   "The share of hits in a run of coin flips or dice rolls, plotted against the number of trials on a scale where each step is ten times as many, with the probability as a level line and a band that narrows to the right":
-    "Der Trefferanteil in einer Reihe von Münz- oder Würfelwürfen, aufgetragen gegen die Anzahl der Versuche auf einer Achse, bei der jeder Schritt das Zehnfache ist, mit der Wahrscheinlichkeit als waagerechter Linie und einem Band, das nach rechts schmaler wird",
+    "Der Trefferanteil in einer Reihe von Münz- oder Würfelwürfen, aufgetragen über der Anzahl der Versuche auf einer Achse, bei der jeder Schritt das Zehnfache ist, mit der Wahrscheinlichkeit als waagerechter Linie und einem Band, das nach rechts schmaler wird",
   "Count as a hit": "Als Treffer zählt",
   "Coin: heads": "Münze: Kopf",
   "One die: a six": "Ein Würfel: eine Sechs",
@@ -139,8 +140,8 @@ export const LAB_DE: Record<string, string> = {
   "New run": "Neue Reihe",
   Hits: "Treffer",
   "Share of hits": "Trefferanteil",
-  "Gap in the share": "Lücke im Anteil",
-  "Gap in the count (hits minus expected)": "Lücke in der Anzahl (Treffer minus erwartet)",
+  "Gap in the share": "Abweichung im Anteil",
+  "Gap in the count (hits minus expected)": "Abweichung in der Anzahl (Treffer minus erwartet)",
   "Longest streak of hits": "Längste Trefferserie",
   "After 4 heads in a row, the next flip was heads": "Nach viermal Kopf in Folge war der nächste Wurf Kopf",
   "After 2 hits in a row, the next roll was a hit": "Nach 2 Treffern in Folge war der nächste Wurf ein Treffer",
@@ -247,7 +248,7 @@ export const LAB_DE: Record<string, string> = {
   "Measurement errors": "Messfehler",
   "Waiting times": "Wartezeiten",
   "Interval in z": "Intervall in z",
-  "As a score (mean 100, SD 15)": "Als Testergebnis (Mittelwert 100, SD 15)",
+  "As a score (mean 100, SD 15)": "Als Testergebnis (Mittelwert 100, Standardabweichung 15)",
   "Normal model: probability": "Normalmodell: Wahrscheinlichkeit",
   "Below the interval": "Unterhalb des Intervalls",
   "Above the interval": "Oberhalb des Intervalls",
@@ -261,7 +262,7 @@ export const LAB_DE: Record<string, string> = {
   "hours of sport a week": "Sportstunden pro Woche",
   "true mean of the town": "wahrer Mittelwert der Stadt",
   "A map of a town of 400 people coloured by their hours of sport a week, with the latest sample ringed, and beside it a pile of dots for the means of all samples drawn so far against the true mean of the town":
-    "Eine Karte einer Stadt mit 400 Menschen, gefärbt nach ihren Sportstunden pro Woche, mit umringter letzter Stichprobe, daneben ein Stapel von Punkten für die Mittelwerte aller bisher gezogenen Stichproben gegenüber dem wahren Mittelwert der Stadt",
+    "Eine Karte einer Stadt mit 400 Menschen, gefärbt nach ihren Sportstunden pro Woche, mit eingekreister letzter Stichprobe, daneben ein Stapel von Punkten für die Mittelwerte aller bisher gezogenen Stichproben gegenüber dem wahren Mittelwert der Stadt",
   "How the sample is chosen": "Wie die Stichprobe gewählt wird",
   "At random from the whole town": "Zufällig aus der ganzen Stadt",
   "Whoever is at the sports ground": "Wer gerade auf dem Sportplatz ist",
@@ -274,7 +275,7 @@ export const LAB_DE: Record<string, string> = {
   "Samples drawn": "Gezogene Stichproben",
   "Mean of the sample means": "Mittelwert der Stichprobenmittel",
   "Off target on average (bias)": "Im Schnitt daneben (Verzerrung)",
-  "Scatter of the sample means (SD)": "Streuung der Stichprobenmittel (SD)",
+  "Scatter of the sample means (SD)": "Streuung der Stichprobenmittel (Standardabweichung)",
 
   /* ---- 2.3 means of means ---- */
   "one value: the distribution the data come from": "ein Wert: die Verteilung, aus der die Daten stammen",
@@ -297,7 +298,7 @@ export const LAB_DE: Record<string, string> = {
   "same as above": "wie oben",
   "New samples": "Neue Stichproben",
   "Mean of the distribution": "Mittelwert der Verteilung",
-  "SD of the sample means": "SD der Stichprobenmittel",
+  "SD of the sample means": "Standardabweichung der Stichprobenmittel",
   "Predicted: σ / √n": "Vorhergesagt: σ / √n",
   "Middle half of the means (IQR)": "Mittlere Hälfte der Mittelwerte (IQR)",
   "Means outside the picture": "Mittelwerte außerhalb des Bildes",
@@ -375,7 +376,7 @@ export const LAB_DE: Record<string, string> = {
   Sum: "Summe",
   "How often": "Wie oft",
   "How often the sum was": "Wie oft die Summe vorkam:",
-  "Expected in 200": "Erwartet in 200",
+  "Expected in 200": "Erwartet bei 200 Würfen",
   "Block of 20 rolls": "Block von 20 Würfen",
   "Sevens in the block": "Siebenen im Block",
   "Sevens in block": "Siebenen in Block",
@@ -388,8 +389,8 @@ export const LAB_DE: Record<string, string> = {
   "Rolls entered": "Eingetragene Würfe",
   Sevens: "Siebenen",
   "Sevens expected": "Erwartete Siebenen",
-  "33.3 = 16.7 %": "33,3 = 16,7 %",
-  "Largest gap between a share and theory (percentage points)": "Größte Lücke zwischen einem Anteil und der Theorie (Prozentpunkte)",
+  "33.3 = 16.7 %": "33,3 = 16,7\u00a0%",
+  "Largest gap between a share and theory (percentage points)": "Größte Abweichung eines Anteils von der Theorie (Prozentpunkte)",
   simulated: "simuliert",
   "your own": "deine eigenen",
   "none yet": "noch keine",
@@ -415,12 +416,12 @@ export const LAB_DE: Record<string, string> = {
 
   /* ---- 4.2 shuffle the labels ---- */
   "the experiment (invented data)": "das Experiment (erfundene Daten)",
-  "with nap": "mit Schlaf",
+  "with nap": "mit Nickerchen",
   without: "ohne",
   "difference of the means:": "Differenz der Mittelwerte:",
   shuffle: "Mischung",
   "the same 20 scores, labels dealt at random": "dieselben 20 Ergebnisse, Etiketten zufällig verteilt",
-  "“nap”": "„Schlaf“",
+  "“nap”": "„Nickerchen“",
   "“none”": "„ohne“",
   "If the nap did nothing, the labels would be arbitrary. Shuffle them and see what differences chance alone produces.":
     "Bewirkt das Nickerchen nichts, sind die Etiketten beliebig. Mische sie und sieh, welche Differenzen der Zufall allein hervorbringt.",
@@ -452,7 +453,7 @@ export const LAB_DE: Record<string, string> = {
   "Threshold for “significant”": "Schwelle für „signifikant“",
   "0.05": "0,05",
   "0.01": "0,01",
-  "0.05 shared among 20 tests": "0,05 geteilt auf 20 Tests",
+  "0.05 shared among 20 tests": "0,05 aufgeteilt auf 20 Tests",
   "20 new tests": "20 neue Tests",
   "False discoveries in these 20 tests": "Falsche Entdeckungen in diesen 20 Tests",
   "Smallest p-value here": "Kleinster p-Wert hier",
@@ -468,7 +469,7 @@ export const LAB_DE: Record<string, string> = {
   "significant experiments": "signifikante Experimente",
   "power by the formula": "Teststärke nach der Formel",
   "On the left a histogram of the p-values of 1,000 simulated experiments with the part below the threshold picked out; on the right a curve of power against the number of people per group, with a dot for the simulated value":
-    "Links ein Histogramm der p-Werte von 1.000 simulierten Experimenten mit hervorgehobenem Teil unter der Schwelle; rechts eine Kurve der Teststärke gegen die Zahl der Menschen je Gruppe mit einem Punkt für den simulierten Wert",
+    "Links ein Histogramm der p-Werte von 1.000 simulierten Experimenten mit hervorgehobenem Teil unter der Schwelle; rechts eine Kurve der Teststärke über der Zahl der Menschen je Gruppe mit einem Punkt für den simulierten Wert",
   "True effect size d (in standard deviations)": "Wahre Effektstärke d (in Standardabweichungen)",
   "People per group": "Menschen je Gruppe",
   "Threshold α": "Schwelle α",
@@ -491,7 +492,7 @@ export const LAB_DE: Record<string, string> = {
     "Die zwei Reihen gelten als zwei getrennte Gruppen von zwölf. Aus jeder Reihe wird für sich neu gezogen.",
   "difference of the means (with − without)": "Differenz der Mittelwerte (mit − ohne)",
   "2,000 resamples": "2.000 Bootstrap-Stichproben",
-  "middle 95 % of the resamples in bright colour": "mittlere 95 % der Bootstrap-Stichproben in kräftiger Farbe",
+  "middle 95 % of the resamples in bright colour": "mittlere 95\u00a0% der Bootstrap-Stichproben in kräftiger Farbe",
   "On the left the reaction times of twelve people without and with a warm-up as two rows of dots, joined pair by pair in the paired view; on the right a histogram of the difference of the means in 2,000 bootstrap resamples with its middle 95 per cent picked out":
     "Links die Reaktionszeiten von zwölf Menschen ohne und mit Aufwärmen als zwei Punktreihen, in der verbundenen Ansicht paarweise verbunden; rechts ein Histogramm der Differenz der Mittelwerte in 2.000 Bootstrap-Stichproben mit hervorgehobenen mittleren 95 Prozent",
   "The two rows are": "Die zwei Reihen sind",
@@ -508,7 +509,7 @@ export const LAB_DE: Record<string, string> = {
   /* ---- 5.2 is the table just chance? ---- */
   "chi-square": "Chi-Quadrat",
   "chi-square of 2,000 tables in which rows and columns are unrelated": "Chi-Quadrat von 2.000 Tabellen, in denen Zeilen und Spalten nicht zusammenhängen",
-  "every row and every column needs at least one count": "jede Zeile und jede Spalte braucht mindestens eine Anzahl",
+  "every row and every column needs at least one count": "jede Zeile und jede Spalte braucht mindestens einen Fall",
   "your table:": "deine Tabelle:",
   "shuffled tables": "gemischte Tabellen",
   "at least as far from expected as yours": "mindestens so weit vom Erwarteten entfernt wie deine",
@@ -537,8 +538,8 @@ export const LAB_DE: Record<string, string> = {
   "severe cases": "schwere Fälle",
   "all patients together": "alle Patienten zusammen",
   "no patients": "keine Patienten",
-  "A is better in both kinds of case and still looks worse overall": "A ist in beiden Fallarten besser und sieht insgesamt trotzdem schlechter aus",
-  "the value axis starts at 50 %": "die Werteachse beginnt bei 50 %",
+  "A is better in both kinds of case and still looks worse overall": "A ist in beiden Fallgruppen besser und sieht insgesamt trotzdem schlechter aus",
+  "the value axis starts at 50 %": "die Werteachse beginnt bei 50\u00a0%",
   "Three pairs of bars for the recovery rates of treatment A and treatment B: among mild cases, among severe cases and among all patients together, with the counts under each bar":
     "Drei Säulenpaare für die Genesungsquoten von Behandlung A und Behandlung B: bei leichten Fällen, bei schweren Fällen und bei allen Patienten zusammen, mit den Anzahlen unter jeder Säule",
   "Treatment A: share of severe cases among its 400 patients": "Behandlung A: Anteil schwerer Fälle unter ihren 400 Patienten",
@@ -547,7 +548,7 @@ export const LAB_DE: Record<string, string> = {
   "Severe cases: A / B": "Schwere Fälle: A / B",
   "All patients: A": "Alle Patienten: A",
   "All patients: B": "Alle Patienten: B",
-  "Better within each kind of case": "Besser innerhalb jeder Fallart",
+  "Better within each kind of case": "Besser innerhalb jeder Fallgruppe",
   "Looks better overall": "Sieht insgesamt besser aus",
   neither: "keine von beiden",
 
@@ -586,7 +587,7 @@ export const LAB_DE: Record<string, string> = {
   "Belief before the first flip": "Überzeugung vor dem ersten Wurf",
   "No idea (flat)": "Keine Ahnung (flach)",
   "Probably fair": "Vermutlich fair",
-  "Probably favours heads": "Vermutlich zugunsten von Kopf",
+  "Probably favours heads": "Bevorzugt vermutlich Kopf",
   "Flip the coin": "Münze werfen",
   "The coin's real chance of heads": "Wirkliche Chance der Münze auf Kopf",
   "New flips": "Neue Würfe",
@@ -608,14 +609,14 @@ export const LAB_DE: Record<string, string> = {
   "with the pill": "mit der Pille",
   "4 of 10,000": "4 von 10.000",
   "10,000": "10.000",
-  "the full width of the picture is 10,000 women": "die volle Breite des Bildes sind 10.000 Frauen",
+  "the full width of the picture is 10,000 women": "die volle Breite des Bildes entspricht 10.000 Frauen",
   "The pill doubles the risk, so it is twice as dangerous as before.": "Die Pille verdoppelt das Risiko, also ist sie doppelt so gefährlich wie zuvor.",
   "The pill is harmless: four in ten thousand is as good as nothing.": "Die Pille ist harmlos: Vier von zehntausend sind so gut wie nichts.",
   "With the pill, 4 instead of 2 women in 10,000 get a clot each year: 2 more.":
     "Mit der Pille bekommen pro Jahr 4 statt 2 von 10.000 Frauen eine Thrombose: 2 mehr.",
   "“Doubles” is true and says little without the starting point. The fair statement gives the risk with and without and the difference in people: 2 more in 10,000. Whether that matters is then a judgement, not a trick of wording.":
     "„Verdoppelt“ stimmt und sagt ohne den Ausgangspunkt wenig. Die faire Aussage nennt das Risiko mit und ohne und den Unterschied in Menschen: 2 mehr von 10.000. Ob das etwas ausmacht, ist dann ein Urteil, kein Trick der Formulierung.",
-  "Bicycle accidents up 50 % in five years: cycling ever more dangerous": "Fahrradunfälle in fünf Jahren um 50 % gestiegen: Radfahren immer gefährlicher",
+  "Bicycle accidents up 50 % in five years: cycling ever more dangerous": "Fahrradunfälle in fünf Jahren um 50\u00a0% gestiegen: Radfahren immer gefährlicher",
   "Five years ago": "Vor fünf Jahren",
   Now: "Heute",
   Accidents: "Unfälle",
@@ -668,31 +669,31 @@ export const LAB_DE: Record<string, string> = {
   "finished their degree": "ihren Abschluss gemacht haben",
   "dropped out: successful": "abgebrochen: erfolgreich",
   "finished: successful": "abgeschlossen: erfolgreich",
-  "the full width of the picture is 5 %": "die volle Breite des Bildes sind 5 %",
+  "the full width of the picture is 5 %": "die volle Breite des Bildes entspricht 5\u00a0%",
   "Four in five star founders dropped out, so dropping out raises your chances fourfold.":
     "Vier von fünf Stargründern haben abgebrochen, also vervierfacht Abbrechen deine Chancen.",
   "Success has nothing to do with education either way.": "Erfolg hat mit Bildung so oder so nichts zu tun.",
   "Counting the failures too, founders who finished succeeded twice as often: 2 % against 1 %.":
-    "Zählt man auch die Gescheiterten, hatten Gründer mit Abschluss doppelt so oft Erfolg: 2 % gegenüber 1 %.",
+    "Zählt man auch die Gescheiterten, hatten Gründer mit Abschluss doppelt so oft Erfolg: 2\u00a0% gegenüber 1\u00a0%.",
   "The story looked only at the survivors. Among the winners dropouts are in the majority because far more dropouts tried. The question “who succeeds?” needs everyone who started, including the 4,450 nobody interviewed.":
     "Die Geschichte sah nur auf die Überlebenden. Unter den Gewinnern sind Abbrecher in der Mehrheit, weil es viel mehr Abbrecher versucht haben. Die Frage „Wer hat Erfolg?“ braucht alle, die angefangen haben, auch die 4.450, die niemand befragt hat.",
-  "Party A overtakes Party B: 31 % to 30 %": "Partei A überholt Partei B: 31 % zu 30 %",
+  "Party A overtakes Party B: 31 % to 30 %": "Partei A überholt Partei B: 31\u00a0% zu 30\u00a0%",
   "Poll of 1,000 people": "Umfrage unter 1.000 Menschen",
   "Last month": "Letzten Monat",
   "This month": "Diesen Monat",
   "Margin of error": "Fehlerspanne",
   "Party A": "Partei A",
   "Party B": "Partei B",
-  "± 3 points": "± 3 Punkte",
+  "± 3 points": "±\u00a03 Punkte",
   "Party A this month": "Partei A diesen Monat",
   "Party B this month": "Partei B diesen Monat",
-  "the full width of the picture is 100 %": "die volle Breite des Bildes sind 100 %",
+  "the full width of the picture is 100 %": "die volle Breite des Bildes entspricht 100\u00a0%",
   "A has overtaken B; the voters have changed their minds.": "A hat B überholt; die Wähler haben ihre Meinung geändert.",
   "A and B are level within the margin of error of about 3 points; no change can be read from this.":
     "A und B liegen innerhalb der Fehlerspanne von etwa 3 Punkten gleichauf; eine Veränderung lässt sich daraus nicht ablesen.",
   "Polls of 1,000 people are worthless.": "Umfragen unter 1.000 Menschen sind wertlos.",
   "A sample of 1,000 pins a share of about 30 % down to roughly ± 3 points. A swing of one point each way is well inside what two samples from an unchanged population would show. The fair headline is “no measurable change”.":
-    "Eine Stichprobe von 1.000 legt einen Anteil von etwa 30 % auf rund ± 3 Punkte fest. Eine Verschiebung um je einen Punkt liegt weit innerhalb dessen, was zwei Stichproben aus einer unveränderten Grundgesamtheit zeigen würden. Die faire Schlagzeile lautet „keine messbare Veränderung“.",
+    "Eine Stichprobe von 1.000 legt einen Anteil von etwa 30\u00a0% auf rund ±\u00a03 Punkte fest. Eine Verschiebung um je einen Punkt liegt weit innerhalb dessen, was zwei Stichproben aus einer unveränderten Grundgesamtheit zeigen würden. Die faire Schlagzeile lautet „keine messbare Veränderung“.",
   headline: "Schlagzeile",
   invented: "erfunden",
   "What do you think the numbers behind it look like?": "Wie sehen wohl die Zahlen dahinter aus?",
@@ -734,9 +735,11 @@ export function setLabDictionary(dict: Record<string, string> | null) {
   active = dict;
 }
 
-/** Numbers of a string in German notation: decimal comma, grouping point. */
+/** Numbers of a string in German notation: decimal comma, grouping point, and no line break between a number and its per cent sign. */
 export function deNum(s: string): string {
-  return s.replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, (m) => m.replace(/[.,]/g, (c) => (c === "." ? "," : ".")));
+  return s
+    .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, (m) => m.replace(/[.,]/g, (c) => (c === "." ? "," : ".")))
+    .replace(/(\d) %/g, "$1\u00a0%");
 }
 
 /** Translate a lab string via the active dictionary; unknown strings keep their words and get German numbers. */

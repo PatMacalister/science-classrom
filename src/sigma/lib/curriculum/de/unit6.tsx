@@ -61,16 +61,15 @@ export const unit6De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Bei flachem Prior ist der Posterior-Mittelwert nach h-mal Kopf in n Würfen (h + 1) / (n + 2).
-          Nach dreimal Kopf in drei Würfen sind das 0,8, nicht 1: eine vernünftige Zurückhaltung,
-          aus drei Würfen Gewissheit abzuleiten.
+          Nach dreimal Kopf in drei Würfen sind das 0,8, nicht 1: eine vernünftige Scheu davor, aus drei Würfen Gewissheit abzuleiten.
         </p>
 
         <h2>Glaubwürdigkeitsintervalle</h2>
         <p>
-          Das Intervall, das die mittleren 95 % der Posterior-Kurve enthält, ist ein
-          <strong> Glaubwürdigkeitsintervall</strong> (Kredibilitätsintervall). Für es stimmt der
+          Das Intervall, das die mittleren 95&nbsp;% der Posterior-Kurve enthält, ist ein
+          <strong> Glaubwürdigkeitsintervall</strong> (Kredibilitätsintervall). Für dieses Intervall stimmt der
           Satz, der bei Konfidenzintervallen verboten war: Bei gegebenem Prior und gegebenen Daten
-          liegt die Chance auf Kopf mit 95 % Wahrscheinlichkeit in diesem Intervall.
+          liegt die Chance auf Kopf mit 95&nbsp;% Wahrscheinlichkeit in diesem Intervall.
         </p>
         <table>
           <thead>
@@ -80,7 +79,7 @@ export const unit6De: Record<string, LessonContentDe> = {
             <tr><td>Der unbekannte Wert ist</td><td>fest; nur die Daten sind zufällig</td><td>durch eine Wahrscheinlichkeitskurve beschrieben</td></tr>
             <tr><td>Wahrscheinlichkeit heißt</td><td>Häufigkeit auf lange Sicht</td><td>Grad der Überzeugung</td></tr>
             <tr><td>Braucht einen Prior</td><td>nein</td><td>ja</td></tr>
-            <tr><td>95 % beziehen sich auf</td><td>das Verfahren über viele Wiederholungen</td><td>dieses Intervall, bei gegebenem Prior und Daten</td></tr>
+            <tr><td>95&nbsp;% beziehen sich auf</td><td>das Verfahren über viele Wiederholungen</td><td>dieses Intervall, bei gegebenem Prior und gegebenen Daten</td></tr>
           </tbody>
         </table>
         <p>
@@ -94,7 +93,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Eine Gewohnheit, die sich lohnt</span>
           <p>
-            Auch ganz ohne Rechnung ist der Satz von Bayes eine gute Disziplin. Bevor du einen neuen
+            Auch ganz ohne Rechnung ist der Satz von Bayes eine gute Denkgewohnheit. Bevor du einen neuen
             Beleg beurteilst, frage: Wie plausibel war das vorher? Wie viel wahrscheinlicher ist
             dieser Beleg, wenn die Behauptung stimmt, als wenn sie falsch ist? Überraschende
             Behauptungen brauchen Belege, die auf anderem Weg schwer zu bekommen wären.
@@ -109,7 +108,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <p>
             Die gestrichelte Kurve ist die Überzeugung über die Chance der Münze auf Kopf vor jedem
             Wurf, die durchgezogene die Überzeugung nach den bisherigen Würfen, mit schattierten
-            mittleren 95 %. Die grüne Linie ist die wirkliche Chance der Münze, die du einstellen
+            mittleren 95&nbsp;%. Die grüne Linie ist die wirkliche Chance der Münze, die du einstellen
             kannst und die der „Beobachter“ nicht kennt.
           </p>
           <ul>
@@ -153,13 +152,13 @@ export const unit6De: Record<string, LessonContentDe> = {
       {
         q: "Welche Aussage über ein 95-%-Glaubwürdigkeitsintervall stimmt?",
         choices: [
-          "Es enthält 95 % der Daten",
+          "Es enthält 95\u00a0% der Daten",
           "Es ist grundsätzlich immer schmaler als ein Konfidenzintervall, das aus denselben Daten berechnet wurde",
           "Es braucht keine Annahmen",
-          "Bei gegebenem Prior und Daten liegt der unbekannte Wert mit 95 % Wahrscheinlichkeit darin",
+          "Bei gegebenem Prior und gegebenen Daten liegt der unbekannte Wert mit 95\u00a0% Wahrscheinlichkeit darin",
         ],
         answer: 3,
-        explain: "Diese direkte Aussage bietet der bayessche Ansatz, zum Preis, einen Prior angeben zu müssen.",
+        explain: "Diese direkte Aussage bietet der bayessche Ansatz, um den Preis, einen Prior angeben zu müssen.",
       },
       {
         q: "Eine Studie meldet schwache Belege für eine Behauptung, die gut geprüftem Wissen widerspricht. Was rät bayessches Denken?",
@@ -186,7 +185,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           Journalistinnen brauchen eine Geschichte, Pressestellen wollen Aufmerksamkeit,
           Kampagnen haben ein Anliegen, und jeder wählt aus. Schlicht falsche Zahlen sind selten. Das
           übliche Problem ist eine wahre Zahl in einem irreführenden Rahmen. Diese Lektion sammelt
-          die Fragen, die solche Rahmen öffnen. Alles darin wurde in früheren Lektionen vorbereitet.
+          die Fragen, die solche Rahmen aufbrechen. Alles darin wurde in früheren Lektionen vorbereitet.
         </p>
 
         <h2>1. Verglichen womit?</h2>
@@ -243,9 +242,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <h2>7. Wie vieles wurde ausprobiert?</h2>
         <p>
           Eine Studie, die fünfzig Lebensmittel untersucht und eines gefunden hat, das mit einer
-          Krankheit „zusammenhängt“, hat gefunden, was der Zufall verspricht. Frage, ob das Ergebnis
-          die Frage war, die die Studie beantworten wollte, oder der auffälligste von vielen
-          Vergleichen. Dasselbe gilt für Diagramme, die in einem verdächtig passenden Jahr beginnen.
+          Krankheit „zusammenhängt“, hat gefunden, was der Zufall verspricht. Frage, ob das Ergebnis die Antwort auf die Frage ist, die die Studie stellen wollte, oder nur der auffälligste von vielen Vergleichen. Dasselbe gilt für Diagramme, die in einem verdächtig passenden Jahr beginnen.
         </p>
 
         <h2>8. Wer sagt das, und wo ist die Quelle?</h2>
@@ -258,8 +255,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Zweifel in beide Richtungen</span>
           <p>
-            Das Ziel ist nicht, nichts zu glauben. Wer jede Statistik abtut, lässt sich so leicht
-            führen wie jemand, der alle glaubt, denn er kann gute Belege nicht mehr von schlechten
+            Das Ziel ist nicht, nichts zu glauben. Wer jede Statistik abtut, lässt sich ebenso leicht lenken wie jemand, der alle glaubt, denn er kann gute Belege nicht mehr von schlechten
             unterscheiden. Stelle die Fragen mit derselben Strenge an Zahlen, die dir gefallen, wie
             an die, die dir nicht gefallen. Dieser letzte Teil ist der schwere.
           </p>
@@ -272,7 +268,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <>
           <p>
             Fünf erfundene Schlagzeilen von der Art, wie sie dir jede Woche begegnen. Überlege bei
-            jeder zuerst, was du wissen wolltest. Decke dann die Tabelle dahinter auf und wähle den
+            jeder zuerst, was du gern wüsstest. Decke dann die Tabelle dahinter auf und wähle den
             Satz, der die Zahlen am fairsten wiedergibt. Das Labor sagt dir, warum.
           </p>
           <ul>
@@ -286,7 +282,7 @@ export const unit6De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "„Der Verzehr von Produkt X erhöht das Risiko für Krankheit Y um 20 %.“ Welche Angabe braucht man am dringendsten, um das zu beurteilen?",
+        q: "„Der Verzehr von Produkt X erhöht das Risiko für Krankheit Y um 20\u00a0%.“ Welche Angabe braucht man am dringendsten, um das zu beurteilen?",
         choices: [
           "Wie groß das Risiko ohne Produkt X ist",
           "Wer Produkt X herstellt",
@@ -294,15 +290,15 @@ export const unit6De: Record<string, LessonContentDe> = {
           "In welchem Land die Studie durchgeführt wurde",
         ],
         answer: 0,
-        explain: "20 % mehr von einem winzigen Risiko ist immer noch winzig. Die absoluten Zahlen entscheiden, ob es etwas ausmacht.",
+        explain: "20\u00a0% mehr von einem winzigen Risiko ist immer noch winzig. Die absoluten Zahlen entscheiden, ob es etwas ausmacht.",
       },
       {
-        q: "Eine Stadt meldet 15 % mehr Fahrradunfälle als vor fünf Jahren. Welche Angabe könnte die Botschaft umkehren?",
+        q: "Eine Stadt meldet 15\u00a0% mehr Fahrradunfälle als vor fünf Jahren. Welche Angabe könnte die Botschaft umkehren?",
         choices: [
           "Die Namen der betroffenen Straßen",
           "Das Wetter an dem Tag, an dem die Stadt die Meldung veröffentlicht hat",
           "Die Farbe der beteiligten Fahrräder",
-          "Dass der Radverkehr in derselben Zeit um 60 % gewachsen ist",
+          "Dass der Radverkehr in derselben Zeit um 60\u00a0% gewachsen ist",
         ],
         answer: 3,
         explain: "Bei viel mehr Radverkehr ist das Risiko je Kilometer gesunken. Anzahlen brauchen einen Nenner.",
@@ -319,10 +315,10 @@ export const unit6De: Record<string, LessonContentDe> = {
         explain: "Überlebensverzerrung: Sichtbar sind nur die Gewinner, wie viele Verlierer es auch gab.",
       },
       {
-        q: "In zwei Umfragen unter je 1.000 Menschen steigt eine Partei von 24 % auf 25 %. Was lässt sich sagen?",
+        q: "In zwei Umfragen unter je 1.000 Menschen steigt eine Partei von 24\u00a0% auf 25\u00a0%. Was lässt sich sagen?",
         choices: [
           "Die Partei hat Wähler gewonnen",
-          "Die Partei hat etwa 4 % mehr Wähler gewonnen",
+          "Die Partei hat etwa 4\u00a0% mehr Wähler gewonnen",
           "Eine der beiden Umfragen muss falsch sein",
           "Die Veränderung liegt innerhalb der Fehlerspanne; daraus lässt sich nichts ablesen",
         ],
@@ -338,7 +334,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           "Weil bei 40 Tests einige signifikante Ergebnisse allein durch Zufall zu erwarten sind",
         ],
         answer: 3,
-        explain: "Bei α = 0,05 fallen etwa zwei von 40 Tests von nichts signifikant aus. Der Befund braucht eine Replikation.",
+        explain: "Bei α = 0,05 fallen etwa zwei von 40 Tests ohne echten Effekt signifikant aus. Der Befund braucht eine Replikation.",
       },
     ],
   },
@@ -364,10 +360,10 @@ export const unit6De: Record<string, LessonContentDe> = {
           <li>Wie lang sind die Sätze in meinem Lieblingsbuch (Wörter je Satz)?</li>
           <li>Wie viele Autos fahren in fünf Minuten am Fenster vorbei?</li>
           <li>Wie viele Sekunden können die Menschen in meiner Familie mit geschlossenen Augen auf einem Bein stehen?</li>
-          <li>Wie viel wiegt eine „500-g“-Packung von etwas wirklich?</li>
+          <li>Wie viel wiegt eine „500-g-Packung“ wirklich?</li>
         </ul>
         <p>
-          Mach die Frage genau. Aus „Ist der Bus zu spät?“ wird „Um wie viele Minuten verspätet
+          Formuliere die Frage genau. Aus „Ist der Bus zu spät?“ wird „Um wie viele Minuten verspätet
           fährt der Bus um 7:42 Uhr an Schultagen von meiner Haltestelle ab?“. Lege fest, was genau
           gemessen wird, in welcher Einheit und wie: welche Uhr, von wann bis wann.
         </p>
@@ -375,7 +371,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <h2>Schritt 2: planen, bevor du hinsiehst</h2>
         <p>
           Schreibe auf, bevor du irgendetwas sammelst: Was ist die Grundgesamtheit (alle Sätze des
-          Buches; alle Schultagmorgen dieses Halbjahrs)? Wie wird die Stichprobe gewählt? Beim Buch
+          Buches; alle Morgen an Schultagen in diesem Halbjahr)? Wie wird die Stichprobe gewählt? Beim Buch
           sind zufällige Seitenzahlen aus einem Zufallsgenerator und der erste vollständige Satz auf
           jeder Seite besser als „Seiten, die typisch aussehen“. Was erwartest du zu finden? Und was
           wirst du mit ungewöhnlichen Werten tun? Das erst hinterher zu entscheiden ist der Weg, auf
@@ -425,8 +421,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <span className="co-title">Der Abschnitt über die Grenzen ist das Gütezeichen</span>
           <p>
             Ein Bericht, der seine eigenen Schwächen aufzählt, ist kein schwacher Bericht. Er ist
-            einer, dem man trauen kann, weil der Leser sieht, dass die Verfasserin nach den Löchern
-            gesucht hat. Das ist die Gewohnheit, die Statistik von Überredung trennt.
+            einer, dem man trauen kann, weil der Leser sieht, dass die Verfasserin nach den Schwachstellen gesucht hat. Das ist die Gewohnheit, die Statistik von Überredung trennt.
           </p>
         </div>
       </>

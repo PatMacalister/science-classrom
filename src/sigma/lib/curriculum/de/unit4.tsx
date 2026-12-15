@@ -17,8 +17,8 @@ export const unit4De: Record<string, LessonContentDe> = {
         <h2>Das Intervall bauen</h2>
         <p>
           Der Zentrale Grenzwertsatz sagt, dass Stichprobenmittel ungefähr normalverteilt um den
-          wahren Mittelwert μ streuen, mit Standardfehler σ/√n. In etwa 95 % aller Stichproben landet
-          x̄ also innerhalb von zwei Standardfehlern um μ. Dreh diesen Satz um: In etwa 95 % aller
+          wahren Mittelwert μ streuen, mit Standardfehler σ/√n. In etwa 95&nbsp;% aller Stichproben landet
+          x̄ also innerhalb von zwei Standardfehlern um μ. Dreh diesen Satz um: In etwa 95&nbsp;% aller
           Stichproben liegt μ innerhalb von zwei Standardfehlern um x̄.
         </p>
         <div className="formula">
@@ -39,32 +39,31 @@ export const unit4De: Record<string, LessonContentDe> = {
           zeichnete er als „Student“.
         </p>
 
-        <h2>Was die 95 % bedeuten</h2>
+        <h2>Was die 95&nbsp;% bedeuten</h2>
         <p>
           Hier ist Sorgfalt nötig. Der wahre Mittelwert μ ist eine feste Zahl. Ein bestimmtes
           Intervall, etwa 1.140 bis 1.220, enthält ihn oder enthält ihn nicht. Zufällig ist die
-          Stichprobe und mit ihr das Intervall. Die 95 % beschreiben das <strong>Verfahren</strong>:
+          Stichprobe und mit ihr das Intervall. Die 95&nbsp;% beschreiben das <strong>Verfahren</strong>:
         </p>
         <div className="callout note">
           <span className="co-title">Das Versprechen eines Konfidenzintervalls</span>
           <p>
-            Würde dasselbe Vorgehen mit immer neuen Stichproben wiederholt, enthielten etwa 95 % der
+            Würde dasselbe Vorgehen mit immer neuen Stichproben wiederholt, enthielten etwa 95&nbsp;% der
             so erzeugten Intervalle den wahren Wert. Du hast eines dieser Intervalle und weißt nicht,
             ob es eines der 95 ist oder eines der 5.
           </p>
         </div>
         <p>
-          Der verlockende Satz „Mit 95 % Wahrscheinlichkeit liegt der wahre Mittelwert zwischen 1.140
-          und 1.220“ sagt etwas anderes, nämlich eine Wahrscheinlichkeit über μ nach Ansicht der
-          Daten. Das liefert das Verfahren nicht; eine Aussage dieser Art braucht den bayesschen
+          Der verlockende Satz „Mit 95&nbsp;% Wahrscheinlichkeit liegt der wahre Mittelwert zwischen 1.140
+          und 1.220“ sagt etwas anderes, nämlich eine Wahrscheinlichkeit für μ, nachdem man die Daten gesehen hat. Das liefert das Verfahren nicht; eine Aussage dieser Art braucht den bayesschen
           Ansatz aus Einheit 6. Im Alltag führen beide Lesarten oft zu ähnlichen Entscheidungen, aber
           es sind verschiedene Behauptungen, und Prüfungsfragen wie sorgfältige Fachartikel halten
           sie auseinander.
         </p>
         <p>Weitere häufige Fehldeutungen:</p>
         <ul>
-          <li>Das Intervall enthält nicht 95 % der <em>Daten</em>. Es geht um den Mittelwert, und es ist viel schmaler als die Daten.</li>
-          <li>Es sagt nicht, dass 95 % künftiger Stichprobenmittel hineinfallen.</li>
+          <li>Das Intervall enthält nicht 95&nbsp;% der <em>Daten</em>. Es geht um den Mittelwert, und es ist viel schmaler als die Daten.</li>
+          <li>Es sagt nicht, dass 95&nbsp;% künftiger Stichprobenmittel hineinfallen.</li>
           <li>Es deckt nur den Stichprobenfehler ab. Die Verzerrung einer schlechten Stichprobe ist nicht enthalten, und keine Formel findet sie.</li>
         </ul>
 
@@ -81,7 +80,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Für einen Anteil aus einer Umfrage gilt dasselbe Muster mit dem Standardfehler
           √(p̂(1 − p̂)/n). Für Anteile nahe ein halb ergibt das eine 95-%-Fehlerspanne von rund 1/√n:
-          etwa ± 3 Prozentpunkte bei 1.000 Befragten. Ein Vorsprung von einem Punkt ist in einer
+          etwa ±&nbsp;3 Prozentpunkte bei 1.000 Befragten. Ein Vorsprung von einem Punkt ist in einer
           solchen Umfrage kein Vorsprung.
         </p>
         <p>
@@ -102,9 +101,9 @@ export const unit4De: Record<string, LessonContentDe> = {
             Schaltfläche zieht 100 neue Stichproben und zählt sie zur laufenden Summe.
           </p>
           <ul>
-            <li>Glockenförmige Grundgesamtheit, 95 %: Wie viele von 100 Intervallen liegen daneben? Ziehe neue Serien, bis sich der laufende Anteil beruhigt.</li>
+            <li>Glockenförmige Grundgesamtheit, 95&nbsp;%: Wie viele von 100 Intervallen liegen daneben? Ziehe neue Serien, bis sich der laufende Anteil beruhigt.</li>
             <li>Sieht man einem Intervall an, ob es eines derer ist, die danebenliegen?</li>
-            <li>Ändere das Niveau auf 80 % und auf 99 %. Was geschieht mit der Breite und mit der Zahl der Fehlgriffe?</li>
+            <li>Ändere das Niveau auf 80&nbsp;% und auf 99&nbsp;%. Was geschieht mit der Breite und mit der Zahl der Fehlgriffe?</li>
             <li>Nun die schiefe Grundgesamtheit mit n = 5. Hält das Verfahren sein Versprechen? Und mit n = 100?</li>
           </ul>
         </>
@@ -112,12 +111,12 @@ export const unit4De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "Was sagt „95 % Konfidenz“ über ein Konfidenzintervall aus?",
+        q: "Was sagt „95\u00a0% Konfidenz“ über ein Konfidenzintervall aus?",
         choices: [
-          "95 % der Daten liegen im Intervall",
-          "Der wahre Wert liegt mit 95 % Wahrscheinlichkeit in diesem Intervall",
-          "Das Verfahren liefert Intervalle, die den wahren Wert in etwa 95 % der Wiederholungen enthalten",
-          "95 % künftiger Stichprobenmittel fallen in das Intervall",
+          "95\u00a0% der Daten liegen im Intervall",
+          "Der wahre Wert liegt mit 95\u00a0% Wahrscheinlichkeit in diesem Intervall",
+          "Das Verfahren liefert Intervalle, die den wahren Wert in etwa 95\u00a0% der Wiederholungen enthalten",
+          "95\u00a0% künftiger Stichprobenmittel fallen in das Intervall",
         ],
         answer: 2,
         explain: "Die Prozentzahl gehört zum Verfahren. Ein einzelnes Intervall enthält den wahren Wert oder nicht.",
@@ -148,18 +147,18 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Es hängt vom Mittelwert ab",
         ],
         answer: 1,
-        explain: "Um seltener danebenzuliegen, muss das Intervall mehr Boden abdecken.",
+        explain: "Um seltener danebenzuliegen, muss das Intervall einen größeren Bereich abdecken.",
       },
       {
-        q: "Eine Umfrage unter 1.000 zufällig gewählten Menschen ergibt 31 % für Partei A und 30 % für Partei B. Was ist die vernünftige Lesart?",
+        q: "Eine Umfrage unter 1.000 zufällig gewählten Menschen ergibt 31\u00a0% für Partei A und 30\u00a0% für Partei B. Was ist die vernünftige Lesart?",
         choices: [
           "A liegt vorn",
           "B wird aufholen",
-          "Bei einer Fehlerspanne von etwa ± 3 Punkten kann die Umfrage nicht sagen, wer vorn liegt",
-          "Die Umfrage muss ungültig sein, weil die beiden Anteile zusammen bei Weitem nicht 100 % ergeben",
+          "Bei einer Fehlerspanne von etwa ±\u00a03 Punkten kann die Umfrage nicht sagen, wer vorn liegt",
+          "Die Umfrage muss ungültig sein, weil die beiden Anteile zusammen bei Weitem nicht 100\u00a0% ergeben",
         ],
         answer: 2,
-        explain: "Die Fehlerspanne für n = 1.000 beträgt etwa 3 Prozentpunkte; ein Abstand von 1 Punkt liegt weit darin.",
+        explain: "Die Fehlerspanne für n = 1.000 beträgt etwa 3 Prozentpunkte; ein Abstand von 1 Punkt liegt deutlich innerhalb dieser Spanne.",
       },
     ],
     problems: [
@@ -169,15 +168,15 @@ export const unit4De: Record<string, LessonContentDe> = {
         unit: "",
         tolerancePct: 1,
         hint: "Fehlerspanne = t* · s / √n.",
-        explain: "2,064 · 10 / 5 = 4,128. Das Intervall ist 50 ± 4,13.",
+        explain: "2,064 · 10 / 5 = 4,128. Das Intervall ist 50 ±\u00a04,13.",
       },
       {
-        prompt: "In einer Zufallsumfrage mit n = 600 sagen 40 % Ja. Wie groß ist die 95-%-Fehlerspanne als Dezimalzahl? Benutze 1,96 · √(p̂(1 − p̂)/n).",
+        prompt: "In einer Zufallsumfrage mit n = 600 sagen 40\u00a0% Ja. Wie groß ist die 95-%-Fehlerspanne als Dezimalzahl? Benutze 1,96 · √(p̂(1 − p̂)/n).",
         answer: 0.0392,
         unit: "",
         tolerancePct: 2,
         hint: "0,4 · 0,6 / 600 = 0,0004, und die Wurzel daraus ist 0,02.",
-        explain: "1,96 · 0,02 = 0,0392, etwa ± 3,9 Prozentpunkte.",
+        explain: "1,96 · 0,02 = 0,0392, etwa ±\u00a03,9 Prozentpunkte.",
       },
       {
         prompt: "Eine Studie mit n = 100 hat eine Fehlerspanne von 6. Wie groß muss n für eine Fehlerspanne von 3 sein, wenn sonst alles gleich bleibt?",
@@ -197,9 +196,8 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Zehn Menschen lernen eine Wortliste und halten ein Nickerchen; zehn andere bleiben wach.
           Eine Stunde später erinnert sich die Nickerchen-Gruppe im Schnitt an 4,9 Wörter mehr. Hilft
-          ein Nickerchen dem Gedächtnis? Bevor man antwortet, muss eine langweiligere Erklärung
-          erledigt werden: Menschen sind verschieden, und teilt man zwanzig Menschen zufällig in zwei
-          Gruppen, unterscheiden sich die Gruppenmittel ein wenig, auch wenn überhaupt niemand
+          ein Nickerchen dem Gedächtnis? Bevor man antwortet, muss eine langweiligere Erklärung ausgeräumt werden: Menschen sind verschieden, und teilt man zwanzig Menschen zufällig in zwei
+          Gruppen, unterscheiden sich die Gruppenmittelwerte ein wenig, auch wenn überhaupt niemand
           schläft.
         </p>
         <p>
@@ -207,7 +205,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Widerspruchsbeweises, abgemildert durch Wahrscheinlichkeit.
         </p>
         <ol>
-          <li>Formuliere die <strong>Nullhypothese</strong> H₀: Es ist nichts los. Das Nickerchen macht keinen Unterschied; die beobachtete Lücke ist Zufall.</li>
+          <li>Formuliere die <strong>Nullhypothese</strong> H₀: Es ist nichts los. Das Nickerchen macht keinen Unterschied; der beobachtete Unterschied ist Zufall.</li>
           <li>Ermittle, welche Unterschiede der Zufall allein hervorbrächte, wenn H₀ wahr wäre.</li>
           <li>Sieh nach, wo der beobachtete Unterschied unter ihnen liegt.</li>
         </ol>
@@ -254,7 +252,7 @@ export const unit4De: Record<string, LessonContentDe> = {
 
         <h2>Die Schwelle 0,05</h2>
         <p>
-          Oft wird vorab eine Schwelle α festgelegt, und ein Ergebnis mit p unter α heißt
+          Oft wird vorab eine Schwelle α festgelegt, das Signifikanzniveau, und ein Ergebnis mit p unter α heißt
           <strong> statistisch signifikant</strong>. Die übliche Wahl ist α = 0,05. Sie ist eine
           Konvention ohne tiefere Begründung. Ronald Fisher schlug 1925 in einem Handbuch für
           Forschende eins von zwanzig als bequeme Grenze vor, und der Vorschlag verfestigte sich zur
@@ -276,7 +274,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Die beiden Werkzeuge stimmen überein. Enthält das 95-%-Konfidenzintervall für eine
           Differenz die 0 nicht, liefert der Test auf „kein Unterschied“ p &lt; 0,05, und umgekehrt.
-          Das Intervall sagt mehr: Es zeigt, welche Effektgrößen mit den Daten verträglich sind.
+          Das Intervall sagt mehr: Es zeigt, welche Effektstärken mit den Daten verträglich sind.
         </p>
       </>
     ),
@@ -305,7 +303,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Dass die Idee der Forscherin stimmt und der Effekt echt ist",
           "Dass es keinen Effekt gibt und jeder Unterschied Zufall ist",
           "Dass die Stichprobe zu klein ist",
-          "Dass der Effekt mindestens 5 % beträgt",
+          "Dass der Effekt mindestens 5\u00a0% beträgt",
         ],
         answer: 1,
         explain: "H₀ ist die langweilige Erklärung, gegen die die Daten ankommen müssen.",
@@ -313,10 +311,10 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Eine Studie meldet p = 0,03. Was bedeutet das?",
         choices: [
-          "Die Nullhypothese ist mit 3 % Wahrscheinlichkeit wahr",
-          "Der Effekt ist mit 97 % Wahrscheinlichkeit echt",
-          "Der Effekt ist 3 % groß",
-          "Gäbe es keinen Effekt, kämen mindestens so extreme Daten in etwa 3 % der Studien vor",
+          "Die Nullhypothese ist mit 3\u00a0% Wahrscheinlichkeit wahr",
+          "Der Effekt ist mit 97\u00a0% Wahrscheinlichkeit echt",
+          "Der Effekt ist 3\u00a0% groß",
+          "Gäbe es keinen Effekt, kämen mindestens so extreme Daten in etwa 3\u00a0% der Studien vor",
         ],
         answer: 3,
         explain: "Der p-Wert wird unter der Annahme berechnet, dass H₀ gilt. Er ist nicht die Wahrscheinlichkeit von H₀.",
@@ -346,8 +344,8 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Eine kleine Studie findet p = 0,40 für eine neue Unterrichtsmethode. Was darf man schließen?",
         choices: [
-          "Die Daten vertragen sich mit keinem Effekt, aber ein Effekt ist nicht ausgeschlossen",
-          "Die Methode wirkt mit 60 % Wahrscheinlichkeit",
+          "Die Daten sind mit „kein Effekt“ verträglich, aber ein Effekt ist nicht ausgeschlossen",
+          "Die Methode wirkt mit 60\u00a0% Wahrscheinlichkeit",
           "Es ist gezeigt, dass die Methode nicht wirkt",
           "Die Studie wurde fehlerhaft durchgeführt",
         ],
@@ -374,14 +372,13 @@ export const unit4De: Record<string, LessonContentDe> = {
         </table>
         <p>
           Die Wahrscheinlichkeit eines Fehlers 1. Art, wenn es keinen Effekt gibt, ist die gewählte
-          Schwelle α: Bei α = 0,05 fällt jeder zwanzigste Test eines nicht vorhandenen Effekts
+          Schwelle α: Bei α = 0,05 fällt jeder zwanzigste Test auf einen nicht vorhandenen Effekt
           „signifikant“ aus. Die Wahrscheinlichkeit eines Fehlers 2. Art heißt β. Diese Sicht auf
           Tests, als Entscheidungen mit zwei Fehlerraten, entwickelten Jerzy Neyman und Egon Pearson
           um 1930.
         </p>
         <p>
-          Die beiden Fehler ziehen gegeneinander. Ein strengeres α bedeutet weniger Fehlalarme und
-          mehr Übersehenes, wie ein unempfindlicher eingestellter Rauchmelder. Welcher Fehler
+          Die beiden Fehler lassen sich nur gegeneinander tauschen. Ein strengeres α bedeutet weniger Fehlalarme und mehr Übersehenes, wie bei einem Rauchmelder, den man unempfindlicher einstellt. Welcher Fehler
           schlimmer ist, hängt vom Fall ab: eine gefährliche Nebenwirkung zu übersehen oder wegen
           einer harmlosen Alarm zu schlagen?
         </p>
@@ -397,8 +394,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <li>Von der Schwelle α. Eine strengere Schwelle kostet Teststärke.</li>
         </ul>
         <p>
-          Nach Konvention plant man eine Studie für eine Teststärke von 80 %. Für einen mittleren
-          Effekt von d = 0,5 bei α = 0,05 braucht das etwa 64 Menschen je Gruppe; für einen kleinen
+          Üblicherweise plant man eine Studie auf eine Teststärke von 80&nbsp;%. Für einen mittleren Effekt von d = 0,5 bei α = 0,05 braucht man dafür etwa 64 Menschen je Gruppe; für einen kleinen
           Effekt von d = 0,2 etwa 400 je Gruppe. Viele veröffentlichte Studien sind weit kleiner.
           Eine Studie mit zu geringer Teststärke ist eine schlechte Wette: Sie wird einen echten
           Effekt vermutlich übersehen, und wenn sie doch einen signifikanten meldet, ist die
@@ -408,7 +404,7 @@ export const unit4De: Record<string, LessonContentDe> = {
 
         <h2>Viele Tests</h2>
         <p>
-          Ein Test eines nicht vorhandenen Effekts schlägt mit Wahrscheinlichkeit 0,05 falschen
+          Ein Test auf einen nicht vorhandenen Effekt schlägt mit Wahrscheinlichkeit 0,05 falschen
           Alarm. Zwanzig solche Tests ergeben mit Wahrscheinlichkeit 1 − 0,95²⁰ ≈ 0,64 mindestens
           einen Fehlalarm. Wer genug testet, findet etwas „Signifikantes“.
         </p>
@@ -419,16 +415,16 @@ export const unit4De: Record<string, LessonContentDe> = {
           <strong> p-Hacking</strong>, und wer es tut, empfindet es selten als Betrug. Zusammen mit
           der Gewohnheit von Fachzeitschriften, signifikante Ergebnisse zu drucken und den Rest in
           der Schublade zu lassen (<strong>Publikationsverzerrung</strong>), ist es ein Hauptgrund
-          dafür, dass viele aufsehenerregende Befunde nicht wieder auftauchten, als andere Gruppen
+          dafür, dass sich viele aufsehenerregende Befunde nicht wieder zeigten, als andere Gruppen
           die Studien wiederholten.
         </p>
-        <p>Es gibt Gegenmittel. Hypothese und Auswertung aufschreiben, bevor Daten gesammelt werden (Präregistrierung). Für die Zahl der Tests korrigieren, am einfachsten, indem man α durch diese Zahl teilt (Bonferroni-Korrektur). Ein einzelnes überraschendes Ergebnis als Spur behandeln, bis es repliziert wurde.</p>
+        <p>Es gibt Gegenmittel. Hypothese und Auswertung aufschreiben, bevor Daten gesammelt werden (Präregistrierung). Die Zahl der Tests berücksichtigen, am einfachsten, indem man α durch diese Zahl teilt (Bonferroni-Korrektur). Ein einzelnes überraschendes Ergebnis als Spur behandeln, bis es repliziert wurde.</p>
 
-        <h2>Signifikant ist nicht wichtig</h2>
+        <h2>Signifikant heißt nicht wichtig</h2>
         <p>
           Mit einer genügend großen Stichprobe wird jeder Unterschied signifikant, der nicht exakt
           null ist. Eine Studie mit 200.000 Menschen mag mit p &lt; 0,001 finden, dass eine Diät das
-          Gewicht um 80 Gramm senkt. Der Effekt ist echt und belanglos. In der anderen Richtung kann
+          Gewicht um 80 Gramm senkt. Der Effekt ist echt und belanglos. Umgekehrt kann
           eine kleine Studie die Signifikanz für einen Effekt verfehlen, der sehr viel ausmachen
           würde.
         </p>
@@ -443,7 +439,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       </>
     ),
     lab: {
-      title: "Zwanzig Tests von nichts",
+      title: "Zwanzig Tests auf nichts",
       intro: (
         <>
           <p>
@@ -454,7 +450,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <ul>
             <li>Führe zehn Serien durch. In wie vielen ist mindestens eine Kachel signifikant?</li>
             <li>Welcher Anteil aller einzelnen Tests ist signifikant? Welcher Zahl nähert er sich?</li>
-            <li>Wechsle zu „0,05 geteilt auf 20 Tests“. Was geschieht mit den Serien mit einer Entdeckung?</li>
+            <li>Wechsle zu „0,05 aufgeteilt auf 20 Tests“. Was geschieht mit den Serien mit einer Entdeckung?</li>
             <li>Was würde diese Korrektur kosten, wenn einer der zwanzig Effekte echt wäre?</li>
           </ul>
         </>
@@ -473,7 +469,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             <li>Mit d = 0,5 und 64 je Gruppe: Welcher Anteil der Experimente findet den Effekt?</li>
             <li>Verkleinere die Gruppen auf 20. Wie viele Experimente übersehen nun einen Effekt, der wirklich da ist?</li>
             <li>Setze d auf 0. Welche Form hat das Histogramm der p-Werte, und welcher Anteil liegt unter α?</li>
-            <li>Wie viele Menschen je Gruppe braucht d = 0,2 für 80 % Teststärke? Reicht der Schieberegler so weit?</li>
+            <li>Wie viele Menschen je Gruppe braucht d = 0,2 für 80&nbsp;% Teststärke? Reicht der Schieberegler so weit?</li>
           </ul>
         </>
       ),
@@ -491,19 +487,19 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "Der Fehlalarm. Seine Wahrscheinlichkeit, wenn es keinen Effekt gibt, ist α.",
       },
       {
-        q: "Was bedeutet eine Teststärke von 80 %?",
+        q: "Was bedeutet eine Teststärke von 80\u00a0%?",
         choices: [
-          "80 % der signifikanten Ergebnisse sind wahr",
-          "Die Nullhypothese ist mit 80 % Wahrscheinlichkeit falsch",
-          "Der Effekt erklärt 80 % der Schwankung",
-          "Gibt es den angenommenen Effekt, entdeckt ihn die Studie mit 80 % Wahrscheinlichkeit",
+          "80\u00a0% der signifikanten Ergebnisse sind wahr",
+          "Die Nullhypothese ist mit 80\u00a0% Wahrscheinlichkeit falsch",
+          "Der Effekt erklärt 80\u00a0% der Schwankung",
+          "Gibt es den angenommenen Effekt, entdeckt ihn die Studie mit 80\u00a0% Wahrscheinlichkeit",
         ],
         answer: 3,
         explain: "Teststärke ist P(signifikant | Effekt vorhanden) = 1 − β.",
       },
       {
         q: "Eine Studie prüft 20 voneinander unabhängige Zielgrößen bei α = 0,05, und in Wahrheit wirkt nichts. Wie wahrscheinlich ist mindestens ein signifikantes Ergebnis?",
-        choices: ["Etwa 5 %", "Etwa 64 %", "Etwa 20 %", "Genau 100 %"],
+        choices: ["Etwa 5\u00a0%", "Etwa 64\u00a0%", "Etwa 20\u00a0%", "Genau 100\u00a0%"],
         answer: 1,
         explain: "1 − 0,95²⁰ ≈ 0,64.",
       },
@@ -513,10 +509,10 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Er muss groß sein",
           "Er muss medizinisch wichtig sein, sonst wäre er nicht so deutlich entdeckt worden",
           "Nichts; bei so vielen Menschen wird auch ein winziger Effekt signifikant",
-          "Er beträgt genau 0,1 %",
+          "Er beträgt genau 0,1\u00a0%",
         ],
         answer: 2,
-        explain: "Signifikanz spiegelt Effektstärke und Stichprobenumfang zusammen. Frage immer nach der Effektstärke selbst.",
+        explain: "In der Signifikanz stecken Effektstärke und Stichprobenumfang zugleich. Frage immer nach der Effektstärke selbst.",
       },
       {
         q: "Welche Maßnahme erhöht die Teststärke einer geplanten Studie, ohne die Fehlalarmrate zu erhöhen?",

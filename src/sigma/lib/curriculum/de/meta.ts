@@ -11,12 +11,12 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
   u0: {
     title: "Daten beschreiben",
     blurb:
-      "Vor jeder Formel kommt ein Bild. Mach aus einer Zahlenliste Punkte und Säulen, finde ihre Mitte und ihre Streuung mit Kennzahlen, die zur Form passen, und lerne die Handvoll Zeichentricks kennen, mit denen ehrliche Zahlen eine unehrliche Geschichte erzählen.",
+      "Vor jeder Formel kommt ein Bild. Mach aus einer Zahlenliste Punkte und Säulen, finde ihre Mitte und ihre Streuung mit Kennzahlen, die zur Form passen, und lerne die Handvoll zeichnerischer Tricks kennen, mit denen ehrliche Zahlen eine unehrliche Geschichte erzählen.",
   },
   u1: {
     title: "Zufall",
     blurb:
-      "Wahrscheinlichkeit ist die Rechenkunst für das, was auf lange Sicht geschieht. Wirf zehntausend Münzen, finde heraus, warum ein positiver Test noch keine Diagnose ist, wechsle die Tür, wenn der Moderator es anbietet, und rechne aus, was ein Glücksspiel wert ist, bevor du dafür zahlst.",
+      "Wahrscheinlichkeit ist die Rechenkunst für das, was auf lange Sicht geschieht. Wirf zehntausendmal eine Münze, finde heraus, warum ein positiver Test noch keine Diagnose ist, wechsle die Tür, wenn der Moderator es anbietet, und rechne aus, was ein Glücksspiel wert ist, bevor du dafür zahlst.",
   },
   u2: {
     title: "Von der Stichprobe zur Welt",
@@ -31,12 +31,12 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
   u4: {
     title: "Schließende Statistik",
     blurb:
-      "Wie man aus einer Stichprobe etwas über die Welt sagt und wie sicher man sein darf. Baue Konfidenzintervalle und finde heraus, was die 95 % wirklich versprechen, prüfe eine Behauptung durch Mischen von Etiketten und lerne, warum zwanzig Tests von nichts meistens etwas finden.",
+      "Wie man aus einer Stichprobe etwas über die Welt sagt und wie sicher man sein darf. Baue Konfidenzintervalle und finde heraus, was die 95\u00a0% wirklich versprechen, prüfe eine Behauptung durch Mischen von Etiketten und lerne, warum zwanzig Tests auf nichts meistens etwas finden.",
   },
   u5: {
     title: "Vergleichen und Erklären",
     blurb:
-      "Die meisten Fragen vergleichen: vorher und nachher, behandelt und unbehandelt, eine Gruppe und eine andere. Schätze einen Unterschied, indem du aus deinen eigenen Daten neu ziehst, prüfe, ob zwei Merkmale zusammenhängen, und sieh, warum nur ein Münzwurf eine Ursache von ihrer Begleitung trennen kann.",
+      "Die meisten Fragen vergleichen: vorher und nachher, behandelt und unbehandelt, eine Gruppe und eine andere. Schätze einen Unterschied, indem du aus deinen eigenen Daten neu ziehst, prüfe, ob zwei Merkmale zusammenhängen, und sieh, warum nur ein Münzwurf eine Ursache von dem trennen kann, was sie bloß begleitet.",
   },
   u6: {
     title: "Belege beurteilen",
@@ -114,7 +114,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "confidence-intervals": {
     title: "Konfidenzintervalle",
     subtitle:
-      "Eine Schätzung mit ihrer Fehlerspanne, der t-Faktor für kleine Stichproben und die genaue Bedeutung von „95 % Konfidenz“, die nicht die ist, die die meisten annehmen.",
+      "Eine Schätzung mit ihrer Fehlerspanne, der t-Faktor für kleine Stichproben und die genaue Bedeutung von „95\u00a0% Konfidenz“, die nicht die ist, die die meisten annehmen.",
   },
   "hypothesis-tests": {
     title: "Hypothesentests und der p-Wert",
@@ -124,18 +124,18 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "power-and-pitfalls": {
     title: "Fehler, Teststärke und Fallstricke",
     subtitle:
-      "Die zwei Arten, auf die ein Test irren kann, wie Stichprobenumfang Teststärke kauft, warum viele Tests von nichts etwas finden und warum signifikant nicht dasselbe ist wie wichtig.",
+      "Die zwei Arten, auf die ein Test irren kann, wie man mit Stichprobenumfang Teststärke kauft, warum viele Tests auf nichts doch etwas finden und warum signifikant nicht dasselbe ist wie wichtig.",
   },
   /* ---- unit 5 ---- */
   "comparing-groups": {
     title: "Zwei Gruppen vergleichen",
     subtitle:
-      "Die Differenz zweier Mittelwerte mit ihrem Intervall, verbundene gegen unabhängige Stichproben, Effektstärke und der Bootstrap: Schließen durch erneutes Ziehen aus den eigenen Daten.",
+      "Die Differenz zweier Mittelwerte mit ihrem Intervall, verbundene und unabhängige Stichproben, Effektstärke und der Bootstrap: Schließen durch erneutes Ziehen aus den eigenen Daten.",
   },
   "categorical-data": {
     title: "Kategoriale Daten und Chi-Quadrat",
     subtitle:
-      "Kreuztabellen, erwartete Häufigkeiten bei „kein Zusammenhang“, die Chi-Quadrat-Größe und der Unterschied zwischen relativem und absolutem Risiko.",
+      "Kreuztabellen, erwartete Häufigkeiten bei „kein Zusammenhang“, die Chi-Quadrat-Prüfgröße und der Unterschied zwischen relativem und absolutem Risiko.",
   },
   "experiments-and-causation": {
     title: "Experimente und Kausalität",

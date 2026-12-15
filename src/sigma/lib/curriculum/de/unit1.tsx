@@ -44,9 +44,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Das Gesetz ist eine Aussage über den <em>Anteil</em>, nicht über die <em>Anzahl</em>. Nach
-          10.000 Würfen liegt der Anteil von Kopf typischerweise innerhalb eines Prozentpunkts um
-          50 %, die Anzahl von Kopf aber typischerweise rund fünfzig von 5.000 entfernt. Die Lücke in
-          der Anzahl wächst, nur langsamer als die Zahl der Würfe, und deshalb schrumpft der Anteil.
+          10.000 Würfen liegt der Anteil der Kopfwürfe typischerweise innerhalb eines Prozentpunkts um 50&nbsp;%, ihre Anzahl aber typischerweise rund fünfzig von 5.000 entfernt. Die Abweichung in der Anzahl wächst, nur langsamer als die Zahl der Würfe, und deshalb schrumpft der Anteil.
         </p>
         <div className="callout warn">
           <span className="co-title">Die Münze hat kein Gedächtnis</span>
@@ -85,7 +83,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Vier Würfe ohne Sechs haben also die Wahrscheinlichkeit (5/6)⁴ ≈ 0,482, und mindestens eine
-          Sechs hat 1 − 0,482 = 0,518: etwas besser als fifty-fifty. Was zu tun ist, wenn Ereignisse
+          Sechs hat 1 − 0,482 = 0,518: etwas besser als fünfzig zu fünfzig. Was zu tun ist, wenn Ereignisse
           nicht unabhängig sind, ist das Thema der nächsten Lektion.
         </p>
 
@@ -112,7 +110,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Beginne mit 10 Würfen und ziehe mehrere neue Reihen. Wie weit kann der Anteil von 0,5 entfernt sein?</li>
-            <li>Gehe hinauf bis 10.000. Was geschieht mit der Lücke im Anteil, was mit der Lücke in der Anzahl?</li>
+            <li>Gehe hinauf bis 10.000. Was geschieht mit der Abweichung im Anteil, was mit der Abweichung in der Anzahl?</li>
             <li>Suche die Anzeige dafür, was auf viermal Kopf in Folge folgte. Ist Zahl „fällig“?</li>
             <li>Wechsle zu zwei Würfeln. Wie lang ist die längste Serie von Siebenen, die du in 10.000 Würfen findest?</li>
           </ul>
@@ -124,7 +122,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Zwei faire Würfel werden geworfen. Wie groß ist die Wahrscheinlichkeit für die Augensumme 7?",
         choices: ["1/11", "1/12", "1/6", "1/7"],
         answer: 2,
-        explain: "Sechs der 36 gleich wahrscheinlichen Paare ergeben 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6.",
+        explain: "Sechs der 36 gleich wahrscheinlichen Paare ergeben 7: (1 | 6), (2 | 5), (3 | 4), (4 | 3), (5 | 2), (6 | 1). 6/36 = 1/6.",
       },
       {
         q: "Eine faire Münze hat fünfmal hintereinander Kopf gezeigt. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?",
@@ -178,7 +176,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "P(dreimal Zahl) = 0,5³ = 0,125, also P(mindestens einmal Kopf) = 1 − 0,125 = 0,875.",
       },
       {
-        prompt: "In einer Klasse spielen 60 % ein Instrument, 50 % treiben Sport, und 30 % tun beides. Wie groß ist die Wahrscheinlichkeit, dass ein zufällig gewähltes Kind mindestens eines von beiden tut?",
+        prompt: "In einer Klasse spielen 60\u00a0% ein Instrument, 50\u00a0% treiben Sport, und 30\u00a0% tun beides. Wie groß ist die Wahrscheinlichkeit, dass ein zufällig gewähltes Kind mindestens eines von beiden tut?",
         answer: 0.8,
         unit: "",
         hint: "Additionsregel: die Überschneidung einmal abziehen.",
@@ -230,8 +228,8 @@ export const unit1De: Record<string, LessonContentDe> = {
           keines von beiden. Es ist P(krank | positiv).
         </p>
         <p>
-          Nimm einen erfundenen Test mit Sensitivität 90 % und Spezifität 91 % und eine Krankheit,
-          die 1 % der Menschen haben. Jongliere nicht mit Prozenten; zähle stattdessen 1.000
+          Nimm einen erfundenen Test mit Sensitivität 90&nbsp;% und Spezifität 91&nbsp;% und eine Krankheit,
+          die 1&nbsp;% der Menschen haben. Jongliere nicht mit Prozenten; zähle stattdessen 1.000
           Menschen.
         </p>
         <table>
@@ -245,9 +243,8 @@ export const unit1De: Record<string, LessonContentDe> = {
           </tbody>
         </table>
         <p>
-          Von den 98 Menschen mit positivem Ergebnis sind nur 9 krank: etwa 9 %. Der Test ist gut,
-          und trotzdem sind die meisten Alarme falsch, weil die Gesunden so viele sind, dass schon
-          ein kleiner Anteil von ihnen die Kranken übertrifft. Der Anteil der Kranken in der
+          Von den 98 Menschen mit positivem Ergebnis sind nur 9 krank: etwa 9&nbsp;%. Der Test ist gut,
+          und trotzdem sind die meisten Alarme falsch, weil es so viele Gesunde gibt, dass schon ein kleiner Anteil von ihnen die Kranken an Zahl übertrifft. Der Anteil der Kranken in der
           getesteten Gruppe, die <strong>Basisrate</strong>, zählt ebenso viel wie die Güte des
           Tests. Wird derselbe Test bei Menschen eingesetzt, von denen jeder fünfte krank ist, sind
           die meisten positiven Ergebnisse richtig.
@@ -256,7 +253,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           <span className="co-title">Zähle Menschen, nicht Prozente</span>
           <p>
             Fast jedes Rätsel zur bedingten Wahrscheinlichkeit wird leicht, wenn man es in Anzahlen
-            gedachter Menschen umschreibt, in einer Tabelle wie der obigen. Das ist keine Krücke für
+            gedachter Menschen umschreibt, in einer Vierfeldertafel wie der obigen. Das ist keine Krücke für
             Anfänger; so vermeiden sorgfältige Leute Fehler.
           </p>
         </div>
@@ -266,7 +263,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           Eine Spielshow: Hinter einer von drei Türen steht ein Auto, hinter den anderen stehen
           Ziegen. Du wählst eine Tür. Der Moderator, der weiß, wo das Auto steht, öffnet eine der
           beiden anderen Türen und zeigt immer eine Ziege. Dann bietet er dir an, zur verbleibenden
-          geschlossenen Tür zu wechseln. Solltest du?
+          geschlossenen Tür zu wechseln. Solltest du das tun?
         </p>
         <p>
           Die meisten sagen, es sei egal: zwei Türen, also je ein halb. Aber deine erste Wahl war mit
@@ -288,15 +285,15 @@ export const unit1De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Tausend Punkte, einer je Mensch, sortiert in die vier Felder der Tabelle. Gefüllte Punkte
+            Tausend Punkte, einer je Mensch, sortiert in die vier Felder der Vierfeldertafel. Gefüllte Punkte
             haben ein positives Testergebnis. Stelle ein, wie häufig die Krankheit ist und wie gut
             der Test; die Anzeigen geben die Wahrscheinlichkeit an, dass ein Mensch mit positivem
             Test wirklich krank ist. Alle Zahlen sind erfunden.
           </p>
           <ul>
             <li>Das Labor beginnt damit, dass jeder Fünfte krank ist. Welcher Anteil der positiven Tests stimmt?</li>
-            <li>Senke nun den Anteil der Kranken schrittweise auf 1 % und dann auf 0,1 %. Beobachte dieselbe Anzeige.</li>
-            <li>Was hilft bei 1 % mehr: die Sensitivität auf 100 % zu heben oder die Spezifität auf 99 %?</li>
+            <li>Senke nun den Anteil der Kranken schrittweise auf 1&nbsp;% und dann auf 0,1&nbsp;%. Beobachte dieselbe Anzeige.</li>
+            <li>Was hilft bei 1&nbsp;% mehr: die Sensitivität auf 100&nbsp;% zu heben oder die Spezifität auf 99&nbsp;%?</li>
             <li>Was sagt dir ein negativer Test in jeder dieser Einstellungen?</li>
           </ul>
         </>
@@ -331,23 +328,23 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "Die Bedingung steht hinter dem Strich: B ist bekannt, nach A wird gefragt.",
       },
       {
-        q: "Eine Krankheit betrifft 1 % der Menschen. Ein guter Test fällt bei einem zufällig gewählten Menschen positiv aus. Warum ist dieser Mensch trotzdem wahrscheinlich gesund?",
+        q: "Eine Krankheit betrifft 1\u00a0% der Menschen. Ein guter Test fällt bei einem zufällig gewählten Menschen positiv aus. Warum ist dieser Mensch trotzdem wahrscheinlich gesund?",
         choices: [
           "Weil Tests meistens falsch liegen",
           "Weil Sensitivität und Spezifität zusammen immer genau hundert Prozent ergeben",
           "Weil ein positives Ergebnis bedeutet, dass der Test versagt hat",
-          "Weil die wenigen Fehlalarme unter den vielen Gesunden die Kranken übertreffen",
+          "Weil die wenigen Fehlalarme unter den vielen Gesunden zahlreicher sind als die Kranken",
         ],
         answer: 3,
         explain: "Ein kleiner Anteil einer sehr großen Gruppe kann mehr Menschen sein als ein großer Anteil einer sehr kleinen Gruppe.",
       },
       {
-        q: "Ein Test hat eine Sensitivität von 90 %. Was sagt das?",
+        q: "Ein Test hat eine Sensitivität von 90\u00a0%. Was sagt das?",
         choices: [
-          "90 % der Kranken haben ein positives Ergebnis",
-          "90 % der positiven Ergebnisse gehören zu Kranken",
-          "90 % der Gesunden haben ein negatives Ergebnis",
-          "90 % aller Ergebnisse sind richtig",
+          "90\u00a0% der Kranken haben ein positives Ergebnis",
+          "90\u00a0% der positiven Ergebnisse gehören zu Kranken",
+          "90\u00a0% der Gesunden haben ein negatives Ergebnis",
+          "90\u00a0% aller Ergebnisse sind richtig",
         ],
         answer: 0,
         explain: "Sensitivität ist P(positiv | krank). Die zweite Antwort ist P(krank | positiv), eine andere Zahl.",
@@ -382,11 +379,11 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "3/5 · 2/4 = 6/20 = 0,3.",
       },
       {
-        prompt: "An einer Schule kommen 40 % der Kinder mit dem Bus. Von ihnen kommen 25 % mindestens einmal im Monat zu spät, von den anderen 10 %. Welcher Anteil aller Kinder kommt mindestens einmal im Monat zu spät?",
+        prompt: "An einer Schule kommen 40\u00a0% der Kinder mit dem Bus. Von ihnen kommen 25\u00a0% mindestens einmal im Monat zu spät, von den anderen 10\u00a0%. Welcher Anteil aller Kinder kommt mindestens einmal im Monat zu spät?",
         answer: 0.16,
         unit: "",
         hint: "Addiere die beiden Gruppen: 0,4 · 0,25 und 0,6 · 0,10.",
-        explain: "0,10 + 0,06 = 0,16, also 16 %.",
+        explain: "0,10 + 0,06 = 0,16, also 16\u00a0%.",
       },
     ],
   },
@@ -398,8 +395,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         <h2>Eine Zahl, die vom Zufall abhängt</h2>
         <p>
           Eine <strong>Zufallsgröße</strong> (Zufallsvariable) ist eine Zahl, deren Wert ein
-          Zufallsexperiment bestimmt: die Augensumme zweier Würfel, die Anzahl von Kopf in zehn
-          Würfen, der Gewinn in einer Lotterie. Ihre <strong>Verteilung</strong> listet jeden
+          Zufallsexperiment bestimmt: die Augensumme zweier Würfel, die Anzahl der Kopfwürfe bei zehn Würfen, der Gewinn in einer Lotterie. Ihre <strong>Verteilung</strong> listet jeden
           möglichen Wert mit seiner Wahrscheinlichkeit auf. Das ist der theoretische Zwilling des
           Histogramms aus Einheit 0: Das Histogramm zeigt, was geschehen ist, die Verteilung, was auf
           lange Sicht geschieht.
@@ -432,7 +428,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Eine Versicherung rechnet genauso, nur umgekehrt: Der Käufer nimmt einen kleinen sicheren
-          Verlust hin, die Prämie, um eine kleine Chance auf einen ruinösen Verlust loszuwerden. Ein
+          Verlust hin, die Prämie, um das kleine Risiko eines ruinösen Verlusts loszuwerden. Ein
           negativer Erwartungswert kann ein vernünftiger Kauf sein, wenn es die Streuung ist, die
           wehtut.
         </p>
@@ -473,7 +469,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Der radioaktive Zerfall ist das großartigste Beispiel dieser Lektion: Jeder Kern hat
-          dieselbe feste Chance, in der nächsten Sekunde zu zerfallen, und aus gewaltigen Anzahlen
+          dieselbe feste Wahrscheinlichkeit, in der nächsten Sekunde zu zerfallen, und aus gewaltigen Anzahlen
           entsteht die regelmäßige Halbwertszeit. Siehe die Vector-Lektion zur Halbwertszeit.
         </p>
       </>
@@ -508,7 +504,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           <ul>
             <li>Roulette, 10 Spiele, mehrere neue Serien: Wie oft endet der Spieler im Plus?</li>
             <li>Nun 10.000 Spiele. Wo liegt der Kontostand im Vergleich zur erwarteten Geraden?</li>
-            <li>Baue ein eigenes Spiel mit 25 % Gewinnchance. Welche Auszahlung macht es fair?</li>
+            <li>Baue ein eigenes Spiel mit 25&nbsp;% Gewinnchance. Welche Auszahlung macht es fair?</li>
             <li>Vergleiche die Standardabweichung je Spiel beim Münzspiel und beim Rubbellos. Was bedeutet ein großer Wert für den Spieler?</li>
           </ul>
         </>
@@ -544,7 +540,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "Feste Versuchszahl, Erfolg oder nicht, gleiche Wahrscheinlichkeit, unabhängig. Ziehen ohne Zurücklegen ändert die Wahrscheinlichkeit.",
       },
       {
-        q: "Eine faire Münze wird 400-mal geworfen. Wie groß ist ungefähr die Standardabweichung der Anzahl von Kopf?",
+        q: "Eine faire Münze wird 400-mal geworfen. Wie groß ist ungefähr die Standardabweichung der Anzahl der Kopfwürfe?",
         choices: ["100", "200", "10", "20"],
         answer: 2,
         explain: "√(400 · 0,5 · 0,5) = √100 = 10.",

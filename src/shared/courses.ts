@@ -276,7 +276,7 @@ export const COURSES: CourseInfo[] = [
     field: { en: "Statistics & Probability", de: "Statistik & Wahrscheinlichkeit" },
     blurb: {
       en: "Statistics from the dot plot up: chance, samples, inference and how to judge evidence.",
-      de: "Statistik vom Punktdiagramm aufwärts: Zufall, Stichproben, Schließen und das Beurteilen von Belegen.",
+      de: "Statistik vom Punktdiagramm aufwärts: Zufall, Stichproben, schließende Statistik und das Beurteilen von Belegen.",
     },
     group: "machines",
     tagline: {
@@ -285,7 +285,7 @@ export const COURSES: CourseInfo[] = [
     },
     capstone: {
       en: "Ends with your own numbers: 200 rolls of two dice tallied against the theory at the kitchen table, and a small study of your own, from the question to an honest report with an interval and its limits.",
-      de: "Endet mit eigenen Zahlen: 200 Würfe zweier Würfel, am Küchentisch gegen die Theorie gezählt, und eine eigene kleine Studie, von der Frage bis zum ehrlichen Bericht mit Intervall und Grenzen.",
+      de: "Endet mit eigenen Zahlen: 200 Würfe mit zwei Würfeln, am Küchentisch gezählt und mit der Theorie verglichen, und eine eigene kleine Studie, von der Frage bis zum ehrlichen Bericht mit Intervall und Grenzen.",
     },
     lessonsTotal: 21,
     unitsTotal: 7,

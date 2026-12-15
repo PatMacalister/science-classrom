@@ -47,8 +47,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             Verbundene Daten wie zwei unabhängige Gruppen zu behandeln verschenkt den größten Teil
             ihrer Information. Unabhängige Gruppen wie verbundene zu behandeln ist schlicht falsch,
             denn nichts verbindet Person 3 der einen Gruppe mit Person 3 der anderen. Das Verbinden
-            hat seine eigene Falle: Die Reihenfolge der beiden Messungen (Übung, Ermüdung) muss
-            gewechselt oder ausgelost werden.
+            hat seine eigene Falle: Die Reihenfolge der beiden Messungen (Übung, Ermüdung) muss abgewechselt oder ausgelost werden.
           </p>
         </div>
 
@@ -71,7 +70,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Der Bootstrap</h2>
         <p>
           Die Formeln oben beruhen auf der t-Verteilung und auf Mittelwerten. Was ist mit dem Median,
-          einem Verhältnis oder Daten, die unbequem schief sind? 1979 schlug der amerikanische
+          einem Verhältnis oder Daten, die unangenehm schief sind? 1979 schlug der amerikanische
           Statistiker Bradley Efron ein Verfahren vor, das die Formel durch Rechenleistung ersetzt.
         </p>
         <p>
@@ -81,7 +80,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           den eigenen Daten <em>mit Zurücklegen</em>, sodass manche Werte zwei- oder dreimal
           vorkommen und andere gar nicht. Berechne die Kennzahl für diese neue Stichprobe. Wiederhole
           das zweitausendmal. Die Streuung der zweitausend Ergebnisse zeigt, wie stark die Kennzahl
-          von Stichprobe zu Stichprobe schwankt, und die mittleren 95 % davon sind ein
+          von Stichprobe zu Stichprobe schwankt, und die mittleren 95&nbsp;% davon sind ein
           Konfidenzintervall.
         </p>
         <p>
@@ -104,7 +103,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Erfundene Reaktionszeiten in Hundertstelsekunden: zwölf ohne und zwölf mit Aufwärmen.
             Das Histogramm zeigt die Differenz der Mittelwerte in 2.000 Bootstrap-Stichproben; seine
-            mittleren 95 % sind das Intervall. Dieselben Zahlen lassen sich als zwei getrennte
+            mittleren 95&nbsp;% sind das Intervall. Dieselben Zahlen lassen sich als zwei getrennte
             Gruppen lesen oder als dieselben zwölf Menschen, zweimal gemessen.
           </p>
           <ul>
@@ -118,7 +117,7 @@ export const unit5De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "Zwölf Läufer werden über 100 m in alten und in neuen Schuhen gestoppt. Wie sollten die Daten ausgewertet werden?",
+        q: "Zwölf Läufer werden über 100\u00a0m in alten und in neuen Schuhen gestoppt. Wie sollten die Daten ausgewertet werden?",
         choices: [
           "Als zwei unabhängige Gruppen von je zwölf Läufern",
           "Als eine Stichprobe von 24 Zeiten",
@@ -155,7 +154,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Die Differenz ist sicher positiv",
           "Es gibt sicher keinen Unterschied",
-          "Die Daten vertragen sich mit keinem Unterschied, aber auch mit einem beträchtlichen positiven",
+          "Die Daten sind mit „kein Unterschied“ verträglich, aber auch mit einem beträchtlichen positiven",
           "Die Studie muss mit verbundenen Daten wiederholt werden",
         ],
         answer: 2,
@@ -197,8 +196,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           </tbody>
         </table>
         <p>
-          Vergleiche <strong>Anteile innerhalb der Zeilen</strong>, nicht rohe Anzahlen: 60 % der
-          Kinder mit Haustier bevorzugen die Berge, 40 % der anderen. Ist das ein Zusammenhang oder
+          Vergleiche <strong>Anteile innerhalb der Zeilen</strong>, nicht rohe Anzahlen: 60&nbsp;% der
+          Kinder mit Haustier bevorzugen die Berge, 40&nbsp;% der anderen. Ist das ein Zusammenhang oder
           das, was der Zufall mit 100 Kindern anstellt?
         </p>
 
@@ -217,7 +216,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           geschrieben.
         </p>
 
-        <h2>Die Chi-Quadrat-Größe</h2>
+        <h2>Die Chi-Quadrat-Prüfgröße</h2>
         <p>
           Nun misst man, wie weit die beobachteten Häufigkeiten O von den erwarteten entfernt sind:
         </p>
@@ -234,8 +233,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           Ist 4 groß? Hängen die Merkmale nicht zusammen, folgt χ² der
           <strong> Chi-Quadrat-Verteilung</strong>, deren Form von den <strong>Freiheitsgraden</strong>
           abhängt: (Zeilen − 1) · (Spalten − 1). Das ist die Zahl der Felder, die man frei ausfüllen
-          kann, bevor die Summen den Rest festlegen; in einer 2 × 2-Tabelle eines. Bei einem
-          Freiheitsgrad kommen Werte über 3,84 in 5 % der Fälle vor. χ² = 4 ergibt also einen p-Wert
+          kann, bevor die Summen den Rest festlegen; in einer 2 × 2-Tabelle (Vierfeldertafel) eines. Bei einem
+          Freiheitsgrad kommen Werte über 3,84 in 5&nbsp;% der Fälle vor. χ² = 4 ergibt also einen p-Wert
           knapp unter 0,05. Eingeführt wurde der Test 1900 von Karl Pearson.
         </p>
         <p>
@@ -259,7 +258,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           erkranken.
         </p>
         <ul>
-          <li><strong>Relatives Risiko</strong>: Die Behandlung halbiert das Risiko; eine Senkung um 50 %.</li>
+          <li><strong>Relatives Risiko</strong>: Die Behandlung halbiert das Risiko; eine Senkung um 50&nbsp;%.</li>
           <li><strong>Absolute Risikosenkung</strong>: Das Risiko sinkt um eins von tausend; 0,1 Prozentpunkte.</li>
         </ul>
         <p>
@@ -271,7 +270,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Prozent und Prozentpunkte</span>
           <p>
-            Ein Anstieg von 10 % auf 12 % ist ein Anstieg um 2 <em>Prozentpunkte</em> und um 20
+            Ein Anstieg von 10&nbsp;% auf 12&nbsp;% ist ein Anstieg um 2 <em>Prozentpunkte</em> und um 20
             <em> Prozent</em>. Die beiden zu verwechseln gehört zu den häufigsten Fehlern in
             Berichten über Zahlen.
           </p>
@@ -311,7 +310,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         explain: "(3 − 1) · (4 − 1) = 6.",
       },
       {
-        q: "Ein Chi-Quadrat-Test einer großen Tabelle ergibt p = 0,001. Was ist gezeigt?",
+        q: "Ein Chi-Quadrat-Test für eine große Tabelle ergibt p = 0,001. Was ist gezeigt?",
         choices: [
           "Der Zusammenhang ist stark",
           "Die Daten sprechen deutlich gegen „kein Zusammenhang“; Stärke und Richtung zeigen erst die Anteile",
@@ -319,15 +318,15 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Alle Felder weichen von ihren erwarteten Häufigkeiten ab",
         ],
         answer: 1,
-        explain: "Der Test sagt nur, dass ein solches Muster selten wäre, wenn es keinen Zusammenhang gäbe. Bei vielen Fällen gibt schon ein schwacher Zusammenhang ein winziges p.",
+        explain: "Der Test sagt nur, dass ein solches Muster selten wäre, wenn es keinen Zusammenhang gäbe. Bei vielen Fällen ergibt schon ein schwacher Zusammenhang ein winziges p.",
       },
       {
         q: "Ein Medikament senkt das Risiko einer Krankheit von 4 auf 2 von 10.000. Welche Aussage stimmt?",
         choices: [
-          "Das relative Risiko sinkt um 2 % und das absolute um 50 %",
-          "Relatives und absolutes Risiko sinken beide um 50 %",
+          "Das relative Risiko sinkt um 2\u00a0% und das absolute um 50\u00a0%",
+          "Relatives und absolutes Risiko sinken beide um 50\u00a0%",
           "Relatives und absolutes Risiko sinken beide um denselben Betrag, 0,02 Prozentpunkte",
-          "Das relative Risiko sinkt um 50 % und das absolute um 0,02 Prozentpunkte",
+          "Das relative Risiko sinkt um 50\u00a0% und das absolute um 0,02 Prozentpunkte",
         ],
         answer: 3,
         explain: "Relativ das halbe Risiko; absolut 2 von 10.000, das sind 0,02 Prozentpunkte.",
@@ -341,7 +340,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Wenn erwartete Häufigkeiten klein sind, etwa unter 5",
         ],
         answer: 3,
-        explain: "Bei kleinen erwarteten Häufigkeiten nimmt die Größe nur wenige verschiedene Werte an, und die glatte Kurve passt schlecht.",
+        explain: "Bei kleinen erwarteten Häufigkeiten nimmt die Prüfgröße nur wenige verschiedene Werte an, und die glatte Kurve passt schlecht.",
       },
     ],
     problems: [
@@ -364,7 +363,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         answer: 0.4,
         unit: "",
         hint: "Teile die beiden Anteile: 12/400 durch 30/400.",
-        explain: "0,03 / 0,075 = 0,4. Die Behandelten haben 40 % des Risikos der Unbehandelten.",
+        explain: "0,03 / 0,075 = 0,4. Die Behandelten haben 40\u00a0% des Risikos der Unbehandelten.",
       },
     ],
   },
@@ -391,8 +390,8 @@ export const unit5De: Record<string, LessonContentDe> = {
         <p>
           Störvariablen können mehr als übertreiben. Sie können ein Ergebnis umkehren. In einem
           erfundenen Krankenhaus werden zwei Behandlungen verglichen. Behandlung A ist bei leichten
-          Fällen besser (93 % werden gesund gegenüber 87 %) und bei schweren Fällen besser (73 %
-          gegenüber 69 %). Trotzdem sieht in der Gesamtzahl B besser aus. Wie das?
+          Fällen besser (93&nbsp;% werden gesund gegenüber 87&nbsp;%) und bei schweren Fällen besser (73&nbsp;%
+          gegenüber 69&nbsp;%). Trotzdem sieht in der Gesamtzahl B besser aus. Wie das?
         </p>
         <p>
           Die Ärzte gaben die stärkere Behandlung A vor allem schweren Fällen und B vor allem
@@ -447,13 +446,12 @@ export const unit5De: Record<string, LessonContentDe> = {
           den 1950er-Jahren ohne randomisiertes Experiment am Menschen nachgewiesen, durch Belege,
           die zusammenpassten: ein sehr starker Zusammenhang, immer wieder gefunden in verschiedenen
           Bevölkerungen; mehr Rauchen, mehr Risiko; die Ursache vor der Wirkung; sinkendes Risiko
-          nach dem Aufhören; ein plausibler biologischer Mechanismus; und das Scheitern jeder
-          vorgeschlagenen Störvariable daran, das Muster wegzuerklären.
+          nach dem Aufhören; ein plausibler biologischer Mechanismus; und keine der vorgeschlagenen Störvariablen konnte das Muster wegerklären.
         </p>
         <div className="callout note">
           <span className="co-title">Fragen an eine Kausalbehauptung</span>
           <p>
-            War es ein Experiment oder eine Beobachtung? Wenn eine Beobachtung: Was unterscheidet die
+            War es ein Experiment oder eine Beobachtung? Falls es eine Beobachtung war: Was unterscheidet die
             Gruppen sonst noch? Könnte die Wirkung die „Ursache“ verursachen? Geht mehr von der
             Ursache mit mehr von der Wirkung einher? Hat jemand dasselbe in anderen Daten gefunden?
           </p>
@@ -472,7 +470,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <ul>
             <li>Beginne mit gleichen Anteilen schwerer Fälle. Welche Behandlung sieht insgesamt besser aus?</li>
             <li>Gib A vor allem schwere Fälle und B vor allem leichte. Ab wann kippt das Gesamtbild?</li>
-            <li>Kannst du A insgesamt um mehr besser aussehen lassen, als es innerhalb einer der beiden Fallarten ist?</li>
+            <li>Kannst du A insgesamt mit größerem Vorsprung dastehen lassen, als es ihn innerhalb einer der beiden Fallgruppen hat?</li>
             <li>Welchen Vergleich würde eine zufällige Zuteilung der Patienten ergeben?</li>
           </ul>
         </>
@@ -540,7 +538,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Um die Erwartung, behandelt zu werden, in beiden Gruppen gleich zu halten",
         ],
         answer: 3,
-        explain: "Menschen fühlen sich oft schon besser, weil sie behandelt werden. Das Placebo hält das gleich, sodass der Unterschied dem Medikament gehört.",
+        explain: "Menschen fühlen sich oft schon besser, weil sie behandelt werden. Das Placebo hält das gleich, sodass der Unterschied dem Medikament zuzuschreiben ist.",
       },
       {
         q: "Eine Beobachtungsstudie findet, dass Menschen, die frühstücken, bessere Noten haben. Was ist der vorsichtigste Schluss?",

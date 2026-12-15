@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { NumericProblem } from "@/sigma/lib/curriculum/types";
-import { useT } from "@/sigma/lib/i18n";
+import { useLang, useT, type Lang } from "@/sigma/lib/i18n";
+import { deNum } from "@/sigma/lib/labStrings";
 import { useProgress } from "@/shared/progress";
 
 /**
@@ -46,10 +47,11 @@ export function parseReadings(input: string): number[] {
   return out;
 }
 
-/** Plain number with grouping — "4,600 km", "0.0125 m/s". */
-function fmtAnswer(value: number, unit: string): string {
-  const n = Number.isInteger(value) ? value.toLocaleString("en-US") : String(Number(value.toPrecision(4)));
-  return unit ? `${n} ${unit}` : n;
+/** Plain number with grouping — "4,600 km", "0.0125 m/s"; in German "4.600 km", "0,0125 m/s". */
+function fmtAnswer(value: number, unit: string, lang: Lang): string {
+  const en = Number.isInteger(value) ? value.toLocaleString("en-US") : String(Number(value.toPrecision(4)));
+  const n = lang === "de" ? deNum(en) : en;
+  return unit ? `${n}${lang === "de" ? "\u00a0" : " "}${unit}` : n;
 }
 
 type Verdict = "unsolved" | "wrong" | "solved";
@@ -65,6 +67,7 @@ function ProblemRow({
 }) {
   const progress = useProgress();
   const t = useT();
+  const { lang } = useLang();
   const key = `prob:${lessonSlug}:${index}`;
   const solvedBefore = progress.getCheck(key);
   const [input, setInput] = useState("");
@@ -99,7 +102,7 @@ function ProblemRow({
       <div className="prob-answer">
         {solved ? (
           <span className="prob-solved">
-            ✓ {fmtAnswer(problem.answer, problem.unit)} — {problem.explain}
+            ✓ {fmtAnswer(problem.answer, problem.unit, lang)} — {problem.explain}
           </span>
         ) : (
           <>
@@ -129,7 +132,7 @@ function ProblemRow({
       {!solved && verdict === "wrong" ? (
         <p className="prob-feedback">
           {attempts >= 3
-            ? t("probReveal", { answer: fmtAnswer(problem.answer, problem.unit), explain: problem.explain })
+            ? t("probReveal", { answer: fmtAnswer(problem.answer, problem.unit, lang), explain: problem.explain })
             : t("probWrong")}
         </p>
       ) : null}

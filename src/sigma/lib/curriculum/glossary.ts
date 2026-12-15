@@ -21,7 +21,7 @@ const ENTRIES: GlossEntry[] = [
   { variants: ["ȳ"], tip: "the mean of the y values", de: "der Mittelwert der y-Werte" },
   { variants: ["ŷ"], tip: "the value the line predicts for y", de: "der Wert, den die Gerade für y vorhersagt" },
   { variants: ["SE"], tip: "the standard error: the standard deviation of a statistic across samples", de: "der Standardfehler: die Standardabweichung einer Kennzahl über Stichproben hinweg" },
-  { variants: ["IQR"], tip: "the interquartile range: third quartile minus first quartile", de: "der Interquartilsabstand: drittes Quartil minus erstes Quartil" },
+  { variants: ["IQR"], tip: "the interquartile range: third quartile minus first quartile", de: "der Quartilsabstand (Interquartilsabstand): drittes Quartil minus erstes Quartil" },
   { variants: ["χ²"], tip: "chi-square: the summed squared gaps between observed and expected counts, each divided by the expected count", de: "Chi-Quadrat: die aufsummierten quadrierten Abstände zwischen beobachteten und erwarteten Häufigkeiten, jeweils geteilt durch die erwartete" },
   { variants: ["H₀"], tip: "the null hypothesis: no effect, no difference", de: "die Nullhypothese: kein Effekt, kein Unterschied" },
   { variants: ["σ²"], tip: "the variance of the population", de: "die Varianz der Grundgesamtheit" },

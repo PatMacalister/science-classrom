@@ -46,19 +46,19 @@ export const unit2De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Ein Ergebnis von 130 in einem Test mit Mittelwert 100 und Standardabweichung 15 hat z = 2.
-          Eine Körpergröße von 186 cm in einer Gruppe mit Mittelwert 170 cm und Standardabweichung
-          8 cm hat ebenfalls z = 2. In ihrer jeweiligen Gruppe sind beide gleich ungewöhnlich.
+          Eine Körpergröße von 186&nbsp;cm in einer Gruppe mit Mittelwert 170&nbsp;cm und Standardabweichung
+          8&nbsp;cm hat ebenfalls z = 2. In ihrer jeweiligen Gruppe sind beide gleich ungewöhnlich.
         </p>
 
         <h2>68, 95, 99,7</h2>
         <p>In jeder Normalverteilung liegen</p>
         <ul>
-          <li>etwa <strong>68 %</strong> der Werte innerhalb einer Standardabweichung um den Mittelwert,</li>
-          <li>etwa <strong>95 %</strong> innerhalb von zwei (genauer: innerhalb von 1,96),</li>
-          <li>etwa <strong>99,7 %</strong> innerhalb von drei.</li>
+          <li>etwa <strong>68&nbsp;%</strong> der Werte innerhalb einer Standardabweichung um den Mittelwert,</li>
+          <li>etwa <strong>95&nbsp;%</strong> innerhalb von zwei (genauer: innerhalb von 1,96),</li>
+          <li>etwa <strong>99,7&nbsp;%</strong> innerhalb von drei.</li>
         </ul>
         <p>
-          Wegen der Symmetrie liegen etwa 2,5 % mehr als zwei Standardabweichungen über dem
+          Wegen der Symmetrie liegen etwa 2,5&nbsp;% mehr als zwei Standardabweichungen über dem
           Mittelwert und ebenso viele darunter. Werte jenseits von drei Standardabweichungen kommen
           etwa dreimal unter tausend vor. Diese <strong>Sigma-Regel</strong> (68-95-99,7-Regel)
           genügt für die meisten Abschätzungen; genaue Flächen für jedes z liefert eine Tabelle oder
@@ -69,8 +69,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <p>
           Das Wort „normal“ ist unglücklich: Es legt nahe, Daten müssten so aussehen. Viele tun es
           nicht. Einkommen, Wartezeiten, die Größe von Städten und die Stärke von Erdbeben sind stark
-          schief. Reaktionszeiten können nicht negativ sein. In solchen Daten kommen Werte „fünf
-          Standardabweichungen draußen“, die das Normalmodell praktisch unmöglich nennt, regelmäßig
+          schief. Reaktionszeiten können nicht negativ sein. In solchen Daten kommen Werte „fünf Standardabweichungen weit draußen“, die das Normalmodell praktisch unmöglich nennt, regelmäßig
           vor.
         </p>
         <div className="callout warn">
@@ -79,7 +78,7 @@ export const unit2De: Record<string, LessonContentDe> = {
             Bevor du die 68-95-99,7-Regel auf Daten anwendest, zeichne das Histogramm. Ein Gipfel,
             ungefähr symmetrisch, kein langer Ausläufer? Dann ist die Regel eine gute Näherung. Sonst
             liefert sie selbstsichere falsche Antworten, und die Fehler sind in den Ausläufern am
-            größten, genau dort, wo seltene und teure Ereignisse wohnen.
+            größten, genau dort, wo seltene und teure Ereignisse liegen.
           </p>
         </div>
       </>
@@ -95,9 +94,9 @@ export const unit2De: Record<string, LessonContentDe> = {
             vergleichen.
           </p>
           <ul>
-            <li>Benutze die Schnellintervalle ± 1, ± 2 und ± 3. Erhältst du 68, 95 und 99,7 %?</li>
-            <li>Über welchem z liegen ungefähr 5 % der Fläche? Und ungefähr 2,5 %?</li>
-            <li>Lege „Messfehler“ hinter die Kurve. Wie gut passt der Anteil in ± 2 zum Modell?</li>
+            <li>Benutze die Schnellintervalle ±&nbsp;1, ±&nbsp;2 und ±&nbsp;3. Erhältst du 68, 95 und 99,7&nbsp;%?</li>
+            <li>Über welchem z liegen ungefähr 5&nbsp;% der Fläche? Und ungefähr 2,5&nbsp;%?</li>
+            <li>Lege „Messfehler“ hinter die Kurve. Wie gut passt der Anteil in ±&nbsp;2 zum Modell?</li>
             <li>Nun „Wartezeiten“. Vergleiche Modell und Daten oberhalb von z = 2. Was ist größer, und um welchen Faktor?</li>
           </ul>
         </>
@@ -118,7 +117,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       },
       {
         q: "Welcher Anteil der Werte einer Normalverteilung liegt ungefähr innerhalb von zwei Standardabweichungen um den Mittelwert?",
-        choices: ["50 %", "68 %", "99,7 %", "95 %"],
+        choices: ["50\u00a0%", "68\u00a0%", "99,7\u00a0%", "95\u00a0%"],
         answer: 3,
         explain: "Die mittlere Stufe der 68-95-99,7-Regel.",
       },
@@ -147,19 +146,19 @@ export const unit2De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Die Körpergrößen einer Gruppe sind ungefähr normalverteilt mit Mittelwert 170 cm und Standardabweichung 8 cm. Welchen z-Wert hat 186 cm?",
+        prompt: "Die Körpergrößen einer Gruppe sind ungefähr normalverteilt mit Mittelwert 170\u00a0cm und Standardabweichung 8\u00a0cm. Welchen z-Wert hat 186\u00a0cm?",
         answer: 2,
         unit: "",
         hint: "z = (x − μ) / σ.",
         explain: "(186 − 170) / 8 = 2.",
       },
       {
-        prompt: "Dieselbe Gruppe (Mittelwert 170 cm, Standardabweichung 8 cm). Welcher Anteil der Menschen ist nach der Sigma-Regel zwischen 162 cm und 178 cm groß? Gib eine Dezimalzahl an.",
+        prompt: "Dieselbe Gruppe (Mittelwert 170\u00a0cm, Standardabweichung 8\u00a0cm). Welcher Anteil der Menschen ist nach der Sigma-Regel zwischen 162\u00a0cm und 178\u00a0cm groß? Gib eine Dezimalzahl an.",
         answer: 0.68,
         unit: "",
         tolerancePct: 2,
         hint: "162 und 178 liegen eine Standardabweichung links und rechts vom Mittelwert.",
-        explain: "Innerhalb von ± 1 σ liegen etwa 68 %, also 0,68.",
+        explain: "Innerhalb von ±\u00a01 σ liegen etwa 68\u00a0%, also 0,68.",
       },
       {
         prompt: "Ein Test hat Mittelwert 500 und Standardabweichung 100. Welches Ergebnis hat z = −1,5?",
@@ -188,10 +187,10 @@ export const unit2De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Schließende Statistik, das Thema des restlichen Kurses, ist die Kunst, aus der Kennzahl
-          etwas über den Parameter zu sagen, einschließlich dessen, wie falsch man liegen könnte.
+          etwas über den Parameter zu sagen, und dazuzusagen, wie weit man danebenliegen könnte.
         </p>
 
-        <h2>Zwei Arten danebenzuliegen</h2>
+        <h2>Zwei Arten, danebenzuliegen</h2>
         <p>
           Stell dir Bogenschützen vor, die auf eine Scheibe schießen. Die Pfeile der einen Gruppe
           sind weit verstreut, aber um die Mitte herum. Die Pfeile einer anderen sitzen eng
@@ -209,8 +208,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Warum zufällig?</h2>
         <p>
           In einer <strong>einfachen Zufallsstichprobe</strong> hat jedes Mitglied der
-          Grundgesamtheit dieselbe Chance, ausgewählt zu werden, und die Auswahl trifft ein
-          Zufallsgerät, kein Mensch. Das hat zwei Folgen. Keine Eigenschaft der Leute, bekannt oder
+          Grundgesamtheit dieselbe Chance, ausgewählt zu werden, und die Auswahl trifft ein Zufallsverfahren, kein Mensch. Das hat zwei Folgen. Keine Eigenschaft der Leute, bekannt oder
           unbekannt, kann steuern, wer hineinkommt, also gibt es keine Verzerrung durch die Auswahl.
           Und weil der Zufall die einzige Fehlerquelle ist, lässt sich die Größe dieses Fehlers mit
           den Werkzeugen aus Einheit 1 berechnen.
@@ -223,7 +221,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Wie Stichproben schiefgehen</h2>
         <ul>
           <li><strong>Gelegenheitsstichproben</strong>: wer leicht zu erreichen ist. Freunde, Mitschüler, Besucher einer einzigen Website.</li>
-          <li><strong>Selbstauswahl</strong>: Die Leute entscheiden selbst, ob sie mitmachen. Online-Umfragen und Produktbewertungen beantworten die mit starker Meinung.</li>
+          <li><strong>Selbstauswahl</strong>: Die Leute entscheiden selbst, ob sie mitmachen. An Online-Umfragen und Produktbewertungen beteiligen sich vor allem Leute mit starker Meinung.</li>
           <li><strong>Antwortausfall</strong>: Es wurde eine ordentliche Zufallsstichprobe gezogen, aber viele antworten nicht, und die Antwortenden unterscheiden sich von den anderen.</li>
           <li><strong>Untererfassung</strong>: Ein Teil der Grundgesamtheit kann gar nicht in die Stichprobe gelangen, etwa Menschen ohne Telefon bei einer Telefonumfrage.</li>
           <li><strong>Überlebensverzerrung</strong>: Sichtbar sind nur die, die es geschafft haben. Wer erfolgreiche Firmen untersucht, um das Erfolgsrezept zu finden, übersieht die gescheiterten, die demselben Rezept folgten.</li>
@@ -232,7 +230,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           Ein berühmter Fall ist die Umfrage der amerikanischen Zeitschrift Literary Digest vor der
           Präsidentschaftswahl 1936. Mehr als zwei Millionen Menschen schickten ihre Stimmkarten
           zurück, und die Zeitschrift sagte einen klaren Sieg für Alf Landon voraus. Franklin
-          Roosevelt gewann mit einem Erdrutsch. Die Adressen stammten aus der eigenen Leserschaft der Zeitschrift, aus Telefonbüchern und
+          Roosevelt errang einen Erdrutschsieg. Die Adressen stammten aus der eigenen Leserschaft der Zeitschrift, aus Telefonbüchern und
           Autozulassungen, Listen, die in der Wirtschaftskrise eher die Bessergestellten erfassten, und nur eine Minderheit der Angeschriebenen hatte geantwortet. George Gallup
           sagte mit einer viel kleineren, sorgfältiger gewählten Stichprobe den Sieger richtig
           voraus.
@@ -282,13 +280,13 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Sie verwandelt sich in Streuung",
         ],
         answer: 0,
-        explain: "Verzerrung ist systematisch. Mehr von derselben falschen Auswahl gibt eine genauere falsche Antwort.",
+        explain: "Verzerrung ist systematisch. Mehr von derselben falschen Auswahl ergibt eine genauere falsche Antwort.",
       },
       {
-        q: "Eine Website fragt ihre Besucher: „Soll die Stadt einen neuen Skatepark bauen?“ 84 % klicken Ja. Was ist das Hauptproblem?",
+        q: "Eine Website fragt ihre Besucher: „Soll die Stadt einen neuen Skatepark bauen?“ 84\u00a0% klicken auf Ja. Was ist das Hauptproblem?",
         choices: [
           "Die Teilnehmer haben sich selbst ausgewählt",
-          "84 % sind zu viel, um wahr zu sein",
+          "84\u00a0% sind zu viel, um wahr zu sein",
           "Die Frage hat nur zwei Antworten",
           "Online-Klicks lassen sich nicht genau zählen",
         ],
@@ -310,7 +308,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Eine Zufallsstichprobe von 1.000 beschreibt ein Land mit 80 Millionen etwa so gut wie eine Stadt mit 80.000. Warum?",
         choices: [
           "Weil die Menschen eines ganzen Landes einheitlicher sind als die einer einzelnen Stadt",
-          "Weil 1.000 immer 1 % der Grundgesamtheit sind",
+          "Weil 1.000 immer 1\u00a0% der Grundgesamtheit sind",
           "Weil große Grundgesamtheiten weniger streuen",
           "Weil die Genauigkeit vom Stichprobenumfang abhängt, nicht vom erfassten Bruchteil",
         ],
@@ -327,7 +325,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Eine Verteilung, die man nie sieht</h2>
         <p>
           Ziehe eine Zufallsstichprobe vom Umfang 25 und berechne ihren Mittelwert. Ziehe weitere 25:
-          ein etwas anderer Mittelwert. Stell dir vor, du tust das tausende Male und zeichnest ein
+          ein etwas anderer Mittelwert. Stell dir vor, du tust das Tausende Male und zeichnest ein
           Histogramm aller Mittelwerte. Dieses Histogramm ist die
           <strong> Stichprobenverteilung</strong> des Mittelwerts. In der Praxis hat man eine
           Stichprobe und einen Mittelwert, man sieht sie also nie. Aber wer ihre Form kennt, weiß,
@@ -338,8 +336,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Ihre Mitte und ihre Breite</h2>
         <p>
           Zwei Tatsachen gelten für Zufallsstichproben aus jeder Grundgesamtheit mit Mittelwert μ und
-          Standardabweichung σ. Erstens: Die Stichprobenmittel liegen um μ herum; der
-          Stichprobenmittelwert ist unverzerrt. Zweitens: Ihre Standardabweichung ist
+          Standardabweichung σ. Erstens: Die Stichprobenmittel liegen um μ herum; das Stichprobenmittel ist unverzerrt (erwartungstreu). Zweitens: Ihre Standardabweichung ist
         </p>
         <div className="formula">
           SE = σ / √n
@@ -358,8 +355,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           Die dritte Tatsache ist die überraschende. Welche Form die Grundgesamtheit auch hat (flach,
           schief, zweigipflig), die Stichprobenverteilung des Mittelwerts nähert sich mit wachsendem
           n einer Normalverteilung. Das ist der <strong>Zentrale Grenzwertsatz</strong>. Er geht auf
-          de Moivres Arbeit über Münzwürfe zurück und wurde um 1810 von Pierre-Simon Laplace in
-          allgemeine Form gebracht.
+          de Moivres Arbeit über Münzwürfe zurück und wurde um 1810 von Pierre-Simon Laplace in eine allgemeine Form gebracht.
         </p>
         <p>
           Er erklärt, warum die Glockenkurve in der Natur so häufig ist. Eine Körpergröße, ein
@@ -381,15 +377,14 @@ export const unit2De: Record<string, LessonContentDe> = {
           einziger riesiger Wert jeden Durchschnitt beherrschen, und das Mitteln hilft weniger, als
           σ/√n verspricht. In den extremsten Fällen, etwa bei der Cauchy-Verteilung hinter der
           Einstellung „Schwere Ränder“ im Labor, streut der Mittelwert von hundert Werten genauso
-          weit wie ein einzelner Wert. Die Größen finanzieller Verluste oder
-          von Naturkatastrophen kommen diesem Verhalten unangenehm nahe. Mitteln zähmt nicht alles.
+          weit wie ein einzelner Wert. Die Höhe finanzieller Verluste oder das Ausmaß von Naturkatastrophen kommt diesem Verhalten unangenehm nahe. Mitteln zähmt nicht alles.
         </p>
         <div className="callout note">
           <span className="co-title">Drei verschiedene Streuungen</span>
           <p>
             Halte sie auseinander. σ ist die Streuung der Einzelwerte in der Grundgesamtheit. s ist
             die Streuung der Werte in deiner Stichprobe, deine Schätzung für σ. Der Standardfehler
-            σ/√n ist die Streuung des Stichprobenmittelwerts. Eine größere Stichprobe lässt σ, wo es
+            σ/√n ist die Streuung des Stichprobenmittels. Eine größere Stichprobe lässt σ, wo es
             ist, legt s genauer fest und verkleinert den Standardfehler.
           </p>
         </div>
@@ -448,7 +443,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Große Stichproben machen die Daten selbst normalverteilt",
           "Jede Grundgesamtheit ist ungefähr normalverteilt",
-          "Der Stichprobenmittelwert ist bei großem n gleich dem Mittelwert der Grundgesamtheit",
+          "Das Stichprobenmittel ist bei großem n gleich dem Mittelwert der Grundgesamtheit",
           "Mittelwerte großer Zufallsstichproben sind ungefähr normalverteilt, welche Form die Grundgesamtheit auch hat",
         ],
         answer: 3,

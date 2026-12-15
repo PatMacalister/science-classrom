@@ -71,8 +71,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           breite Klassen verschlucken die Form: Zwei Gipfel können zu einer einzigen Säule
           verschmelzen. Zu schmale Klassen machen aus zufälligen Lücken scheinbare Struktur, mit
           einem Gipfel überall dort, wo zufällig drei Werte zusammenfallen. Eine einzige richtige
-          Breite gibt es nicht. Eine gute Gewohnheit ist, mehrere auszuprobieren und nur den
-          Merkmalen zu trauen, die bestehen bleiben: Ein zweiter Gipfel, der bei einer Breite
+          Breite gibt es nicht. Eine gute Gewohnheit ist, mehrere auszuprobieren und nur den Auffälligkeiten zu trauen, die bestehen bleiben: Ein zweiter Gipfel, der bei einer Breite
           erscheint und bei der nächsten verschwindet, war vermutlich nie da.
         </p>
         <p>
@@ -144,7 +143,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Das Histogramm wurde falsch gezeichnet",
         ],
         answer: 1,
-        explain: "Ein Merkmal, das eine andere Klassenbreite oder eine neue Stichprobe nicht übersteht, ist Rauschen.",
+        explain: "Eine Auffälligkeit, die eine andere Klassenbreite oder eine neue Stichprobe nicht übersteht, ist Rauschen.",
       },
     ],
   },
@@ -155,7 +154,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       <>
         <h2>Zwei Zahlen für eine ganze Verteilung</h2>
         <p>
-          Ein Histogramm zeigt alles, aber es passt in keinen Satz. Um zwei Klassen, zwei Jahre oder
+          Ein Histogramm zeigt alles, aber es passt in keinen Satz. Um zwei Schulklassen, zwei Jahre oder
           zwei Behandlungen zu vergleichen, braucht man eine Zahl dafür, wo die Daten liegen, die
           <strong> Mitte</strong> (Lage), und eine Zahl dafür, wie weit sie darum verstreut sind, die
           <strong> Streuung</strong>. Für beides gibt es mehrere Kandidaten, und sie verhalten sich
@@ -180,7 +179,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           Der <strong>Median</strong> ist der mittlere Wert, sobald die Daten sortiert sind. Bei
           einer geraden Anzahl ist er der Mittelwert der beiden mittleren. Die Hälfte der Daten liegt
           darunter, die Hälfte darüber. Er achtet nur auf die Reihenfolge; ob der größte Wert 60 oder
-          60.000 beträgt, bewegt den Median nicht. Kennzahlen mit dieser Eigenschaft heißen
+          60.000 beträgt, ändert den Median nicht. Kennzahlen mit dieser Eigenschaft heißen
           <strong> robust</strong>.
         </p>
         <p>
@@ -263,7 +262,7 @@ export const unit0De: Record<string, LessonContentDe> = {
             Standardabweichung und Boxplot werden sofort neu berechnet.
           </p>
           <ul>
-            <li>Schicke den größten Punkt auf 100. Um wie viel bewegt sich der Mittelwert, um wie viel der Median?</li>
+            <li>Schiebe den größten Punkt auf 100. Um wie viel bewegt sich der Mittelwert, um wie viel der Median?</li>
             <li>Was ändert sich prozentual stärker: die Standardabweichung oder der Quartilsabstand?</li>
             <li>Ordne die Punkte so an, dass Mittelwert und Median gleich sind, die Streuung aber so groß wie möglich ist.</li>
             <li>Kannst du einen Punkt so verschieben, dass sich der Median ändert und der Mittelwert nicht? Warum nicht?</li>
@@ -303,7 +302,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Die Breite der mittleren Hälfte der Daten",
         ],
         answer: 3,
-        explain: "IQR = Q3 − Q1: der Bereich, der die mittleren 50 % der Werte enthält.",
+        explain: "IQR = Q3 − Q1: der Bereich, der die mittleren 50\u00a0% der Werte enthält.",
       },
       {
         q: "Jeder Wert eines Datensatzes wird um 10 erhöht. Was geschieht mit der Standardabweichung?",
@@ -376,7 +375,7 @@ export const unit0De: Record<string, LessonContentDe> = {
 
         <h2>Gruppen vergleichen</h2>
         <p>
-          Stehen zwei Boxplots an einer Achse, frage dreierlei. Sind die Mediane verschieden? Ist der
+          Stehen zwei Boxplots an derselben Achse, stelle drei Fragen. Sind die Mediane verschieden? Ist der
           Unterschied groß im Vergleich zur Länge der Boxen? Überlappen sich die Boxen? Zwei Gruppen,
           deren Mediane sich um zwei Punkte unterscheiden, während ihre Boxen zwanzig Punkte lang
           sind, überlappen sich größtenteils: Die Gruppe zu kennen sagt wenig über den einzelnen
@@ -416,16 +415,15 @@ export const unit0De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Eine Prüfliste für jedes Diagramm</span>
           <p>
-            Wo beginnt jede Achse? Was sind die Einheiten? Welcher Ausschnitt wurde gewählt, und was
-            liegt außerhalb? Wer hat das Diagramm gemacht, und was soll ich daraus schließen? Wie
+            Wo beginnt jede Achse? Welche Einheiten haben die Achsen? Welcher Ausschnitt wurde gewählt, und was
+            liegt außerhalb? Wer hat das Diagramm erstellt, und was soll ich daraus schließen? Wie
             sähen dieselben Zahlen anders gezeichnet aus?
           </p>
         </div>
 
         <h2>Worauf man sonst achten sollte</h2>
         <p>
-          Zwei senkrechte Achsen mit verschiedenen Maßstäben lassen zwei beliebige Linien sich
-          kreuzen, berühren oder parallel laufen, ganz nach Wunsch des Gestalters. Dreidimensionale
+          Mit zwei senkrechten Achsen in verschiedenen Maßstäben kann man zwei beliebige Linien einander kreuzen, berühren oder parallel laufen lassen, ganz nach Wunsch des Gestalters. Dreidimensionale
           Tortendiagramme vergrößern die vorderen Stücke. Und ein Diagramm mit Anzahlen, wo Anteile
           nötig wären (mehr Unfälle in einer größeren Stadt), führt in die Irre, bevor jemand einen
           Stift anfasst. Nichts davon braucht böse Absicht: Die Voreinstellungen von
@@ -443,7 +441,7 @@ export const unit0De: Record<string, LessonContentDe> = {
             und was die Zeichnung zeigt.
           </p>
           <ul>
-            <li>Zwei Säulen: Schneide die Achse bei 80 % ab. Wie viel höher sieht Säule B aus, und um wie viel größer ist ihr Wert wirklich?</li>
+            <li>Zwei Säulen: Schneide die Achse bei 80&nbsp;% ab. Wie viel höher sieht Säule B aus, und um wie viel größer ist ihr Wert wirklich?</li>
             <li>Trendlinie: Zeige nur die Monate 14 bis 19. Was würde ein Leser über die zwei Jahre insgesamt schließen?</li>
             <li>Behalte alle 24 Monate und wechsle zwischen breitem und hohem Diagramm. Welche Anzeige ändert sich, welche nicht?</li>
             <li>Bilder: Lass den Apfel in Höhe und Breite wachsen. Warum zeigt die Flächenanzeige × 4 bei einer Ernte, die sich verdoppelt hat?</li>
@@ -456,18 +454,18 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Was enthält die Box eines Boxplots?",
         choices: ["Alle Werte außer den Ausreißern", "Die Werte innerhalb einer Standardabweichung um den Mittelwert", "Das kleinste Viertel der Daten", "Die mittlere Hälfte der Daten"],
         answer: 3,
-        explain: "Die Box reicht vom ersten bis zum dritten Quartil: die mittleren 50 %.",
+        explain: "Die Box reicht vom ersten bis zum dritten Quartil: die mittleren 50\u00a0%.",
       },
       {
-        q: "Ein Säulendiagramm vergleicht 82 % und 86 %, und seine Werteachse beginnt bei 80 %. Wie verhalten sich die Säulenlängen?",
+        q: "Ein Säulendiagramm vergleicht 82\u00a0% und 86\u00a0%, und seine Werteachse beginnt bei 80\u00a0%. Wie verhalten sich die Säulenlängen?",
         choices: [
-          "Die zweite Säule ist nur etwa 5 % länger",
+          "Die zweite Säule ist nur etwa 5\u00a0% länger",
           "Die zweite Säule ist dreimal so lang",
           "Die zweite Säule ist doppelt so lang",
           "Beide Säulen sind gleich lang",
         ],
         answer: 1,
-        explain: "Die gezeichneten Längen sind 2 und 6 Einheiten: ein Verhältnis von 3 bei einem echten Unterschied von etwa 5 %.",
+        explain: "Die gezeichneten Längen sind 2 und 6 Einheiten: ein Verhältnis von 3 bei einem echten Unterschied von etwa 5\u00a0%.",
       },
       {
         q: "Welche Eigenschaft einer Verteilung kann ein Boxplot NICHT zeigen?",
