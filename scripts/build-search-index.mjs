@@ -462,6 +462,7 @@ const REFERENCES = {
   nimbus: { file: "clouds.ts", route: "clouds", page: "Cloud atlas", pageDe: "Wolkenatlas", idKey: "id" },
   biome: { file: "fieldGuide.ts", route: "field-guide", page: "Field guide", pageDe: "Feldführer", idKey: "id" },
   kernel: { file: "toolbox.ts", route: "toolbox", page: "Toolbox", pageDe: "Werkzeugkasten", idKey: "id" },
+  sigma: { file: "formulas.ts", route: "formulas", page: "Formula sheet", pageDe: "Formelsammlung", idKey: "id" },
   saga: { file: "devices.ts", route: "devices", page: "Story Toolbox", pageDe: "Erzähl-Werkzeugkasten", idKey: "id" },
 };
 

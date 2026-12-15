@@ -44,7 +44,7 @@ export const COURSE_GROUPS: { id: string; label: { en: string; de: string } }[] 
   { id: "matter", label: { en: "Matter and energy", de: "Materie und Energie" } },
   { id: "life", label: { en: "Life", de: "Leben" } },
   { id: "earth", label: { en: "Earth and sky", de: "Erde und Himmel" } },
-  { id: "machines", label: { en: "Machines and code", de: "Maschinen und Code" } },
+  { id: "machines", label: { en: "Machines, code and data", de: "Maschinen, Code und Daten" } },
 ];
 
 export const COURSES: CourseInfo[] = [
@@ -268,6 +268,28 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "sigma",
+    name: "Sigma Academy",
+    emoji: "🎲",
+    accent: "#f97316",
+    field: { en: "Statistics & Probability", de: "Statistik & Wahrscheinlichkeit" },
+    blurb: {
+      en: "Statistics from the dot plot up: chance, samples, inference and how to judge evidence.",
+      de: "Statistik vom Punktdiagramm aufwärts: Zufall, Stichproben, Schließen und das Beurteilen von Belegen.",
+    },
+    group: "machines",
+    tagline: {
+      en: "Statistics and probability from the dot plot up — describing data, chance and conditional probability, the normal distribution and sampling, correlation and regression, confidence intervals and hypothesis tests, experiments and Bayesian thinking, with a seeded simulation in every lesson and a formula sheet with a memory hook for every idea.",
+      de: "Statistik und Wahrscheinlichkeit vom Punktdiagramm aufwärts — Daten beschreiben, Zufall und bedingte Wahrscheinlichkeit, Normalverteilung und Stichproben, Korrelation und Regression, Konfidenzintervalle und Hypothesentests, Experimente und bayessches Denken, mit einer wiederholbaren Simulation in jeder Lektion und einer Formelsammlung mit einer Eselsbrücke für jede Idee.",
+    },
+    capstone: {
+      en: "Ends with your own numbers: 200 rolls of two dice tallied against the theory at the kitchen table, and a small study of your own, from the question to an honest report with an interval and its limits.",
+      de: "Endet mit eigenen Zahlen: 200 Würfe zweier Würfel, am Küchentisch gegen die Theorie gezählt, und eine eigene kleine Studie, von der Frage bis zum ehrlichen Bericht mit Intervall und Grenzen.",
+    },
+    lessonsTotal: 21,
+    unitsTotal: 7,
+  },
 ];
 
 /** Suggested orders through several courses, shown on the landing page. */
@@ -285,6 +307,15 @@ export const COURSE_PATHS: {
       de: "Erst Physik, dann Schaltungen, dann Maschinen, die sich bewegen, dann der Code in ihnen.",
     },
     courses: ["vector", "spark", "servo", "kernel"],
+  },
+  {
+    id: "data",
+    title: { en: "From chance to code", de: "Vom Zufall zum Code" },
+    blurb: {
+      en: "How to reason about data and uncertainty, then how machines store and process it.",
+      de: "Erst der Umgang mit Daten und Unsicherheit, dann wie Maschinen sie speichern und verarbeiten.",
+    },
+    courses: ["sigma", "kernel"],
   },
   {
     id: "living",
