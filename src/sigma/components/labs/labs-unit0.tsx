@@ -1,16 +1,25 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas, { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Slider, Toggle } from "@/sigma/components/controls";
 import { focusRing, useCanvasKeys } from "@/sigma/components/labs/keys";
-import { SeedBar, SeedReadout, backdrop, boxPlot, dotStack, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, boxPlot, dotStack, useSeed, type Region } from "@/sigma/components/labs/common";
 import { fiveNumbers, histogram, mean, median, sd } from "@/sigma/lib/stats/describe";
 import { shapedData, type Shape } from "@/sigma/lib/stats/sims";
 import { clamp, fmtNum } from "@/sigma/lib/sim/helpers";
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_DISTRIBUTION: Region[] = [{ x: 70, y: 0, w: 780, h: 440, padL: 46, padR: 16 }];
+const R_CENTRE: Region[] = [{ x: 70, y: 20, w: 760, h: 420, padL: 16, padR: 16, sy: 0.85 }];
+const R_BARS: Region[] = [{ x: 250, y: 0, w: 400, h: 440, padL: 52, padR: 20 }];
+// the trend chart keeps its proportions, so that the slope on screen is the slope in the readout
+const R_TREND_WIDE: Region[] = [{ x: 90, y: -8, w: 750, h: 530, padL: 30, padR: 10, square: true }];
+const R_TREND_TALL: Region[] = [{ x: 250, y: 10, w: 400, h: 440, square: true }];
+const R_PICTURES: Region[] = [{ x: 100, y: 10, w: 700, h: 430, square: true }];
 
 /* =====================================================================
  * Lab 0.1 — One data set, many histograms. 120 invented values as a dot
@@ -63,9 +72,8 @@ export function DistributionLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_DISTRIBUTION}
         draw={draw}
         label="The same 120 invented values as a row of stacked dots and, below, as a histogram whose bars change with the chosen bin width"
       />
@@ -202,9 +210,8 @@ export function CentreSpreadLab() {
   return (
     <>
       <div {...keys.wrap}>
-        <SimCanvas
-          width={900}
-          height={440}
+        <LabCanvas
+          regions={R_CENTRE}
           draw={draw}
           label={CS_SCENE}
           onPointerDown={(p) => {
@@ -320,7 +327,8 @@ export function HonestGraphLab() {
         D.label(ctx, `${v} %`, x + wBar / 2, P.py(f, v) - 12, { size: 14, bold: true, mono: true });
         D.label(ctx, name, x + wBar / 2, f.y + f.h + 18, { size: 13, maxW: 160 });
       });
-      if (!zero) D.label(ctx, "the axis starts at 80 %", 760, 340, { size: 12, color: D.COL.bad, maxW: 220 });
+      // beside the bars on a desktop, under them in the phone layout (which shows only the chart's own width)
+      if (!zero) D.label(ctx, "the axis starts at 80 %", D.narrow() ? 450 : 760, D.narrow() ? 412 : 340, { size: 12, color: D.COL.bad, maxW: 220 });
     } else if (chart === "trend") {
       D.label(ctx, "Visitors per month in thousands (invented data)", 450, 36, { size: 14, bold: true, maxW: 760 });
       const xTicks: number[] = [];
@@ -332,7 +340,9 @@ export function HonestGraphLab() {
       P.axes(ctx, tf, { xTicks: tall && !cherry ? xTicks.filter((v) => v % 6 === 0) : xTicks, yTicks, xLabel: "month" });
       P.line(ctx, tf, shown.map((v, i): [number, number] => [from + 1 + i, v]), D.COL.accent, 3);
       shown.forEach((v, i) => P.mark(ctx, tf, from + 1 + i, v, D.COL.accent, 4));
-      if (cherry) D.label(ctx, "only months 14 to 19 are shown", 450, 414, { size: 12, color: D.COL.bad, maxW: 400 });
+      // phone layout: the chart is drawn smaller, so the note keeps its distance below the axis caption in screen pixels
+      const nv = D.narrow();
+      if (cherry) D.label(ctx, "only months 14 to 19 are shown", 450, nv ? tf.y + tf.h + 56 / nv.sy : 414, { size: 12, color: D.COL.bad, maxW: 400, grow: "down" });
     } else {
       D.label(ctx, "Apple harvest in tonnes (invented data)", 450, 36, { size: 14, bold: true, maxW: 760 });
       const baseR = 62;
@@ -352,9 +362,8 @@ export function HonestGraphLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={chart === "bars" ? R_BARS : chart === "pictures" ? R_PICTURES : tall ? R_TREND_TALL : R_TREND_WIDE}
         draw={draw}
         label="One of three charts of invented data: two bars, a line over 24 months, or two apples of different size, drawn with the chosen axis start, range, shape and picture scaling"
       />

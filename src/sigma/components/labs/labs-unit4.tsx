@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
 import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Slider } from "@/sigma/components/controls";
-import { SeedBar, SeedReadout, backdrop, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, useSeed, type Region } from "@/sigma/components/labs/common";
 import { histogram, mean } from "@/sigma/lib/stats/describe";
 import { tCrit } from "@/sigma/lib/stats/dist";
 import { POP_MEAN, experimentData, intervalBatch, pValues, powerApprox, shuffleDiffs, shuffleOnce, welch, type Population } from "@/sigma/lib/stats/sims";
@@ -11,6 +10,18 @@ import { fmtInt, fmtNum, fmtP, fmtPct, fmtSigned } from "@/sigma/lib/sim/helpers
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_INTERVALS: Region[] = [{ x: 80, y: 16, w: 780, h: 386, padL: 50, padR: 10 }];
+const R_PERMUTATION: Region[] = [
+  { x: 6, y: 14, w: 504, h: 446 },
+  { x: 520, y: 26, w: 340, h: 380, padL: 20, padR: 20, sy: 0.8 },
+];
+const R_NOISE: Region[] = [{ x: 34, y: 0, w: 832, h: 524, padL: 2, padR: 2 }];
+const R_POWER: Region[] = [
+  { x: 80, y: 20, w: 360, h: 386, padL: 22, padR: 22, sy: 0.8 },
+  { x: 540, y: 20, w: 310, h: 386, padL: 44, padR: 20, sy: 0.8 },
+];
 
 /* =====================================================================
  * Lab 4.1 — A hundred intervals. 100 samples from a population whose mean
@@ -65,9 +76,8 @@ export function IntervalsLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_INTERVALS}
         draw={draw}
         label="One hundred confidence intervals as vertical lines, each from its own random sample, with a level line at the true mean; intervals that do not reach the line are drawn in red"
       />
@@ -148,7 +158,8 @@ export function PermutationLab() {
       D.wrapText(ctx, "If the nap did nothing, the labels would be arbitrary. Shuffle them and see what differences chance alone produces.", 60, 260, 380, 20, { size: 13, color: D.COL.muted });
     }
     for (let v = 0; v <= 30; v += 10) D.label(ctx, String(v), ax(v), 414, { size: 12, color: D.COL.muted, mono: true });
-    D.label(ctx, "words remembered", 418, 414, { size: 12, color: D.COL.muted, align: "left", maxW: 110 });
+    if (D.narrow()) D.label(ctx, "words remembered", 250, 438, { size: 12, color: D.COL.muted, maxW: 380 });
+    else D.label(ctx, "words remembered", 418, 414, { size: 12, color: D.COL.muted, align: "left", maxW: 110 });
     // the null distribution
     const f: P.Frame = { x: 520, y: 60, w: 340, h: 290, x0: -10, x1: 10, y0: 0, y1: Math.max(5, ...counts) * 1.12 };
     P.axes(ctx, f, { xTicks: [-10, -5, 0, 5, 10], fmtX: (v) => String(v).replace("-", "−"), xLabel: "difference after shuffling", title: "what chance alone produces", grid: false });
@@ -162,9 +173,8 @@ export function PermutationLab() {
   const add = (m: number) => setK(Math.min(5000, k + m));
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_PERMUTATION}
         draw={draw}
         label="On the left the scores of the two groups of an experiment as dots and, below them, the same scores with the group labels shuffled; on the right a histogram of the differences produced by all shuffles so far, with the observed difference marked"
       />
@@ -232,23 +242,26 @@ export function NoiseTestsLab() {
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
     D.label(ctx, "20 comparisons of two groups that do not differ at all", 450, 34, { size: 14, bold: true, maxW: 800 });
+    // five tiles to a row on a desktop, four in the phone layout (a tile has to hold "p = 0.123" at a legible size)
+    const cols = D.narrow() ? 4 : 5;
+    const pitch = 830 / cols;
+    const w = pitch - 12;
     ps.forEach((p, i) => {
-      const x = 40 + (i % 5) * 166;
-      const y = 60 + Math.floor(i / 5) * 84;
+      const x = 40 + (i % cols) * pitch;
+      const y = 60 + Math.floor(i / cols) * 84;
       const hit = p < alpha;
-      D.cell(ctx, x, y, 154, 72, "", { fill: hit ? D.alpha(D.COL.bad, 0.28) : D.COL.cell, stroke: hit ? D.COL.bad : D.COL.line, width: hit ? 3 : 1.5 });
-      D.label(ctx, `${ctl("test")} ${i + 1}`, x + 77, y + 16, { size: 12, color: D.COL.muted, maxW: 140 });
-      D.label(ctx, `p = ${fmtP(p)}`, x + 77, y + 38, { size: 16, bold: true, mono: true, color: hit ? D.COL.text : D.COL.muted, maxW: 140 });
-      D.label(ctx, hit ? "“significant”" : "", x + 77, y + 58, { size: 12, color: D.COL.bad, bold: true, maxW: 140 });
+      D.cell(ctx, x, y, w, 72, "", { fill: hit ? D.alpha(D.COL.bad, 0.28) : D.COL.cell, stroke: hit ? D.COL.bad : D.COL.line, width: hit ? 3 : 1.5 });
+      D.label(ctx, `${ctl("test")} ${i + 1}`, x + w / 2, y + 16, { size: 12, color: D.COL.muted, maxW: w - 14 });
+      D.label(ctx, `p = ${fmtP(p)}`, x + w / 2, y + 38, { size: 16, bold: true, mono: true, color: hit ? D.COL.text : D.COL.muted, maxW: w - (D.narrow() ? 30 : 14) });
+      D.label(ctx, hit ? "“significant”" : "", x + w / 2, y + 58, { size: 12, color: D.COL.bad, bold: true, maxW: w - 14 });
     });
-    D.label(ctx, `${ctl("counted as a discovery when p is below")} ${alpha < 0.01 ? alpha.toFixed(4) : alpha.toFixed(2)}`, 450, 414, { size: 13, color: D.COL.muted, maxW: 800 });
+    D.label(ctx, `${ctl("counted as a discovery when p is below")} ${alpha < 0.01 ? alpha.toFixed(4) : alpha.toFixed(2)}`, 450, 414 + (20 / cols - 4) * 84, { size: 13, color: D.COL.muted, maxW: 800 });
   };
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_NOISE}
         draw={draw}
         label="Twenty tiles, one for each test comparing two groups drawn from the same population, each showing its p-value; tiles whose p-value is below the chosen threshold are marked as significant"
       />
@@ -325,9 +338,8 @@ export function PowerLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_POWER}
         draw={draw}
         label="On the left a histogram of the p-values of 1,000 simulated experiments with the part below the threshold picked out; on the right a curve of power against the number of people per group, with a dot for the simulated value"
       />

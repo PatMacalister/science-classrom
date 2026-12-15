@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type RefObject } from "react";
 import { useTl } from "@/sigma/components/controls";
+import * as D from "@/sigma/lib/sim/draw";
 
 /**
  * A keyboard of its own for a lab whose canvas is a board of discrete things
@@ -104,15 +105,16 @@ export function focusFrame(ctx: CanvasRenderingContext2D, x: number, y: number, 
 
 /** The same ring around a round target. */
 export function focusRing(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, scale: number) {
-  const lw = Math.max(3, 2.5 / Math.max(0.05, scale));
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.strokeStyle = "#05080d";
-  ctx.lineWidth = lw * 2;
-  ctx.stroke();
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = lw;
-  ctx.stroke();
-  ctx.restore();
+  // in the phone layout (see draw.ts) the ring stays round and its line is measured in screen pixels
+  const lw = D.narrow() ? 3 : Math.max(3, 2.5 / Math.max(0.05, scale));
+  D.upright(ctx, x, y, () => {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "#05080d";
+    ctx.lineWidth = lw * 2;
+    ctx.stroke();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  });
 }

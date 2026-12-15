@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
 import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Slider, Toggle } from "@/sigma/components/controls";
-import { SeedBar, SeedReadout, backdrop, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, useSeed, type Region } from "@/sigma/components/labs/common";
 import { binomPmf } from "@/sigma/lib/stats/dist";
 import {
   DEVICE_P,
@@ -20,6 +19,19 @@ import { fmtInt, fmtNum, fmtPct, fmtSigned } from "@/sigma/lib/sim/helpers";
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_COIN: Region[] = [{ x: 90, y: 20, w: 760, h: 400, padL: 62, padR: 26 }];
+const R_BASE_RATE: Region[] = [
+  { x: 40, y: 16, w: 820, h: 340, square: true },
+  { x: 40, y: 352, w: 820, h: 140 },
+];
+const R_MONTY: Region[] = [
+  { x: 50, y: 14, w: 410, h: 404, padL: 4, padR: 4 },
+  { x: 540, y: 36, w: 300, h: 346, padL: 46, padR: 14, sy: 0.8 },
+];
+const R_BINOMIAL: Region[] = [{ x: 90, y: 20, w: 760, h: 400, padL: 62, padR: 14 }];
+const R_GAME: Region[] = [{ x: 100, y: 20, w: 750, h: 400, padL: 70, padR: 28 }];
 
 /* =====================================================================
  * Lab 1.1 — Ten thousand flips. A seeded run of coin flips or dice rolls;
@@ -84,9 +96,8 @@ export function CoinLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_COIN}
         draw={draw}
         label="The share of hits in a run of coin flips or dice rolls, plotted against the number of trials on a scale where each step is ten times as many, with the probability as a level line and a band that narrows to the right"
       />
@@ -167,21 +178,24 @@ export function BaseRateLab() {
       [D.COL.s1, "healthy, test positive", true, fp],
       ["#3a4a60", "healthy, test negative", false, tn],
     ];
+    // four in a row on a desktop, two rows of two in the phone layout
+    const phone = !!D.narrow();
     legend.forEach(([color, text, filled, count], i) => {
-      const x = 60 + i * 212;
-      if (filled) D.dot(ctx, x, 374, 7, color);
-      else D.ring(ctx, x, 374, 6.5, color, 2);
-      D.label(ctx, text, x + 14, 374, { size: 12, align: "left", maxW: 190 });
-      D.label(ctx, String(count), x + 14, 396, { size: 15, bold: true, mono: true, align: "left" });
+      const x = phone ? 60 + (i % 2) * 410 : 60 + i * 212;
+      const y = phone ? 374 + Math.floor(i / 2) * 50 : 374;
+      const dx = phone ? 28 : 14;
+      if (filled) D.dot(ctx, x, y, 7, color);
+      else D.ring(ctx, x, y, 6.5, color, 2);
+      D.label(ctx, text, x + dx, y, { size: 12, align: "left", maxW: phone ? 370 : 190 });
+      D.label(ctx, String(count), x + dx, y + 22, { size: 15, bold: true, mono: true, align: "left" });
     });
-    D.label(ctx, "filled = positive test", 450, 420, { size: 12, color: D.COL.muted, maxW: 500 });
+    D.label(ctx, "filled = positive test", 450, phone ? 474 : 420, { size: 12, color: D.COL.muted, maxW: 500 });
   };
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_BASE_RATE}
         draw={draw}
         label="One thousand people as dots in four groups: sick with a positive test, sick with a negative test, healthy with a positive test and healthy with a negative test, with the count of each group"
       />
@@ -245,17 +259,23 @@ export function MontyLab() {
       ctx.fillStyle = color;
       ctx.fillRect(x, P.py(f, v), w, P.py(f, 0) - P.py(f, v));
       D.label(ctx, name, x + w / 2, f.y + f.h + 18, { size: 14, bold: true, maxW: 130 });
-      if (games) D.label(ctx, v.toFixed(3), x + w / 2, P.py(f, v) - 12, { size: 14, bold: true, mono: true });
     });
     P.hline(ctx, f, 1 / 3, D.COL.muted, "1/3");
     P.hline(ctx, f, 2 / 3, D.COL.muted, "2/3");
+    // the values go on last, on a backing, so that the dashed reference lines never run through the digits
+    if (games) {
+      shares.forEach(([, v], i) => {
+        const x = P.px(f, i + 0.2);
+        const w = P.px(f, i + 0.8) - x;
+        D.label(ctx, v.toFixed(3), x + w / 2, P.py(f, v) - 12, { size: 14, bold: true, mono: true, plate: "rgba(11,17,25,0.9)" });
+      });
+    }
   };
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_MONTY}
         draw={draw}
         label="Three doors of the most recent game, showing the first choice, the door the host opened and where the car was, next to two bars for the share of games won by staying and by switching"
       />
@@ -329,9 +349,8 @@ export function BinomialLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_BINOMIAL}
         draw={draw}
         label="Bars for the exact probability of each number of successes in n trials, with dots for the share of 1,000 simulated rounds that gave that number and a line at the expected value"
       />
@@ -422,9 +441,8 @@ export function GameLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_GAME}
         draw={draw}
         label="The balance of a player over a series of plays of a game of chance, with a straight line for the expected value times the number of plays and a band around it"
       />

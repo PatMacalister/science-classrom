@@ -1,16 +1,35 @@
 "use client";
 
 import { useRef, useState } from "react";
-import SimCanvas, { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
+import { hitRadius, type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { Actions, Controls, Readout, Readouts, Segmented, Slider, T, Toggle, useTl } from "@/sigma/components/controls";
 import { focusRing, useCanvasKeys } from "@/sigma/components/labs/keys";
-import { SeedBar, SeedReadout, backdrop, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, useSeed, type Region } from "@/sigma/components/labs/common";
 import { correlation, leastSquares, sumSquares } from "@/sigma/lib/stats/describe";
 import { TWO_DICE_P, lineData, rollTwoDice, sameRSets, tenthMeans, twoTests, type Pt } from "@/sigma/lib/stats/sims";
 import { clamp, fmtNum, fmtPct, fmtSigned } from "@/sigma/lib/sim/helpers";
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_CORRELATION: Region[] = [
+  { x: 110, y: 20, w: 500, h: 412, padL: 52, padR: 18, sy: 0.8 },
+  { x: 650, y: 78, w: 230, h: 302, padL: 20, padR: 20, sy: 0.62 },
+];
+// the squares on the residuals stay square
+const R_REGRESSION: Region[] = [
+  { x: 80, y: 16, w: 380, h: 432, padL: 52, padR: 6, square: true },
+  { x: 600, y: 28, w: 250, h: 374, padL: 14, padR: 14, sy: 0.62 },
+];
+const R_RTM: Region[] = [
+  { x: 90, y: 16, w: 440, h: 390, padL: 58, padR: 14, sy: 0.85, legend: true },
+  { x: 570, y: 66, w: 300, h: 334, padL: 8, padR: 8, sy: 0.8 },
+];
+const R_TALLY: Region[] = [
+  { x: 70, y: 16, w: 380, h: 400, padL: 44, padR: 12, sy: 0.8 },
+  { x: 540, y: 16, w: 310, h: 400, padL: 40, padR: 18, sy: 0.8 },
+];
 
 /* =====================================================================
  * Lab 3.1 — Drag the cloud. A scatter plot whose points can be moved,
@@ -120,9 +139,8 @@ export function CorrelationLab() {
   return (
     <>
       <div {...keys.wrap}>
-        <SimCanvas
-          width={900}
-          height={440}
+        <LabCanvas
+          regions={R_CORRELATION}
           draw={draw}
           label={SC_SCENE}
           onPointerDown={(p) => {
@@ -289,9 +307,8 @@ export function RegressionLab() {
   return (
     <>
       <div {...keys.wrap}>
-        <SimCanvas
-          width={900}
-          height={440}
+        <LabCanvas
+          regions={R_REGRESSION}
           draw={draw}
           label={RG_SCENE}
           onPointerDown={(p) => {
@@ -382,9 +399,8 @@ export function RtmLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_RTM}
         draw={draw}
         label="A scatter plot of 200 invented people's scores in two tests with the least-squares line, the best and the worst tenth of the first test picked out in colour, and their mean scores in the first and in the second test beside it"
       />
@@ -538,9 +554,8 @@ export function TallyLab() {
           </tbody>
         </table>
       </div>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_TALLY}
         draw={draw}
         label="Two charts from the tally sheet: bars for the share of each sum of two dice with the theoretical share marked on each, and the running share of sevens after each block of 20 rolls against the level of one sixth"
       />

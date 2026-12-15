@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
 import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Slider, Toggle } from "@/sigma/components/controls";
-import { SeedBar, SeedReadout, backdrop, dotStack, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, dotStack, useSeed, type Region } from "@/sigma/components/labs/common";
 import { histogram, mean, quantile, sd } from "@/sigma/lib/stats/describe";
 import { normalCdf, normalPdf } from "@/sigma/lib/stats/dist";
 import { randExp, randNormal, stream } from "@/sigma/lib/stats/rng";
@@ -12,6 +11,14 @@ import { fmtInt, fmtNum, fmtPct, fmtSigned } from "@/sigma/lib/sim/helpers";
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_NORMAL: Region[] = [{ x: 80, y: 36, w: 770, h: 420, padL: 20, padR: 20 }];
+const R_SAMPLING: Region[] = [
+  { x: 18, y: 12, w: 396, h: 426, square: true },
+  { x: 470, y: 12, w: 390, h: 398, padL: 16, padR: 16, sy: 0.7 },
+];
+const R_CLT: Region[] = [{ x: 90, y: 0, w: 760, h: 414, padL: 16, padR: 18 }];
 
 /* =====================================================================
  * Lab 2.1 — Area under the bell. An interval in standard deviations is
@@ -46,17 +53,31 @@ export function NormalLab() {
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
     const dens = counts.map((c) => c / (500 * binW));
-    const f: P.Frame = { x: 80, y: 50, w: 770, h: 300, x0: -4, x1: 4, y0: 0, y1: Math.max(0.45, ...dens.map((d) => d * 1.08)) };
+    const f: P.Frame = { x: 80, y: 50, w: 770, h: 300, x0: -4, x1: 4, y0: 0, y1: Math.max(0.45, ...dens.map((d) => d * 1.22)) };
     P.axes(ctx, f, { xTicks: [-4, -3, -2, -1, 0, 1, 2, 3, 4], fmtX: (v) => String(v).replace("-", "−"), xLabel: "standard deviations from the mean (z)", grid: false });
     if (data.length) P.bars(ctx, f, dens, -4, binW, D.alpha(D.COL.s1, 0.55), 1);
     P.fillUnder(ctx, f, (x) => normalPdf(x), lo, hi, D.alpha(D.COL.accent, 0.45));
     P.curveOf(ctx, f, (x) => normalPdf(x), D.COL.accent, 3);
     P.vline(ctx, f, lo, D.COL.text);
     P.vline(ctx, f, hi, D.COL.text);
-    D.label(ctx, fmtPct(prob), P.px(f, (lo + hi) / 2), Math.max(f.y + 16, P.py(f, normalPdf((lo + hi) / 2)) - 18), { size: 16, bold: true, mono: true });
+    // the probability stands above the curve, and above the histogram bars behind it where they are taller;
+    // where there is no room above them it gets a backing, so that it never sits on the bars
+    const mid = (lo + hi) / 2;
+    const half = D.textWidth(ctx, fmtPct(prob), { size: 16, bold: true, mono: true }) / 2 + 6;
+    let clearY = P.py(f, normalPdf(mid));
+    dens.forEach((d, i) => {
+      const xa = P.px(f, -4 + i * binW);
+      if (d > 0 && xa + P.px(f, -4 + binW) - f.x > P.px(f, mid) - half && xa < P.px(f, mid) + half) clearY = Math.min(clearY, P.py(f, d));
+    });
+    D.label(ctx, fmtPct(prob), P.px(f, mid), Math.max(f.y + 16, clearY - 18), {
+      size: 16,
+      bold: true,
+      mono: true,
+      plate: data.length || P.px(f, hi) - P.px(f, lo) < 2 * half ? "rgba(11,17,25,0.9)" : undefined,
+    });
     // the same axis as a test score with mean 100 and standard deviation 15
     for (let z = -4; z <= 4; z++) D.label(ctx, String(100 + 15 * z), P.px(f, z), f.y + f.h + 52, { size: 12, color: D.COL.amber, mono: true });
-    D.label(ctx, "as a score with mean 100 and standard deviation 15", 465, f.y + f.h + 72, { size: 12, color: D.COL.amber, maxW: 700 });
+    D.label(ctx, "as a score with mean 100 and standard deviation 15", 465, f.y + f.h + 72, { size: 12, color: D.COL.amber, maxW: 700, grow: "down" });
     if (data.length) {
       P.legend(ctx, 90, 30, [
         [D.COL.accent, "normal model"],
@@ -67,9 +88,8 @@ export function NormalLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_NORMAL}
         draw={draw}
         label="The bell curve of the normal distribution with the area between two chosen limits shaded and its probability written in it, optionally with a histogram of 500 invented values behind it"
       />
@@ -182,9 +202,8 @@ export function SamplingLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_SAMPLING}
         draw={draw}
         label="A map of a town of 400 people coloured by their hours of sport a week, with the latest sample ringed, and beside it a pile of dots for the means of all samples drawn so far against the true mean of the town"
       />
@@ -259,7 +278,8 @@ export function CltLab() {
     P.fillUnder(ctx, pf, (x) => parentPdf(parent, x), 0, 10, D.alpha(D.COL.s1, 0.35));
     P.curveOf(ctx, pf, (x) => parentPdf(parent, x), D.COL.s1, 2.5);
     // the means
-    const top = Math.max(4, ...counts) * 1.12;
+    // heavy tails: headroom for the note that stands where the other views have their curve
+    const top = Math.max(4, ...counts) * (heavy ? 1.5 : 1.12);
     const f: P.Frame = { x: 90, y: 200, w: 760, h: 170, x0: lo, x1: hi, y0: 0, y1: top };
     const ticks = zoom && !heavy ? [-4, -2, 0, 2, 4].map((k) => mo.mu + k * se) : [0, 2, 4, 6, 8, 10];
     P.axes(ctx, f, { xTicks: ticks, fmtX: (v) => (zoom && !heavy ? v.toFixed(2) : String(v)), xLabel: "mean of one sample", grid: false });
@@ -277,9 +297,8 @@ export function CltLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_CLT}
         draw={draw}
         label="Above, the distribution single values are drawn from; below, a histogram of the means of many samples of size n from it, with the normal curve the central limit theorem predicts"
       />

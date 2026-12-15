@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
 import { Actions, Controls, DataArea, Readout, Readouts, Segmented, Slider, T, useTl } from "@/sigma/components/controls";
-import { SeedBar, SeedReadout, backdrop, boxPlot, dotStack, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, boxPlot, dotStack, useSeed, type Region } from "@/sigma/components/labs/common";
 import { fiveNumbers, histogram, mean, median, sd } from "@/sigma/lib/stats/describe";
 import { betaI, betaPdf, tCrit } from "@/sigma/lib/stats/dist";
 import { bootstrap, credible95, headsAfter, percentileInterval } from "@/sigma/lib/stats/sims";
@@ -11,6 +10,11 @@ import { fmtInt, fmtNum, fmtPct, niceTicks } from "@/sigma/lib/sim/helpers";
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_BAYES: Region[] = [{ x: 80, y: 20, w: 780, h: 386, padL: 22, padR: 22 }];
+const R_HEADLINES: Region[] = [{ x: 50, y: 14, w: 800, h: 476, padL: 8, padR: 8 }];
+const R_STUDY: Region[] = [{ x: 70, y: 10, w: 780, h: 440, padL: 16, padR: 16 }];
 
 /* =====================================================================
  * Lab 6.1 — A coin of unknown bias. A prior belief about the chance of
@@ -53,9 +57,8 @@ export function BayesCoinLab() {
   const add = (m: number) => setN(Math.min(1000, n + m));
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_BAYES}
         draw={draw}
         label="Two curves over the possible chances of heads of a coin from 0 to 1: a dashed one for the belief before any flip and a solid one for the belief after the flips so far, with its middle 95 per cent shaded and a line at the coin's real chance"
       />
@@ -199,24 +202,29 @@ export function HeadlinesLab() {
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
     D.label(ctx, `${ctl("headline")} ${i + 1} / ${STORIES.length} (${ctl("invented")})`, 450, 34, { size: 12, color: D.COL.muted, maxW: 800 });
-    D.panel(ctx, 50, 54, 800, 96, "#f1ead9");
-    D.wrapText(ctx, story.headline, 450, 88, 740, 30, { size: 23, bold: true, color: "#1a1a1a", align: "center" });
+    // phone layout: the headline runs over more lines, so its panel is taller and the rest moves down;
+    // the value of a bar stands at the right end of its track instead of beside it
+    const phone = !!D.narrow();
+    const down = phone ? 44 : 0;
+    D.panel(ctx, 50, 54, 800, 96 + down, "#f1ead9");
+    D.wrapText(ctx, story.headline, 450, phone ? 78 : 88, 740, 30, { size: 23, bold: true, color: "#1a1a1a", align: "center" });
     if (!shown) {
-      D.label(ctx, "What do you think the numbers behind it look like?", 450, 250, { size: 15, color: D.COL.muted, maxW: 800 });
-      D.label(ctx, "Reveal the table below.", 450, 280, { size: 13, color: D.COL.muted, maxW: 800 });
+      D.label(ctx, "What do you think the numbers behind it look like?", 450, 250 + down, { size: 15, color: D.COL.muted, maxW: 800 });
+      D.label(ctx, "Reveal the table below.", 450, 280 + down + (phone ? 16 : 0), { size: 13, color: D.COL.muted, maxW: 800 });
       return;
     }
-    D.label(ctx, "the numbers, drawn to one honest scale", 450, 184, { size: 13, bold: true, maxW: 800 });
+    D.label(ctx, "the numbers, drawn to one honest scale", 450, 184 + down, { size: 13, bold: true, maxW: 800 });
     story.bars.forEach(([name, share, text], k) => {
-      const yy = 214 + k * 58;
+      const yy = 214 + down + k * 58;
       D.label(ctx, name, 60, yy, { size: 13, align: "left", maxW: 760 });
       ctx.fillStyle = D.COL.cell;
       ctx.fillRect(60, yy + 12, 700, 22);
       ctx.fillStyle = k === 0 ? D.COL.s1 : k === 1 ? D.COL.accent : D.COL.s3;
       ctx.fillRect(60, yy + 12, Math.max(2, 700 * share), 22);
-      D.label(ctx, text, 772, yy + 23, { size: 13, bold: true, mono: true, align: "left", maxW: 110 });
+      if (phone) D.label(ctx, text, 754, yy + 23, { size: 13, bold: true, mono: true, align: "right", plate: D.COL.cell });
+      else D.label(ctx, text, 772, yy + 23, { size: 13, bold: true, mono: true, align: "left", maxW: 110 });
     });
-    D.label(ctx, story.scale, 450, 412, { size: 12, color: D.COL.muted, maxW: 800 });
+    D.label(ctx, story.scale, 450, 412 + down, { size: 12, color: D.COL.muted, maxW: 800 });
   };
 
   return (
@@ -229,9 +237,8 @@ export function HeadlinesLab() {
           onChange={(v) => setI(Number(v))}
         />
       </Controls>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_HEADLINES}
         draw={draw}
         label="An invented newspaper headline and, once its table has been revealed, bars that draw the numbers behind it to one honest scale"
       />
@@ -326,7 +333,7 @@ export function StudyLab() {
     backdrop(ctx);
     if (!five) {
       D.label(ctx, "Enter at least three observations that are not all the same.", 450, 200, { size: 15, color: D.COL.muted, maxW: 800 });
-      D.label(ctx, "Or load the invented example to see what the calculator does.", 450, 230, { size: 13, color: D.COL.muted, maxW: 800 });
+      D.label(ctx, "Or load the invented example to see what the calculator does.", 450, D.narrow() ? 250 : 230, { size: 13, color: D.COL.muted, maxW: 800 });
       return;
     }
     const pad = (five.max - five.min) * 0.06;
@@ -356,7 +363,8 @@ export function StudyLab() {
     const span = bHi - bLo || 1;
     const binW = span / 40;
     const counts = histogram(boots, bLo, binW, 40);
-    const f: P.Frame = { x: 70, y: 300, w: 780, h: 90, x0: bLo, x1: bHi, y0: 0, y1: Math.max(...counts) * 1.1 };
+    // phone layout: the title of the lower chart takes two lines, so the chart starts lower
+    const f: P.Frame = { x: 70, y: D.narrow() ? 322 : 300, w: 780, h: 90, x0: bLo, x1: bHi, y0: 0, y1: Math.max(...counts) * 1.1 };
     P.axes(ctx, f, { xTicks: niceTicks(bLo, bHi, 6), title: stat === "mean" ? "the mean in 2,000 resamples of your data" : "the median in 2,000 resamples of your data", grid: false });
     P.bars(ctx, f, counts, bLo, binW, D.alpha(D.COL.s3, 0.8), 1);
     P.vline(ctx, f, lo, D.COL.accent);
@@ -366,9 +374,8 @@ export function StudyLab() {
   return (
     <>
       <DataArea label="Your observations: numbers separated by spaces or line breaks" value={text} onChange={setText} rows={4} />
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_STUDY}
         draw={draw}
         label="The observations entered as stacked dots over an axis with a box plot beneath, the chosen statistic with its bootstrap interval, and a histogram of that statistic in 2,000 resamples"
       />

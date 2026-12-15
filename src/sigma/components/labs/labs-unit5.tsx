@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SimCanvas from "@/shared/SimCanvas";
 import { Controls, Readout, Readouts, Segmented, Slider, T, Toggle, useTl } from "@/sigma/components/controls";
-import { SeedBar, SeedReadout, backdrop, useSeed } from "@/sigma/components/labs/common";
+import { LabCanvas, SeedBar, SeedReadout, backdrop, useSeed, type Region } from "@/sigma/components/labs/common";
 import { histogram, mean, sd, variance } from "@/sigma/lib/stats/describe";
 import { chiSquareTail, lnGamma, tCrit } from "@/sigma/lib/stats/dist";
 import { assign, bootstrap, bootstrapDiff, nullChiSquares, pairedData, percentileInterval, tableStats } from "@/sigma/lib/stats/sims";
@@ -11,6 +10,15 @@ import { fmtInt, fmtNum, fmtP, fmtPct, fmtSigned } from "@/sigma/lib/sim/helpers
 import { tl as ctl } from "@/sigma/lib/labStrings";
 import * as D from "@/sigma/lib/sim/draw";
 import * as P from "@/sigma/lib/sim/plot";
+
+/* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
+const R_BOOTSTRAP: Region[] = [
+  { x: 20, y: 14, w: 440, h: 426 },
+  { x: 540, y: 26, w: 320, h: 406, padL: 20, padR: 20, sy: 0.92 },
+];
+const R_TABLE: Region[] = [{ x: 90, y: 0, w: 760, h: 400, padL: 16, padR: 18 }];
+const R_SIMPSON: Region[] = [{ x: 90, y: 6, w: 760, h: 464, padL: 46, padR: 8 }];
+const R_RANDOMISE: Region[] = [{ x: 30, y: 26, w: 820, h: 414, padL: 8, padR: 8 }];
 
 /* =====================================================================
  * Lab 5.1 — Resample the groups. Twelve invented people measured without
@@ -62,9 +70,8 @@ export function BootstrapLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_BOOTSTRAP}
         draw={draw}
         label="On the left the reaction times of twelve people without and with a warm-up as two rows of dots, joined pair by pair in the paired view; on the right a histogram of the difference of the means in 2,000 bootstrap resamples with its middle 95 per cent picked out"
       />
@@ -200,9 +207,8 @@ export function TableLab() {
           </tbody>
         </table>
       </div>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_TABLE}
         draw={draw}
         label="A histogram of the chi-square values of 2,000 tables with the same totals in which rows and columns are unrelated, with the chi-square curve over it and a line at the value of the table entered"
       />
@@ -263,6 +269,9 @@ export function SimpsonLab() {
       ["severe cases", a.severe ? a.okSevere / a.severe : NaN, b.severe ? b.okSevere / b.severe : NaN, `${a.okSevere} / ${a.severe}`, `${b.okSevere} / ${b.severe}`],
       ["all patients together", a.overall, b.overall, `${a.okMild + a.okSevere} / 400`, `${b.okMild + b.okSevere} / 400`],
     ];
+    // phone layout: the bars are narrow, so the per cent sign is left to the axis and the counts take two lines
+    const phone = !!D.narrow();
+    const below = f.y + f.h;
     blocks.forEach(([name, ra, rb, na, nb], i) => {
       const bars: Array<[number, string, string, string]> = [
         [ra, D.COL.accent, "A", na],
@@ -274,24 +283,38 @@ export function SimpsonLab() {
         if (isFinite(rate)) {
           ctx.fillStyle = color;
           ctx.fillRect(x, P.py(f, rate), w, P.py(f, 0.5) - P.py(f, rate));
-          D.label(ctx, fmtPct(rate, 1), x + w / 2, P.py(f, rate) - 11, { size: 13, bold: true, mono: true, maxW: w + 20 });
+          D.label(ctx, phone ? fmtPct(rate, 1).replace(" %", "") : fmtPct(rate, 1), x + w / 2, P.py(f, rate) - 11, { size: 13, bold: true, mono: true, maxW: w + 20 });
         } else {
-          D.label(ctx, "no patients", x + w / 2, P.py(f, 0.55), { size: 12, color: D.COL.muted, maxW: w });
+          if (phone) {
+            // the slot of a missing bar is narrower than the words: they run up it
+            ctx.save();
+            ctx.translate(x + w / 2, P.py(f, 0.7));
+            ctx.rotate(-Math.PI / 2);
+            D.label(ctx, "no patients", 0, 0, { size: 12, color: D.COL.muted, maxW: 200 });
+            ctx.restore();
+          } else {
+            D.label(ctx, "no patients", x + w / 2, P.py(f, 0.55), { size: 12, color: D.COL.muted, maxW: w });
+          }
         }
-        D.label(ctx, letter, x + w / 2, f.y + f.h + 14, { size: 14, bold: true, color });
-        D.label(ctx, count, x + w / 2, f.y + f.h + 32, { size: 12, color: D.COL.muted, mono: true, maxW: w + 16 });
+        D.label(ctx, letter, x + w / 2, below + 14, { size: 14, bold: true, color });
+        if (phone) {
+          const [ok, of] = count.split(" / ");
+          D.label(ctx, ok, x + w / 2, below + 34, { size: 12, color: D.COL.muted, mono: true });
+          D.label(ctx, `/${of}`, x + w / 2, below + 49, { size: 12, color: D.COL.muted, mono: true });
+        } else {
+          D.label(ctx, count, x + w / 2, below + 32, { size: 12, color: D.COL.muted, mono: true, maxW: w + 16 });
+        }
       });
-      D.label(ctx, name, P.px(f, i + 0.5), f.y + f.h + 54, { size: 13, bold: i === 2, maxW: 230 });
-      if (i === 2) D.dashed(ctx, [[P.px(f, 2), f.y], [P.px(f, 2), f.y + f.h + 60]], D.COL.line, 1.5, [4, 4]);
+      D.label(ctx, name, P.px(f, i + 0.5), below + (phone ? 72 : 54), { size: 13, bold: i === 2, maxW: 230, grow: "down" });
+      if (i === 2) D.dashed(ctx, [[P.px(f, 2), f.y], [P.px(f, 2), below + (phone ? 96 : 60)]], D.COL.line, 1.5, [4, 4]);
     });
-    D.label(ctx, paradox ? "A is better in both kinds of case and still looks worse overall" : "the value axis starts at 50 %", 450, 414, { size: 13, color: paradox ? D.COL.bad : D.COL.muted, bold: paradox, maxW: 800 });
+    D.label(ctx, paradox ? "A is better in both kinds of case and still looks worse overall" : "the value axis starts at 50 %", 450, phone ? 446 : 414, { size: 13, color: paradox ? D.COL.bad : D.COL.muted, bold: paradox, maxW: 800 });
   };
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_SIMPSON}
         draw={draw}
         label="Three pairs of bars for the recovery rates of treatment A and treatment B: among mild cases, among severe cases and among all patients together, with the counts under each bar"
       />
@@ -334,10 +357,12 @@ export function RandomiseLab() {
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
     const ax = (v: number) => 150 + ((v - 30) / 50) * 690;
+    // phone layout: the captions of a strip stand higher, clear of the piles that the squeeze moves under them
+    const up = D.narrow() ? 64 : 0;
     const strip = (grp: typeof people, y: number, name: string, m: number, fitShare: number) => {
-      D.label(ctx, name, 30, y - 60, { size: 13, bold: true, align: "left", maxW: 230 });
-      D.label(ctx, `n = ${grp.length}`, 30, y - 40, { size: 12, color: D.COL.muted, align: "left", mono: true });
-      if (reveal) D.label(ctx, `${ctl("fit to begin with:")} ${fmtPct(fitShare, 0)}`, 30, y - 20, { size: 12, color: D.COL.good, align: "left", maxW: 200 });
+      D.label(ctx, name, 30, y - 60 - up, { size: 13, bold: true, align: "left", maxW: 230 });
+      D.label(ctx, `n = ${grp.length}`, 30, y - 40 - up, { size: 12, color: D.COL.muted, align: "left", mono: true });
+      if (reveal) D.label(ctx, `${ctl("fit to begin with:")} ${fmtPct(fitShare, 0)}`, 30, y - 20 - up, { size: 12, color: D.COL.good, align: "left", maxW: 200, grow: "down" });
       D.wire(ctx, [[ax(30), y], [ax(80), y]], D.COL.line, 1.5);
       const piles = new Map<number, number>();
       grp.forEach((p) => {
@@ -364,9 +389,8 @@ export function RandomiseLab() {
 
   return (
     <>
-      <SimCanvas
-        width={900}
-        height={440}
+      <LabCanvas
+        regions={R_RANDOMISE}
         draw={draw}
         label="Two rows of stacked dots for the scores of the treated and the untreated people of an invented study, each with a marker at its mean; when the hidden variable is revealed, the dots are coloured by whether the person was fit to begin with"
       />

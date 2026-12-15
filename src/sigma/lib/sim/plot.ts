@@ -56,6 +56,11 @@ export interface AxesOpts {
 export function axes(ctx: Ctx, f: Frame, o: AxesOpts = {}) {
   const fx = o.fmtX ?? ((v: number) => String(v));
   const fy = o.fmtY ?? ((v: number) => String(v));
+  const nv = D.narrow();
+  if (nv) {
+    narrowAxes(ctx, f, o, nv, fx, fy);
+    return;
+  }
   // the caption of the value axis stands clear of the widest tick number
   ctx.font = "12px Consolas, monospace";
   let tickW = 0;
@@ -72,6 +77,48 @@ export function axes(ctx: Ctx, f: Frame, o: AxesOpts = {}) {
   }
   D.axes(ctx, f.x, f.y, f.w, f.h, o.xLabel, o.yLabel, Math.max(40, Math.min(f.x - 12, tickW + 24)));
   if (o.title) D.label(ctx, o.title, f.x + f.w / 2, f.y - 13, { size: 13, color: D.COL.text, bold: true, maxW: f.w + 40 });
+}
+
+/**
+ * The axes in the phone layout (see draw.ts): the frame is squeezed to the
+ * screen while the tick numbers keep their size, so numbers that would run
+ * into each other are thinned out, and the distances between the axis, its
+ * numbers and its caption are kept in screen pixels.
+ */
+function narrowAxes(ctx: Ctx, f: Frame, o: AxesOpts, nv: D.NarrowView, fx: (v: number) => string, fy: (v: number) => string) {
+  const size = Math.max(12, nv.floor);
+  // distances below and above the frame, in design units: not squeezed where the region is flattened
+  const v = 1 / Math.min(1, nv.sy);
+  ctx.font = `${size}px Consolas, monospace`;
+  const yTicks = [...(o.yTicks ?? [])].sort((a, b) => py(f, b) - py(f, a));
+  let tickW = 0;
+  let lastY = Infinity;
+  for (const t of yTicks) {
+    const y = py(f, t);
+    if (o.grid !== false) D.wire(ctx, [[f.x, y], [f.x + f.w, y]], "rgba(51,68,94,0.45)", 1);
+    if ((lastY - y) * nv.sy < size + 2) continue;
+    lastY = y;
+    tickW = Math.max(tickW, ctx.measureText(fy(t)).width);
+    D.label(ctx, fy(t), f.x - 6 / nv.sx, y, { size: 12, color: D.COL.muted, align: "right", mono: true });
+  }
+  // every k-th number along the bottom, with the smallest k at which neighbours keep apart
+  const xTicks = o.xTicks ?? [];
+  const widths = xTicks.map((t) => ctx.measureText(fx(t)).width);
+  let every = 1;
+  for (; every < xTicks.length; every++) {
+    let fits = true;
+    for (let i = every; i < xTicks.length && fits; i += every) {
+      fits = Math.abs(px(f, xTicks[i]) - px(f, xTicks[i - every])) * nv.sx >= (widths[i] + widths[i - every]) / 2 + 7;
+    }
+    if (fits) break;
+  }
+  xTicks.forEach((t, i) => {
+    const x = px(f, t);
+    D.wire(ctx, [[x, f.y + f.h], [x, f.y + f.h + 4 * v]], D.COL.line, 1);
+    if (i % every === 0) D.label(ctx, fx(t), x, f.y + f.h + 13 * v, { size: 12, color: D.COL.muted, mono: true });
+  });
+  D.axes(ctx, f.x, f.y, f.w, f.h, o.xLabel, o.yLabel, (tickW + 8 + size * 0.5 + 6) / nv.sx);
+  if (o.title) D.label(ctx, o.title, f.x + f.w / 2, f.y - 13 * v, { size: 13, color: D.COL.text, bold: true, maxW: f.w + 40, grow: "up" });
 }
 
 /** A data series as a polyline, clipped to the frame. */
@@ -110,6 +157,12 @@ export function mark(ctx: Ctx, f: Frame, x: number, y: number, color: string, r 
 
 /** A legend: coloured strokes with captions, laid out in a row from (x, y). */
 export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, string]>, gap = 16) {
+  const nv = D.narrow();
+  if (nv) {
+    // phone layout: LabCanvas lays the entries out in rows under the region that owns the legend
+    nv.legends?.push(...items);
+    return;
+  }
   // room for the larger text a phone draws (see shared/simText), as far as the row has it
   ctx.font = "12px 'Segoe UI', sans-serif";
   const widths = items.map(([, text]) => ctx.measureText(tl(text)).width);

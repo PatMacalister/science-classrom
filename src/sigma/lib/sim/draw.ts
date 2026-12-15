@@ -39,14 +39,181 @@ type Ctx = CanvasRenderingContext2D;
 const FONT = (size: number, bold = false, mono = false) =>
   mono ? `${bold ? "bold " : ""}${size}px Consolas, monospace` : `${bold ? "bold " : ""}${size}px 'Segoe UI', sans-serif`;
 
-export function label(
-  ctx: Ctx,
-  text: string,
-  x: number,
-  y: number,
-  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign; mono?: boolean; maxW?: number } = {}
-) {
+/* ---------------------------------------------------------------------
+ * The phone layout. On a narrow screen a lab's 900 × 440 drawing is not
+ * shown scaled down: LabCanvas (labs/common.tsx) draws it region by region
+ * onto a canvas as wide as the screen, each region stretched or squeezed to
+ * that width (see Region there). While a region is being drawn, `NV` holds
+ * its mapping, and the primitives below keep what must not be distorted at
+ * its own size: text is drawn upright at its size in CSS pixels (never under
+ * `floor`), wrapped and kept inside the canvas; dots stay round; lines keep
+ * one width. On a desktop `NV` is null and every primitive draws exactly as
+ * it always did.
+ * --------------------------------------------------------------------- */
+
+export interface NarrowView {
+  /** Canvas pixels per design pixel, across and down, in the region being drawn. */
+  sx: number;
+  sy: number;
+  /** Size factor for dots, markers and line widths. */
+  u: number;
+  /** Width of the canvas, and the band of it this region fills (its content, and with its legend). */
+  W: number;
+  top: number;
+  bottom: number;
+  panelBottom: number;
+  /** Smallest text size, in canvas pixels. */
+  floor: number;
+  /** Legends of this region are collected here and laid out under it; null: not shown in this region. */
+  legends: Array<[string, string]> | null;
+}
+
+let NV: NarrowView | null = null;
+
+/** Set by LabCanvas around each region it draws; null on a desktop. */
+export function setNarrow(v: NarrowView | null) {
+  NV = v;
+}
+
+/** The phone layout of the region being drawn, or null on a desktop. */
+export function narrow(): NarrowView | null {
+  return NV;
+}
+
+/** Text keeps this far from the left and right edge of the phone canvas. */
+const EDGE = 8;
+
+/** Bitmap pixels per canvas pixel. */
+const dprOf = (ctx: Ctx, nv: NarrowView) => ctx.canvas.width / nv.W;
+
+/** Stroke the current path with a line of one width, whatever the region's stretch. */
+export function strokeEven(ctx: Ctx) {
+  if (!NV) {
+    ctx.stroke();
+    return;
+  }
+  const w = ctx.lineWidth;
+  ctx.save();
+  ctx.scale(1 / NV.sx, 1 / NV.sy);
+  ctx.lineWidth = Math.max(1, w * Math.max(0.8, NV.u));
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Run `fn` with the origin at (x, y) in a space that is not distorted (and scaled by `u` on a phone). */
+export function upright(ctx: Ctx, x: number, y: number, fn: () => void) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (NV) ctx.scale(NV.u / NV.sx, NV.u / NV.sy);
+  fn();
+  ctx.restore();
+}
+
+function breakLines(ctx: Ctx, s: string, room: number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const w of s.split(" ")) {
+    const probe = line ? `${line} ${w}` : w;
+    if (line && ctx.measureText(probe).width > room) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = probe;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** Where a design point lands on the phone canvas, and the lab's own rotation there. */
+function place(ctx: Ctx, nv: NarrowView, x: number, y: number) {
+  const m = ctx.getTransform();
+  const dpr = dprOf(ctx, nv);
+  return {
+    dpr,
+    X: (m.a * x + m.c * y + m.e) / dpr,
+    Y: (m.b * x + m.d * y + m.f) / dpr,
+    a: m.a / (dpr * nv.sx),
+    b: m.b / (dpr * nv.sy),
+    c: m.c / (dpr * nv.sx),
+    d: m.d / (dpr * nv.sy),
+  };
+}
+
+interface LabelOpts {
+  color?: string;
+  size?: number;
+  bold?: boolean;
+  align?: CanvasTextAlign;
+  mono?: boolean;
+  maxW?: number;
+  /** Phone layout: where further lines go when the text has to wrap (default: around y). */
+  grow?: "up" | "down";
+  /** A backing in this colour behind the text, for a label that stands on a busy part of a chart. */
+  plate?: string;
+}
+
+function narrowLabel(ctx: Ctx, nv: NarrowView, s: string, x: number, y: number, opts: LabelOpts) {
+  if (!s) return;
+  const at = place(ctx, nv, x, y);
+  if (at.X < -1 || at.X > nv.W + 1 || at.Y < nv.top - 1 || at.Y > nv.bottom + 1) return;
+  const turned = Math.abs(at.b) > Math.abs(at.a);
+  const align = opts.align ?? "center";
+  const asked = opts.size ?? 13;
+  // large display text need not stay as large on a small screen
+  let size = Math.max(nv.floor, asked > 16 ? 16 + (asked - 16) * 0.6 : asked);
+  const edge = (turned ? nv.bottom - nv.top - 8 : nv.W - 2 * EDGE);
+  const room = Math.min(edge, opts.maxW ? opts.maxW * (turned ? nv.sy : nv.sx) : edge);
+  ctx.font = FONT(size, opts.bold, opts.mono);
+  while (size > nv.floor && ctx.measureText(s).width > room) {
+    size = Math.max(nv.floor, size - 0.5);
+    ctx.font = FONT(size, opts.bold, opts.mono);
+  }
+  const lines = ctx.measureText(s).width > room ? breakLines(ctx, s, room) : [s];
+  const wide = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
+  const lh = size * 1.22;
+  let y0 = opts.grow === "down" ? 0 : opts.grow === "up" ? -(lines.length - 1) * lh : (-(lines.length - 1) * lh) / 2;
+  // keep the text inside the canvas (across) and inside its region (down)
+  let dx = 0;
+  const start = align === "center" ? -wide / 2 : align === "right" || align === "end" ? -wide : 0;
+  if (!turned) {
+    const left = at.X + start;
+    if (left < EDGE || wide > nv.W - 2 * EDGE) dx = EDGE - left;
+    else if (left + wide > nv.W - EDGE) dx = nv.W - EDGE - left - wide;
+    const topY = at.Y + y0 - size / 2;
+    const botY = at.Y + y0 + (lines.length - 1) * lh + size / 2;
+    if (topY < nv.top + 2) y0 += nv.top + 2 - topY;
+    else if (botY > nv.bottom - 2) y0 -= botY - (nv.bottom - 2);
+  } else {
+    const dir = at.b < 0 ? -1 : 1; // the text runs up (−90°) or down the canvas
+    const lo = at.Y + Math.min(dir * start, dir * (start + wide));
+    const hi = lo + wide;
+    let shift = 0;
+    if (lo < nv.top + 3) shift = nv.top + 3 - lo;
+    else if (hi > nv.bottom - 3) shift = nv.bottom - 3 - hi;
+    dx = shift * dir;
+  }
+  ctx.save();
+  ctx.setTransform(at.dpr * at.a, at.dpr * at.b, at.dpr * at.c, at.dpr * at.d, at.X * at.dpr, at.Y * at.dpr);
+  if (opts.plate) {
+    ctx.fillStyle = opts.plate;
+    ctx.beginPath();
+    ctx.roundRect(dx + start - 5, y0 - size / 2 - 3, wide + 10, (lines.length - 1) * lh + size + 6, 5);
+    ctx.fill();
+  }
+  ctx.fillStyle = opts.color ?? COL.text;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  lines.forEach((ln, i) => ctx.fillText(ln, dx, y0 + i * lh));
+  ctx.restore();
+}
+
+export function label(ctx: Ctx, text: string, x: number, y: number, opts: LabelOpts = {}) {
   const s = tl(text);
+  if (NV) {
+    narrowLabel(ctx, NV, s, x, y, opts);
+    return;
+  }
   let size = opts.size ?? 13;
   ctx.font = FONT(size, opts.bold, opts.mono);
   if (opts.maxW) {
@@ -55,14 +222,38 @@ export function label(
       ctx.font = FONT(size, opts.bold, opts.mono);
     }
   }
+  if (opts.plate && s) {
+    const w = ctx.measureText(s).width;
+    const left = (opts.align ?? "center") === "center" ? x - w / 2 : opts.align === "right" || opts.align === "end" ? x - w : x;
+    ctx.fillStyle = opts.plate;
+    ctx.beginPath();
+    ctx.roundRect(left - 5, y - size / 2 - 3, w + 10, size + 6, 5);
+    ctx.fill();
+  }
   ctx.fillStyle = opts.color ?? COL.text;
   ctx.textAlign = opts.align ?? "center";
   ctx.textBaseline = "middle";
   ctx.fillText(s, x, y);
 }
 
+/** Width of a text as label() would draw it, in design units (for placing things beside or around it). */
+export function textWidth(ctx: Ctx, text: string, opts: { size?: number; bold?: boolean; mono?: boolean } = {}): number {
+  const size = NV ? Math.max(NV.floor, opts.size ?? 13) : (opts.size ?? 13);
+  ctx.font = FONT(size, opts.bold, opts.mono);
+  const w = ctx.measureText(tl(text)).width;
+  return NV ? w / NV.sx : w;
+}
+
 export function dot(ctx: Ctx, x: number, y: number, r: number, color: string) {
   ctx.fillStyle = color;
+  if (NV) {
+    upright(ctx, x, y, () => {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    return;
+  }
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
@@ -71,6 +262,14 @@ export function dot(ctx: Ctx, x: number, y: number, r: number, color: string) {
 export function ring(ctx: Ctx, x: number, y: number, r: number, color: string, width = 1.5) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
+  if (NV) {
+    upright(ctx, x, y, () => {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    return;
+  }
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.stroke();
@@ -82,12 +281,22 @@ export function wire(ctx: Ctx, pts: Array<[number, number]>, color = COL.muted, 
   ctx.lineJoin = "round";
   ctx.beginPath();
   pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-  ctx.stroke();
+  strokeEven(ctx);
 }
 
-/** Filled polygon, optionally outlined. */
+/**
+ * Filled polygon, optionally outlined. The labs use it for small markers
+ * (the triangle under a mean): on a phone it keeps its shape around its
+ * first point instead of being squeezed with the chart.
+ */
 export function poly(ctx: Ctx, pts: Array<[number, number]>, fill: string, stroke?: string, width = 1) {
   if (pts.length < 3) return;
+  if (NV) {
+    const [ax, ay] = pts[0];
+    const kx = NV.u / NV.sx;
+    const ky = NV.u / NV.sy;
+    pts = pts.map(([x, y]) => [ax + (x - ax) * kx, ay + (y - ay) * ky]);
+  }
   ctx.fillStyle = fill;
   ctx.beginPath();
   pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
@@ -96,7 +305,7 @@ export function poly(ctx: Ctx, pts: Array<[number, number]>, fill: string, strok
   if (stroke) {
     ctx.strokeStyle = stroke;
     ctx.lineWidth = width;
-    ctx.stroke();
+    strokeEven(ctx);
   }
 }
 
@@ -110,18 +319,20 @@ export function arrow(
   width = 2,
   head = 8
 ) {
-  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const kx = NV ? NV.u / NV.sx : 1;
+  const ky = NV ? NV.u / NV.sy : 1;
+  const ang = Math.atan2((y2 - y1) / ky, (x2 - x1) / kx);
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = width;
   ctx.beginPath();
   ctx.moveTo(x1, y1);
   ctx.lineTo(x2, y2);
-  ctx.stroke();
+  strokeEven(ctx);
   ctx.beginPath();
   ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
-  ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+  ctx.lineTo(x2 - head * kx * Math.cos(ang - 0.45), y2 - head * ky * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - head * kx * Math.cos(ang + 0.45), y2 - head * ky * Math.sin(ang + 0.45));
   ctx.closePath();
   ctx.fill();
 }
@@ -157,7 +368,7 @@ export function meter(
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 6);
   ctx.fill();
-  ctx.stroke();
+  strokeEven(ctx);
   label(ctx, title, x + w / 2, y + 13, { color: COL.muted, size: 12, maxW: w - 10 });
   label(ctx, value, x + w / 2, y + 31, { color, size: 15, bold: true, mono: true, maxW: w - 10 });
 }
@@ -170,7 +381,7 @@ export function panel(ctx: Ctx, x: number, y: number, w: number, h: number, fill
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 8);
   ctx.fill();
-  ctx.stroke();
+  strokeEven(ctx);
 }
 
 /** Horizontal bar gauge with a label — for progress/amount readouts on canvas. */
@@ -190,7 +401,7 @@ export function barGauge(
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 4);
   ctx.fill();
-  ctx.stroke();
+  strokeEven(ctx);
   const f = Math.max(0, Math.min(1, frac));
   if (f > 0) {
     ctx.fillStyle = color;
@@ -215,6 +426,7 @@ export function wrapText(
   lineH: number,
   opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign } = {}
 ): number {
+  if (NV) return narrowWrap(ctx, NV, tl(text), x, y, maxW, lineH, opts);
   const size = opts.size ?? 13;
   ctx.fillStyle = opts.color ?? COL.text;
   ctx.font = FONT(size, opts.bold);
@@ -238,6 +450,38 @@ export function wrapText(
     yy += lineH;
   }
   return yy;
+}
+
+/** wrapText() on a phone: the paragraph takes the width the canvas has from its anchor. */
+function narrowWrap(
+  ctx: Ctx,
+  nv: NarrowView,
+  s: string,
+  x: number,
+  y: number,
+  maxW: number,
+  lineH: number,
+  opts: { color?: string; size?: number; bold?: boolean; align?: CanvasTextAlign }
+): number {
+  const at = place(ctx, nv, x, y);
+  if (at.X < -1 || at.X > nv.W + 1 || at.Y < nv.top - 1 || at.Y > nv.bottom + 1) return y;
+  const asked = opts.size ?? 13;
+  const size = Math.max(nv.floor, asked > 16 ? 16 + (asked - 16) * 0.4 : asked);
+  const align = opts.align ?? "left";
+  const toEdge = align === "center" ? 2 * Math.min(at.X - EDGE, nv.W - EDGE - at.X) : align === "left" ? nv.W - EDGE - at.X : at.X - EDGE;
+  // a column that the squeeze has made narrower than a few words runs on to the edge of the canvas
+  const room = Math.max(40, Math.min(toEdge, Math.max(maxW * nv.sx, Math.min(toEdge, 200))));
+  ctx.font = FONT(size, opts.bold);
+  const lines = breakLines(ctx, s, room);
+  const lh = Math.max(lineH * nv.sy * (size / asked), size * 1.25);
+  ctx.save();
+  ctx.setTransform(at.dpr, 0, 0, at.dpr, at.X * at.dpr, at.Y * at.dpr);
+  ctx.fillStyle = opts.color ?? COL.text;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  lines.forEach((ln, i) => ctx.fillText(ln, 0, i * lh));
+  ctx.restore();
+  return y + (lines.length * lh) / nv.sy;
 }
 
 /**
@@ -267,7 +511,7 @@ export function pointer(ctx: Ctx, x: number, y: number, held: boolean) {
 /** Axes for a plot: baseline, left edge, optional captions. */
 export function axes(ctx: Ctx, x: number, y: number, w: number, h: number, xCaption?: string, yCaption?: string, yOffset = 40) {
   wire(ctx, [[x, y], [x, y + h], [x + w, y + h]], COL.line, 1.5);
-  if (xCaption) label(ctx, xCaption, x + w / 2, y + h + 30, { size: 12, color: COL.muted, maxW: w });
+  if (xCaption) label(ctx, xCaption, x + w / 2, y + h + (NV ? 30 / Math.min(1, NV.sy) : 30), { size: 12, color: COL.muted, maxW: w, grow: "down" });
   if (yCaption) {
     ctx.save();
     ctx.translate(x - yOffset, y + h / 2);
@@ -314,7 +558,7 @@ export function cell(
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 5);
   ctx.fill();
-  ctx.stroke();
+  strokeEven(ctx);
   if (text) label(ctx, text, x + w / 2, y + h / 2 + 1, { size: opts.size ?? 14, color: opts.color ?? COL.text, bold: opts.bold, mono: opts.mono ?? true, maxW: w - 6 });
 }
 
