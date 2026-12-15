@@ -217,8 +217,8 @@ export const unit6: UnitModule = {
 
           <h2>2. Out of how many?</h2>
           <p>
-            Counts need a <strong>denominator</strong>. More accidents with twice as many cyclists is
-            a falling risk per kilometre. More cases of an illness may mean more illness, more
+            Counts need a <strong>denominator</strong>. Half as many accidents again with twice as many
+            kilometres cycled is a falling risk per kilometre. More cases of an illness may mean more illness, more
             testing, or more people. Big cities lead every list of absolute numbers, of crimes as of
             good deeds. Rates per person, per kilometre or per attempt are what can be compared.
           </p>
@@ -428,7 +428,7 @@ export const unit6: UnitModule = {
           <p>
             Your thirty values are a sample. The workbench puts a 95 % bootstrap interval around the
             mean or the median, and the classical t interval next to it for comparison. State the
-            result with the interval: “The bus left 3.4 minutes late on average (95 % interval 2.1 to
+            result with the interval: “The bus left 3.6 minutes late on average (95 % interval 2.4 to
             5.0, n = 32)”. Remember what the interval covers, sampling error, and what it does not:
             everything that was wrong with the sample.
           </p>

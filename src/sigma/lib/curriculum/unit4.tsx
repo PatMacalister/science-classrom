@@ -49,7 +49,7 @@ export const unit4: UnitModule = {
           </p>
           <p>
             The t distribution was published in 1908 by William Sealy Gosset, a chemist at the
-            Guinness brewery in Dublin, who worked with small samples of barley and malt. His
+            Guinness brewery in Dublin, who had to draw conclusions from small samples, for example of barley. His
             employer did not allow staff to publish under their own names, so he signed as “Student”.
           </p>
 
@@ -259,7 +259,8 @@ export const unit4: UnitModule = {
               It is <strong>not</strong> the probability that the null hypothesis is true, and
               1 − p is not the probability that the effect is real. The p-value is computed
               <em> assuming</em> H₀; it cannot at the same time tell you how likely H₀ is. That
-              would be P(H₀ | data), and the p-value is P(data | H₀). The lesson on conditional probability showed
+              would be P(H₀ | data), and the p-value is a statement of the kind P(data | H₀): the
+              probability of data at least this extreme if H₀ holds. The lesson on conditional probability showed
               how different two such numbers can be.
             </p>
           </div>
@@ -276,8 +277,8 @@ export const unit4: UnitModule = {
             asks for five standard deviations before announcing a discovery.
           </p>
           <p>
-            “Significant” is a technical word here. It means “unlikely to be chance alone under H₀”,
-            not “large” and not “important”. p = 0.049 and p = 0.051 are practically the same
+            “Significant” is a technical word here. It means “data this extreme would be rare if H₀
+            were true”, not “large” and not “important”. p = 0.049 and p = 0.051 are practically the same
             evidence, and no sensible conclusion should flip between them. A good report gives the
             estimated size of the effect with a confidence interval and the p-value, not a bare
             verdict. In 2016 the American Statistical Association felt it necessary to publish a

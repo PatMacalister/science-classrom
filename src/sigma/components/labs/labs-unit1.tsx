@@ -51,7 +51,7 @@ export function CoinLab() {
       yLabel: "share of hits so far",
       title: "running share of hits",
     });
-    // the band in which about 95 of 100 runs stay: p ± 2·√(p(1 − p)/n)
+    // the band in which, at each n, about 95 of 100 runs lie: p ± 2·√(p(1 − p)/n)
     const upper: Array<[number, number]> = [];
     const lower: Array<[number, number]> = [];
     for (let e = 0; e <= 4; e += 0.05) {
@@ -78,7 +78,7 @@ export function CoinLab() {
     P.legend(ctx, 100, 412, [
       [D.COL.accent, "this run"],
       [D.COL.good, "probability"],
-      [D.COL.s3, "where about 95 of 100 runs stay"],
+      [D.COL.s3, "at each point, about 95 of 100 runs"],
     ]);
   };
 
@@ -416,7 +416,7 @@ export function GameLab() {
     P.legend(ctx, 110, 412, [
       [D.COL.accent, "this series"],
       [D.COL.good, "expected value × plays"],
-      [D.COL.s3, "where about 95 of 100 series stay"],
+      [D.COL.s3, "at each point, about 95 of 100 series"],
     ]);
   };
 

@@ -34,7 +34,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Die t-Verteilung wurde 1908 von William Sealy Gosset veröffentlicht, einem Chemiker der
-          Guinness-Brauerei in Dublin, der mit kleinen Stichproben von Gerste und Malz arbeitete.
+          Guinness-Brauerei in Dublin, der aus kleinen Stichproben, etwa von Gerste, Schlüsse ziehen musste.
           Sein Arbeitgeber erlaubte Angestellten nicht, unter eigenem Namen zu veröffentlichen, also
           zeichnete er als „Student“.
         </p>
@@ -243,7 +243,9 @@ export const unit4De: Record<string, LessonContentDe> = {
             Er ist <strong>nicht</strong> die Wahrscheinlichkeit, dass die Nullhypothese wahr ist,
             und 1 − p ist nicht die Wahrscheinlichkeit, dass der Effekt echt ist. Der p-Wert wird
             <em> unter der Annahme</em> von H₀ berechnet; er kann nicht zugleich sagen, wie
-            wahrscheinlich H₀ ist. Das wäre P(H₀ | Daten), und der p-Wert ist P(Daten | H₀). Die
+            wahrscheinlich H₀ ist. Das wäre
+            P(H₀ | Daten), und der p-Wert ist eine Aussage der Art P(Daten | H₀): die
+            Wahrscheinlichkeit mindestens so extremer Daten, wenn H₀ gilt. Die
             Lektion über bedingte Wahrscheinlichkeit hat gezeigt, wie verschieden zwei solche Zahlen
             sein können.
           </p>
@@ -255,15 +257,15 @@ export const unit4De: Record<string, LessonContentDe> = {
           Oft wird vorab eine Schwelle α festgelegt, und ein Ergebnis mit p unter α heißt
           <strong> statistisch signifikant</strong>. Die übliche Wahl ist α = 0,05. Sie ist eine
           Konvention ohne tiefere Begründung. Ronald Fisher schlug 1925 in einem Handbuch für
-          Forschende eins zu zwanzig als bequeme Grenze vor, und der Vorschlag verfestigte sich zur
+          Forschende eins von zwanzig als bequeme Grenze vor, und der Vorschlag verfestigte sich zur
           Gewohnheit. (Fisher prägte die moderne Statistik wie wenige andere; er war auch
           überzeugter Eugeniker.) Fächer, die es sich leisten können, verwenden viel strengere
           Schwellen: Die Teilchenphysik verlangt fünf Standardabweichungen, bevor sie eine Entdeckung
           verkündet.
         </p>
         <p>
-          „Signifikant“ ist hier ein Fachwort. Es bedeutet „unter H₀ kaum allein durch Zufall zu
-          erklären“, nicht „groß“ und nicht „wichtig“. p = 0,049 und p = 0,051 sind praktisch
+          „Signifikant“ ist hier ein Fachwort. Es bedeutet „so extreme Daten wären selten, wenn H₀
+          wahr wäre“, nicht „groß“ und nicht „wichtig“. p = 0,049 und p = 0,051 sind praktisch
           derselbe Beleg, und kein vernünftiger Schluss sollte zwischen ihnen kippen. Ein guter
           Bericht nennt die geschätzte Größe des Effekts mit einem Konfidenzintervall und den p-Wert,
           kein bloßes Urteil. 2016 hielt es die American Statistical Association für nötig, eine
@@ -339,7 +341,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Sie ist für medizinische Studien gesetzlich festgelegt",
         ],
         answer: 2,
-        explain: "Eins zu zwanzig wurde als bequeme Grenze vorgeschlagen und blieb. Andere Fächer verwenden andere Schwellen.",
+        explain: "Eins von zwanzig wurde als bequeme Grenze vorgeschlagen und blieb. Andere Fächer verwenden andere Schwellen.",
       },
       {
         q: "Eine kleine Studie findet p = 0,40 für eine neue Unterrichtsmethode. Was darf man schließen?",

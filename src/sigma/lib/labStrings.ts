@@ -128,7 +128,7 @@ export const LAB_DE: Record<string, string> = {
   "share of hits so far": "bisheriger Trefferanteil",
   "running share of hits": "laufender Trefferanteil",
   "this run": "diese Reihe",
-  "where about 95 of 100 runs stay": "wo etwa 95 von 100 Reihen bleiben",
+  "at each point, about 95 of 100 runs": "an jeder Stelle etwa 95 von 100 Reihen",
   "The share of hits in a run of coin flips or dice rolls, plotted against the number of trials on a scale where each step is ten times as many, with the probability as a level line and a band that narrows to the right":
     "Der Trefferanteil in einer Reihe von Münz- oder Würfelwürfen, aufgetragen gegen die Anzahl der Versuche auf einer Achse, bei der jeder Schritt das Zehnfache ist, mit der Wahrscheinlichkeit als waagerechter Linie und einem Band, das nach rechts schmaler wird",
   "Count as a hit": "Als Treffer zählt",
@@ -213,7 +213,7 @@ export const LAB_DE: Record<string, string> = {
   "balance after each play": "Kontostand nach jedem Spiel",
   "this series": "diese Serie",
   "expected value × plays": "Erwartungswert × Spiele",
-  "where about 95 of 100 series stay": "wo etwa 95 von 100 Serien bleiben",
+  "at each point, about 95 of 100 series": "an jeder Stelle etwa 95 von 100 Serien",
   "The balance of a player over a series of plays of a game of chance, with a straight line for the expected value times the number of plays and a band around it":
     "Der Kontostand eines Spielers über eine Serie von Spielen eines Glücksspiels, mit einer Geraden für den Erwartungswert mal der Anzahl der Spiele und einem Band darum",
   Game: "Spiel",
@@ -371,7 +371,7 @@ export const LAB_DE: Record<string, string> = {
   "simulated rolls": "simulierte Würfe",
   "your rolls": "deine Würfe",
   theory: "Theorie",
-  "where about 95 of 100 tallies stay": "wo etwa 95 von 100 Strichlisten bleiben",
+  "at each point, about 95 of 100 tallies": "an jeder Stelle etwa 95 von 100 Strichlisten",
   Sum: "Summe",
   "How often": "Wie oft",
   "How often the sum was": "Wie oft die Summe vorkam:",

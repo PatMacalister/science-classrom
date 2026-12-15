@@ -468,7 +468,7 @@ export function TallyLab() {
     P.legend(ctx, 80, 412, [
       [D.COL.accent, simulated ? "simulated rolls" : "your rolls"],
       [D.COL.good, "theory"],
-      [D.COL.s3, "where about 95 of 100 tallies stay"],
+      [D.COL.s3, "at each point, about 95 of 100 tallies"],
     ]);
   };
 

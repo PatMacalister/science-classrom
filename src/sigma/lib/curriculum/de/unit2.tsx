@@ -232,9 +232,8 @@ export const unit2De: Record<string, LessonContentDe> = {
           Ein berühmter Fall ist die Umfrage der amerikanischen Zeitschrift Literary Digest vor der
           Präsidentschaftswahl 1936. Mehr als zwei Millionen Menschen schickten ihre Stimmkarten
           zurück, und die Zeitschrift sagte einen klaren Sieg für Alf Landon voraus. Franklin
-          Roosevelt gewann mit einem Erdrutsch. Die Adressen stammten großenteils aus
-          Telefonbüchern und Autozulassungen, die in der Wirtschaftskrise eher die Bessergestellten
-          erfassten, und nur eine Minderheit der Angeschriebenen hatte geantwortet. George Gallup
+          Roosevelt gewann mit einem Erdrutsch. Die Adressen stammten aus der eigenen Leserschaft der Zeitschrift, aus Telefonbüchern und
+          Autozulassungen, Listen, die in der Wirtschaftskrise eher die Bessergestellten erfassten, und nur eine Minderheit der Angeschriebenen hatte geantwortet. George Gallup
           sagte mit einer viel kleineren, sorgfältiger gewählten Stichprobe den Sieger richtig
           voraus.
         </p>
@@ -379,8 +378,10 @@ export const unit2De: Record<string, LessonContentDe> = {
           Der Satz braucht unabhängige Werte und eine Grundgesamtheit mit endlicher
           Standardabweichung. Es gibt Verteilungen mit <strong>schweren Rändern</strong>, in denen
           Extremwerte so häufig sind, dass es eine solche Zahl nicht gibt. Bei ihnen kann ein
-          einziger riesiger Wert jeden Durchschnitt beherrschen, und der Mittelwert von hundert
-          Werten streut genauso weit wie ein einzelner Wert. Die Größen finanzieller Verluste oder
+          einziger riesiger Wert jeden Durchschnitt beherrschen, und das Mitteln hilft weniger, als
+          σ/√n verspricht. In den extremsten Fällen, etwa bei der Cauchy-Verteilung hinter der
+          Einstellung „Schwere Ränder“ im Labor, streut der Mittelwert von hundert Werten genauso
+          weit wie ein einzelner Wert. Die Größen finanzieller Verluste oder
           von Naturkatastrophen kommen diesem Verhalten unangenehm nahe. Mitteln zähmt nicht alles.
         </p>
         <div className="callout note">
@@ -454,7 +455,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Es geht um die Mittelwerte, nicht um die Daten. Schiefe Daten bleiben schief, wie viele man auch sammelt.",
       },
       {
-        q: "Bei welchen Daten verringert das Mitteln die Streuung nicht?",
+        q: "Bei welchen Daten kann es vorkommen, dass das Mitteln die Streuung gar nicht verringert?",
         choices: [
           "Bei schiefen Daten",
           "Bei zweigipfligen Daten",
@@ -462,7 +463,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Bei Daten mit Mittelwert null",
         ],
         answer: 2,
-        explain: "Der Satz braucht ein endliches σ. Bei extrem schweren Rändern beherrschen Einzelwerte jeden Durchschnitt.",
+        explain: "Der Satz braucht ein endliches σ. Bei extrem schweren Rändern können Einzelwerte jeden Durchschnitt beherrschen; bei der Cauchy-Verteilung streut der Mittelwert von n Werten wie ein einzelner Wert.",
       },
     ],
   },

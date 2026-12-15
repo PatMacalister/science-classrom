@@ -262,7 +262,7 @@ export const unit5: UnitModule = {
             and the smooth curve cannot follow the steps.
           </p>
           <p>
-            A significant χ² says that there is some relationship. It does not say where in the
+            A significant χ² speaks for some relationship. It does not say where in the
             table, how strong, or in which direction. For that, go back to the row shares.
           </p>
 
@@ -333,7 +333,7 @@ export const unit5: UnitModule = {
             "All cells differ from their expected counts",
           ],
           answer: 1,
-          explain: "The test only says the pattern is unlikely to be chance. With many cases even a weak relationship gives a tiny p.",
+          explain: "The test only says that such a pattern would be rare if there were no relationship. With many cases even a weak relationship gives a tiny p.",
         },
         {
           q: "A drug lowers the risk of an illness from 4 in 10,000 to 2 in 10,000. Which statement is correct?",

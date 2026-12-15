@@ -59,7 +59,7 @@ export const unit3: UnitModule = {
           <p>
             The coefficient was worked out in the 1890s by Karl Pearson, building on ideas of Francis
             Galton; it is often called Pearson’s r. Both men were also leading promoters of eugenics,
-            a doctrine that did great harm and that their statistics did not support.
+            a doctrine that did great harm and is discredited today.
           </p>
 
           <h2>What r cannot see</h2>
@@ -223,7 +223,7 @@ export const unit3: UnitModule = {
             <span className="co-title">Do not extrapolate</span>
             <p>
               The line describes the data in the range where there were data. A line fitted to
-              children aged 4 to 12 predicts a height of well over three metres at age 40. Nothing
+              children aged 4 to 12 predicts a height of more than three metres at age 40. Nothing
               in the calculation warns you; only knowledge of the subject does.
             </p>
           </div>
@@ -415,8 +415,8 @@ export const unit3: UnitModule = {
 
           <h2>Step 4: is something wrong with the dice?</h2>
           <p>
-            Suppose you counted 41 sevens instead of 33. A loaded die? That is 1.4 standard deviations
-            above the expectation, something that happens in roughly one series out of twelve with
+            Suppose you counted 41 sevens instead of 33. A loaded die? That is about 1.5 standard deviations
+            above the expectation, something that happens in roughly one series out of eleven with
             perfectly fair dice. Not evidence. With 60 sevens (five standard deviations) the matter
             would be different. Deciding where “ordinary” ends is exactly what hypothesis tests in
             Unit 4 make precise.

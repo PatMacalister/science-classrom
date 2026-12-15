@@ -44,8 +44,8 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Der Koeffizient wurde in den 1890er-Jahren von Karl Pearson ausgearbeitet, aufbauend auf
           Ideen von Francis Galton; oft heißt er Pearsons r. Beide Männer waren auch führende
-          Verfechter der Eugenik, einer Lehre, die großen Schaden angerichtet hat und die ihre
-          Statistik nicht stützte.
+          Verfechter der Eugenik, einer Lehre, die großen Schaden angerichtet hat und heute
+          diskreditiert ist.
         </p>
 
         <h2>Was r nicht sehen kann</h2>
@@ -209,7 +209,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <p>
             Die Gerade beschreibt die Daten in dem Bereich, in dem es Daten gab. Eine Gerade, die an
             Kinder von 4 bis 12 Jahren angepasst wurde, sagt für das Alter 40 eine Körpergröße von
-            weit über drei Metern vorher. Nichts in der Rechnung warnt dich; das tut nur Sachkenntnis.
+            mehr als drei Metern vorher. Nichts in der Rechnung warnt dich; das tut nur Sachkenntnis.
           </p>
         </div>
 
@@ -399,9 +399,9 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Schritt 4: Stimmt etwas mit den Würfeln nicht?</h2>
         <p>
-          Angenommen, du hast 41 Siebenen gezählt statt 33. Ein gezinkter Würfel? Das sind 1,4
+          Angenommen, du hast 41 Siebenen gezählt statt 33. Ein gezinkter Würfel? Das sind etwa 1,5
           Standardabweichungen über der Erwartung, etwas, das mit völlig fairen Würfeln in ungefähr
-          einer von zwölf Serien vorkommt. Kein Beleg. Bei 60 Siebenen (fünf Standardabweichungen)
+          einer von elf Serien vorkommt. Kein Beleg. Bei 60 Siebenen (fünf Standardabweichungen)
           sähe die Sache anders aus. Zu entscheiden, wo „gewöhnlich“ endet, ist genau das, was die
           Hypothesentests in Einheit 4 präzise machen.
         </p>

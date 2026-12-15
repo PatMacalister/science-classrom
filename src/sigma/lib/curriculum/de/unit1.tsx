@@ -106,8 +106,8 @@ export const unit1De: Record<string, LessonContentDe> = {
         <>
           <p>
             Eine simulierte Münze oder ein Würfel wird bis zu 10.000-mal geworfen. Die Kurve folgt
-            dem bisherigen Trefferanteil; das gestrichelte Band zeigt, wo etwa 95 von 100 solchen
-            Reihen bleiben. Die waagerechte Achse ist so gestreckt, dass die ersten zehn Würfe so
+            dem bisherigen Trefferanteil; das gestrichelte Band zeigt, wo bei jeder
+            einzelnen Wurfzahl etwa 95 von 100 solchen Reihen liegen. Die waagerechte Achse ist so gestreckt, dass die ersten zehn Würfe so
             viel Platz bekommen wie die letzten neuntausend.
           </p>
           <ul>
@@ -502,8 +502,8 @@ export const unit1De: Record<string, LessonContentDe> = {
         <>
           <p>
             Der Kontostand eines Spielers über eine Serie von Spielen. Die Gerade ist der
-            Erwartungswert mal der Anzahl der Spiele; das gestrichelte Band zeigt, wo etwa 95 von 100
-            Serien bleiben. Das Rubbellos und seine Gewinne sind erfunden.
+            Erwartungswert mal der Anzahl der Spiele; das gestrichelte Band zeigt, wo nach jeder
+            einzelnen Spielzahl etwa 95 von 100 Serien liegen. Das Rubbellos und seine Gewinne sind erfunden.
           </p>
           <ul>
             <li>Roulette, 10 Spiele, mehrere neue Serien: Wie oft endet der Spieler im Plus?</li>

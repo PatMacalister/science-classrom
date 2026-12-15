@@ -247,7 +247,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           folgen kann.
         </p>
         <p>
-          Ein signifikantes χ² sagt, dass es irgendeinen Zusammenhang gibt. Es sagt nicht, wo in der
+          Ein signifikantes χ² spricht dafür, dass es irgendeinen Zusammenhang gibt. Es sagt nicht, wo in der
           Tabelle, wie stark oder in welche Richtung. Dafür geht man zurück zu den Zeilenanteilen.
         </p>
 
@@ -319,7 +319,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Alle Felder weichen von ihren erwarteten Häufigkeiten ab",
         ],
         answer: 1,
-        explain: "Der Test sagt nur, dass das Muster kaum Zufall ist. Bei vielen Fällen gibt schon ein schwacher Zusammenhang ein winziges p.",
+        explain: "Der Test sagt nur, dass ein solches Muster selten wäre, wenn es keinen Zusammenhang gäbe. Bei vielen Fällen gibt schon ein schwacher Zusammenhang ein winziges p.",
       },
       {
         q: "Ein Medikament senkt das Risiko einer Krankheit von 4 auf 2 von 10.000. Welche Aussage stimmt?",

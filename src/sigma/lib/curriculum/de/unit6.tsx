@@ -200,8 +200,8 @@ export const unit6De: Record<string, LessonContentDe> = {
 
         <h2>2. Von wie vielen?</h2>
         <p>
-          Anzahlen brauchen einen <strong>Nenner</strong>. Mehr Unfälle bei doppelt so vielen
-          Radfahrern bedeuten ein sinkendes Risiko je Kilometer. Mehr Fälle einer Krankheit können
+          Anzahlen brauchen einen <strong>Nenner</strong>. Anderthalbmal so viele Unfälle bei doppelt so vielen
+          gefahrenen Kilometern bedeuten ein sinkendes Risiko je Kilometer. Mehr Fälle einer Krankheit können
           mehr Krankheit bedeuten, mehr Tests oder mehr Menschen. Großstädte führen jede Liste
           absoluter Zahlen an, bei Verbrechen wie bei guten Taten. Vergleichen lassen sich Raten je
           Person, je Kilometer oder je Versuch.
@@ -407,8 +407,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           Deine dreißig Werte sind eine Stichprobe. Die Werkbank legt ein 95-%-Bootstrap-Intervall um
           den Mittelwert oder den Median und stellt zum Vergleich das klassische t-Intervall daneben.
-          Gib das Ergebnis mit dem Intervall an: „Der Bus fuhr im Schnitt 3,4 Minuten zu spät ab
-          (95-%-Intervall 2,1 bis 5,0, n = 32)“. Denk daran, was das Intervall abdeckt, den
+          Gib das Ergebnis mit dem Intervall an: „Der Bus fuhr im Schnitt 3,6 Minuten zu spät ab (95-%-Intervall 2,4 bis
+          5,0, n = 32)“. Denk daran, was das Intervall abdeckt, den
           Stichprobenfehler, und was nicht: alles, was mit der Stichprobe nicht stimmte.
         </p>
 

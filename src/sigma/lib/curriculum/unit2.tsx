@@ -251,8 +251,8 @@ export const unit2: UnitModule = {
             A famous case is the poll of the American magazine Literary Digest before the
             presidential election of 1936. More than two million people sent back their ballots, and
             the magazine predicted a clear win for Alf Landon. Franklin Roosevelt won by a landslide.
-            The addresses had come largely from telephone directories and car registrations, which
-            in the Depression leaned towards the better off, and only a minority of those asked had
+            The addresses had come from the magazine’s own readers, telephone directories and car
+            registrations, lists which in the Depression leaned towards the better off, and only a minority of those asked had
             replied. George Gallup, with a far smaller sample chosen more carefully, called the
             winner correctly.
           </p>
@@ -402,8 +402,10 @@ export const unit2: UnitModule = {
           <p>
             The theorem needs independent values and a population with a finite standard deviation.
             There are <strong>heavy-tailed</strong> distributions in which extreme values are so
-            frequent that no such number exists. For those, one huge value can dominate any average,
-            and the mean of a hundred values scatters just as widely as a single value. Sizes of
+            frequent that no such number exists. For those, one huge value can dominate any average, and averaging helps
+            less than σ/√n promises. In the most extreme cases, such as the Cauchy distribution
+            behind the “Heavy tails” setting of the lab, the mean of a hundred values scatters just
+            as widely as a single value. Sizes of
             financial losses or of natural disasters come uncomfortably close to this behaviour.
             Averaging does not tame everything.
           </p>
@@ -477,7 +479,7 @@ export const unit2: UnitModule = {
           explain: "It is about the means, not the data. Skewed data stay skewed however many you collect.",
         },
         {
-          q: "For which data does averaging fail to reduce the scatter?",
+          q: "For which data can averaging fail to reduce the scatter at all?",
           choices: [
             "For skewed data",
             "For two-humped data",
@@ -485,7 +487,7 @@ export const unit2: UnitModule = {
             "For data with a mean of zero",
           ],
           answer: 2,
-          explain: "The theorem needs a finite σ. With extreme heavy tails single values dominate every average.",
+          explain: "The theorem needs a finite σ. With extremely heavy tails single values can dominate every average; for the Cauchy distribution the mean of n values scatters like one value.",
         },
       ],
     },

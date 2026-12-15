@@ -119,7 +119,8 @@ export const unit1: UnitModule = {
           <>
             <p>
               A simulated coin or die is thrown up to 10,000 times. The curve follows the share of
-              hits so far; the dashed band marks where about 95 of 100 such runs stay. The horizontal
+              hits so far; the dashed band marks where, at any given
+              number of throws, about 95 of 100 such runs lie. The horizontal
               scale is stretched so that the first ten throws get as much room as the last nine
               thousand.
             </p>
@@ -527,7 +528,8 @@ export const unit1: UnitModule = {
           <>
             <p>
               A player’s balance over a series of plays. The straight line is the expected value
-              times the number of plays; the dashed band is where about 95 of 100 series stay. The
+              times the number of plays; the dashed band is where, after any given
+              number of plays, about 95 of 100 series lie. The
               scratch card and its prizes are invented.
             </p>
             <ul>
