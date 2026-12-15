@@ -265,12 +265,12 @@ export function pointer(ctx: Ctx, x: number, y: number, held: boolean) {
 }
 
 /** Axes for a plot: baseline, left edge, optional captions. */
-export function axes(ctx: Ctx, x: number, y: number, w: number, h: number, xCaption?: string, yCaption?: string) {
+export function axes(ctx: Ctx, x: number, y: number, w: number, h: number, xCaption?: string, yCaption?: string, yOffset = 40) {
   wire(ctx, [[x, y], [x, y + h], [x + w, y + h]], COL.line, 1.5);
   if (xCaption) label(ctx, xCaption, x + w / 2, y + h + 30, { size: 12, color: COL.muted, maxW: w });
   if (yCaption) {
     ctx.save();
-    ctx.translate(x - 40, y + h / 2);
+    ctx.translate(x - yOffset, y + h / 2);
     ctx.rotate(-Math.PI / 2);
     label(ctx, yCaption, 0, 0, { size: 12, color: COL.muted, maxW: h });
     ctx.restore();

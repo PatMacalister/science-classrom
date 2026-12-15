@@ -389,7 +389,7 @@ export function HonestGraphLab() {
           <>
             <Readout label="Change over the range shown" value={`${fmtNum(100 * changeShown, 1)} %`} tone={cherry ? "warn" : undefined} />
             <Readout label="Change over all 24 months" value={`${fmtNum(100 * changeAll, 1)} %`} />
-            <Readout label="Slope of the drawn line, first to last point" value={`${fmtNum(slopeDeg, 0)}°`} tone={Math.abs(slopeDeg) > 20 ? "warn" : undefined} />
+            <Readout label="Slope of the drawn line, first to last point" value={`${fmtNum(Math.round(slopeDeg) || 0, 0)}°`} tone={Math.abs(slopeDeg) > 20 ? "warn" : undefined} />
           </>
         ) : (
           <>

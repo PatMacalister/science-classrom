@@ -56,6 +56,10 @@ export interface AxesOpts {
 export function axes(ctx: Ctx, f: Frame, o: AxesOpts = {}) {
   const fx = o.fmtX ?? ((v: number) => String(v));
   const fy = o.fmtY ?? ((v: number) => String(v));
+  // the caption of the value axis stands clear of the widest tick number
+  ctx.font = "12px Consolas, monospace";
+  let tickW = 0;
+  for (const t of o.yTicks ?? []) tickW = Math.max(tickW, ctx.measureText(fy(t)).width);
   for (const t of o.yTicks ?? []) {
     const y = py(f, t);
     if (o.grid !== false) D.wire(ctx, [[f.x, y], [f.x + f.w, y]], "rgba(51,68,94,0.45)", 1);
@@ -66,7 +70,7 @@ export function axes(ctx: Ctx, f: Frame, o: AxesOpts = {}) {
     D.wire(ctx, [[x, f.y + f.h], [x, f.y + f.h + 4]], D.COL.line, 1);
     D.label(ctx, fx(t), x, f.y + f.h + 13, { size: 12, color: D.COL.muted, mono: true });
   }
-  D.axes(ctx, f.x, f.y, f.w, f.h, o.xLabel, o.yLabel);
+  D.axes(ctx, f.x, f.y, f.w, f.h, o.xLabel, o.yLabel, Math.max(40, Math.min(f.x - 12, tickW + 24)));
   if (o.title) D.label(ctx, o.title, f.x + f.w / 2, f.y - 13, { size: 13, color: D.COL.text, bold: true, maxW: f.w + 40 });
 }
 
@@ -106,13 +110,17 @@ export function mark(ctx: Ctx, f: Frame, x: number, y: number, color: string, r 
 
 /** A legend: coloured strokes with captions, laid out in a row from (x, y). */
 export function legend(ctx: Ctx, x: number, y: number, items: Array<[string, string]>, gap = 16) {
+  // room for the larger text a phone draws (see shared/simText), as far as the row has it
+  ctx.font = "12px 'Segoe UI', sans-serif";
+  const widths = items.map(([, text]) => ctx.measureText(tl(text)).width);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const room = 880 - x - items.length * 23 - (items.length - 1) * gap;
+  const grow = Math.max(1, Math.min(1.45, room / Math.max(1, total)));
   let cx = x;
-  for (const [color, text] of items) {
+  for (const [i, [color, text]] of items.entries()) {
     D.wire(ctx, [[cx, y], [cx + 18, y]], color, 3);
     D.label(ctx, text, cx + 23, y, { size: 12, color: D.COL.text, align: "left" });
-    ctx.font = "12px 'Segoe UI', sans-serif";
-    // room for the larger text a phone draws (see shared/simText)
-    cx += 23 + ctx.measureText(tl(text)).width * 1.45 + gap;
+    cx += 23 + widths[i] * grow + gap;
   }
 }
 

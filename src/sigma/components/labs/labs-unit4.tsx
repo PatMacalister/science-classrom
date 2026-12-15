@@ -55,8 +55,9 @@ export function IntervalsLab() {
       D.dot(ctx, x, P.py(f, iv.mean), 2.5, iv.covers ? D.COL.text : D.COL.bad);
     });
     ctx.restore();
-    P.hline(ctx, f, POP_MEAN, D.COL.good, "true mean 50");
+    P.hline(ctx, f, POP_MEAN, D.COL.good);
     P.legend(ctx, 90, 412, [
+      [D.COL.good, "true mean"],
       [D.COL.s1, "interval contains the true mean"],
       [D.COL.bad, "interval misses it"],
     ]);
@@ -147,7 +148,7 @@ export function PermutationLab() {
       D.wrapText(ctx, "If the nap did nothing, the labels would be arbitrary. Shuffle them and see what differences chance alone produces.", 60, 260, 380, 20, { size: 13, color: D.COL.muted });
     }
     for (let v = 0; v <= 30; v += 10) D.label(ctx, String(v), ax(v), 414, { size: 12, color: D.COL.muted, mono: true });
-    D.label(ctx, "words remembered", 320, 414, { size: 12, color: D.COL.muted, align: "left", maxW: 130 });
+    D.label(ctx, "words remembered", 418, 414, { size: 12, color: D.COL.muted, align: "left", maxW: 110 });
     // the null distribution
     const f: P.Frame = { x: 520, y: 60, w: 340, h: 290, x0: -10, x1: 10, y0: 0, y1: Math.max(5, ...counts) * 1.12 };
     P.axes(ctx, f, { xTicks: [-10, -5, 0, 5, 10], fmtX: (v) => String(v).replace("-", "−"), xLabel: "difference after shuffling", title: "what chance alone produces", grid: false });

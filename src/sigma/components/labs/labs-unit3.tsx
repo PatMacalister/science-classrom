@@ -284,7 +284,6 @@ export function RegressionLab() {
       D.label(ctx, name, x + w / 2, bf.y + bf.h + 18, { size: 12, maxW: 120 });
       D.label(ctx, fmtNum(v, 0), x + w / 2, P.py(bf, v) - 12, { size: 13, bold: true, mono: true });
     });
-    D.label(ctx, "invented data", 260, 414, { size: 12, color: D.COL.muted, maxW: 300 });
   };
 
   return (
@@ -351,7 +350,7 @@ export function RtmLab() {
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
-    const f: P.Frame = { x: 90, y: 30, w: 440, h: 350, x0: 20, x1: 100, y0: 20, y1: 100 };
+    const f: P.Frame = { x: 90, y: 30, w: 440, h: 330, x0: 20, x1: 100, y0: 20, y1: 100 };
     P.axes(ctx, f, { xTicks: [20, 40, 60, 80, 100], yTicks: [20, 40, 60, 80, 100], xLabel: "score in the first test", yLabel: "score in the second test" });
     P.line(ctx, f, [[20, 20], [100, 100]], D.COL.muted, 1.5, [5, 4]);
     P.line(ctx, f, [[20, fit.intercept + 20 * fit.slope], [100, fit.intercept + 100 * fit.slope]], D.COL.good, 2.5);

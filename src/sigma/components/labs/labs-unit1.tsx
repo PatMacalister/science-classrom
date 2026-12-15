@@ -62,7 +62,7 @@ export function CoinLab() {
     }
     P.line(ctx, f, upper, D.alpha(D.COL.s3, 0.8), 1.5, [5, 4]);
     P.line(ctx, f, lower, D.alpha(D.COL.s3, 0.8), 1.5, [5, 4]);
-    P.hline(ctx, f, p, D.COL.good, `${ctl("probability")} ${p.toFixed(3)}`);
+    P.hline(ctx, f, p, D.COL.good);
     const pts: Array<[number, number]> = [];
     let last = 0;
     for (let i = 1; i <= n; i++) {

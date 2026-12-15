@@ -268,6 +268,8 @@ pre.kn-message { min-height: 7.5em; }
 }
 /* formula-sheet tiles: marks such as "P(A|B)" are wider than the single
    glyphs the shared tile styles were sized for */
+/* case carries meaning here (n and N, σ and Σ, r and R), so readout labels keep theirs */
+.theme-sigma .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
 .theme-sigma .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-sigma .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 .theme-sigma .codon-facts .sg-formula { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; }

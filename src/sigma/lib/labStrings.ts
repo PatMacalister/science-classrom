@@ -398,7 +398,7 @@ export const LAB_DE: Record<string, string> = {
   /* ---- 4.1 a hundred intervals ---- */
   "100 samples, each with its interval": "100 Stichproben, jede mit ihrem Intervall",
   "confidence intervals for the mean": "Konfidenzintervalle für den Mittelwert",
-  "true mean 50": "wahrer Mittelwert 50",
+  "true mean": "wahrer Mittelwert",
   "interval contains the true mean": "Intervall enthält den wahren Mittelwert",
   "interval misses it": "Intervall verfehlt ihn",
   "One hundred confidence intervals as vertical lines, each from its own random sample, with a level line at the true mean; intervals that do not reach the line are drawn in red":
