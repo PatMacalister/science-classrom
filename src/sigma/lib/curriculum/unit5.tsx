@@ -408,10 +408,12 @@ export const unit5: UnitModule = {
 
           <h2>Simpson’s paradox</h2>
           <p>
-            Confounding can do more than exaggerate. It can reverse a result. Two treatments are
-            compared in an invented hospital. Treatment A is better for mild cases (93 % recover
-            against 87 %) and better for severe cases (73 % against 69 %). Yet in the totals B looks
-            better. How?
+            Confounding can do more than exaggerate. It can reverse a result. A well-known
+            example comes from a study of kidney-stone treatments published in the British Medical
+            Journal in 1986 (Charig, Webb, Payne and Wickham). Treatment A, open surgery, was better
+            for small stones, the mild cases (93 % of patients were treated successfully against
+            87 %), and better for large stones, the severe cases (73 % against 69 %). Yet in the
+            totals treatment B, a less invasive procedure, looked better: 83 % against 78 %. How?
           </p>
           <p>
             Doctors gave the stronger treatment A mostly to severe cases and B mostly to mild ones.
@@ -480,8 +482,9 @@ export const unit5: UnitModule = {
         intro: (
           <>
             <p>
-              Two treatments with 400 invented patients each. A has the higher recovery rate among
-              mild cases and among severe cases, and these rates never change. You only decide how
+              Two treatments with 400 patients each. The four recovery rates are those of the
+              kidney-stone study in the lesson, and they never change: A has the higher rate among
+              mild cases and among severe cases. The patient numbers are made up. You decide how
               many severe cases each treatment gets.
             </p>
             <ul>

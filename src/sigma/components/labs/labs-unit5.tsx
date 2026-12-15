@@ -231,11 +231,12 @@ export function TableLab() {
 
 /* =====================================================================
  * Lab 5.3 — Simpson's paradox. Two treatments, two kinds of patients
- * (all numbers invented). The success rates within each kind are fixed;
+ * (rates from the kidney-stone study of Charig et al., BMJ 1986; patient
+ * counts invented). The success rates within each kind are fixed;
  * who gets which treatment is not.
  * ===================================================================== */
 
-/** Invented success rates: A is better than B for mild and for severe cases. */
+/** Success rates of the 1986 kidney-stone study (small / large stones): A beats B in both. */
 const RATE = { A: { mild: 0.93, severe: 0.73 }, B: { mild: 0.87, severe: 0.69 } };
 
 export function SimpsonLab() {
@@ -254,7 +255,7 @@ export function SimpsonLab() {
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
-    D.label(ctx, "share of patients who recover (invented numbers)", 450, 34, { size: 14, bold: true, maxW: 800 });
+    D.label(ctx, "share of patients who recover (rates from the 1986 study)", 450, 34, { size: 14, bold: true, maxW: 800 });
     const f: P.Frame = { x: 90, y: 60, w: 760, h: 270, x0: 0, x1: 3, y0: 0.5, y1: 1 };
     P.axes(ctx, f, { yTicks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], fmtY: (v) => `${Math.round(v * 100)} %` });
     const blocks: Array<[string, number, number, string, string]> = [

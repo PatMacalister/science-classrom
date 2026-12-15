@@ -533,7 +533,7 @@ export const LAB_DE: Record<string, string> = {
   "Odds ratio": "Chancenverhältnis (Odds Ratio)",
 
   /* ---- 5.3 better in every group, worse overall ---- */
-  "share of patients who recover (invented numbers)": "Anteil der Patienten, die gesund werden (erfundene Zahlen)",
+  "share of patients who recover (rates from the 1986 study)": "Anteil der Patienten, die gesund werden (Quoten aus der Studie von 1986)",
   "mild cases": "leichte Fälle",
   "severe cases": "schwere Fälle",
   "all patients together": "alle Patienten zusammen",

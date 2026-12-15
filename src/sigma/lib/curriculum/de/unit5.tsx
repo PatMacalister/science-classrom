@@ -388,10 +388,13 @@ export const unit5De: Record<string, LessonContentDe> = {
 
         <h2>Das Simpson-Paradoxon</h2>
         <p>
-          Störvariablen können mehr als übertreiben. Sie können ein Ergebnis umkehren. In einem
-          erfundenen Krankenhaus werden zwei Behandlungen verglichen. Behandlung A ist bei leichten
-          Fällen besser (93&nbsp;% werden gesund gegenüber 87&nbsp;%) und bei schweren Fällen besser (73&nbsp;%
-          gegenüber 69&nbsp;%). Trotzdem sieht in der Gesamtzahl B besser aus. Wie das?
+          Störvariablen können mehr als übertreiben. Sie können ein Ergebnis umkehren. Ein bekanntes
+          Beispiel stammt aus einer Studie über die Behandlung von Nierensteinen, die 1986 im British
+          Medical Journal erschien (Charig, Webb, Payne und Wickham). Behandlung A, die offene
+          Operation, war bei kleinen Steinen, den leichten Fällen, besser (93&nbsp;% der Patienten
+          wurden erfolgreich behandelt gegenüber 87&nbsp;%) und bei großen Steinen, den schweren
+          Fällen, ebenfalls (73&nbsp;% gegenüber 69&nbsp;%). Trotzdem schnitt in der Gesamtzahl
+          Behandlung B, ein schonenderer Eingriff, besser ab: 83&nbsp;% gegenüber 78&nbsp;%. Wie das?
         </p>
         <p>
           Die Ärzte gaben die stärkere Behandlung A vor allem schweren Fällen und B vor allem
@@ -463,8 +466,9 @@ export const unit5De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Zwei Behandlungen mit je 400 erfundenen Patienten. A hat die höhere Genesungsquote bei
-            leichten und bei schweren Fällen, und diese Quoten ändern sich nie. Du entscheidest nur,
+            Zwei Behandlungen mit je 400 Patienten. Die vier Genesungsquoten sind die der
+            Nierenstein-Studie aus der Lektion, und sie ändern sich nie: A hat die höhere Quote bei
+            leichten und bei schweren Fällen. Die Patientenzahlen sind ausgedacht. Du entscheidest,
             wie viele schwere Fälle jede Behandlung bekommt.
           </p>
           <ul>
