@@ -152,7 +152,7 @@ export const unit2: UnitModule = {
             "Because incomes are categorical data",
             "Because their distribution is strongly skewed, not bell-shaped",
             "Because incomes have no mean",
-            "Because the rule only holds for samples under 30",
+            "Because the rule only holds for samples of fewer than 30 households",
           ],
           answer: 1,
           explain: "The rule belongs to the normal model. Incomes have a long right tail that the model does not have.",
@@ -296,12 +296,12 @@ export const unit2: UnitModule = {
         {
           q: "What happens to the bias of a convenience sample when the sample is made ten times larger?",
           choices: [
-            "It shrinks to a tenth",
-            "It shrinks to about a third",
             "It stays; only the scatter shrinks",
+            "It shrinks to about a third",
+            "It shrinks to a tenth",
             "It turns into scatter",
           ],
-          answer: 2,
+          answer: 0,
           explain: "Bias is systematic. More of the same wrong selection gives a more precise wrong answer.",
         },
         {
@@ -320,7 +320,7 @@ export const unit2: UnitModule = {
           choices: [
             "It contains at least 1,000 members",
             "Every member of the population has the same chance of being chosen",
-            "The interviewer picks typical members",
+            "The interviewer carefully picks members who look typical of the population",
             "It contains the same number of men and women",
           ],
           answer: 1,
@@ -329,7 +329,7 @@ export const unit2: UnitModule = {
         {
           q: "A random sample of 1,000 describes a country of 80 million about as well as a town of 80,000. Why?",
           choices: [
-            "Because countries are more uniform than towns",
+            "Because the people of a whole country are more uniform than those of a single town",
             "Because 1,000 is always 1 % of the population",
             "Because large populations have less spread",
             "Because precision depends on the sample size, not on the fraction sampled",
@@ -445,7 +445,7 @@ export const unit2: UnitModule = {
         {
           q: "What is the sampling distribution of the mean?",
           choices: [
-            "The distribution of the values inside one sample",
+            "The distribution of the single values inside one particular sample",
             "The distribution of the values in the population",
             "The distribution of the means of many samples of the same size",
             "The distribution of the sample sizes",

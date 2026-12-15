@@ -139,7 +139,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Weil Einkommen kategoriale Daten sind",
           "Weil ihre Verteilung stark schief ist, nicht glockenförmig",
           "Weil Einkommen keinen Mittelwert haben",
-          "Weil die Regel nur für Stichproben unter 30 gilt",
+          "Weil die Regel nur für Stichproben mit weniger als 30 Haushalten gilt",
         ],
         answer: 1,
         explain: "Die Regel gehört zum Normalmodell. Einkommen haben einen langen rechten Ausläufer, den das Modell nicht hat.",
@@ -277,12 +277,12 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was geschieht mit der Verzerrung einer Gelegenheitsstichprobe, wenn man die Stichprobe zehnmal so groß macht?",
         choices: [
-          "Sie schrumpft auf ein Zehntel",
-          "Sie schrumpft auf etwa ein Drittel",
           "Sie bleibt; nur die Streuung schrumpft",
+          "Sie schrumpft auf etwa ein Drittel",
+          "Sie schrumpft auf ein Zehntel",
           "Sie verwandelt sich in Streuung",
         ],
-        answer: 2,
+        answer: 0,
         explain: "Verzerrung ist systematisch. Mehr von derselben falschen Auswahl gibt eine genauere falsche Antwort.",
       },
       {
@@ -301,7 +301,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Sie enthält mindestens 1.000 Mitglieder",
           "Jedes Mitglied der Grundgesamtheit hat dieselbe Chance, ausgewählt zu werden",
-          "Der Interviewer sucht typische Mitglieder aus",
+          "Der Interviewer sucht sorgfältig Mitglieder aus, die typisch für die Grundgesamtheit wirken",
           "Sie enthält gleich viele Männer und Frauen",
         ],
         answer: 1,
@@ -310,7 +310,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Eine Zufallsstichprobe von 1.000 beschreibt ein Land mit 80 Millionen etwa so gut wie eine Stadt mit 80.000. Warum?",
         choices: [
-          "Weil Länder einheitlicher sind als Städte",
+          "Weil die Menschen eines ganzen Landes einheitlicher sind als die einer einzelnen Stadt",
           "Weil 1.000 immer 1 % der Grundgesamtheit sind",
           "Weil große Grundgesamtheiten weniger streuen",
           "Weil die Genauigkeit vom Stichprobenumfang abhängt, nicht vom erfassten Bruchteil",
@@ -422,7 +422,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was ist die Stichprobenverteilung des Mittelwerts?",
         choices: [
-          "Die Verteilung der Werte innerhalb einer Stichprobe",
+          "Die Verteilung der einzelnen Werte innerhalb einer bestimmten Stichprobe",
           "Die Verteilung der Werte in der Grundgesamtheit",
           "Die Verteilung der Mittelwerte vieler Stichproben gleichen Umfangs",
           "Die Verteilung der Stichprobenumfänge",

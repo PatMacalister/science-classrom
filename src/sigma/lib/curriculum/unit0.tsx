@@ -112,7 +112,7 @@ export const unit0: UnitModule = {
       quiz: [
         {
           q: "Which of these is a categorical variable?",
-          choices: ["Body height in centimetres", "The postcode of a home address", "Time taken to run 100 metres", "Number of goals in a match"],
+          choices: ["Body height, measured in centimetres", "The postcode of a home address", "Time taken to run 100 metres", "Number of goals in a match"],
           answer: 1,
           explain: "A postcode is a label made of digits. Averaging postcodes means nothing, so it is categorical.",
         },
@@ -137,7 +137,7 @@ export const unit0: UnitModule = {
           q: "A histogram shows two clear humps. What is the most likely explanation?",
           choices: [
             "The bins are too wide",
-            "The data contain a calculation error",
+            "The same calculation error was made twice in the data",
             "Two different groups are mixed in the data",
             "The sample is too large",
           ],
@@ -147,7 +147,7 @@ export const unit0: UnitModule = {
         {
           q: "With very narrow bins a histogram shows nine small peaks. With new data from the same source the peaks are in other places. What follows?",
           choices: [
-            "The source has nine typical values",
+            "The source really has nine typical values to report",
             "The peaks are random gaps, not real structure",
             "Narrow bins are always the honest choice",
             "The histogram was drawn incorrectly",
@@ -298,7 +298,7 @@ export const unit0: UnitModule = {
           q: "Why do reports on household income usually give the median rather than the mean?",
           choices: [
             "A few very high incomes pull the mean above what is typical",
-            "The median is easier to compute for large data sets",
+            "The median is much easier to compute for very large data sets",
             "The mean cannot be computed for money",
             "The median is always larger than the mean",
           ],
@@ -325,12 +325,12 @@ export const unit0: UnitModule = {
         {
           q: "Which pair of measures is the better choice for data with a long right tail and a few extreme values?",
           choices: [
-            "Mean and standard deviation",
-            "Mean and range",
             "Median and interquartile range",
+            "Mean and range",
+            "Mean and standard deviation",
             "Mode and standard deviation",
           ],
-          answer: 2,
+          answer: 0,
           explain: "Median and IQR depend on the order of the values, not on how extreme the extremes are.",
         },
       ],
@@ -473,7 +473,7 @@ export const unit0: UnitModule = {
         {
           q: "A bar chart compares 82 % and 86 %, and its value axis starts at 80 %. How do the bar lengths compare?",
           choices: [
-            "The second bar is about 5 % longer",
+            "The second bar is only about 5 % longer",
             "The second bar is three times as long",
             "The second bar is twice as long",
             "Both bars are the same length",
@@ -499,7 +499,7 @@ export const unit0: UnitModule = {
             "Which colour was used for the line",
             "What the sales were in the months before the chart begins",
             "Whether the line was drawn with a ruler",
-            "How many data points the chart contains",
+            "How many separate data points the line in the chart is made of",
           ],
           answer: 1,
           explain: "A short range may have been picked because it rises. The longer series can tell a different story.",

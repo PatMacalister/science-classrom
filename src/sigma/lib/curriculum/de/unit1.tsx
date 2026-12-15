@@ -135,7 +135,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Was besagt das Gesetz der großen Zahlen?",
         choices: [
-          "Nach vielen Versuchen werden die Anzahlen von Kopf und Zahl gleich",
+          "Nach genügend vielen Versuchen werden die Anzahlen von Kopf und Zahl stets genau gleich",
           "Eine lange Serie macht das gegenteilige Ergebnis wahrscheinlicher",
           "Seltene Ereignisse treten in langen Reihen nie ein",
           "Der Trefferanteil nähert sich mit wachsender Versuchszahl der Wahrscheinlichkeit",
@@ -334,7 +334,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Eine Krankheit betrifft 1 % der Menschen. Ein guter Test fällt bei einem zufällig gewählten Menschen positiv aus. Warum ist dieser Mensch trotzdem wahrscheinlich gesund?",
         choices: [
           "Weil Tests meistens falsch liegen",
-          "Weil Sensitivität und Spezifität dasselbe sind",
+          "Weil Sensitivität und Spezifität zusammen immer genau hundert Prozent ergeben",
           "Weil ein positives Ergebnis bedeutet, dass der Test versagt hat",
           "Weil die wenigen Fehlalarme unter den vielen Gesunden die Kranken übertreffen",
         ],
@@ -553,7 +553,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Warum verdient ein Kasino zuverlässig am Roulette, obwohl einzelne Spieler oft gewinnen?",
         choices: [
           "Weil der Kessel manipuliert ist",
-          "Weil Gewinner gebeten werden zu gehen",
+          "Weil Spieler, die mehrmals hintereinander gewinnen, höflich gebeten werden zu gehen",
           "Weil sich der kleine negative Erwartungswert über sehr viele Spiele summiert",
           "Weil die Bank jede zweite Runde gewinnt",
         ],

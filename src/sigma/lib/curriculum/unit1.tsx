@@ -149,7 +149,7 @@ export const unit1: UnitModule = {
         {
           q: "What does the law of large numbers say?",
           choices: [
-            "After many trials the numbers of heads and tails become equal",
+            "After many trials the numbers of heads and tails become exactly equal",
             "A long streak makes the opposite outcome more likely",
             "Rare events never happen in long series",
             "The share of hits approaches the probability as trials increase",
@@ -355,7 +355,7 @@ export const unit1: UnitModule = {
           q: "An illness affects 1 % of people. A good test comes back positive for a randomly chosen person. Why is the person still probably healthy?",
           choices: [
             "Because tests are wrong most of the time",
-            "Because sensitivity and specificity are the same thing",
+            "Because sensitivity and specificity always add up to exactly one hundred per cent",
             "Because a positive result means the test failed",
             "Because the few false alarms among the many healthy outnumber the sick",
           ],
@@ -579,7 +579,7 @@ export const unit1: UnitModule = {
           q: "Why does a casino earn reliably from roulette although single players often win?",
           choices: [
             "Because the wheel is manipulated",
-            "Because players who win are asked to leave",
+            "Because players who win several times in a row are politely asked to leave",
             "Because the small negative expected value adds up over very many plays",
             "Because the house wins every other round",
           ],

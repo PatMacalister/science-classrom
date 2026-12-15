@@ -109,7 +109,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Es gibt fast keinen Zusammenhang",
           "Die Punkte liegen nahe an einer fallenden Geraden",
-          "Y fällt um 0,9 Einheiten je Einheit von X",
+          "Y fällt um genau 0,9 Einheiten für jede Einheit von X",
           "90 % der Punkte liegen auf einer Geraden",
         ],
         answer: 1,
@@ -141,7 +141,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Ein Streudiagramm zeigt einen formlosen Haufen und einen Punkt weit rechts oben. r = 0,7. Was solltest du tun?",
         choices: [
-          "r = 0,7 als starken Zusammenhang melden",
+          "r = 0,7 als starken Zusammenhang der beiden Merkmale melden",
           "Den fernen Punkt kommentarlos löschen",
           "Den fernen Punkt prüfen und r mit und ohne ihn angeben",
           "r durch den Mittelwert beider Merkmale ersetzen",
@@ -280,7 +280,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Die Summe der quadrierten senkrechten Abstände der Punkte von der Geraden",
           "Die Anzahl der Punkte, die nicht auf der Geraden liegen",
           "Den größten einzelnen Abstand eines Punktes von der Geraden",
-          "Die Summe der waagerechten Abstände der Punkte von der Geraden",
+          "Die Summe der quadrierten waagerechten Abstände der Punkte von der Geraden",
         ],
         answer: 0,
         explain: "Senkrecht, weil y vorhergesagt wird; quadriert, damit Vorzeichen sich nicht aufheben und große Fehlgriffe schwer wiegen.",
@@ -288,7 +288,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Eine Gerade für das wöchentliche Taschengeld (Euro) gegen das Alter (Jahre) lautet ŷ = 1 + 0,8 · x. Was bedeutet 0,8?",
         choices: [
-          "Ein Neugeborenes bekommt 0,80 Euro",
+          "Ein Neugeborenes bekommt 0,80 Euro pro Woche, und dabei bleibt es dann",
           "80 % der Kinder bekommen Taschengeld",
           "Die Korrelation beträgt 0,8",
           "Im Schnitt 0,80 Euro mehr pro Woche für jedes weitere Jahr",

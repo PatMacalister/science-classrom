@@ -103,7 +103,7 @@ export const unit0De: Record<string, LessonContentDe> = {
     quiz: [
       {
         q: "Welches dieser Merkmale ist kategorial?",
-        choices: ["Körpergröße in Zentimetern", "Die Postleitzahl einer Wohnadresse", "Zeit für einen 100-Meter-Lauf", "Anzahl der Tore in einem Spiel"],
+        choices: ["Körpergröße, gemessen in Zentimetern", "Die Postleitzahl einer Wohnadresse", "Zeit für einen 100-Meter-Lauf", "Anzahl der Tore in einem Spiel"],
         answer: 1,
         explain: "Eine Postleitzahl ist ein Etikett aus Ziffern. Postleitzahlen zu mitteln ergibt keinen Sinn, also ist sie kategorial.",
       },
@@ -128,7 +128,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Ein Histogramm zeigt zwei deutliche Gipfel. Was ist die wahrscheinlichste Erklärung?",
         choices: [
           "Die Klassen sind zu breit",
-          "Die Daten enthalten einen Rechenfehler",
+          "In den Daten wurde zweimal derselbe Rechenfehler gemacht",
           "In den Daten sind zwei verschiedene Gruppen vermischt",
           "Die Stichprobe ist zu groß",
         ],
@@ -138,7 +138,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Mit sehr schmalen Klassen zeigt ein Histogramm neun kleine Gipfel. Mit neuen Daten aus derselben Quelle liegen die Gipfel an anderen Stellen. Was folgt daraus?",
         choices: [
-          "Die Quelle hat neun typische Werte",
+          "Die Quelle hat wirklich neun typische Werte, die man berichten sollte",
           "Die Gipfel sind zufällige Lücken, keine echte Struktur",
           "Schmale Klassen sind immer die ehrliche Wahl",
           "Das Histogramm wurde falsch gezeichnet",
@@ -287,7 +287,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Warum nennen Berichte über Haushaltseinkommen meist den Median und nicht den Mittelwert?",
         choices: [
           "Wenige sehr hohe Einkommen ziehen den Mittelwert über das Typische",
-          "Der Median lässt sich bei großen Datensätzen leichter berechnen",
+          "Der Median lässt sich bei sehr großen Datensätzen viel leichter berechnen",
           "Für Geld lässt sich kein Mittelwert berechnen",
           "Der Median ist immer größer als der Mittelwert",
         ],
@@ -314,12 +314,12 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Welches Kennzahlenpaar ist die bessere Wahl für Daten mit einem langen rechten Ausläufer und einigen extremen Werten?",
         choices: [
-          "Mittelwert und Standardabweichung",
-          "Mittelwert und Spannweite",
           "Median und Quartilsabstand",
+          "Mittelwert und Spannweite",
+          "Mittelwert und Standardabweichung",
           "Modus und Standardabweichung",
         ],
-        answer: 2,
+        answer: 0,
         explain: "Median und IQR hängen von der Reihenfolge der Werte ab, nicht davon, wie extrem die Extreme sind.",
       },
     ],
@@ -461,7 +461,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Ein Säulendiagramm vergleicht 82 % und 86 %, und seine Werteachse beginnt bei 80 %. Wie verhalten sich die Säulenlängen?",
         choices: [
-          "Die zweite Säule ist etwa 5 % länger",
+          "Die zweite Säule ist nur etwa 5 % länger",
           "Die zweite Säule ist dreimal so lang",
           "Die zweite Säule ist doppelt so lang",
           "Beide Säulen sind gleich lang",
@@ -487,7 +487,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Welche Farbe die Linie hat",
           "Wie die Verkäufe in den Monaten vor Beginn des Diagramms waren",
           "Ob die Linie mit dem Lineal gezogen wurde",
-          "Wie viele Datenpunkte das Diagramm enthält",
+          "Aus wie vielen einzelnen Datenpunkten die Linie im Diagramm besteht",
         ],
         answer: 1,
         explain: "Ein kurzer Ausschnitt kann gewählt worden sein, weil er steigt. Die längere Reihe erzählt vielleicht etwas anderes.",

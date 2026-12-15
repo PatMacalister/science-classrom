@@ -120,7 +120,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Zwölf Läufer werden über 100 m in alten und in neuen Schuhen gestoppt. Wie sollten die Daten ausgewertet werden?",
         choices: [
-          "Als zwei unabhängige Gruppen von zwölf",
+          "Als zwei unabhängige Gruppen von je zwölf Läufern",
           "Als eine Stichprobe von 24 Zeiten",
           "Durch Vergleich der zwei schnellsten Zeiten",
           "Als zwölf verbundene Differenzen, eine je Läufer",
@@ -134,7 +134,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Weil verbundene Daten mehr Messungen enthalten",
           "Weil die Unterschiede zwischen den Menschen aus jedem Paar herausfallen",
           "Weil ein kleinerer Faktor verwendet wird",
-          "Weil verbundene Daten immer normalverteilt sind",
+          "Weil verbundene Daten immer um ihren Mittelwert herum normalverteilt sind",
         ],
         answer: 1,
         explain: "Übrig bleibt nur die Schwankung innerhalb eines Menschen, und die ist meist viel kleiner.",
@@ -167,7 +167,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Der p-Wert beträgt 0,5",
           "Die Hälfte der Menschen hat sich verbessert",
           "Die Mittelwerte unterscheiden sich um eine halbe Standardabweichung",
-          "Die Korrelation zwischen den Gruppen beträgt 0,5",
+          "Die Korrelation zwischen den Ergebnissen der beiden Gruppen beträgt genau 0,5",
         ],
         answer: 2,
         explain: "d drückt die Differenz der Mittelwerte in Einheiten der Standardabweichung der Einzelwerte aus.",
@@ -326,7 +326,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Das relative Risiko sinkt um 2 % und das absolute um 50 %",
           "Relatives und absolutes Risiko sinken beide um 50 %",
-          "Relatives und absolutes Risiko sinken beide um 0,02 Prozentpunkte",
+          "Relatives und absolutes Risiko sinken beide um denselben Betrag, 0,02 Prozentpunkte",
           "Das relative Risiko sinkt um 50 % und das absolute um 0,02 Prozentpunkte",
         ],
         answer: 3,
@@ -335,7 +335,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Wann ist die Chi-Quadrat-Kurve eine unzuverlässige Näherung?",
         choices: [
-          "Wenn die Tabelle mehr als vier Felder hat",
+          "Wenn die Tabelle mehr als vier Felder oder mehr als zwei Zeilen hat",
           "Wenn der p-Wert klein ist",
           "Wenn die Zeilen verschiedene Summen haben",
           "Wenn erwartete Häufigkeiten klein sind, etwa unter 5",
@@ -523,7 +523,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Behandlung A hat bei leichten wie bei schweren Fällen die höhere Erfolgsquote, insgesamt aber die niedrigere. Wie ist das möglich?",
         choices: [
-          "Es ist ein Rechenfehler; das kann nicht vorkommen",
+          "Es ist ein Rechenfehler; mit richtigen Zahlen kann so etwas grundsätzlich nicht vorkommen",
           "A wurde vor allem schweren Fällen gegeben, deren Aussichten ohnehin schlechter sind",
           "Die Stichprobe ist zu klein",
           "Die Erfolgsquoten wurden gerundet",
@@ -536,7 +536,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Um Medikamente zu sparen",
           "Um die Stichprobe zu vergrößern",
-          "Um allen Teilnehmenden einen Nutzen zu geben",
+          "Um allen Teilnehmenden wenigstens irgendeinen Nutzen aus der Teilnahme zu geben",
           "Um die Erwartung, behandelt zu werden, in beiden Gruppen gleich zu halten",
         ],
         answer: 3,
@@ -545,12 +545,12 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Eine Beobachtungsstudie findet, dass Menschen, die frühstücken, bessere Noten haben. Was ist der vorsichtigste Schluss?",
         choices: [
-          "Frühstück verbessert die Noten",
-          "Gute Noten machen morgens hungrig",
           "Beides geht miteinander einher; ob das Frühstück die Ursache ist, können die Daten nicht sagen",
+          "Gute Noten machen morgens hungrig",
+          "Frühstück verbessert die Noten",
           "Die Korrelation ist bedeutungslos",
         ],
-        answer: 2,
+        answer: 0,
         explain: "Familien, die für ein regelmäßiges Frühstück sorgen, können sich in vielem anderen unterscheiden. Es ist eine prüfenswerte Spur, kein Beweis.",
       },
     ],

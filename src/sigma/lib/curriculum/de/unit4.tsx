@@ -131,7 +131,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Warum ist der Faktor t* bei kleinen Stichproben größer als 1,96?",
         choices: [
-          "Weil kleine Stichproben immer verzerrt sind",
+          "Weil kleine Stichproben immer zu einer Seite verzerrt sind",
           "Weil die Grundgesamtheit kleiner ist",
           "Weil der Mittelwert schwerer zu berechnen ist",
           "Weil s nur eine unsichere Schätzung für σ ist",
@@ -156,7 +156,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "A liegt vorn",
           "B wird aufholen",
           "Bei einer Fehlerspanne von etwa ± 3 Punkten kann die Umfrage nicht sagen, wer vorn liegt",
-          "Die Umfrage ist ungültig, weil die Anteile zusammen nicht 100 % ergeben",
+          "Die Umfrage muss ungültig sein, weil die beiden Anteile zusammen bei Weitem nicht 100 % ergeben",
         ],
         answer: 2,
         explain: "Die Fehlerspanne für n = 1.000 beträgt etwa 3 Prozentpunkte; ein Abstand von 1 Punkt liegt weit darin.",
@@ -300,7 +300,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Was behauptet die Nullhypothese üblicherweise?",
         choices: [
-          "Dass die Idee der Forscherin stimmt",
+          "Dass die Idee der Forscherin stimmt und der Effekt echt ist",
           "Dass es keinen Effekt gibt und jeder Unterschied Zufall ist",
           "Dass die Stichprobe zu klein ist",
           "Dass der Effekt mindestens 5 % beträgt",
@@ -323,7 +323,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Was wird bei einem Permutationstest wiederholt getan?",
         choices: [
           "Die Gruppenetiketten werden zufällig auf die beobachteten Werte verteilt",
-          "Es werden neue Teilnehmer angeworben",
+          "Es werden neue Teilnehmer angeworben, und das ganze Experiment wird wiederholt",
           "Ausreißer werden entfernt",
           "Die beobachtete Differenz wird verdoppelt",
         ],
@@ -334,7 +334,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Woher kommt die Schwelle 0,05?",
         choices: [
           "Sie folgt aus dem Zentralen Grenzwertsatz",
-          "Sie ist der kleinste p-Wert, der sich berechnen lässt",
+          "Sie ist der kleinste p-Wert, der sich aus einer Stichprobe überhaupt berechnen lässt",
           "Sie ist eine Konvention, die auf einen Vorschlag von Fisher zurückgeht",
           "Sie ist für medizinische Studien gesetzlich festgelegt",
         ],
@@ -344,12 +344,12 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Eine kleine Studie findet p = 0,40 für eine neue Unterrichtsmethode. Was darf man schließen?",
         choices: [
-          "Es ist gezeigt, dass die Methode nicht wirkt",
-          "Die Methode wirkt mit 60 % Wahrscheinlichkeit",
           "Die Daten vertragen sich mit keinem Effekt, aber ein Effekt ist nicht ausgeschlossen",
+          "Die Methode wirkt mit 60 % Wahrscheinlichkeit",
+          "Es ist gezeigt, dass die Methode nicht wirkt",
           "Die Studie wurde fehlerhaft durchgeführt",
         ],
-        answer: 2,
+        answer: 0,
         explain: "Ein großes p heißt, die Daten sprechen nicht gegen H₀. Eine kleine Studie kann einen echten Effekt leicht verfehlen.",
       },
     ],
@@ -481,7 +481,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Was ist ein Fehler 1. Art?",
         choices: [
           "Einen Effekt signifikant zu nennen, obwohl es keinen gibt",
-          "Einen vorhandenen Effekt zu übersehen",
+          "Einen vorhandenen Effekt zu übersehen, weil die Studie zu klein war",
           "Eine zu kleine Stichprobe zu verwenden",
           "Den p-Wert falsch zu berechnen",
         ],
@@ -509,7 +509,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Eine Studie mit 200.000 Menschen findet einen hochsignifikanten Effekt (p < 0,001). Was sagt das über die Größe des Effekts?",
         choices: [
           "Er muss groß sein",
-          "Er muss medizinisch wichtig sein",
+          "Er muss medizinisch wichtig sein, sonst wäre er nicht so deutlich entdeckt worden",
           "Nichts; bei so vielen Menschen wird auch ein winziger Effekt signifikant",
           "Er beträgt genau 0,1 %",
         ],

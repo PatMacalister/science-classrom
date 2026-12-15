@@ -132,7 +132,7 @@ export const unit5: UnitModule = {
         {
           q: "Twelve runners are timed over 100 m in old and in new shoes. How should the data be analysed?",
           choices: [
-            "As two independent groups of twelve",
+            "As two independent groups of twelve runners each",
             "As one sample of 24 times",
             "By comparing the two fastest times",
             "As twelve paired differences, one per runner",
@@ -146,7 +146,7 @@ export const unit5: UnitModule = {
             "Because paired data contain more measurements",
             "Because the differences between people cancel out of each pair",
             "Because a smaller multiplier is used",
-            "Because paired data are always normally distributed",
+            "Because paired data are always normally distributed around their mean",
           ],
           answer: 1,
           explain: "Only the variation within a person remains, and that is usually far smaller.",
@@ -179,7 +179,7 @@ export const unit5: UnitModule = {
             "The p-value is 0.5",
             "Half of the people improved",
             "The means differ by half a standard deviation",
-            "The correlation between the groups is 0.5",
+            "The correlation between the two groups is exactly 0.5",
           ],
           answer: 2,
           explain: "d expresses the difference of the means in units of the standard deviation of single values.",
@@ -340,7 +340,7 @@ export const unit5: UnitModule = {
           choices: [
             "The relative risk falls by 2 % and the absolute risk by 50 %",
             "Relative and absolute risk both fall by 50 %",
-            "Relative and absolute risk both fall by 0.02 percentage points",
+            "Relative risk and absolute risk both fall by the same amount, 0.02 percentage points",
             "The relative risk falls by 50 % and the absolute risk by 0.02 percentage points",
           ],
           answer: 3,
@@ -349,7 +349,7 @@ export const unit5: UnitModule = {
         {
           q: "When is the chi-square curve an unreliable approximation?",
           choices: [
-            "When the table has more than four cells",
+            "When the table has more than four cells or more than two rows",
             "When the p-value is small",
             "When the rows have different totals",
             "When expected counts are small, for instance below 5",
@@ -539,7 +539,7 @@ export const unit5: UnitModule = {
         {
           q: "Treatment A has the higher success rate both for mild and for severe cases, but the lower one overall. How is that possible?",
           choices: [
-            "It is a calculation error; this cannot happen",
+            "It is a calculation error; with correct numbers this cannot happen",
             "A was given mostly to severe cases, whose chances are worse anyway",
             "The sample is too small",
             "The success rates were rounded",
@@ -552,7 +552,7 @@ export const unit5: UnitModule = {
           choices: [
             "To save medication",
             "To make the sample larger",
-            "To give all participants some benefit",
+            "To give all participants at least some benefit from taking part",
             "To make the expectation of being treated equal in both groups",
           ],
           answer: 3,
@@ -561,12 +561,12 @@ export const unit5: UnitModule = {
         {
           q: "An observational study finds that people who eat breakfast have better marks. What is the most careful conclusion?",
           choices: [
-            "Breakfast improves marks",
-            "Good marks make people hungry in the morning",
             "The two go together; whether breakfast is the cause, the data cannot say",
+            "Good marks make people hungry in the morning",
+            "Breakfast improves marks",
             "The correlation is meaningless",
           ],
-          answer: 2,
+          answer: 0,
           explain: "Families that provide a regular breakfast may differ in many other ways. It is a lead worth testing, not a proof.",
         },
       ],

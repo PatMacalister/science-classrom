@@ -143,7 +143,7 @@ export const unit4: UnitModule = {
         {
           q: "Why is the multiplier t* larger than 1.96 for small samples?",
           choices: [
-            "Because small samples are always biased",
+            "Because small samples are always biased to one side",
             "Because the population is smaller",
             "Because the mean is harder to compute",
             "Because s is only an uncertain estimate of σ",
@@ -168,7 +168,7 @@ export const unit4: UnitModule = {
             "A is ahead",
             "B will catch up",
             "With a margin of about ± 3 points the poll cannot say who is ahead",
-            "The poll is invalid because the shares do not add to 100 %",
+            "The poll must be invalid because the two shares do not add up to 100 %",
           ],
           answer: 2,
           explain: "The margin for n = 1,000 is about 3 percentage points; a gap of 1 point is well inside it.",
@@ -315,7 +315,7 @@ export const unit4: UnitModule = {
         {
           q: "What does the null hypothesis usually state?",
           choices: [
-            "That the researcher’s idea is correct",
+            "That the researcher’s idea is correct and the effect is real",
             "That there is no effect and any difference is chance",
             "That the sample is too small",
             "That the effect is at least 5 %",
@@ -338,7 +338,7 @@ export const unit4: UnitModule = {
           q: "In a permutation test, what is done repeatedly?",
           choices: [
             "The group labels are dealt at random over the observed values",
-            "New people are recruited",
+            "New people are recruited and the whole experiment is carried out again",
             "Outliers are removed",
             "The observed difference is doubled",
           ],
@@ -349,7 +349,7 @@ export const unit4: UnitModule = {
           q: "Where does the threshold of 0.05 come from?",
           choices: [
             "It follows from the central limit theorem",
-            "It is the smallest p-value that can be computed",
+            "It is the smallest p-value that can be computed from a sample",
             "It is a convention that goes back to a suggestion by Fisher",
             "It is fixed by law for medical studies",
           ],
@@ -359,12 +359,12 @@ export const unit4: UnitModule = {
         {
           q: "A small study finds p = 0.40 for a new teaching method. What may be concluded?",
           choices: [
-            "The method has been shown not to work",
-            "The method works with 60 % probability",
             "The data are compatible with no effect, but an effect has not been ruled out",
+            "The method works with 60 % probability",
+            "The method has been shown not to work",
             "The study was carried out incorrectly",
           ],
-          answer: 2,
+          answer: 0,
           explain: "A large p means the data do not speak against H₀. A small study can easily miss a real effect.",
         },
       ],
@@ -500,7 +500,7 @@ export const unit4: UnitModule = {
           q: "What is a type I error?",
           choices: [
             "Calling an effect significant although there is none",
-            "Missing an effect that exists",
+            "Missing an effect that exists because the study was too small",
             "Using too small a sample",
             "Computing the p-value incorrectly",
           ],
@@ -528,7 +528,7 @@ export const unit4: UnitModule = {
           q: "A study of 200,000 people finds a highly significant effect (p < 0.001). What does that say about the size of the effect?",
           choices: [
             "It must be large",
-            "It must be medically important",
+            "It must be medically important, or it would not have been detected so clearly",
             "Nothing; with so many people even a tiny effect becomes significant",
             "It is exactly 0.1 %",
           ],

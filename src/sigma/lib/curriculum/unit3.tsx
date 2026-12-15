@@ -121,7 +121,7 @@ export const unit3: UnitModule = {
           choices: [
             "There is almost no relationship",
             "The points lie close to a falling straight line",
-            "Y falls by 0.9 units for each unit of X",
+            "Y falls by exactly 0.9 units for every unit of X",
             "90 % of the points lie on a line",
           ],
           answer: 1,
@@ -153,7 +153,7 @@ export const unit3: UnitModule = {
         {
           q: "A scatter plot shows a shapeless clump and one point far away at the upper right. r = 0.7. What should you do?",
           choices: [
-            "Report r = 0.7 as a strong relationship",
+            "Report r = 0.7 as a strong relationship between the two",
             "Delete the far point without comment",
             "Check the far point and report r with and without it",
             "Replace r by the mean of both variables",
@@ -294,7 +294,7 @@ export const unit3: UnitModule = {
             "The sum of the squared vertical distances of the points from the line",
             "The number of points that are not on the line",
             "The largest single distance of a point from the line",
-            "The sum of the horizontal distances of the points from the line",
+            "The sum of the squared horizontal distances of the points from the line",
           ],
           answer: 0,
           explain: "Vertical, because y is being predicted; squared, so that signs do not cancel and large misses weigh heavily.",
@@ -302,7 +302,7 @@ export const unit3: UnitModule = {
         {
           q: "A line for weekly pocket money (euros) against age (years) is ŷ = 1 + 0.8 · x. What does 0.8 mean?",
           choices: [
-            "A newborn gets 0.80 euros",
+            "A newborn child gets 0.80 euros a week, and the amount then stays fixed",
             "80 % of children get pocket money",
             "The correlation is 0.8",
             "On average 0.80 euros more per week for each additional year",
