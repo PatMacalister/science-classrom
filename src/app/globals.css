@@ -256,6 +256,71 @@ pre.kn-message { min-height: 7.5em; }
   .kn-tally .kn-field { width: 3.6em; padding: 6px 4px; }
 }
 
+.theme-sigma {
+  --accent: #f97316;
+  --accent-dim: #a8480c;
+  --btn-fg: #2a1002;
+  /* entry kinds, used by the formula sheet and its drill */
+  --sg-describe: #38bdf8;
+  --sg-probability: #fb923c;
+  --sg-distribution: #c4b5fd;
+  --sg-inference: #86efac;
+}
+/* formula-sheet tiles: marks such as "P(A|B)" are wider than the single
+   glyphs the shared tile styles were sized for */
+/* case carries meaning here (n and N, σ and Σ, r and R), so readout labels keep theirs */
+.theme-sigma .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
+.theme-sigma .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-sigma .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+.theme-sigma .codon-facts .sg-formula { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; }
+/* number entry in labs: 16 px so phones do not zoom, 40 px tall to tap */
+.sg-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+.sg-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+textarea.sg-field { display: block; width: 100%; line-height: 1.4; resize: vertical; }
+.sg-area { margin-bottom: 14px; }
+.sg-area label { display: block; }
+.sg-area label > span { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.sg-scroll { overflow-x: auto; max-width: 100%; }
+.sg-scroll table { margin: 0 0 14px; }
+.sg-tally td, .sg-tally th { padding: 4px 6px; text-align: right; white-space: nowrap; }
+.sg-tally th:first-child, .sg-tally td:first-child { text-align: left; }
+.sg-tally .sg-field { width: 4.6em; flex: none; text-align: right; }
+.sg-note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+.sg-say { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); font-size: 0.95rem; }
+.sg-say.warn { border-left-color: var(--bad); }
+.sg-say.good { border-left-color: var(--good); }
+.sg-choices { display: grid; gap: 8px; margin: 0 0 14px; }
+.sg-choices button {
+  min-height: 44px;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.sg-choices button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.sg-choices button.right { border-color: var(--good); }
+.sg-choices button.wrong { border-color: var(--bad); }
+@media (max-width: 640px) {
+  .sg-tally th, .sg-tally td { padding: 4px 4px; font-size: 0.85rem; }
+  .sg-tally .sg-field { width: 3.4em; padding: 6px 4px; }
+}
+
 /* ---- units & constants reference (Vector) ---- */
 .si-section { margin: 18px 0; }
 .si-kind-head {

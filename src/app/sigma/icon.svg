@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c1017"/>
+  <!-- a histogram under a bell curve -->
+  <g fill="#f97316">
+    <rect x="10" y="42" width="8" height="10" rx="1.5"/>
+    <rect x="19" y="32" width="8" height="20" rx="1.5"/>
+    <rect x="28" y="18" width="8" height="34" rx="1.5"/>
+    <rect x="37" y="30" width="8" height="22" rx="1.5"/>
+    <rect x="46" y="43" width="8" height="9" rx="1.5"/>
+  </g>
+  <path d="M8 46c10 0 14-34 24-34s14 34 24 34" fill="none" stroke="#fde6d2" stroke-width="3" stroke-linecap="round"/>
+</svg>
