@@ -125,7 +125,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Alle Sterne auf dem Himmelsäquator",
           "Alle Sterne des Tierkreises",
           "Alle Sterne, die höchstens 34° vom Himmelsnordpol entfernt sind",
-          "Alle Sterne, die im Osten aufgehen",
+          "Alle Sterne, die genau im Osten aufgehen und im Westen untergehen",
         ],
         answer: 2,
         explain: "Der Pol steht 34° hoch; ein Stern, der höchstens 34° von ihm entfernt ist, erreicht den Horizont nie.",
@@ -249,7 +249,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Wodurch entstehen die Mondphasen?",
         choices: [
-          "Durch den Schatten der Erde auf dem Mond",
+          "Durch den Schatten der Erde, der jeden Monat auf den Mond fällt",
           "Durch Wolken vor dem Mond",
           "Durch den wechselnden Abstand des Mondes von der Erde",
           "Wir sehen seine beleuchtete Hälfte aus wechselndem Winkel",
@@ -273,7 +273,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Warum gibt es nicht bei jedem Neumond und Vollmond eine Finsternis?",
         choices: [
           "Weil der Mond zu klein ist",
-          "Weil der Erdschatten zu kurz ist",
+          "Weil der Erdschatten zu kurz ist, um den Mond zu erreichen",
           "Weil die Mondbahn um etwa 5° geneigt ist",
           "Weil der Mond zu schnell läuft",
         ],
@@ -283,7 +283,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was ist die Umbra?",
         choices: [
-          "Der helle Ring um die Sonne bei einer Finsternis",
+          "Der helle Ring, der während einer Finsternis um die Sonne zu sehen ist",
           "Der Teil eines Schattens, in dem die Sonne ganz verdeckt ist",
           "Die dunklen Ebenen auf dem Mond",
           "Der Weg des Mondes über den Himmel",
@@ -375,7 +375,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Weil der Mond die nahe Seite stärker und die ferne schwächer zieht als den Erdmittelpunkt",
           "Weil die Sonne den zweiten macht",
-          "Weil die Erddrehung auf einer Seite Wasser nach außen schleudert",
+          "Weil die Erddrehung das Wasser auf der dem Mond abgewandten Seite nach außen schleudert, und zwar nur dort",
           "Weil der Mond die Erde zweimal am Tag umkreist",
         ],
         answer: 0,
@@ -404,7 +404,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Weil die Sonne aus Gas besteht",
           "Weil Gezeiten vom Unterschied des Zugs quer über die Erde abhängen, und der ist bei einem sehr fernen Körper klein",
           "Weil das Sonnenlicht das Wasser zurückdrückt",
-          "Weil die Sonne nachts auf der anderen Seite steht",
+          "Weil die Sonne nachts auf der anderen Seite der Erde steht und deshalb nur den halben Tag lang und viel schwächer am Wasser zieht",
         ],
         answer: 1,
         explain: "Die Gezeitenwirkung fällt mit der dritten Potenz des Abstands; die der Sonne beträgt etwa 46 % der des Mondes.",
@@ -412,7 +412,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Warum kann die wirkliche Gezeit an einer Küste so stark vom einfachen Bild der zwei Flutberge abweichen?",
         choices: [
-          "Weil sich der Zug des Mondes von Tag zu Tag zufällig ändert",
+          "Weil sich die Anziehung des Mondes von einem Tag zum nächsten rein zufällig ändert",
           "Weil Salzwasser schwerer ist als Süßwasser",
           "Weil Kontinente und die Form der Meeresbecken das Wasser schwappen lassen",
           "Weil Gezeiten vom Wind verursacht werden",

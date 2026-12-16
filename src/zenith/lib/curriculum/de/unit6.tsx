@@ -90,7 +90,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Warum benutzen Modelle des Sonnensystems meist einen Maßstab für die Größen und einen anderen für die Abstände?",
         choices: [
           "Weil die Abstände so viel größer sind als die Körper",
-          "Weil die Abstände nicht genau bekannt sind",
+          "Weil die Entfernungen zwischen den Planeten nicht genau genug bekannt sind",
           "Weil die Planeten ihre Größe ändern",
           "Wegen einer Regel unter Museen",
         ],
@@ -101,7 +101,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Was ist der Unterschied zwischen Masse und Gewicht?",
         choices: [
           "Es gibt keinen",
-          "Masse misst man in Luft, Gewicht im Vakuum",
+          "Masse ist das, was eine Waage in der Luft anzeigt, und Gewicht das, was dieselbe Waage im Vakuum anzeigt",
           "Gewicht ist die Menge an Materie, Masse die Kraft",
           "Masse ist die Menge an Materie; Gewicht ist die Kraft, mit der eine Welt daran zieht",
         ],
@@ -120,7 +120,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           "Für seinen Mittelpunkt",
           "Für die Bahn seines innersten Mondes",
           "Für die Höhe, in der der Druck 1 bar beträgt",
-          "Für den Gipfel seines höchsten Bergs",
+          "Für den Gipfel seines höchsten bekannten Berges",
         ],
         answer: 2,
         explain: "Nach Übereinkunft die Höhe von 1 bar, dem Luftdruck auf Meereshöhe der Erde.",
@@ -248,7 +248,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Ein System aus Milliarden von Sternen, das die Schwerkraft zusammenhält",
           "Ein Stern mit Planeten",
-          "Eine Wolke in der oberen Erdatmosphäre",
+          "Eine leuchtende Gaswolke in der oberen Atmosphäre der Erde, die nachts zu sehen ist",
           "Ein sehr heller einzelner Stern",
         ],
         answer: 0,
@@ -258,7 +258,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Auf einem tiefen Himmelsfoto gibt es scharfe Punkte und kleine verwaschene Flecken. Was sind die scharfen Punkte am ehesten?",
         choices: [
           "Ferne Galaxien",
-          "Planeten des Sonnensystems",
+          "Planeten des Sonnensystems, die mit aufs Bild geraten sind",
           "Sterne unserer eigenen Milchstraße im Vordergrund",
           "Fehler der Kamera",
         ],
@@ -271,7 +271,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           "Weil sich Galaxien schnell bewegen",
           "Weil so wenig Licht ankommt, dass man es lange sammeln muss",
           "Weil das Teleskop warmlaufen muss",
-          "Weil die Galaxien nur um Mitternacht sichtbar sind",
+          "Weil die Galaxien jede Nacht nur für wenige Minuten um Mitternacht herum sichtbar sind",
         ],
         answer: 1,
         explain: "Mehr Zeit und mehr Öffnung heißt mehr gesammeltes Licht, und schwächere Objekte heben sich vom Himmelsleuchten ab.",
@@ -354,7 +354,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Auf dem Magnetismus des Gesteins",
           "Auf dem Echo von Schall im Boden",
-          "Auf der Wärme, die Erdbeben freisetzen",
+          "Auf der Wärme, die jedes noch so kleine Erdbeben tief im Boden freisetzt und die ein Fühler misst",
           "Auf der Trägheit einer aufgehängten Masse, die zurückbleibt, wenn sich der Boden bewegt",
         ],
         answer: 3,
@@ -377,7 +377,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Damit er nicht zu heiß wird",
           "Damit die Masse nicht in ihrer Eigenperiode weiterschwingt, wenn der Boden schon ruht",
-          "Damit der Stift fester aufs Papier drückt",
+          "Damit der Stift fester auf das Papier drückt und eine dunklere Linie hinterlässt, die sich später leichter lesen lässt",
           "Damit die P-Wellen schneller werden",
         ],
         answer: 1,

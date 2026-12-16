@@ -103,7 +103,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Wie beobachtet man die Sonne mit einem Fernrohr sicher?",
         choices: [
-          "Kurz mit Sonnenbrille hindurchschauen",
+          "Nur ganz kurz und mit einer dunklen Sonnenbrille hindurchschauen",
           "Nur bei tief stehender Sonne hindurchschauen",
           "Das Bild der Sonne auf eine Fläche projizieren lassen",
           "Mit einem geschlossenen Auge hindurchschauen",
@@ -122,7 +122,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Weil sonst der Motor überhitzen würde",
           "Weil die Sonne langsamer wandert als die Sterne",
-          "Weil der Spiegel doppelt so groß ist wie das Sonnenbild",
+          "Weil der Spiegel genau doppelt so groß ist wie das Sonnenbild, das er erzeugt",
           "Weil ein reflektierter Strahl um das Doppelte des Drehwinkels schwenkt",
         ],
         answer: 3,
@@ -142,7 +142,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Was bedeutet „differenzielle Rotation“ der Sonne?",
         choices: [
-          "Die Sonne dreht sich alle elf Jahre andersherum",
+          "Die ganze Sonne dreht sich alle elf Jahre in die entgegengesetzte Richtung",
           "Der Äquator der Sonne dreht sich schneller als ihre höheren Breiten",
           "Die Sonne dreht sich im Sommer schneller als im Winter",
           "Der Kern der Sonne dreht sich gar nicht",
@@ -236,7 +236,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Was ist eine Absorptionslinie?",
         choices: [
           "Eine dunkle Lücke im Spektrum, wo ein Gas eine Wellenlänge herausgenommen hat",
-          "Eine helle Spur, die ein Meteor hinterlässt",
+          "Ein heller Strich, den ein Meteor beim Durchqueren des Feldes auf einem Foto hinterlässt",
           "Der Rand der Sonnenscheibe",
           "Ein Kratzer im Prisma",
         ],
@@ -270,7 +270,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Ein Stern zeigt sehr starke Kalziumlinien. Was folgt daraus?",
         choices: [
           "Der Stern besteht hauptsächlich aus Kalzium",
-          "Der Stern ist kälter als jeder andere Stern",
+          "Der Stern ist kälter als jeder andere Stern, der je vermessen wurde",
           "Kalzium ist vorhanden; wie viel, hängt auch von der Temperatur ab",
           "Der Stern hat keinen Wasserstoff",
         ],
@@ -369,7 +369,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Sie haben alle dieselbe Masse",
           "Sie verschmelzen in ihrem Kern Wasserstoff zu Helium",
           "Sie sind alle gleich alt",
-          "Sie sind alle kühler als die Sonne",
+          "Sie sind alle kühler und leuchtschwächer als die Sonne",
         ],
         answer: 1,
         explain: "Die Hauptreihe ist das lange, stabile Stadium der Wasserstofffusion. Die Sonne steht darauf.",

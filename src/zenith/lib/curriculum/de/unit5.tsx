@@ -99,7 +99,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Durch Zählen der Jahresringe alter Bäume",
           "Aus den ältesten schriftlichen Aufzeichnungen",
           "Aus dem Zerfall radioaktiver Elemente in Meteoriten",
-          "Aus der Zahl der Krater auf der Erde",
+          "Aus der Zahl der Krater, die auf der Erdoberfläche gezählt wurden",
         ],
         answer: 2,
         explain: "Meteorite sind Überreste vom Anfang; ihre radioaktiven Uhren ergeben 4,57 Milliarden Jahre.",
@@ -109,7 +109,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Er gibt jedem Jahr dieselbe Länge",
           "Er gibt jedem Faktor zehn in der Zeit dieselbe Länge",
-          "Er zeigt nur die letzten tausend Jahre",
+          "Er zeigt nur die letzten tausend Jahre, diese aber sehr genau",
           "Er läuft rückwärts",
         ],
         answer: 1,
@@ -203,7 +203,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Was ist ein Meteorit?",
         choices: [
-          "Eine Leuchtspur am Himmel",
+          "Ein Lichtstreif am Himmel, den ein verglühendes Staubkorn erzeugt, bevor es verschwindet",
           "Ein Komet mit Schweif",
           "Ein Stück Gestein oder Metall aus dem All, das den Boden erreicht hat",
           "Ein Krater auf dem Mond",
@@ -228,7 +228,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Weil die Körper rund sind",
           "Weil die Energie wie bei einer Explosion an einem Punkt frei wird",
-          "Weil die Erddrehung sie glättet",
+          "Weil die Erddrehung sie im Lauf der Jahrtausende nach und nach zu Kreisen glättet",
           "Weil Regen die Ecken abträgt",
         ],
         answer: 1,
@@ -240,7 +240,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Der Körper bestand aus Gas",
           "Er fiel ins Meer",
           "Der Körper zerbrach und explodierte in der Luft",
-          "Der Krater ist inzwischen zugeschüttet",
+          "Der Krater ist seither von einem See aufgefüllt worden",
         ],
         answer: 2,
         explain: "Ein Steinkörper von einigen zehn Metern wird vom Luftdruck zerrissen. Die Druckwelle erreichte den Boden, der Körper nicht.",
@@ -350,7 +350,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Woraus bestehen die weißen Spuren in einer Nebelkammer?",
         choices: [
           "Aus Tröpfchen, die an den Ionen kondensieren, die ein geladenes Teilchen hinterlässt",
-          "Aus den Teilchen selbst, die leuchten",
+          "Aus den Teilchen selbst, die leuchten, während sie im kalten Dampf langsam abkühlen und zur Ruhe kommen",
           "Aus dem Rauch winziger Feuer",
           "Aus Kratzern im Glas",
         ],
@@ -377,7 +377,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Wie zeigt eine Funkenkammer die Bahn eines Teilchens?",
         choices: [
-          "Das Teilchen erhitzt die Platten, bis sie glühen",
+          "Das Teilchen erhitzt die Platten entlang seiner Bahn so stark, dass sie für einen Moment glühen",
           "Funken springen zwischen den Platten dort über, wo das Teilchen das Gas ionisiert hat",
           "Das Teilchen hinterlässt Löcher in den Platten",
           "Eine Kamera verfolgt das Teilchen",
@@ -479,7 +479,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Weil sich der Mond nicht dreht",
           "Weil sich der Mond bei jedem Umlauf um die Erde genau einmal um seine Achse dreht",
           "Weil die Rückseite immer dunkel ist",
-          "Weil sich die Erde mit dem Mond mitdreht",
+          "Weil sich die Erde genau so schnell um ihre Achse dreht, wie der Mond um sie herumläuft",
         ],
         answer: 1,
         explain: "Eine Drehung pro Umlauf hält uns ein Gesicht zugewandt. Ganz ohne Drehung sähen wir im Lauf eines Monats jede Seite.",
@@ -510,7 +510,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Warum hat der Mond so viel mehr Krater als die Erde?",
         choices: [
-          "Er wurde viel öfter getroffen als die Erde",
+          "Er wurde viel öfter getroffen als die Erde, weil er kein Magnetfeld besitzt",
           "Seine Schwerkraft zieht mehr Körper an",
           "Seine Krater sind Vulkane",
           "Ohne Luft, Wasser und wandernde Platten trägt nichts seine Krater ab",

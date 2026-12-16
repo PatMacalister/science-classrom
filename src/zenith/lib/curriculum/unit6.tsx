@@ -107,7 +107,7 @@ export const unit6: UnitModule = {
           q: "Why do models of the Solar System usually use one scale for sizes and another for distances?",
           choices: [
             "Because the distances are so much larger than the bodies",
-            "Because the distances are not known well",
+            "Because the distances between the planets are not known well enough",
             "Because the planets change size",
             "Because of a rule among museums",
           ],
@@ -118,7 +118,7 @@ export const unit6: UnitModule = {
           q: "What is the difference between mass and weight?",
           choices: [
             "There is none",
-            "Mass is measured in the air, weight in a vacuum",
+            "Mass is what a scale shows in the air, and weight is what the same scale shows in a vacuum",
             "Weight is the amount of matter, mass the force",
             "Mass is the amount of matter; weight is the force with which a world pulls on it",
           ],
@@ -137,7 +137,7 @@ export const unit6: UnitModule = {
             "For its centre",
             "For the orbit of its innermost moon",
             "For the level where the pressure is 1 bar",
-            "For the top of its highest mountain",
+            "For the summit of its highest known mountain",
           ],
           answer: 2,
           explain: "By convention the level of 1 bar, the air pressure at sea level on Earth.",
@@ -274,7 +274,7 @@ export const unit6: UnitModule = {
           choices: [
             "A system of billions of stars held together by gravity",
             "A star with planets",
-            "A cloud in the Earth's upper air",
+            "A glowing cloud of gas in the upper atmosphere of the Earth",
             "A very bright single star",
           ],
           answer: 0,
@@ -284,7 +284,7 @@ export const unit6: UnitModule = {
           q: "In a deep photograph of the sky there are sharp points and small fuzzy patches. What are the sharp points most likely to be?",
           choices: [
             "Distant galaxies",
-            "Planets of the Solar System",
+            "Planets of the Solar System caught in the picture",
             "Stars of our own Milky Way in the foreground",
             "Faults in the camera",
           ],
@@ -297,7 +297,7 @@ export const unit6: UnitModule = {
             "Because galaxies move quickly",
             "Because so little light arrives that it must be collected over a long time",
             "Because the telescope has to warm up",
-            "Because the galaxies are only visible at midnight",
+            "Because the galaxies are only visible for a few minutes around midnight each night",
           ],
           answer: 1,
           explain: "More time and more aperture mean more light collected, and fainter objects stand out from the sky's glow.",
@@ -388,7 +388,7 @@ export const unit6: UnitModule = {
           choices: [
             "On the magnetism of the rock",
             "On the echo of sound in the ground",
-            "On the heat set free by earthquakes",
+            "On the heat that is set free deep in the ground by every earthquake, however small",
             "On the inertia of a suspended mass that stays behind when the ground moves",
           ],
           answer: 3,
@@ -411,7 +411,7 @@ export const unit6: UnitModule = {
           choices: [
             "So that it does not get too hot",
             "So that the mass does not go on swinging at its own period after the ground has stopped",
-            "So that the pen presses harder on the paper",
+            "So that the pen presses harder on the paper and leaves a darker line that is easier to read later",
             "So that the P waves become faster",
           ],
           answer: 1,

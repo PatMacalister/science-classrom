@@ -117,7 +117,7 @@ export const unit5: UnitModule = {
             "By counting the rings of old trees",
             "From the oldest written records",
             "From the decay of radioactive elements in meteorites",
-            "From the number of craters on the Earth",
+            "From the number of craters counted on the Earth's surface",
           ],
           answer: 2,
           explain: "Meteorites are leftovers from the beginning; their radioactive clocks give 4.57 billion years.",
@@ -127,7 +127,7 @@ export const unit5: UnitModule = {
           choices: [
             "It gives every year the same length",
             "It gives every factor of ten in time the same length",
-            "It shows only the last thousand years",
+            "It shows only the last thousand years, but in great detail",
             "It runs backwards",
           ],
           answer: 1,
@@ -229,7 +229,7 @@ export const unit5: UnitModule = {
         {
           q: "What is a meteorite?",
           choices: [
-            "A streak of light in the sky",
+            "A streak of light in the sky made by a grain of dust that burns up",
             "A comet with a tail",
             "A piece of rock or metal from space that has reached the ground",
             "A crater on the Moon",
@@ -254,7 +254,7 @@ export const unit5: UnitModule = {
           choices: [
             "Because the bodies are round",
             "Because the energy is set free like an explosion at one point",
-            "Because the Earth's rotation smooths them",
+            "Because the Earth's rotation smooths them into circles over the years",
             "Because rain wears the corners away",
           ],
           answer: 1,
@@ -266,7 +266,7 @@ export const unit5: UnitModule = {
             "The body was made of gas",
             "It fell into the sea",
             "The body broke up and exploded in the air",
-            "The crater has been filled in since",
+            "The crater has been filled in by a lake since",
           ],
           answer: 2,
           explain: "A stony body of a few tens of metres is torn apart by the air pressure. The blast wave reached the ground, the body did not.",
@@ -384,7 +384,7 @@ export const unit5: UnitModule = {
           q: "What makes the white trails in a cloud chamber?",
           choices: [
             "Droplets that condense on the ions a charged particle leaves behind",
-            "The particles themselves, glowing",
+            "The particles themselves, glowing as they cool down in the cold vapour",
             "Smoke from tiny fires",
             "Scratches on the glass",
           ],
@@ -411,7 +411,7 @@ export const unit5: UnitModule = {
         {
           q: "How does a spark chamber show the path of a particle?",
           choices: [
-            "The particle heats the plates until they glow",
+            "The particle heats the plates along its path until they glow for a moment",
             "Sparks jump between the plates where the particle has ionised the gas",
             "The particle leaves holes in the plates",
             "A camera follows the particle",
@@ -522,7 +522,7 @@ export const unit5: UnitModule = {
             "Because the Moon does not rotate",
             "Because the Moon turns once on its axis for each orbit around the Earth",
             "Because the far side is always dark",
-            "Because the Earth turns with the Moon",
+            "Because the Earth turns at exactly the same rate as the Moon moves around it",
           ],
           answer: 1,
           explain: "One turn per orbit keeps one face towards us. Without any rotation we would see every side in the course of a month.",
@@ -553,7 +553,7 @@ export const unit5: UnitModule = {
         {
           q: "Why does the Moon have so many more craters than the Earth?",
           choices: [
-            "It was hit far more often than the Earth",
+            "It was hit far more often than the Earth because it has no magnetic field",
             "Its gravity attracts more bodies",
             "Its craters are volcanoes",
             "Without air, water and moving plates nothing wears its craters away",

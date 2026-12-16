@@ -120,7 +120,7 @@ export const unit0: UnitModule = {
             "It was to be the largest telescope in the world",
             "It was meant for the public rather than for scientists only",
             "It was to be built without any telescope at all",
-            "It was placed on a remote mountain far from any town",
+            "It was placed on a remote mountain, far from any town and closed to visitors",
           ],
           answer: 1,
           explain: "The benefactor wanted astronomy made accessible to everyone, at a time when observatories were built on remote mountains for researchers.",
@@ -143,7 +143,7 @@ export const unit0: UnitModule = {
             "It lies along the horizon",
             "It cannot be seen from there",
             "It passes through the zenith, from east to west",
-            "It circles the pole at a height of 23.4°",
+            "It circles the celestial pole at a constant height of 23.4°",
           ],
           answer: 2,
           explain: "At latitude 0° the celestial equator crosses the meridian at 90° − 0° = 90°, straight overhead.",
@@ -269,7 +269,7 @@ export const unit0: UnitModule = {
           q: "At the North Pole the swing plane makes a full turn in one sidereal day. Why does the same turn take longer in Los Angeles?",
           choices: [
             "Because the wire is shorter there",
-            "Because the Earth spins more slowly at that latitude",
+            "Because the Earth itself spins more slowly at that latitude than it does at the poles",
             "Because the air is denser near sea level",
             "Because only part of the Earth's rotation turns the floor about the vertical there",
           ],
@@ -431,7 +431,7 @@ export const unit0: UnitModule = {
         {
           q: "Why are the Sun, the Moon and the planets always found within the zodiac?",
           choices: [
-            "Because the zodiac constellations are the brightest in the sky",
+            "Because the zodiac constellations happen to contain the brightest stars in the whole sky",
             "Because the zodiac lies along the celestial equator",
             "Because the zodiac constellations are the nearest to the Earth",
             "Because the planets orbit the Sun in nearly the same plane as the Earth does",
@@ -445,7 +445,7 @@ export const unit0: UnitModule = {
             "The slow swing of the Earth's axis, one circle in about 25,800 years",
             "The yearly motion of the Earth around the Sun",
             "The daily turning of the sky around the pole",
-            "The backward loop a planet sometimes makes among the stars",
+            "The backward loop that a planet sometimes makes among the stars for a few weeks",
           ],
           answer: 0,
           explain: "The axis swings like that of a spinning top, and the equinox point slides along the ecliptic.",
@@ -461,7 +461,7 @@ export const unit0: UnitModule = {
           choices: [
             "They have grown wider",
             "They have slid by almost a whole sign against the stars",
-            "They have stayed exactly on their constellations",
+            "They have stayed exactly on their constellations, as they always will",
             "They have moved north of the ecliptic",
           ],
           answer: 1,

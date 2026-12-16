@@ -142,7 +142,7 @@ export const unit2: UnitModule = {
             "All stars on the celestial equator",
             "All stars of the zodiac",
             "All stars within 34° of the north celestial pole",
-            "All stars that rise in the east",
+            "All stars that rise exactly in the east and set in the west",
           ],
           answer: 2,
           explain: "The pole stands 34° high, so a star within 34° of it never reaches the horizon.",
@@ -271,7 +271,7 @@ export const unit2: UnitModule = {
         {
           q: "What causes the phases of the Moon?",
           choices: [
-            "The shadow of the Earth falling on the Moon",
+            "The shadow of the Earth falling on the Moon each month",
             "Clouds in front of the Moon",
             "The Moon's changing distance from the Earth",
             "We see its sunlit half from a changing angle",
@@ -295,7 +295,7 @@ export const unit2: UnitModule = {
           q: "Why is there not an eclipse at every New Moon and Full Moon?",
           choices: [
             "Because the Moon is too small",
-            "Because the Earth's shadow is too short",
+            "Because the Earth's shadow is too short to reach the Moon",
             "Because the Moon's orbit is tilted by about 5°",
             "Because the Moon moves too fast",
           ],
@@ -305,7 +305,7 @@ export const unit2: UnitModule = {
         {
           q: "What is the umbra?",
           choices: [
-            "The bright ring around the Sun during an eclipse",
+            "The bright ring that is seen around the Sun during an eclipse",
             "The part of a shadow where the Sun is completely hidden",
             "The dark plains on the Moon",
             "The path of the Moon across the sky",
@@ -405,7 +405,7 @@ export const unit2: UnitModule = {
           choices: [
             "Because the Moon pulls the near side harder and the far side less than the Earth's centre",
             "Because the Sun makes the second one",
-            "Because the Earth's rotation flings water outwards on one side",
+            "Because the Earth's rotation flings the water outwards on the side that faces away from the Moon",
             "Because the Moon circles the Earth twice a day",
           ],
           answer: 0,
@@ -434,7 +434,7 @@ export const unit2: UnitModule = {
             "Because the Sun is made of gas",
             "Because tides depend on the difference in pull across the Earth, which is small for a very distant body",
             "Because sunlight pushes the water back",
-            "Because the Sun is on the other side at night",
+            "Because the Sun is on the other side of the Earth at night and so pulls on the water for only half of each day",
           ],
           answer: 1,
           explain: "The tidal effect falls with the cube of the distance; the Sun's is about 46 % of the Moon's.",
@@ -442,7 +442,7 @@ export const unit2: UnitModule = {
         {
           q: "Why can the real tide on a coast differ so much from the simple two-bulge picture?",
           choices: [
-            "Because the Moon's pull changes from day to day at random",
+            "Because the Moon's pull changes from one day to the next entirely at random",
             "Because salt water is heavier than fresh water",
             "Because continents and the shapes of ocean basins make the water slosh",
             "Because tides are caused by the wind",

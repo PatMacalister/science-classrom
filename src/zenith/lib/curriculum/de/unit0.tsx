@@ -105,7 +105,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Sie sollte das größte Fernrohr der Welt bekommen",
           "Sie war für die Öffentlichkeit gedacht und nicht nur für Forscher",
           "Sie sollte ganz ohne Fernrohr gebaut werden",
-          "Sie wurde auf einen abgelegenen Berg fern jeder Stadt gestellt",
+          "Sie wurde auf einen abgelegenen Berg gestellt, fern jeder Stadt und für Besucher geschlossen",
         ],
         answer: 1,
         explain: "Der Stifter wollte die Astronomie allen zugänglich machen, zu einer Zeit, als man Sternwarten für Forscher auf abgelegene Berge baute.",
@@ -128,7 +128,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Er liegt auf dem Horizont",
           "Er ist von dort nicht zu sehen",
           "Er geht von Ost nach West durch den Zenit",
-          "Er umkreist den Pol in 23,4° Höhe",
+          "Er umkreist den Himmelspol in einer gleichbleibenden Höhe von 23,4°",
         ],
         answer: 2,
         explain: "Bei 0° Breite schneidet der Himmelsäquator den Meridian in 90° − 0° = 90° Höhe, genau über dem Kopf.",
@@ -248,7 +248,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Am Nordpol dreht sich die Schwingungsebene in einem Sterntag einmal ganz. Warum dauert dieselbe Drehung in Los Angeles länger?",
         choices: [
           "Weil der Draht dort kürzer ist",
-          "Weil sich die Erde auf dieser Breite langsamer dreht",
+          "Weil sich die Erde selbst auf dieser Breite langsamer dreht, als sie es an den Polen tut",
           "Weil die Luft nahe dem Meeresspiegel dichter ist",
           "Weil dort nur ein Teil der Erddrehung den Boden um die Senkrechte dreht",
         ],
@@ -402,7 +402,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Warum findet man Sonne, Mond und Planeten immer im Tierkreis?",
         choices: [
-          "Weil die Tierkreissternbilder die hellsten am Himmel sind",
+          "Weil die Tierkreissternbilder zufällig die hellsten Sterne des ganzen Himmels enthalten",
           "Weil der Tierkreis am Himmelsäquator entlangläuft",
           "Weil die Tierkreissternbilder der Erde am nächsten sind",
           "Weil die Planeten die Sonne fast in derselben Ebene umlaufen wie die Erde",
@@ -416,7 +416,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Das langsame Schwenken der Erdachse, ein Umlauf in etwa 25.800 Jahren",
           "Die jährliche Bewegung der Erde um die Sonne",
           "Die tägliche Drehung des Himmels um den Pol",
-          "Die Rückwärtsschleife, die ein Planet manchmal zwischen den Sternen zieht",
+          "Die rückläufige Schleife, die ein Planet manchmal für einige Wochen zwischen den Sternen zieht",
         ],
         answer: 0,
         explain: "Die Achse schwenkt wie die eines Kreisels, und der Frühlingspunkt wandert auf der Ekliptik.",
@@ -432,7 +432,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Sie sind breiter geworden",
           "Sie sind um fast ein ganzes Zeichen gegen die Sterne verrutscht",
-          "Sie sind genau auf ihren Sternbildern geblieben",
+          "Sie sind genau auf ihren Sternbildern geblieben, und das wird immer so sein",
           "Sie sind nördlich der Ekliptik gewandert",
         ],
         answer: 1,

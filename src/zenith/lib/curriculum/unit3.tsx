@@ -119,7 +119,7 @@ export const unit3: UnitModule = {
         {
           q: "What is the safe way to observe the Sun with a telescope?",
           choices: [
-            "Look through it briefly with sunglasses on",
+            "Look through it only briefly, with dark sunglasses on",
             "Look through it only when the Sun is low",
             "Let it project the Sun's picture onto a surface",
             "Look through it with one eye closed",
@@ -138,7 +138,7 @@ export const unit3: UnitModule = {
           choices: [
             "Because the motor would overheat otherwise",
             "Because the Sun moves more slowly than the stars",
-            "Because the mirror is twice as large as the Sun's picture",
+            "Because the mirror is exactly twice as large as the picture of the Sun it makes",
             "Because a reflected beam swings by twice the angle the mirror turns",
           ],
           answer: 3,
@@ -158,7 +158,7 @@ export const unit3: UnitModule = {
         {
           q: "What does 'differential rotation' of the Sun mean?",
           choices: [
-            "The Sun turns the opposite way every eleven years",
+            "The whole Sun turns the opposite way round every eleven years",
             "The Sun's equator turns faster than its higher latitudes",
             "The Sun turns faster in summer than in winter",
             "The Sun's core does not turn at all",
@@ -260,7 +260,7 @@ export const unit3: UnitModule = {
           q: "What is an absorption line?",
           choices: [
             "A dark gap in a spectrum where a gas has removed one wavelength",
-            "A bright streak left by a meteor",
+            "A bright streak left in a photograph by a meteor crossing the field",
             "The edge of the Sun's disc",
             "A scratch on the prism",
           ],
@@ -294,7 +294,7 @@ export const unit3: UnitModule = {
           q: "A star shows very strong calcium lines. What follows?",
           choices: [
             "The star consists mainly of calcium",
-            "The star is colder than every other star",
+            "The star is colder than every other star that has been measured",
             "Calcium is present; how much depends on the temperature too",
             "The star has no hydrogen",
           ],
@@ -402,7 +402,7 @@ export const unit3: UnitModule = {
             "They all have the same mass",
             "They fuse hydrogen to helium in their cores",
             "They are all the same age",
-            "They are all cooler than the Sun",
+            "They are all cooler and fainter than the Sun",
           ],
           answer: 1,
           explain: "The main sequence is the long, stable stage of hydrogen fusion. The Sun is on it.",

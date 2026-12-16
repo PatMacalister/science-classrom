@@ -30,7 +30,6 @@ const CO_SCENE =
 const CO_KEYS = "Left and right arrows turn the mirror by a fiftieth of a degree, with Shift by a fifth of a degree";
 
 export function CoelostatLab() {
-  const t = useTl();
   const [drive, setDrive] = useState<Drive>("half");
   const [running, setRunning] = useState(false);
   const [mirror, setMirror] = useState(0);
@@ -398,7 +397,7 @@ function starColour(T: number): string {
 
 const R_HR: Region[] = [
   { x: 0, y: 0, w: 590, h: 412, sy: 0.9, padL: 30, legend: true },
-  { x: 590, y: 40, w: 310, h: 340, sy: 0.72 },
+  { x: 590, y: 40, w: 310, h: 330, square: true },
 ];
 const STAGES = ["main sequence", "giant", "the end"] as const;
 
@@ -442,13 +441,13 @@ export function HRLab() {
       return [tempOf(msLum(mm), msRadius(mm)), msLum(mm)] as [number, number];
     }), D.alpha(D.COL.sky, 0.55), 7);
     for (const [name, T, L] of STARS) {
-      D.disc(ctx, P.px(f, T), P.py(f, L), 4.5, starColour(T));
+      D.dot(ctx, P.px(f, T), P.py(f, L), 4.5, starColour(T));
       if (["Sun", "Rigel", "Betelgeuse", "Sirius B", "Proxima", "Vega"].includes(name)) D.label(ctx, name, P.px(f, T) + 8, P.py(f, L) - 9, { size: 11.5, color: D.COL.muted, align: "left" });
     }
     if (track.length > 1) P.line(ctx, f, track, D.alpha(D.COL.amber, 0.8), 1.5, [5, 4]);
     if (!gone) {
       D.ring(ctx, P.px(f, at[0]), P.py(f, at[1]), 10, D.COL.amber, 2.5);
-      D.disc(ctx, P.px(f, at[0]), P.py(f, at[1]), 5, starColour(at[0]));
+      D.dot(ctx, P.px(f, at[0]), P.py(f, at[1]), 5, starColour(at[0]));
     }
     P.legend(ctx, 60, 424, [[D.alpha(D.COL.sky, 0.7), "main sequence"], [D.alpha(D.COL.muted, 0.7), "radius 0.01, 1 and 100 Suns"], [D.COL.amber, "schematic later life"]]);
 
