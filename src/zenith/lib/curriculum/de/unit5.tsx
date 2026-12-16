@@ -182,7 +182,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Wähle einen Körper, sein Tempo und seinen Winkel. Das linke Feld zeigt den Körper und
             seinen Krater im selben Maßstab, das rechte seine Energie auf einer Leiter aus
-            Zehnerpotenzen. Die Kratergrößen folgen einer Potenzregel, wie man sie für Einschläge in Gestein benutzt; ihre Konstante ist so gewählt, dass der Fall des Meteor Crater (Eisen, 50&nbsp;m, etwa 13&nbsp;km/s, unter 45°) nahe bei 1,2&nbsp;km herauskommt. Nimm das Ergebnis als Größenordnung: Die Anzeige ist auf eine Ziffer gerundet, und für kilometergroße Körper greift die Regel zu kurz, weil sehr große Krater einstürzen und sich dabei weiten. Die Regel für das Zerbrechen in der Luft ist grob.
+            Zehnerpotenzen. Die Kratergrößen folgen einer Potenzregel, wie man sie für Einschläge in Gestein benutzt; ihre Konstante ist so gewählt, dass der Fall des Meteor Crater (Eisen, 50&nbsp;m, etwa 13&nbsp;km/s, unter 45°) nahe bei 1,2&nbsp;km herauskommt. Nimm das Ergebnis als Größenordnung: Die Anzeige ist auf zwei Ziffern gerundet, genauer, als die Regel es hergibt, und für kilometergroße Körper greift die Regel zu kurz, weil sehr große Krater einstürzen und sich dabei weiten. Die Regel für das Zerbrechen in der Luft ist grob.
           </p>
           <ul>
             <li>Nimm Eisen, 50&nbsp;m, etwa 13&nbsp;km/s. Wie passt der Krater zum Meteor Crater?</li>
@@ -451,7 +451,9 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Der Globus trägt zwanzig Formationen an gerundeten Positionen. Dreh ihn frei, oder
             schalte auf den Blick von der Erde um und lass einen Monat vergehen. Das rechte Feld
-            zeigt den Mond auf seiner Bahn mit einer Marke an einer Stelle seiner Oberfläche.
+            zeigt den Mond auf seiner Bahn mit einer Marke an einer Stelle seiner Oberfläche. Ein Monat zeigt etwa 56&nbsp;% der Oberfläche; über
+            viele Monate, in denen sich die beiden Nickbewegungen gegeneinander verschieben, wächst
+            der Anteil auf 59&nbsp;% zu.
           </p>
           <ul>
             <li>Finde auf der Vorderseite das Meer der Ruhe (Mare Tranquillitatis), Tycho und Copernicus.</li>

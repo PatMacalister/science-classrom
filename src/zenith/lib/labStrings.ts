@@ -458,7 +458,7 @@ export const LAB_DE: Record<string, string> = {
   "The telescope: distance from the end": "Das Fernrohr: Abstand vom Ende",
   "Hiroshima bomb": "Hiroshima-Bombe",
   "Tunguska 1908": "Tunguska 1908",
-  "largest bomb tested": "größte je getestete Bombe",
+  "largest bomb tested": "größte Testbombe",
   "Chicxulub impact": "Chicxulub-Einschlag",
   "the body and its crater, to scale with each other": "der Körper und sein Krater, zueinander maßstäblich",
   "probably no crater: the air stops it or breaks it up": "wahrscheinlich kein Krater: die Luft bremst den Körper ab oder zerbricht ihn",

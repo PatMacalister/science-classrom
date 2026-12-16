@@ -69,24 +69,32 @@ export function TimelineLab() {
     const X = (s: number) => 60 + s * 780;
     D.label(ctx, log === "log" ? "logarithmic corridor: every stretch of equal length is the same factor in time" : "linear corridor: every stretch of equal length is the same number of years", 450, 40, { size: 13, color: D.COL.muted, maxW: 820 });
     D.box(ctx, 60, 208, 780, 34, "#141c2b", D.COL.line);
-    D.label(ctx, "Big Bang", 60, 262, { size: 12, color: D.COL.muted, align: "left" });
-    D.label(ctx, "today", 840, 262, { size: 12, color: D.COL.muted, align: "right" });
+    // Where each label goes: [above the bar?, row counted away from the bar, text left or right of its line].
+    // The events crowd at the right end of the linear corridor and at the left end of the logarithmic one, so the
+    // text runs away from the crowd, and the line of a label further into the crowd is the longer one: no line
+    // crosses a label, on a phone neither.
+    const LAYOUT: Record<"linear" | "log", Array<[boolean, number, "left" | "right"]>> = {
+      linear: [[true, 0, "left"], [true, 1, "left"], [false, 1, "right"], [true, 0, "right"], [false, 2, "right"], [true, 1, "right"], [false, 3, "right"], [true, 2, "right"], [false, 4, "right"], [true, 3, "right"]],
+      log: [[true, 0, "left"], [true, 4, "left"], [true, 3, "left"], [true, 2, "left"], [true, 1, "left"], [true, 0, "left"], [false, 3, "left"], [false, 2, "left"], [false, 1, "left"], [true, 0, "right"]],
+    };
+    // a gap in screen pixels, whatever the squeeze of the phone layout
+    const px = (n: number) => n / (D.narrow()?.sx ?? 1);
     EVENTS.forEach(([name, ago], i) => {
       if (i === 0) return;
       const x = X(share(ago));
-      // labels step up and down so that neighbours do not collide
-      const level = [0, 1, 2, 0, 1, 2, 3, 4, 4, 3][i];
-      const above = i % 2 === 1;
-      const y = above ? 186 - level * 30 : 286 + level * 30;
+      const [above, row, side] = LAYOUT[log][i];
+      const y = above ? 186 - row * 30 : 286 + row * 30;
       D.wire(ctx, [[x, above ? 208 : 242], [x, above ? y + 10 : y - 10]], D.alpha(D.COL.amber, 0.7), 1);
       D.wire(ctx, [[x, 208], [x, 242]], D.COL.amber, 2);
-      const edge = x > 620 ? "right" : "left";
-      D.label(ctx, name, x + (edge === "left" ? 6 : -6), y, { size: 12, color: D.COL.text, align: edge, maxW: 300 });
+      D.label(ctx, name, x + (side === "left" ? px(7) : -px(7)), y, { size: 12, color: D.COL.text, align: side, maxW: 800 });
     });
+    D.label(ctx, "Big Bang", 60, 262, { size: 12, color: D.COL.muted, align: "left" });
+    // on the linear corridor the last lines run down beside "today": the word stops short of them
+    D.label(ctx, "today", log === "linear" ? X(share(66e6)) - px(8) : 840, 262, { size: 12, color: D.COL.muted, align: "right" });
     const wx = X(pos / 100);
     D.poly(ctx, [[wx, 206], [wx - 9, 190], [wx + 9, 190]], D.COL.accent);
     D.wire(ctx, [[wx, 206], [wx, 244]], D.COL.accent, 2.5);
-    D.label(ctx, "you", wx, 280, { size: 12, color: D.COL.accent, bold: true });
+    D.label(ctx, "you", wx, 280, { size: 12, color: D.COL.accent, bold: true, plate: D.COL.space });
   };
 
   return (
@@ -160,8 +168,9 @@ export function ImpactLab() {
   const transient = CRATER_K * (rho / TARGET_DENSITY) ** (1 / 3) * d ** 0.78 * v ** 0.44 * 9.81 ** -0.22 * Math.sin(angle * RAD) ** (1 / 3);
   const crater = 1.25 * transient;
   const airburst = d < AIRBURST_BELOW[body];
-  const round1 = (x: number) => Number(x.toPrecision(1));
-  const fmtDist = (m: number) => (m >= 1000 ? `${fmtSig(round1(m) / 1000, 2)} km` : `${fmtSig(round1(m), 2)} m`);
+  // two significant figures: enough to tell 1.2 km from 1 km, and no more than a rule of this kind supports
+  const round2 = (x: number) => Number(x.toPrecision(2));
+  const fmtDist = (m: number) => (m >= 1000 ? `${fmtSig(round2(m) / 1000, 2)} km` : `${fmtSig(round2(m), 2)} m`);
 
   const draw = (ctx: Ctx) => {
     backdrop(ctx);
@@ -233,7 +242,7 @@ export function ImpactLab() {
         <Readout label="Same as TNT" value={mt >= 1 ? `${fmtSig(Number(mt.toPrecision(2)), 2)} Mt` : `${fmtSig(Number((mt * 1000).toPrecision(2)), 2)} kt`} />
         <Readout label="Crater across (about)" value={airburst ? "probably none" : fmtDist(crater)} tone={airburst ? "amber" : undefined} />
         <Readout label="Crater depth (about)" value={airburst ? "–" : fmtDist(crater / 5)} />
-        <Readout label="Crater is this many times the body" value={airburst ? "–" : `${fmtSig(round1(crater / d), 2)} ×`} />
+        <Readout label="Crater is this many times the body" value={airburst ? "–" : `${fmtSig(round2(crater / d), 2)} ×`} />
         <Readout label="Our rough rule for the air" value={airburst ? t("too small to reach the ground whole") : t("reaches the ground")} />
       </Readouts>
     </>

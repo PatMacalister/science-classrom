@@ -207,7 +207,7 @@ export const unit5: UnitModule = {
           <>
             <p>
               Choose a body, its speed and its angle. The left panel shows the body and its crater to
-              the same scale, the right one its energy on a ladder of powers of ten. The crater sizes follow a power-law rule of the kind used for impacts into rock, with its constant set so that the Meteor Crater case (iron, 50 m, about 13 km/s, at 45°) comes out near 1.2 km. Take the result as an order of magnitude: the readout is rounded to one figure, and for bodies of kilometres the rule falls short, because very large craters collapse and widen. The rule for break-up in the air is rough.
+              the same scale, the right one its energy on a ladder of powers of ten. The crater sizes follow a power-law rule of the kind used for impacts into rock, with its constant set so that the Meteor Crater case (iron, 50 m, about 13 km/s, at 45°) comes out near 1.2 km. Take the result as an order of magnitude: the readout is rounded to two figures, which is more than the rule can vouch for, and for bodies of kilometres the rule falls short, because very large craters collapse and widen. The rule for break-up in the air is rough.
             </p>
             <ul>
               <li>Take iron, 50 m, about 13 km/s. How does the crater compare with Meteor Crater?</li>
@@ -497,7 +497,8 @@ export const unit5: UnitModule = {
             <p>
               The globe carries twenty features at rounded positions. Turn it freely, or switch to the
               view from Earth and let a month pass. The right panel shows the Moon on its orbit with a
-              mark on one spot of its surface.
+              mark on one spot of its surface. One month shows about 56 % of the surface; over many
+              months, as the two noddings drift against each other, the share grows towards 59 %.
             </p>
             <ul>
               <li>Find the Sea of Tranquillity, Tycho and Copernicus on the near side.</li>
