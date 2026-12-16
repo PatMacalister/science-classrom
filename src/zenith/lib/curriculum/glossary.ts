@@ -27,7 +27,6 @@ const ENTRIES: GlossEntry[] = [
   { variants: ["f"], tip: "the frequency: swings per second", de: "die Frequenz: Schwingungen pro Sekunde" },
   { variants: ["C"], tip: "the capacitance", de: "die Kapazität" },
   { variants: ["E"], tip: "the energy of motion, in joules", de: "die Bewegungsenergie, in Joule" },
-  { variants: ["m"], tip: "the mass, in kilograms", de: "die Masse, in Kilogramm" },
   { variants: ["v"], tip: "the speed, in metres per second", de: "die Geschwindigkeit, in Metern pro Sekunde" },
   { variants: ["R"], tip: "the radius of the star, Sun = 1", de: "der Radius des Sterns, Sonne = 1" },
   { variants: ["T"], tip: "the surface temperature, Sun = 1", de: "die Oberflächentemperatur, Sonne = 1" },
