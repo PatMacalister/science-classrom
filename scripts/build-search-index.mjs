@@ -36,6 +36,8 @@ const clean = (s) =>
   s
     .replace(/\\"/g, '"')
     .replace(/\\n/g, " ")
+    // a "\u00a0" escape is scraped as six characters; it stands for a (non-breaking) space
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/\s+/g, " ")
     .trim();
 
@@ -463,6 +465,7 @@ const REFERENCES = {
   biome: { file: "fieldGuide.ts", route: "field-guide", page: "Field guide", pageDe: "Feldführer", idKey: "id" },
   kernel: { file: "toolbox.ts", route: "toolbox", page: "Toolbox", pageDe: "Werkzeugkasten", idKey: "id" },
   sigma: { file: "formulas.ts", route: "formulas", page: "Formula sheet", pageDe: "Formelsammlung", idKey: "id" },
+  zenith: { file: "stations.ts", route: "floorplan", page: "Floor plan", pageDe: "Grundriss", idKey: "id" },
   saga: { file: "devices.ts", route: "devices", page: "Story Toolbox", pageDe: "Erzähl-Werkzeugkasten", idKey: "id" },
 };
 

@@ -28,7 +28,7 @@ const T = {
   en: {
     titlePre: "Learn science",
     titleZap: "by building",
-    lead: "Hands-on courses that never stop at theory: every lesson pairs readable first-principles explanations with an interactive lab you can poke, drag and break — and each course ends with the real thing on your desk.",
+    lead: "Hands-on courses that never stop at theory: every lesson pairs readable first-principles explanations with an interactive lab you can poke, drag and break — and each course ends with the real thing on your desk, or under the real sky.",
     lessons: "lessons",
     done: "done",
     cont: "Continue",
@@ -41,7 +41,7 @@ const T = {
   de: {
     titlePre: "Wissenschaft lernen —",
     titleZap: "durch Bauen",
-    lead: "Praxiskurse, die nie bei der Theorie stehen bleiben: Jede Lektion verbindet lesbare Erklärungen aus ersten Prinzipien mit einem interaktiven Labor zum Anfassen, Ziehen und Kaputtmachen — und jeder Kurs endet mit dem echten Ding auf deinem Tisch.",
+    lead: "Praxiskurse, die nie bei der Theorie stehen bleiben: Jede Lektion verbindet lesbare Erklärungen aus ersten Prinzipien mit einem interaktiven Labor zum Anfassen, Ziehen und Kaputtmachen — und jeder Kurs endet mit dem echten Ding auf deinem Tisch oder unter dem echten Himmel.",
     lessons: "Lektionen",
     done: "fertig",
     cont: "Weiter",

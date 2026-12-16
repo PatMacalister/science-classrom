@@ -218,6 +218,8 @@ export function CentreSpreadLab() {
             const hit = pick(p);
             drag.current = hit;
             if (hit >= 0) setSel(hit);
+            // a touch beside every point scrolls the page
+            return hit >= 0;
           }}
           onPointerMove={(p) => {
             if (drag.current >= 0) move(drag.current, CS_V(p.x));
