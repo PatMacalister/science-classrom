@@ -294,6 +294,8 @@ const CONSTELLATIONS: Array<[string, number]> = [
   ["Aries", 29], ["Taurus", 53], ["Gemini", 90], ["Cancer", 118], ["Leo", 138], ["Virgo", 174], ["Libra", 218],
   ["Scorpius", 241], ["Ophiuchus", 248], ["Sagittarius", 266], ["Capricornus", 300], ["Aquarius", 328], ["Pisces", 352],
 ];
+/** Latin three-letter abbreviation, the same in both languages: the zero-width space keeps "Leo" from being translated as a full name. */
+const abbr = (name: string) => `${name.slice(0, 3)}\u200b`;
 const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 /** Precession: the equinox slides once around the ecliptic in about 25,800 years. */
 const PRECESSION_YEARS = 25800;
@@ -331,14 +333,14 @@ export function ZodiacLab() {
     CONSTELLATIONS.forEach(([name, from], i) => {
       const to = CONSTELLATIONS[(i + 1) % CONSTELLATIONS.length][1] + (i === CONSTELLATIONS.length - 1 ? 360 : 0);
       D.wire(ctx, [dir(from, 140), dir(from, 172)], D.COL.line, 1.5);
-      D.label(ctx, name.slice(0, 3), ...dir((from + to) / 2, 157), { size: 12, color: i === con ? D.COL.amber : D.COL.muted, bold: i === con });
+      D.label(ctx, abbr(name), ...dir((from + to) / 2, 157), { size: 12, color: i === con ? D.COL.amber : D.COL.muted, bold: i === con });
     });
     D.circle(ctx, cx, cy, 172, D.COL.line, 1.5);
     D.circle(ctx, cx, cy, 140, D.COL.line, 1.5);
     // inner ring: the signs, counted from the equinox, which sits at star longitude −slip
     for (let k = 0; k < 12; k++) {
       D.wire(ctx, [dir(k * 30 - slip, 104), dir(k * 30 - slip, 136)], D.alpha(D.COL.sky, 0.6), 1.5);
-      D.label(ctx, SIGNS[k].slice(0, 3), ...dir(k * 30 + 15 - slip, 120), { size: 12, color: k === sign ? D.COL.sky : D.alpha(D.COL.sky, 0.6), bold: k === sign });
+      D.label(ctx, abbr(SIGNS[k]), ...dir(k * 30 + 15 - slip, 120), { size: 12, color: k === sign ? D.COL.sky : D.alpha(D.COL.sky, 0.6), bold: k === sign });
     }
     D.circle(ctx, cx, cy, 104, D.alpha(D.COL.sky, 0.6), 1.5);
     D.arrow(ctx, ...dir(-slip, 104), ...dir(-slip, 84), D.COL.sky, 2, 7);
@@ -361,7 +363,7 @@ export function ZodiacLab() {
       const to = i === CONSTELLATIONS.length - 1 ? 360 + CONSTELLATIONS[0][1] : CONSTELLATIONS[i + 1][1];
       D.wire(ctx, [[X(from), 96], [X(from), 140]], D.COL.line, 1.5);
       const mid = (from + to) / 2;
-      if (to - from > 16 && mid < 356) D.label(ctx, name.slice(0, 3), X(mid), 118, { size: 11.5, color: i === con ? D.COL.amber : D.COL.muted, bold: i === con });
+      if (to - from > 16 && mid < 356) D.label(ctx, abbr(name), X(mid), 118, { size: 11.5, color: i === con ? D.COL.amber : D.COL.muted, bold: i === con });
     });
     D.label(ctx, "signs: twelve equal steps from the spring equinox", 675, 196, { size: 12, color: D.COL.sky, maxW: 380 });
     D.box(ctx, x0, 208, w, 44, "#141c2b", D.COL.line);
@@ -369,7 +371,7 @@ export function ZodiacLab() {
       const a = k * 30 - slip;
       D.wire(ctx, [[X(a), 208], [X(a), 252]], D.alpha(D.COL.sky, 0.7), 1.5);
       const mid = norm360(a + 15);
-      if (mid > 12 && mid < 348) D.label(ctx, SIGNS[k].slice(0, 3), X(mid), 230, { size: 11.5, color: k === sign ? D.COL.sky : D.alpha(D.COL.sky, 0.65), bold: k === sign });
+      if (mid > 12 && mid < 348) D.label(ctx, abbr(SIGNS[k]), X(mid), 230, { size: 11.5, color: k === sign ? D.COL.sky : D.alpha(D.COL.sky, 0.65), bold: k === sign });
     }
     const sx = X(starLon);
     D.wire(ctx, [[sx, 88], [sx, 262]], D.COL.sun, 2);
@@ -389,7 +391,7 @@ export function ZodiacLab() {
       />
       <Controls>
         <Slider label="Date" min={1} max={365} step={1} value={doy} onChange={setDoy} fmt={(v) => fmtDate(v, t)} />
-        <Slider label="Year (slides the equinox: precession)" min={-2000} max={4000} step={50} value={year} onChange={setYear} fmt={(v) => (v < 0 ? `${-v} ${t("BC")}` : `${t("AD")} ${v}`)} />
+        <Slider label="Year (slides the equinox: precession)" min={-2000} max={4000} step={50} value={year} onChange={setYear} fmt={(v) => (v < 0 ? `${-v} ${t("BC")}` : t("AD") === "AD" ? `AD ${v}` : `${v} ${t("AD")}`)} />
         <Actions
           label="Jump to"
           actions={[

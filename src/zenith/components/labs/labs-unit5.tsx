@@ -75,9 +75,9 @@ export function TimelineLab() {
       if (i === 0) return;
       const x = X(share(ago));
       // labels step up and down so that neighbours do not collide
-      const level = [0, 1, 2, 0, 1, 2, 3, 4, 3, 4][i];
+      const level = [0, 1, 2, 0, 1, 2, 3, 4, 4, 3][i];
       const above = i % 2 === 1;
-      const y = above ? 186 - level * 26 : 286 + level * 26;
+      const y = above ? 186 - level * 30 : 286 + level * 30;
       D.wire(ctx, [[x, above ? 208 : 242], [x, above ? y + 10 : y - 10]], D.alpha(D.COL.amber, 0.7), 1);
       D.wire(ctx, [[x, 208], [x, 242]], D.COL.amber, 2);
       const edge = x > 620 ? "right" : "left";
@@ -86,7 +86,7 @@ export function TimelineLab() {
     const wx = X(pos / 100);
     D.poly(ctx, [[wx, 206], [wx - 9, 190], [wx + 9, 190]], D.COL.accent);
     D.wire(ctx, [[wx, 206], [wx, 244]], D.COL.accent, 2.5);
-    D.label(ctx, "you", wx, 180, { size: 12, color: D.COL.accent, bold: true });
+    D.label(ctx, "you", wx, 280, { size: 12, color: D.COL.accent, bold: true });
   };
 
   return (
@@ -133,7 +133,7 @@ const MEGATON = 4.184e15;
 const LADDER: Array<[string, number]> = [
   ["Hiroshima bomb", 0.015],
   ["Tunguska 1908", 10],
-  ["largest bomb ever tested", 50],
+  ["largest bomb tested", 50],
   ["Chicxulub impact", 1e8],
 ];
 
@@ -203,7 +203,7 @@ export function ImpactLab() {
     const my = y(clamp(mt, 1e-6, 1e10));
     D.poly(ctx, [[560, my], [542, my - 8], [542, my + 8]], D.COL.amber);
     D.wire(ctx, [[560, my], [870, my]], D.alpha(D.COL.amber, 0.6), 1);
-    D.label(ctx, "this impact", 800, my - 12, { size: 12.5, color: D.COL.amber, bold: true, maxW: 140 });
+    D.label(ctx, "this impact", 884, my - 12, { size: 12.5, color: D.COL.amber, bold: true, align: "right", maxW: 140 });
     D.label(ctx, "megatons of TNT", 520, 412, { size: 11.5, color: D.COL.muted, maxW: 130 });
   };
 

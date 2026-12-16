@@ -191,6 +191,12 @@ const R_PENUMBRA = 1.25;
 /** How far from the Sun's centre the Moon may pass for an eclipse to be seen from somewhere on Earth. */
 const SOLAR_LIMIT = 1.48;
 const PHASES = ["New Moon", "waxing crescent", "first quarter", "waxing gibbous", "Full Moon", "waning gibbous", "last quarter", "waning crescent"];
+/** The four named points are given a day either side (12° of elongation); everything between is a crescent or a gibbous Moon. */
+function phaseName(elong: number): string {
+  const e = norm360(elong);
+  const i = e < 12 || e > 348 ? 0 : e < 78 ? 1 : e <= 102 ? 2 : e < 168 ? 3 : e <= 192 ? 4 : e < 258 ? 5 : e <= 282 ? 6 : 7;
+  return PHASES[i];
+}
 
 export function MoonLab() {
   const t = useTl();
@@ -201,7 +207,7 @@ export function MoonLab() {
   const S = norm360(118 + (day / ECLIPSE_YEAR) * 360);
   const beta = (tilted ? TILT : 0) * Math.sin((S + E) * RAD);
   const lit = (1 - Math.cos(E * RAD)) / 2;
-  const phase = PHASES[Math.floor(norm360(E + 22.5) / 45) % 8];
+  const phase = phaseName(E);
   const fromSun = Math.hypot(norm180(E), beta);
   const fromShadow = Math.hypot(norm180(E - 180), beta);
   const verdict =
@@ -366,7 +372,7 @@ export function TidesLab() {
   const levels = Array.from({ length: 289 }, (_, i) => tide(i / 6, e0));
   const today = levels.slice(0, 150);
   const range = Math.max(...today) - Math.min(...today);
-  const phase = PHASES[Math.floor(norm360(e0 + 22.5) / 45) % 8];
+  const phase = phaseName(e0);
   const now = tide(hour, e0);
 
   const draw = (ctx: Ctx) => {
@@ -379,8 +385,8 @@ export function TidesLab() {
     const moonDir = e0 + (MOON_PER_DAY * hour) / 24;
     // the Sun is to the left; angles run anticlockwise from there
     const at = (deg: number, r: number): [number, number] => [cx - Math.cos(deg * RAD) * r, cy + Math.sin(deg * RAD) * r];
-    D.arrow(ctx, 70, cy, 30, cy, D.COL.sun, 2, 8);
-    D.label(ctx, "to the Sun", 56, cy - 16, { size: 12, color: D.COL.sun, maxW: 90 });
+    D.arrow(ctx, 74, 96, 34, 96, D.COL.sun, 2, 8);
+    D.label(ctx, "to the Sun", 58, 78, { size: 12, color: D.COL.sun, maxW: 90 });
     ctx.beginPath();
     for (let a = 0; a <= 360; a += 3) {
       const lvl = A_MOON * Math.cos(2 * (a - moonDir) * RAD) + A_MOON * SUN_SHARE * Math.cos(2 * a * RAD);
@@ -404,14 +410,14 @@ export function TidesLab() {
     D.label(ctx, "the Earth turns under the bulges once a day", cx, 410, { size: 12, color: D.COL.muted, maxW: 410 });
 
     panelTitle(ctx, "water level at our coast, two days from now", true);
-    const f: P.Frame = { x: 512, y: 70, w: 350, h: 250, x0: 0, x1: 48, y0: -1.7, y1: 1.7 };
+    const f: P.Frame = { x: 526, y: 66, w: 336, h: 236, x0: 0, x1: 48, y0: -1.7, y1: 1.7 };
     P.axes(ctx, f, { xTicks: [0, 12, 24, 36, 48], yTicks: [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], xLabel: "hours", yLabel: "level, m" });
     P.line(ctx, f, levels.map((v, i) => [i / 6, v] as [number, number]), D.COL.sky, 2.2);
     P.mark(ctx, f, hour, now, D.COL.amber, 6);
     // the month in one strip: the range of each day
     const sx = 512;
     const sw = 350;
-    D.label(ctx, "range of each day through one month", 687, 372, { size: 12, color: D.COL.muted, maxW: 350 });
+    D.label(ctx, "range of each day through one month", 687, 374, { size: 12, color: D.COL.muted, maxW: 350 });
     for (let d = 0; d < 30; d++) {
       const e = d * MOON_PER_DAY;
       const r = 2 * A_MOON * Math.sqrt(1 + SUN_SHARE * SUN_SHARE + 2 * SUN_SHARE * Math.cos(2 * e * RAD));

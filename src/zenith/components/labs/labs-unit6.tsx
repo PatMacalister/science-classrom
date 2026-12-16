@@ -221,8 +221,8 @@ export function BigPictureLab() {
     D.label(ctx, "a fingertip at arm's length hides about 1° of sky", 675, 160, { size: 12, color: D.COL.muted, maxW: 390 });
     D.box(ctx, 675 - SW / STRIP_W / 2, 176, SW / STRIP_W, 30, "#c99a7a");
     D.label(ctx, `${ctl("in the window")}: ${galaxies} ${ctl("galaxies")}, ${count("star")} ${ctl("stars")}`, 675, 250, { size: 14, bold: true, maxW: 400 });
-    D.label(ctx, "warm blobs: elliptical galaxies · bluish, flattened: spirals", 675, 284, { size: 12, color: D.COL.muted, maxW: 400 });
-    D.label(ctx, "points with spikes: stars of our own galaxy, in front", 675, 306, { size: 12, color: D.COL.muted, maxW: 400 });
+    D.label(ctx, "warm blobs: elliptical galaxies · bluish, flattened: spirals", 675, 286, { size: 12, color: D.COL.muted, maxW: 400 });
+    D.label(ctx, "points with spikes: stars of our own galaxy, in front", 675, 326, { size: 12, color: D.COL.muted, maxW: 400 });
     D.label(ctx, "a generated field, not the real photograph", 675, 404, { size: 12, color: D.COL.amber, maxW: 400 });
   };
 
@@ -348,7 +348,7 @@ export function SeismographLab() {
     D.label(ctx, "mass", mx, my, { size: 12, color: D.COL.text });
     D.wire(ctx, [[mx, my + 26], [mx, 316]], D.COL.amber, 2);
     D.box(ctx, fx - 60, 316, 160, 30, "#e9e2d0", D.COL.line);
-    D.label(ctx, "drum fixed to the frame", fx + 20, 331, { size: 11.5, color: "#3a2a05", maxW: 150 });
+    D.label(ctx, "drum", fx + 20, 331, { size: 11.5, color: "#3a2a05", maxW: 150 });
     D.arrow(ctx, 60, 392, 110, 392, D.COL.muted, 1.5, 6);
     D.arrow(ctx, 110, 404, 60, 404, D.COL.muted, 1.5, 6);
     D.label(ctx, "the ground and the frame move; the mass tries to stay", 270, 398, { size: 12, color: D.COL.muted, maxW: 300 });
@@ -448,7 +448,7 @@ export function ObservingLab() {
     D.label(ctx, "rough times: local solar time, Moon taken as up for twelve hours", 225, 404, { size: 11.5, color: D.COL.muted, maxW: 410 });
 
     panelTitle(ctx, "the Sun's height through the night", true);
-    const f: P.Frame = { x: 512, y: 70, w: 350, h: 280, x0: 12, x1: 36, y0: -90, y1: 90 };
+    const f: P.Frame = { x: 528, y: 70, w: 334, h: 280, x0: 12, x1: 36, y0: -90, y1: 90 };
     P.axes(ctx, f, { xTicks: [12, 18, 24, 30, 36], yTicks: [-90, -60, -30, 0, 30, 60, 90], fmtX: (v) => String(v % 24), xLabel: "hours", yLabel: "height, degrees" });
     P.hline(ctx, f, 0, D.alpha(D.COL.good, 0.8));
     P.hline(ctx, f, -18, D.alpha(D.COL.violet, 0.9), "−18°");

@@ -186,7 +186,7 @@ export function CameraObscuraLab() {
         <Readout label="Blur spot on the screen" value={`${fmtSig(spot, 2)} mm`} tone={spot > 8 ? "amber" : undefined} />
         <Readout label="Finest detail it can show" value={`${fmtSig(detail, 2)} ${t("arcminutes")}`} />
         <Readout label="Brightness (3 mm hole at 3 m = 1)" value={`${fmtSig(rel, 2)} ×`} />
-        <Readout label="Focal ratio" value={`f/${fmtSig(fNumber, 3)}`} />
+        <Readout label="Focal ratio" value={`f/${fNumber >= 1000 ? String(Math.round(fNumber)) : fmtSig(fNumber, 3)}`} />
         <Readout label="Width of the view" value={`${fmtNum(fov, 0)}°`} />
         <Readout label="Sharpest plain hole for this room" value={`${fmtNum(best, 1)} mm`} />
       </Readouts>

@@ -56,6 +56,7 @@ function drawTarget(ctx: Ctx, target: Target, k: number) {
 }
 
 export function RefractorLab() {
+  const t = useTl();
   const [target, setTarget] = useState<Target>("saturn");
   const [ei, setEi] = useState(1);
   const [drive, setDrive] = useState(true);
@@ -98,7 +99,7 @@ export function RefractorLab() {
     D.label(ctx, "polar axis", bx - 82, by - 50, { size: 12, color: D.COL.violet, maxW: 110 });
     D.label(ctx, "lens", mid[0] + Math.cos(ta) * 150 + 26, mid[1] + Math.sin(ta) * 150, { size: 12, color: D.COL.muted });
     D.label(ctx, "eyepiece", mid[0] - Math.cos(ta) * 120 - 36, mid[1] - Math.sin(ta) * 120 + 14, { size: 12, color: D.COL.muted });
-    D.label(ctx, drive ? "clock drive on: one turn a day" : "clock drive off", 225, 408, { size: 13, color: drive ? D.COL.good : D.COL.amber, bold: true, maxW: 410 });
+    D.label(ctx, drive ? "clock drive on: one turn a day" : "clock drive off", 225, 420, { size: 13, color: drive ? D.COL.good : D.COL.amber, bold: true, maxW: 410 });
 
     panelTitle(ctx, "in the eyepiece", true);
     const cx = 675;
@@ -162,7 +163,7 @@ export function RefractorLab() {
         <Readout label="Magnification" value={`${fmtSig(mag, 3)} ×`} />
         <Readout label="Width of the field" value={`${fmtSig(field, 2)}′`} />
         <Readout label="Time passed" value={`${fmtNum(secs, 0)} s`} />
-        <Readout label="Sky drifts, with the drive off, by" value={`${fmtNum(driftRate, 1)}″ ${ctl("a second")}`} />
+        <Readout label="Sky drifts, with the drive off, by" value={`${fmtNum(driftRate, 1)}″ ${t("a second")}`} />
         <Readout label="Target from the centre" value={`${fmtSig(off, 2)}′`} tone={inView ? undefined : "amber"} />
         <Readout label="Finest detail tonight" value={`${fmtSig(detail, 2)}″`} />
         <Readout label="Target in view" value={inView ? "yes" : "no"} tone={inView ? "good" : "amber"} />
@@ -267,7 +268,7 @@ export function PlanetariumLab() {
     D.wire(ctx, [[px, py - 7], [px, py + 7]], D.COL.violet, 1.5);
     D.circle(ctx, cx, cy, R, D.COL.good, 2);
     for (const [name, az] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]] as const) {
-      const [x, y] = dome(az, -9);
+      const [x, y] = dome(az, az % 180 === 0 ? 7 : -9);
       D.label(ctx, name, x, y, { size: 13, bold: true });
     }
     D.label(ctx, "cross: the celestial pole · small dots: invented filler stars", cx, 424, { size: 11.5, color: D.COL.muted, maxW: 420 });
@@ -325,7 +326,7 @@ export function PlanetariumLab() {
         <Readout label="Height of the celestial pole" value={`${fmtNum(Math.abs(lat), 0)}°`} />
         <Readout label="Sun's height" value={`${fmtNum(sun.alt, 0)}°`} />
         <Readout label="Bright stars above the horizon" value={`${up} / ${STARS.length}`} />
-        <Readout label="Bright star nearest the pole" value={`${nearest.name}: ${fmtNum(90 - Math.abs(nearest.dec), 1)}°`} />
+        <Readout label="Bright star nearest the pole" value={`${t(nearest.name)}: ${fmtNum(90 - Math.abs(nearest.dec), 1)}°`} />
       </Readouts>
     </>
   );

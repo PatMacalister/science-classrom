@@ -160,7 +160,7 @@ export function CoelostatLab() {
         <Readout label="Sun has moved across the sky by" value={`${fmtNum(0.25 * minutes, 2)}°`} />
         <Readout label="Mirror has turned by" value={`${fmtNum(mirror + (DRIVE_RATE[drive] / 60) * minutes, 2)}°`} />
         <Readout label="Beam points wrong by" value={`${fmtNum(error, 2)}°`} tone={Math.abs(error) < 0.06 ? "good" : "amber"} />
-        <Readout label="Picture is off centre by" value={`${fmtNum(Math.abs(offDiam), 1)} ${t("Sun diameters")}`} />
+        <Readout label="Picture is off centre by (Sun diameters)" value={fmtNum(Math.abs(offDiam), 1)} />
         <Readout label="Picture on the table" value={state} tone={state === "centred" ? "good" : "amber"} />
       </Readouts>
     </>
@@ -397,8 +397,8 @@ function starColour(T: number): string {
 }
 
 const R_HR: Region[] = [
-  { x: 0, y: 0, w: 590, h: 440, square: true },
-  { x: 590, y: 40, w: 310, h: 330, square: true },
+  { x: 0, y: 0, w: 590, h: 412, sy: 0.9, padL: 30, legend: true },
+  { x: 590, y: 40, w: 310, h: 340, sy: 0.72 },
 ];
 const STAGES = ["main sequence", "giant", "the end"] as const;
 
@@ -450,7 +450,7 @@ export function HRLab() {
       D.ring(ctx, P.px(f, at[0]), P.py(f, at[1]), 10, D.COL.amber, 2.5);
       D.disc(ctx, P.px(f, at[0]), P.py(f, at[1]), 5, starColour(at[0]));
     }
-    D.label(ctx, "blue band: main sequence · grey dashes: radius 0.01, 1 and 100 Suns · amber dashes: schematic later life", 324, 424, { size: 11.5, color: D.COL.muted, maxW: 560 });
+    P.legend(ctx, 60, 424, [[D.alpha(D.COL.sky, 0.7), "main sequence"], [D.alpha(D.COL.muted, 0.7), "radius 0.01, 1 and 100 Suns"], [D.COL.amber, "schematic later life"]]);
 
     // the model star beside the Sun
     D.label(ctx, "our model star beside the Sun", 745, 62, { size: 13, color: D.COL.muted, maxW: 290 });
@@ -473,13 +473,13 @@ export function HRLab() {
         label="A chart of stars by surface temperature, hot on the left, and luminosity, bright at the top: a band of main-sequence stars from upper left to lower right, giants above it and white dwarfs below; a model star of chosen mass is ringed, and drawn beside the Sun for size and colour"
       />
       <Controls>
-        <PickSlider label="Mass of the star" values={MASSES} index={mi} onChange={(i) => { setMi(i); setStage(0); }} fmt={(v) => `${v} ${t("Suns")}`} />
+        <PickSlider label="Mass of the star" values={MASSES} index={mi} onChange={(i) => { setMi(i); setStage(0); }} fmt={(v) => `${v} × ${t("Sun")}`} />
         <Segmented label="Stage of its life" options={STAGES.map((s, i) => ({ value: String(i), label: s }))} value={String(stage)} onChange={(v) => setStage(Number(v))} />
       </Controls>
       <Readouts>
-        <Readout label="Luminosity on the main sequence" value={`${fmtSig(L0, 2)} ${t("Suns")}`} />
+        <Readout label="Luminosity on the main sequence" value={`${fmtSig(L0, 2)} × ${t("Sun")}`} />
         <Readout label="Surface temperature now" value={gone ? "–" : `${fmtSig(Math.round(at[0] / 100) * 100, 3)} K`} />
-        <Readout label="Radius now" value={gone ? "–" : `${fmtSig(radius, 2)} ${t("Suns")}`} />
+        <Readout label="Radius now" value={gone ? "–" : `${fmtSig(radius, 2)} × ${t("Sun")}`} />
         <Readout label="Time on the main sequence" value={life >= 1 ? `${fmtSig(life, 2)} ${t("billion years")}` : `${fmtSig(life * 1000, 2)} ${t("million years")}`} />
         <Readout label="Ends as" value={fate} />
       </Readouts>
@@ -526,7 +526,7 @@ export function ShadowLab() {
     D.label(ctx, "never look at the Sun: look at the shadow", 225, 408, { size: 12, color: D.COL.muted, maxW: 410 });
 
     panelTitle(ctx, "the Sun's noon height through the year at your latitude", true);
-    const f: P.Frame = { x: 512, y: 70, w: 350, h: 280, x0: 1, x1: 365, y0: 0, y1: 90 };
+    const f: P.Frame = { x: 524, y: 70, w: 338, h: 280, x0: 1, x1: 365, y0: 0, y1: 90 };
     P.axes(ctx, f, { xTicks: [1, 91, 182, 274, 365], yTicks: [0, 30, 60, 90], xLabel: "day of the year", yLabel: "height, degrees" });
     P.curveOf(ctx, f, (d) => clamp(transitAltitude(lat, sunDeclination(d)), 0, 90), D.COL.sky, 2.5);
     P.hline(ctx, f, clamp(alt, 0, 90), D.COL.sun, ctl("your shadow"));
