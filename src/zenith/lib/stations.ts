@@ -197,8 +197,8 @@ export const STATIONS: Station[] = [
     factDe: "ein etwa 150 Fuß (46 m) langer Gang zwischen Hauptgebäude und unterirdischen Hallen, der die Geschichte des Universums mit Hunderten astronomischer Schmuckstücke zeigt",
     use: "how long 13.8 billion years are: on an even scale, all of human history fits into the last hair's breadth",
     useDe: "wie lang 13,8 Milliarden Jahre sind: In einem gleichmäßigen Maßstab passt die ganze Menschheitsgeschichte in die letzte Haaresbreite",
-    hook: "*Three hundred million years a metre*. Sun and Earth at *two thirds*, dinosaurs gone a *hand's width* from the end, us in the last *millimetre*.",
-    esel: "*Dreihundert Millionen Jahre pro Meter*. Sonne und Erde nach *zwei Dritteln*, die Dinosaurier weg eine *Handbreit* vor dem Ende, wir im letzten *Millimeter*.",
+    hook: "*Three hundred million years a metre*. Sun and Earth at *two thirds*, dinosaurs gone a *hand span* from the end, us in the last *millimetre*.",
+    esel: "*Dreihundert Millionen Jahre pro Meter*. Sonne und Erde nach *zwei Dritteln*, die Dinosaurier weg eine *Handspanne* vor dem Ende, wir im letzten *Millimeter*.",
     lesson: "cosmic-timeline" },
 
   /* ---- Edge of Space mezzanine ---- */

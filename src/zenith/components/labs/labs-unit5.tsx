@@ -94,7 +94,7 @@ export function TimelineLab() {
       <LabCanvas
         regions={R_CORRIDOR}
         draw={draw}
-        label="A corridor drawn as a long bar from the Big Bang on the left to today on the right, with nine events marked along it and a marker for where you stand; on the linear scale most events crowd into the right-hand end"
+        label="A corridor drawn as a long bar from the Big Bang on the left to today on the right, with ten events marked along it and a marker for where you stand; on the linear scale most events crowd into the right-hand end"
       />
       <Controls>
         <Segmented label="Scale" options={[{ value: "linear", label: "linear" }, { value: "log", label: "logarithmic" }]} value={log} onChange={setLog} />

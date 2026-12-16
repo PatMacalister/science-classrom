@@ -290,6 +290,28 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 21,
     unitsTotal: 7,
   },
+  {
+    id: "zenith",
+    name: "Zenith Academy",
+    emoji: "🏛️",
+    accent: "#7c93ff",
+    field: { en: "Observatory Tour", de: "Sternwarten-Rundgang" },
+    blurb: {
+      en: "An unofficial walk through the exhibits of Griffith Observatory, each one a working simulation.",
+      de: "Ein inoffizieller Gang durch die Exponate des Griffith Observatory, jedes eine funktionierende Simulation.",
+    },
+    group: "earth",
+    tagline: {
+      en: "An unofficial tour of a public observatory, exhibit by exhibit — the Foucault pendulum, camera obscura and Tesla coil, seasons, Moon and tides, the solar telescope, spectra and the diagram of the stars, the refractor and the planetarium, cosmic time, meteorites, particle tracks, planets to scale and a wall of galaxies, each as a simulation you operate, plus a schematic floor plan with a memory hook for every station. Not affiliated with or endorsed by Griffith Observatory.",
+      de: "Ein inoffizieller Rundgang durch eine öffentliche Sternwarte, Exponat für Exponat — Foucaultsches Pendel, Camera obscura und Teslaspule, Jahreszeiten, Mond und Gezeiten, Sonnenteleskop, Spektren und das Diagramm der Sterne, Refraktor und Planetarium, kosmische Zeit, Meteorite, Teilchenspuren, Planeten im Maßstab und eine Wand voller Galaxien, jedes als Simulation zum Selbstbedienen, plus ein schematischer Grundriss mit einer Eselsbrücke für jede Station. Keine Verbindung zum Griffith Observatory und nicht von ihm unterstützt.",
+    },
+    capstone: {
+      en: "Ends outdoors: your own latitude from the shortest shadow of a stick at midday, and a planned night under the real sky with the pole, three constellations and a star count in your notebook.",
+      de: "Endet draußen: die eigene Breite aus dem kürzesten Mittagsschatten eines Stabs und eine geplante Nacht unter dem echten Himmel mit Pol, drei Sternbildern und einer Sternzählung im Notizbuch.",
+    },
+    lessonsTotal: 23,
+    unitsTotal: 7,
+  },
 ];
 
 /** Suggested orders through several courses, shown on the landing page. */
@@ -330,10 +352,10 @@ export const COURSE_PATHS: {
     id: "planet",
     title: { en: "The ground, the air, the sky", de: "Boden, Luft und Himmel" },
     blurb: {
-      en: "The rock under your feet, the weather above it, and everything beyond.",
-      de: "Das Gestein unter deinen Füßen, das Wetter darüber und alles dahinter.",
+      en: "The rock under your feet, the weather above it, everything beyond, and a tour of an observatory to tie it together.",
+      de: "Das Gestein unter deinen Füßen, das Wetter darüber, alles dahinter und zum Abschluss ein Rundgang durch eine Sternwarte.",
     },
-    courses: ["strata", "nimbus", "orbit"],
+    courses: ["strata", "nimbus", "orbit", "zenith"],
   },
 ];
 

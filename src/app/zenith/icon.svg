@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#0c1017"/>
   <!-- a dome with an open slit under one star at the zenith -->
-  <path d="M14 46a18 18 0 0 1 36 0z" fill="#818cf8"/>
+  <path d="M14 46a18 18 0 0 1 36 0z" fill="#7c93ff"/>
   <path d="M30 28.2h4V46h-4z" fill="#0c1017"/>
   <rect x="10" y="46" width="44" height="6" rx="2" fill="#e0e3ff"/>
   <path d="M32 8l1.8 4.2L38 14l-4.2 1.8L32 20l-1.8-4.2L26 14l4.2-1.8z" fill="#e0e3ff"/>

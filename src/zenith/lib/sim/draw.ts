@@ -11,7 +11,7 @@
 import { tl } from "@/zenith/lib/labStrings";
 
 export const COL = {
-  accent: "#818cf8",
+  accent: "#7c93ff",
   amber: "#f6b26b",
   good: "#47c26b",
   bad: "#f26d6d",
