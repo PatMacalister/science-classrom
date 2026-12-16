@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { Actions, Readout } from "@/sigma/components/controls";
 import { tl } from "@/sigma/lib/labStrings";
@@ -143,30 +143,149 @@ function legendRows(ctx: CanvasRenderingContext2D, items: Array<[string, string]
   return y + rowH / 2 + 8 - top;
 }
 
+/* ---------------------------------------------------------------------
+ * Touch: who gets a gesture that starts on the canvas.
+ *
+ * The shared canvas keeps every touch for the lab as soon as a lab listens
+ * to the pointer (touch-action: none). In the phone layout the canvas is as
+ * wide as the screen and up to 570 px tall, so a learner who swipes to read
+ * on would be stuck on it. A Sigma canvas therefore lets a vertical swipe
+ * scroll the page (touch-action: pan-y) and keeps only the gesture that
+ * starts on something draggable: the lab's onPointerDown says so by not
+ * returning false, and the touch events of that gesture are then cancelled
+ * (which needs a listener that is not passive), so the page stays where it
+ * is while the finger drags. A mouse is not affected.
+ * --------------------------------------------------------------------- */
+
+/** A finger that has moved less than this many CSS pixels between down and up has tapped. */
+const TAP_SLOP = 10;
+
+interface Gesture {
+  /** The lab took the gesture (it began on a handle or a point). */
+  grabbed: boolean;
+  /** A finger or a pen: the pointers that scroll the page. */
+  touch: boolean;
+  x: number;
+  y: number;
+  /** Farthest distance from the starting point, in CSS pixels. */
+  far: number;
+  last: PointerInfo;
+}
+
+const isTouch = (p: PointerInfo) => p.pointerType === "touch" || p.pointerType === "pen";
+
 interface LabCanvasProps {
   draw: (ctx: CanvasRenderingContext2D, dt: number, t: number, view: SimView) => void;
   /** The phone layout: which parts of the design are stacked (default: the whole design as one band). */
   regions?: Region[];
-  onPointerDown?: (p: PointerInfo) => void;
+  /**
+   * Return false when the pointer came down on nothing that can be dragged
+   * (see hitRadius for a finger-sized target): a touch that starts there
+   * scrolls the page. Anything else keeps the gesture for the lab.
+   */
+  onPointerDown?: (p: PointerInfo) => boolean | void;
   onPointerMove?: (p: PointerInfo) => void;
   onPointerUp?: (p: PointerInfo) => void;
+  /** A finger tapped a place where onPointerDown returned false (it came up again without moving). */
+  onTap?: (p: PointerInfo) => void;
   label?: string;
 }
 
-export function LabCanvas({ draw, regions = WHOLE, onPointerDown, onPointerMove, onPointerUp, label }: LabCanvasProps) {
+export function LabCanvas({ draw, regions = WHOLE, onPointerDown, onPointerMove, onPointerUp, onTap, label }: LabCanvasProps) {
   const vw = useSyncExternalStore(onResize, viewportWidth, noViewport);
   const [legendH, setLegendH] = useState(0);
   const held = useRef(-1);
-  if (vw === 0 || vw > PHONE_MAX) {
-    return (
-      <SimCanvas width={900} height={440} draw={draw} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} label={label} />
-    );
+  const tracks = !!(onPointerDown || onPointerMove || onPointerUp);
+  const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const release = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    if (!canvas || !tracks) return;
+    // the finger is dragging something: the page must not scroll under it
+    const keep = (ev: TouchEvent) => {
+      if (gesture.current?.grabbed && ev.cancelable) ev.preventDefault();
+    };
+    // the browser took the gesture after all (it scrolls, or the touch was interrupted): no drag is left open
+    const cancel = () => release.current?.();
+    canvas.addEventListener("touchstart", keep, { passive: false });
+    canvas.addEventListener("touchmove", keep, { passive: false });
+    canvas.addEventListener("pointercancel", cancel);
+    return () => {
+      canvas.removeEventListener("touchstart", keep);
+      canvas.removeEventListener("touchmove", keep);
+      canvas.removeEventListener("pointercancel", cancel);
+    };
+  }, [canvas, tracks]);
+
+  /** The canvas element is only reachable through the drawing context; the shared canvas sets touch-action: none on it. */
+  const adopt = (ctx: CanvasRenderingContext2D) => {
+    if (!tracks) return;
+    if (ctx.canvas.style.touchAction !== "pan-y") ctx.canvas.style.touchAction = "pan-y";
+    if (ctx.canvas !== canvas) setCanvas(ctx.canvas);
+  };
+
+  const phone = vw !== 0 && vw <= PHONE_MAX;
+  const W = Math.max(300, vw);
+  const { list, height } = bands(phone ? regions : WHOLE, phone ? W : 900, legendH);
+
+  /** A point of the phone canvas in design coordinates, through the band it lies in (or the one a drag began in). */
+  const toDesign = (p: PointerInfo, how: "down" | "move" | "up"): PointerInfo => {
+    if (!phone) return p;
+    let i = how === "down" ? -1 : held.current;
+    if (i < 0 || i >= list.length) {
+      i = list.findIndex((b) => p.y < b.top + b.h + (b.legend ? legendH : 0));
+      if (i < 0) i = list.length - 1;
+    }
+    if (how === "down") held.current = i;
+    if (how === "up") held.current = -1;
+    const b = list[i];
+    return { ...p, x: (p.x - b.ox) / b.sx, y: (p.y - b.oy) / b.sy, scale: (p.scale ?? 1) * Math.min(b.sx, b.sy) };
+  };
+
+  const down = (p: PointerInfo) => {
+    const grabbed = onPointerDown?.(toDesign(p, "down")) !== false;
+    gesture.current = { grabbed, touch: isTouch(p), x: p.x, y: p.y, far: 0, last: p };
+  };
+  const move = (p: PointerInfo) => {
+    const g = gesture.current;
+    if (g) {
+      g.far = Math.max(g.far, Math.hypot(p.x - g.x, p.y - g.y) * (p.scale ?? 1));
+      g.last = p;
+    }
+    onPointerMove?.(toDesign(p, "move"));
+  };
+  const up = (p: PointerInfo) => {
+    const g = gesture.current;
+    gesture.current = null;
+    const q = toDesign(p, "up");
+    onPointerUp?.(q);
+    if (g && g.touch && !g.grabbed && Math.max(g.far, Math.hypot(p.x - g.x, p.y - g.y) * (p.scale ?? 1)) < TAP_SLOP) onTap?.(q);
+  };
+  useEffect(() => {
+    release.current = () => {
+      const g = gesture.current;
+      if (!g) return;
+      gesture.current = null;
+      onPointerUp?.(toDesign(g.last, "up"));
+    };
+  });
+  const pointer = {
+    onPointerDown: onPointerDown ? down : undefined,
+    onPointerMove: onPointerMove ? move : undefined,
+    onPointerUp: onPointerUp ? up : undefined,
+  };
+
+  if (!phone) {
+    const wideDraw = (ctx: CanvasRenderingContext2D, dt: number, t: number, view: SimView) => {
+      adopt(ctx);
+      draw(ctx, dt, t, view);
+    };
+    return <SimCanvas width={900} height={440} draw={wideDraw} {...pointer} label={label} />;
   }
 
-  const W = Math.max(300, vw);
-  const { list, height } = bands(regions, W, legendH);
-
   const narrowDraw = (ctx: CanvasRenderingContext2D, dt: number, t: number, view: SimView) => {
+    adopt(ctx);
     const floor = Math.min(14, TEXT_MIN / Math.max(0.5, view.scale));
     let need = 0;
     list.forEach((b, i) => {
@@ -191,30 +310,7 @@ export function LabCanvas({ draw, regions = WHOLE, onPointerDown, onPointerMove,
     if (need !== legendH) setLegendH(need);
   };
 
-  /** A point of the phone canvas in design coordinates, through the band it lies in (or the one a drag began in). */
-  const toDesign = (p: PointerInfo, how: "down" | "move" | "up"): PointerInfo => {
-    let i = how === "down" ? -1 : held.current;
-    if (i < 0 || i >= list.length) {
-      i = list.findIndex((b) => p.y < b.top + b.h + (b.legend ? legendH : 0));
-      if (i < 0) i = list.length - 1;
-    }
-    if (how === "down") held.current = i;
-    if (how === "up") held.current = -1;
-    const b = list[i];
-    return { ...p, x: (p.x - b.ox) / b.sx, y: (p.y - b.oy) / b.sy, scale: (p.scale ?? 1) * Math.min(b.sx, b.sy) };
-  };
-
-  return (
-    <SimCanvas
-      width={W}
-      height={height}
-      draw={narrowDraw}
-      onPointerDown={onPointerDown ? (p) => onPointerDown(toDesign(p, "down")) : undefined}
-      onPointerMove={onPointerMove ? (p) => onPointerMove(toDesign(p, "move")) : undefined}
-      onPointerUp={onPointerUp ? (p) => onPointerUp(toDesign(p, "up")) : undefined}
-      label={label}
-    />
-  );
+  return <SimCanvas width={W} height={height} draw={narrowDraw} {...pointer} label={label} />;
 }
 
 /** The dark background and frame every lab canvas starts with. */

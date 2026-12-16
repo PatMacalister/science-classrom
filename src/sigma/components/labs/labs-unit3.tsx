@@ -147,6 +147,8 @@ export function CorrelationLab() {
             const hit = pick(p);
             drag.current = hit;
             if (hit >= 0) setSel(hit);
+            // a touch beside every point scrolls the page
+            return hit >= 0;
           }}
           onPointerMove={(p) => {
             if (drag.current >= 0) move(drag.current, P.ux(SC, p.x), P.uy(SC, p.y));
@@ -257,6 +259,19 @@ export function RegressionLab() {
     }
   });
   const handleXY = (i: number): [number, number] => [P.px(RG, i === 0 ? 0 : 100), P.py(RG, clamp(ends[i], 0, 100))];
+  /** The handle under the pointer (within a finger's reach), or -1. */
+  const nearHandle = (p: PointerInfo): number => {
+    const d0 = Math.hypot(p.x - handleXY(0)[0], p.y - handleXY(0)[1]);
+    const d1 = Math.hypot(p.x - handleXY(1)[0], p.y - handleXY(1)[1]);
+    return Math.min(d0, d1) < hitRadius(p, 22) ? (d0 <= d1 ? 0 : 1) : -1;
+  };
+  /** A press beside the handles: the end on that half of the plot comes to the pointer and is held. */
+  const jumpTo = (p: PointerInfo) => {
+    const i = p.x < RG.x + RG.w / 2 ? 0 : 1;
+    drag.current = i;
+    setHandle(i);
+    if (p.x >= RG.x - 30 && p.x <= RG.x + RG.w + 30) setEnd(i, P.uy(RG, p.y));
+  };
 
   const draw = (ctx: CanvasRenderingContext2D, _dt: number, _t: number, view: SimView) => {
     backdrop(ctx);
@@ -312,12 +327,20 @@ export function RegressionLab() {
           draw={draw}
           label={RG_SCENE}
           onPointerDown={(p) => {
-            const d0 = Math.hypot(p.x - handleXY(0)[0], p.y - handleXY(0)[1]);
-            const d1 = Math.hypot(p.x - handleXY(1)[0], p.y - handleXY(1)[1]);
-            const reach = hitRadius(p, 22);
-            drag.current = Math.min(d0, d1) < reach ? (d0 <= d1 ? 0 : 1) : p.x < RG.x + RG.w / 2 ? 0 : 1;
-            setHandle(drag.current);
-            if (Math.min(d0, d1) >= reach && p.x >= RG.x - 30 && p.x <= RG.x + RG.w + 30) setEnd(drag.current, P.uy(RG, p.y));
+            const hit = nearHandle(p);
+            if (hit < 0 && (p.pointerType === "touch" || p.pointerType === "pen")) {
+              // a finger beside both handles scrolls the page; a tap there is handled in onTap
+              drag.current = -1;
+              return false;
+            }
+            if (hit >= 0) {
+              drag.current = hit;
+              setHandle(hit);
+            } else jumpTo(p);
+          }}
+          onTap={(p) => {
+            jumpTo(p);
+            drag.current = -1;
           }}
           onPointerMove={(p) => {
             if (drag.current >= 0) setEnd(drag.current, P.uy(RG, p.y));
