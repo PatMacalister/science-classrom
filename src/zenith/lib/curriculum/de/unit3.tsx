@@ -51,15 +51,13 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Auf der projizierten Scheibe erscheint der Rand dunkler als die Mitte, und an den meisten
           Tagen gibt es <strong>Sonnenflecken</strong>: Gebiete, in denen starke Magnetfelder den
-          Wärmestrom von unten aufhalten. Sie sind etwa 1.500 K kühler als die 5.800 K heiße
-          Oberfläche ringsum und sehen nur im Kontrast dunkel aus. Ihre Zahl steigt und fällt in
+          Wärmestrom von unten aufhalten. Ihre dunklen Kerne haben rund 3.000 bis 4.500 K, die Oberfläche ringsum etwa 5.800 K; dunkel sehen sie nur im Kontrast aus. Ihre Zahl steigt und fällt in
           einem Zyklus von etwa elf Jahren.
         </p>
         <p>
           Flecken wandern von Tag zu Tag über die Scheibe, und so wurde die Drehung der Sonne
           entdeckt. Die Sonne ist eine Gaskugel und dreht sich nicht als Ganzes. Nahe ihrem Äquator
-          dauert eine Umdrehung etwa 25 Tage, auf 60° Breite etwa 31 Tage:
-          <strong> differenzielle Rotation</strong>. Von der bewegten Erde aus scheint die Umdrehung
+          dauert eine Umdrehung etwa 25 Tage, auf 60° Breite etwa 30 Tage: <strong> differenzielle Rotation</strong>. Von der bewegten Erde aus scheint die Umdrehung
           etwa zwei Tage länger zu dauern.
         </p>
       </>
@@ -137,7 +135,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Sie sind Schatten von Planeten",
         ],
         answer: 0,
-        explain: "Ein Fleck ist etwa 1.500 K kühler als seine Umgebung. Für sich allein würde er immer noch hell leuchten.",
+        explain: "Der Kern eines Flecks hat 3.000 bis 4.500 K, die Oberfläche ringsum etwa 5.800 K. Für sich allein würde er immer noch hell leuchten.",
       },
       {
         q: "Was bedeutet „differenzielle Rotation“ der Sonne?",
@@ -148,7 +146,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Der Kern der Sonne dreht sich gar nicht",
         ],
         answer: 1,
-        explain: "Etwa 25 Tage pro Umdrehung am Äquator, etwa 31 Tage auf 60° Breite. Eine Gaskugel muss sich nicht als Ganzes drehen.",
+        explain: "Etwa 25 Tage pro Umdrehung am Äquator, etwa 30 Tage auf 60° Breite. Eine Gaskugel muss sich nicht als Ganzes drehen.",
       },
     ],
   },
@@ -286,9 +284,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst vor dem H-R-Diagramm</h2>
         <p>
-          Neben dem Periodensystem zeigt die Halle des Himmels ein Hertzsprung-Russell-Diagramm. Um
-          1910 zeichneten Ejnar Hertzsprung und Henry Norris Russell unabhängig voneinander dieselbe
-          Darstellung, und seither ist sie das meistbenutzte Bild der Sternforschung.
+          Die Halle des Himmels zeigt außerdem ein Hertzsprung-Russell-Diagramm. Zwischen 1911 und 1913 veröffentlichten Ejnar Hertzsprung und Henry Norris Russell unabhängig voneinander dieselbe Art von Darstellung, und seither ist sie das meistbenutzte Bild der Sternforschung.
         </p>
 
         <h2>Zwei Zahlen je Stern</h2>

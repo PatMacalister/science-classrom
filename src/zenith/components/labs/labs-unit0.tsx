@@ -380,7 +380,7 @@ export function ZodiacLab() {
     D.label(ctx, `${ctl("Sun on")} ${fmtDate(doy, ctl)}`, clamp(sx, x0 + 70, x0 + w - 70), 284, { size: 13, color: D.COL.sun, maxW: 200 });
     D.label(ctx, `${ctl("sign")}: ${ctl(SIGNS[sign])}`, 675, 330, { size: 15, color: D.COL.sky, bold: true, maxW: 380 });
     D.label(ctx, `${ctl("constellation")}: ${ctl(CONSTELLATIONS[con][0])}`, 675, 358, { size: 15, color: D.COL.amber, bold: true, maxW: 380 });
-    D.label(ctx, "boundaries rounded to a degree; dates can be off by a day", 675, 404, { size: 11.5, color: D.COL.muted, maxW: 400 });
+    D.label(ctx, "boundaries rounded to a degree; dates can be off by a day or two", 675, 404, { size: 11.5, color: D.COL.muted, maxW: 400 });
   };
 
   return (

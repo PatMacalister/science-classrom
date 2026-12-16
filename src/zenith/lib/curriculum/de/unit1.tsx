@@ -143,8 +143,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst zwischen den Fernrohren des Ostflügels</h2>
         <p>
-          Die Halle ist nach dem ältesten astronomischen Instrument benannt, dem Auge, und folgt den
-          Werkzeugen, die es erweitert haben. Unsere Quelle zählt die einzelnen Schaustücke nicht
+          Die Halle trägt das Auge im Namen, das älteste astronomische Instrument überhaupt, und folgt den Werkzeugen, die es erweitert haben. Unsere Quelle zählt die einzelnen Schaustücke nicht
           auf; diese Station ist deshalb unsere eigene Zusammenfassung des Themas der Halle, mit
           einem Modellfernrohr zum Ausprobieren.
         </p>
@@ -313,7 +312,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           von zweien, die Earle Ovington 1910 baute. Er stellte Hochspannungsgeneratoren für
           medizinische Röntgengeräte her und wurde später als Flieger bekannt. Er entwarf sie, um
           eine Spule von 1893 zu übertreffen, die einen 64 Zoll langen Funken geworfen hatte, und
-          zeigte sie auf einer Elektroausstellung im Madison Square Garden in New York unter dem
+          zeigte sie auf einer Elektroausstellung im Madison Square Garden unter dem
           Namen „Million Volt Oscillator“; ein Ingenieur der Zeit schätzte ihre Entladungen auf 1,3
           Millionen Volt oder mehr. 1937 wurde das Paar der Sternwarte geschenkt. Platz war für
           eine. Da fehlten schon Teile, und sie wurde mit Hilfe von Kenneth Strickfaden restauriert,
@@ -361,8 +360,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         <p>
           Luft ist ein Isolator, bis das elektrische Feld etwa drei Millionen Volt pro Meter
           erreicht. Dann werden Elektronen aus den Molekülen gerissen, die Luft leitet, und ein
-          Funke springt über. Öffentlich gezeigte Spulen stehen in einem geerdeten Metallkäfig, der
-          den Funken ein Ziel gibt und die Felder innen hält.
+          Funke springt über. In unserem Modell steht die Spule in einem geerdeten Metallkäfig, der den Funken ein Ziel gibt und die Felder innen hält.
         </p>
         <div className="callout warn">
           <span className="co-title">Kein Bastelprojekt</span>
@@ -427,7 +425,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Weil in der Funkenstrecke bei jedem Zünden zusätzliche Energie erzeugt wird",
         ],
         answer: 1,
-        explain: "½CV² bleibt gleich; eine hundertfach kleinere Kapazität braucht eine viel höhere Spannung.",
+        explain: "½CV² bleibt gleich; eine mehrere hundert Mal kleinere Kapazität braucht eine viel höhere Spannung.",
       },
       {
         q: "Wann beginnt Luft zu leiten?",

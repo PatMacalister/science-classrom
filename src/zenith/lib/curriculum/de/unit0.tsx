@@ -39,7 +39,7 @@ export const unit0De: Record<string, LessonContentDe> = {
 
         <h2>Sechs Astronomen und eine Kugel aus Ringen</h2>
         <p>
-          Das <strong>Astronomen-Denkmal</strong> wurde 1934 fertig, wenige Monate vor dem Gebäude,
+          Das <strong>Astronomen-Denkmal</strong> wurde 1934 fertig, etwa ein halbes Jahr vor der Eröffnung des Gebäudes,
           als öffentliches Kunstprojekt des New Deal. Sechs Künstler aus der Gegend arbeiteten
           daran, und es ehrt sechs Astronomen: <strong>Hipparch</strong>, der die Sterne
           katalogisierte und entdeckte, dass sich das Gradnetz des Himmels langsam verschiebt;
@@ -148,8 +148,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst am Geländer in der Rotunde</h2>
         <p>
-          Durch den Haupteingang kommst du in eine runde Halle unter bemalten Wänden. In der Mitte
-          schwingt langsam ein Pendel hin und her. Es war das erste Exponat, dem die Besucher
+          Drinnen kommst du in eine runde Halle unter bemalten Wänden, in der langsam ein Pendel hin und her schwingt. Es war das erste Exponat, dem die Besucher
           begegneten, als das Haus 1935 eröffnet wurde, und es ist aus einem einzigen Grund da: um
           zu zeigen, dass sich die Erde dreht.
         </p>
@@ -189,7 +188,7 @@ export const unit0De: Record<string, LessonContentDe> = {
 
         <h2>Die Stifte</h2>
         <p>
-          Acht Grad in der Stunde sind zu langsam, um zuzusehen. Museen machen es mit einem Kranz
+          Acht Grad in der Stunde sind zu langsam, um zuzusehen. Manche Museen machen es mit einem Kranz
           kleiner Stifte rund um das Pendel sichtbar: Während die Ebene weiterwandert, erreicht die
           Kugel den nächsten Stift und stößt ihn um. Die Reihe der gefallenen Stifte hält fest, wie
           weit sich das Gebäude gedreht hat.
@@ -197,8 +196,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Was ein echtes Pendel braucht</span>
           <p>
-            Der Luftwiderstand brächte jedes Pendel in wenigen Stunden zum Stehen, deshalb bekommen
-            Museumspendel bei jeder Schwingung im Takt einen kleinen magnetischen Schubs. Der Draht
+            Der Luftwiderstand brächte jedes Pendel in wenigen Stunden zum Stehen, deshalb bekommen viele Museumspendel bei jeder Schwingung im Takt einen kleinen magnetischen Schubs; andere werden einfach von Zeit zu Zeit neu angestoßen. Der Draht
             muss in alle Richtungen gleich frei schwingen können, und der Start muss sauber sein,
             ohne seitlichen Stoß: Ein Pendel, das in einer schmalen Ellipse schwingt, dreht sich von
             selbst, aus Gründen, die nichts mit der Erde zu tun haben. Unser Modell lässt diese
@@ -262,7 +260,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         explain: "Der Sinus einer südlichen Breite ist negativ: Die Drehung läuft andersherum als im Norden.",
       },
       {
-        q: "Warum stellen Museen einen Kranz von Stiften um das Pendel?",
+        q: "Warum stellen manche Museen einen Kranz von Stiften um das Pendel?",
         choices: [
           "Die Stifte verhindern, dass die Kugel zu weit ausschwingt",
           "Die Stifte geben der Kugel bei jeder Schwingung einen Stoß",
@@ -340,9 +338,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           wissen, wo sie steht.
         </p>
         <p>
-          Vor etwa zweitausend Jahren wurde die Ekliptik in zwölf gleiche <strong>Zeichen</strong> von
-          je 30° geteilt, gezählt von dem Punkt, an dem die Sonne zur Tagundnachtgleiche im März
-          steht, und jedes Zeichen bekam den Namen des Sternbilds, das dort lag. Die Zeichen sind ein
+          Um 400 v. Chr. teilten babylonische Astronomen die Ekliptik in zwölf gleiche <strong>Zeichen</strong> von je 30° und benannten sie nach Sternbildern, die an ihr liegen. In der heute gebräuchlichen Form werden die Zeichen von dem Punkt aus gezählt, an dem die Sonne zur Tagundnachtgleiche im März steht. Die Zeichen sind ein
           Maßstab, und sie sind bis heute der Maßstab der Astrologie.
         </p>
 
@@ -376,7 +372,7 @@ export const unit0De: Record<string, LessonContentDe> = {
             Der äußere Ring trägt die dreizehn Sternbilder, die die Ekliptik durchquert, der innere
             die zwölf Zeichen, gezählt vom Frühlingspunkt (dem Pfeil). Die Linie von der Erde durch
             die Sonne zeigt, wo die Sonne erscheint. Die Grenzen der Sternbilder sind auf ein Grad
-            gerundet, ein Datum an einer Grenze kann also um einen Tag danebenliegen.
+            gerundet, ein Datum an einer Grenze kann also um einen oder zwei Tage danebenliegen.
           </p>
           <ul>
             <li>Stell deinen Geburtstag ein. Stimmen Zeichen und Sternbild überein?</li>

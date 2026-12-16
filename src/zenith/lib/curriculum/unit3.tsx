@@ -68,13 +68,12 @@ export const unit3: UnitModule = {
           <p>
             On the projected disc the edge looks darker than the centre, and on most days there are
             <strong> sunspots</strong>: regions where strong magnetic fields hold back the flow of heat
-            from below. They are about 1,500 K cooler than the 5,800 K surface around them and look
-            dark only by contrast. Their number rises and falls in a cycle of about eleven years.
+            from below. Their dark cores are at roughly 3,000 to 4,500 K, against about 5,800 K for the surface around them, and look dark only by contrast. Their number rises and falls in a cycle of about eleven years.
           </p>
           <p>
             Spots drift across the disc from day to day, and that is how the Sun&apos;s rotation was
             found. The Sun is a ball of gas and does not turn as one piece. Near its equator one turn
-            takes about 25 days, at latitude 60° about 31 days: <strong>differential rotation</strong>.
+            takes about 25 days, at latitude 60° about 30 days: <strong>differential rotation</strong>.
             Seen from the moving Earth the turn seems to take about two days longer.
           </p>
         </>
@@ -153,7 +152,7 @@ export const unit3: UnitModule = {
             "They are shadows of planets",
           ],
           answer: 0,
-          explain: "A spot is about 1,500 K cooler than its surroundings. On its own it would still shine brightly.",
+          explain: "The core of a spot is at 3,000 to 4,500 K, the surface around it at about 5,800 K. On its own it would still shine brightly.",
         },
         {
           q: "What does 'differential rotation' of the Sun mean?",
@@ -164,7 +163,7 @@ export const unit3: UnitModule = {
             "The Sun's core does not turn at all",
           ],
           answer: 1,
-          explain: "About 25 days per turn at the equator, about 31 days at latitude 60°. A gas ball need not turn as one piece.",
+          explain: "About 25 days per turn at the equator, about 30 days at latitude 60°. A gas ball need not turn as one piece.",
         },
       ],
     },
@@ -320,8 +319,7 @@ export const unit3: UnitModule = {
         <>
           <h2>You are standing in front of the H–R diagram</h2>
           <p>
-            Next to the periodic table the Hall of the Sky shows a Hertzsprung–Russell diagram. Around
-            1910 Ejnar Hertzsprung and Henry Norris Russell, independently, drew the same chart, and
+            The Hall of the Sky also shows a Hertzsprung–Russell diagram. Between 1911 and 1913 Ejnar Hertzsprung and Henry Norris Russell, independently, published the same kind of chart, and
             it has been the most used picture in the study of stars ever since.
           </p>
 

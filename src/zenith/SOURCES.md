@@ -14,9 +14,10 @@ a reproduction of the object on show. The floor plan is a schematic that only
 encodes which hall holds which exhibit and which level it is on. It is not to
 scale and is not based on any plan of the building.
 
-Science content (how a pendulum, a tide or a spectrum works) is general
-textbook knowledge written from memory and is not listed here exhibit by
-exhibit; see the last section.
+Science content (how a pendulum, a tide or a spectrum works) was first written
+from memory and then checked, number by number, against Wikipedia articles
+fetched in December 2026; the last section says what was confirmed, what was
+corrected and what could not be confirmed.
 
 ## The building (lesson 0.1, course home, floor plan)
 
@@ -52,21 +53,21 @@ and tells readers to check the observatory's own website before a visit.
 | 4 | Rotunda murals | 0.3 | Murals by Hugo Ballin on the ceiling and upper walls of the rotunda, restored; the wall cycle is called "The March of Science Through the Ages" | "Griffith Observatory", "Hugo Ballin" |
 | 5 | Camera obscura | 1.1 | An exhibit in the Hall of the Eye that uses mirrors and lenses to focus light onto a flat surface | "Griffith Observatory" |
 | 6 | Telescopes and other tools | 1.2 | Theme of the Hall of the Eye: astronomical tools such as telescopes and how they developed so that people could see further | "Griffith Observatory" |
-| 7 | Tesla coil | 1.3 | One of a pair built in 1910 by Earle Ovington, who meant to surpass Tesla's 1893 spark of 64 inches; shown at Madison Square Garden as the "Million Volt Oscillator"; later estimated at 1.3 million volts or more; donated in 1937 (the observatory had room for one); restored with the help of Kenneth Strickfaden, who built the electrical effects for the film "Frankenstein" | "Griffith Observatory", "Earle Ovington" |
+| 7 | Tesla coil | 1.3 | One of a pair built in 1910 by Earle Ovington, who meant to surpass a coil by Elihu Thomson that had thrown a 64-inch spark in 1893; shown at an electrical show in Madison Square Garden as the "Million Volt Oscillator"; estimated at the time at 1.3 million volts or more; donated in 1937 (the observatory had room for one); restored with the help of Kenneth Strickfaden, known for the electrical effects of the film "Frankenstein" | "Griffith Observatory" (the coil's history), "Kenneth Strickfaden" (his film work). "Earle Ovington" was fetched and says nothing about the coil |
 | 8 | Day and night, sky paths, seasons | 2.1 | Alcoves in the Hall of the Sky on day and night, the paths of the Sun and stars, and the seasons | "Griffith Observatory" |
 | 9 | Moon phases and eclipses | 2.2 | Alcoves in the Hall of the Sky on the phases of the Moon and on eclipses | "Griffith Observatory" |
 | 10 | Tides | 2.3 | An alcove in the Hall of the Sky on the tides | "Griffith Observatory" |
-| 11 | Solar telescope | 3.1 | A large solar telescope in the Hall of the Sky, fed by a triple-beam coelostat in the west dome | "Griffith Observatory"; principle from "Coelostat", "Heliostat" |
+| 11 | Solar telescope | 3.1 | A large solar telescope in the Hall of the Sky, fed by a triple-beam coelostat in the west dome | "Griffith Observatory"; that a coelostat uses two flat mirrors, feeds a fixed telescope and delivers a picture that does not rotate: German Wikipedia, "Coelostat" (English Wikipedia has no article of that name). The half-speed drive is our own derivation from the law of reflection |
 | 12 | Periodic table | 3.2 | A periodic table of the elements among the exhibits of the Hall of the Sky | "Griffith Observatory" |
 | 13 | Hertzsprung–Russell diagram | 3.3 | A Hertzsprung–Russell diagram among the exhibits of the Hall of the Sky | "Griffith Observatory" |
 | 14 | Zeiss refractor | 4.1 | 12-inch (305 mm) Zeiss refracting telescope in the east dome, used for free public viewing. The articles disagree on how many people have looked through it (over 9 million in one, 7 million in another); the course says "several million" | "Griffith Observatory", "Refracting telescope" |
-| 15 | Planetarium | 4.2 | Samuel Oschin Planetarium under the central dome; a Zeiss Mark IV projector from 1964 to 2006, a Zeiss Mark IX Universarium since 2006 | "Griffith Observatory", "Zeiss projector" |
+| 15 | Planetarium | 4.2 | Samuel Oschin Planetarium under the central dome; a Zeiss Mark IV projector installed in 1964 and replaced in 2006 by a Zeiss Mark IX Universarium | "Griffith Observatory", "Zeiss projector" |
 | 16 | Cosmic Connection | 5.1 | A hallway about 150 feet (46 m) long that connects the main building with the underground halls and shows the history of the universe from the Big Bang to today with hundreds of pieces of astronomy-themed jewellery | "Griffith Observatory" |
 | 17 | Meteorites and the impact simulator | 5.2 | Meteorite displays and an asteroid impact simulator on the Edge of Space Mezzanine | "Griffith Observatory" |
 | 18 | Cloud and spark chambers | 5.3 | A cloud chamber and a spark chamber on the Edge of Space Mezzanine | "Griffith Observatory"; principle from "Cloud chamber", "Spark chamber" |
 | 19 | Moon globe | 5.4 | A large globe of the Moon on the Edge of Space Mezzanine | "Griffith Observatory" |
 | 20 | Planet models | 6.1 | Scale models of the planets, Pluto included, in the Depths of Space, sized against a Sun as wide as the Leonard Nimoy Event Horizon Theater; facts and weight scales below each (for the giant planets at the level where the pressure is 1 bar) | "Griffith Observatory" |
-| 21 | The Big Picture | 6.2 | A photograph 150 feet long and 20 feet high on the north wall of the Depths of Space showing the Virgo Cluster of galaxies, at about 0.1 degree of sky per foot, taken over 11 nights with the 48-inch Samuel Oschin telescope at Palomar; telescopes on the mezzanine let visitors look at it. (Virgo Cluster: about 54 million light-years away, more than a thousand member galaxies: "Virgo Cluster") | "Griffith Observatory", "Virgo Cluster" |
+| 21 | The Big Picture | 6.2 | A photograph 150 feet long and 20 feet high on the north wall of the Depths of Space showing the Virgo Cluster of galaxies, at about 0.1 degree of sky per foot, taken over 11 nights with the 48-inch Samuel Oschin telescope at Palomar; telescopes on the mezzanine let visitors look at it. (Virgo Cluster: about 54 million light-years away, about 1,300 member galaxies: "Virgo Cluster") | "Griffith Observatory", "Virgo Cluster" |
 | 22 | Einstein statue | 6.2 | A bronze Albert Einstein on a bench, holding a finger about a foot in front of his eyes to show how much sky The Big Picture covers | "Griffith Observatory" |
 | 23 | Seismographs | 6.3 | In a small room beneath the model of the Earth: a large globe of the Earth and seismograph rolls, one recording the motion of the room, the others the motion of the bedrock | "Griffith Observatory" |
 | 24 | Older Zeiss projector | 4.2 | The older Zeiss planetarium projector is on show in the same small room | "Griffith Observatory", "Zeiss projector" |
@@ -83,7 +84,14 @@ are the course's own practical work and describe no exhibit.
   spectra lab and the eyepiece views of the refractor lab are invented and
   labelled as invented.
 - The Tesla coil lab uses component values chosen for a clear picture, not
-  those of the coil on show; the cage in the drawing is a generic safety cage.
+  those of the coil on show; the cage in the drawing belongs to our model.
+- The Foucault lab's ring of 48 pegs belongs to our model; no source says
+  how the turning is made visible at the real pendulum.
+- The impact lab's crater rule is a power law with the exponents of a
+  published scaling rule and a constant calibrated so that a 50 m iron body
+  at 13 km/s and 45° gives 1.19 km, the size of Meteor Crater ("Meteor
+  Crater": 1.186 km across, body about 50 m, 12.8 km/s). It is an order of
+  magnitude; for bodies of kilometres it falls short of real craters.
 - The Moon globe, planet and star data in the labs are standard astronomical
   values written from memory, not taken from the exhibits.
 

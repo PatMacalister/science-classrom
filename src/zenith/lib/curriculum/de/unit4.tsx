@@ -146,17 +146,14 @@ export const unit4De: Record<string, LessonContentDe> = {
           übten Apollo-Astronauten unter derselben Kuppel für die ersten Flüge zum Mond.
         </p>
         <p>
-          Der Sternprojektor in der Mitte stammt von Zeiss. Ein Mark IV tat von 1964 bis zur
-          Renovierung Dienst; seit 2006 steht an seiner Stelle ein Mark IX Universarium. Die ältere
+          Der Sternprojektor in der Mitte stammt von Zeiss. Ein Mark IV wurde 1964 eingebaut; 2006 trat ein Mark IX Universarium an seine Stelle. Die ältere
           Maschine ist im unterirdischen Teil des Hauses ausgestellt, den wir in der letzten Einheit
           erreichen.
         </p>
 
         <h2>Eine Himmelsmaschine</h2>
         <p>
-          Ein klassischer Planetariumsprojektor ist eine Kugel mit vielen Linsen, von denen jede ein
-          Stück des Sternfelds von innen an die Kuppel wirft. Weil die Sterne ihre Plätze zueinander
-          behalten, geben drei langsame Drehungen der ganzen Kugel jede Bewegung des Sternhimmels
+          Ein klassischer Planetariumsprojektor trägt seine Sterne in einer Kugel mit vielen Linsen (bei den älteren Zeiss-Geräten in zwei Kugeln, eine für jede Himmelshälfte); jede Linse wirft ein Stück des Sternfelds von innen an die Kuppel. Weil die Sterne ihre Plätze zueinander behalten, geben drei langsame Drehungen des ganzen Sternprojektors jede Bewegung des Sternhimmels
           wieder:
         </p>
         <ul>
@@ -182,7 +179,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Heute liegt der Himmelsnordpol weniger als ein Grad vom Polarstern entfernt. Die
           Präzession führt ihn auf einem Kreis mit 23,4° Radius über den Himmel. Als die Pyramiden
           gebaut wurden, markierte der Stern Thuban im Drachen den Pol. In etwa 12.000 Jahren wird
-          die strahlende Wega nur wenige Grad von ihm entfernt stehen. Dieselbe Bewegung hat seit der
+          die strahlende Wega etwa fünf Grad von ihm entfernt stehen. Dieselbe Bewegung hat seit der
           Antike die Tierkreiszeichen gegen die Sternbilder verschoben, wie du an der Decke der
           Rotunde gesehen hast.
         </p>
@@ -258,7 +255,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Welcher helle Stern steht in etwa 12.000 Jahren nahe dem Himmelsnordpol?",
         choices: ["Sirius", "Beteigeuze", "Wega", "Antares"],
         answer: 2,
-        explain: "Der Kreis des Pols führt wenige Grad an der Wega vorbei. Der Polarstern ist nur in unserer Epoche Polstern.",
+        explain: "Der Kreis des Pols führt etwa fünf Grad an der Wega vorbei. Der Polarstern ist nur in unserer Epoche Polstern.",
       },
     ],
   },

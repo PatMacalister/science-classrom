@@ -8,7 +8,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Du stehst im Westflügel, an den ersten Nischen</h2>
         <p>
           Gegenüber der Halle des Auges, auf der anderen Seite der Rotunde, liegt die Halle des
-          Himmels. An ihren Wänden gibt es Nischen zu Tag und Nacht, zu den Bahnen von Sonne und
+          Himmels. Sie hat Nischen zu Tag und Nacht, zu den Bahnen von Sonne und
           Sternen und zu den Jahreszeiten. Wir nehmen die drei zusammen, denn ein Modell erklärt sie
           alle: die Kugel aus Ringen, die du auf dem Rasen gedreht hast.
         </p>

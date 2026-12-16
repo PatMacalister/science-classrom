@@ -43,7 +43,7 @@ export const unit5: UnitModule = {
             <span className="note">or 300,000 years per millimetre</span>
           </div>
           <p>
-            Walk the corridor in your mind. The first stars light up within the first metre. Then for
+            Walk the corridor in your mind. The first stars light up within about the first metre. Then for
             a long way nothing happens that concerns us directly: stars form and die, and build up
             the heavier elements. The Sun and the Earth appear after 30.7 metres, two thirds of the
             way along. The oldest traces of life follow about 3.7 metres later. Animals with hard
@@ -173,8 +173,7 @@ export const unit5: UnitModule = {
 
           <h2>Speed is what counts</h2>
           <p>
-            Anything that falls onto the Earth from far away arrives with at least 11 km/s, and
-            typically with 15–20 km/s: twenty times faster than a rifle bullet. The energy of motion
+            Anything that falls onto the Earth from far away arrives with at least 11 km/s, and typically with nearer 20 km/s, far faster than any bullet. The energy of motion
             grows with the square of the speed.
           </p>
           <div className="formula">
@@ -185,23 +184,20 @@ export const unit5: UnitModule = {
             At 17 km/s every kilogram carries about 35 times the energy of a kilogram of TNT. The
             body does not dig a hole like a shovel: it stops within its own length, and its energy is
             set free as in an explosion. That is why impact craters are round even when the body
-            comes in at a slant, and why they are 10 to 20 times wider than the body.
+            comes in at a slant, and why they are many times wider than the body: about 24 times at Meteor Crater.
           </p>
 
           <h2>The air as a shield</h2>
           <p>
             Small bodies never reach the ground at full speed. The pressure of the air in front of
-            them breaks up stony bodies of up to a few tens of metres at a height of several
-            kilometres. In 1908 such a body exploded over the Tunguska region of Siberia and
+            them breaks up stony bodies of up to some tens of metres at a height of several kilometres. In 1908 such a body, 50 to 60 metres across, exploded over the Tunguska region of Siberia and
             flattened the forest over about 2,000 square kilometres, without leaving a crater. Iron
             holds together better: Meteor Crater in Arizona, 1.2 km across, was made about 50,000
             years ago by an iron body about 50 metres across.
           </p>
           <p>
-            Large impacts are rare. Bodies of 50 metres arrive every thousand years or so, bodies of
-            a kilometre perhaps every half million years. The one that ended the age of the dinosaurs
-            66 million years ago was about 10 km across and left the Chicxulub crater in Mexico, some
-            180 km wide.
+            Large impacts are rare. Bodies of the Tunguska size arrive once in some hundreds to a few thousand years (the estimates differ widely), bodies of a kilometre about every half million years. The one that ended the age of the dinosaurs
+            66 million years ago was about 10 km across and left the Chicxulub crater in Mexico, 180 to 200 km wide.
           </p>
         </>
       ),
@@ -211,9 +207,7 @@ export const unit5: UnitModule = {
           <>
             <p>
               Choose a body, its speed and its angle. The left panel shows the body and its crater to
-              the same scale, the right one its energy on a ladder of powers of ten. The crater sizes
-              follow a published scaling law for impacts into rock and are good to a factor of about
-              two; the rule for break-up in the air is rough.
+              the same scale, the right one its energy on a ladder of powers of ten. The crater sizes follow a power-law rule of the kind used for impacts into rock, with its constant set so that the Meteor Crater case (iron, 50 m, about 13 km/s, at 45°) comes out near 1.2 km. Take the result as an order of magnitude: the readout is rounded to one figure, and for bodies of kilometres the rule falls short, because very large craters collapse and widen. The rule for break-up in the air is rough.
             </p>
             <ul>
               <li>Take iron, 50 m, about 13 km/s. How does the crater compare with Meteor Crater?</li>
@@ -269,7 +263,7 @@ export const unit5: UnitModule = {
             "The crater has been filled in by a lake since",
           ],
           answer: 2,
-          explain: "A stony body of a few tens of metres is torn apart by the air pressure. The blast wave reached the ground, the body did not.",
+          explain: "A stony body of about fifty metres is torn apart by the air pressure. The blast wave reached the ground, the body did not.",
         },
       ],
       problems: [
@@ -473,7 +467,7 @@ export const unit5: UnitModule = {
           <p>
             The dark patches that make the “man in the Moon” were taken for seas by early observers
             and named <strong>maria</strong> (Latin for seas, singular <em>mare</em>). They are plains
-            of dark lava that flooded huge impact basins more than three billion years ago. The
+            of dark lava that flooded huge impact basins, most of it more than three billion years ago. The
             bright regions are the older highlands, covered with craters. The far side has almost no
             maria; its crust is thicker.
           </p>
@@ -536,7 +530,7 @@ export const unit5: UnitModule = {
             "Plains of dark lava in old impact basins",
           ],
           answer: 3,
-          explain: "Lava flooded the largest basins more than three billion years ago.",
+          explain: "Lava flooded the largest basins, most of it more than three billion years ago.",
         },
         {
           q: "When is the far side of the Moon in full sunlight?",

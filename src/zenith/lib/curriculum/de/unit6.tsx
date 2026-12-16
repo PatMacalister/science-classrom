@@ -53,7 +53,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Eine Personenwaage misst eine Kraft, ist aber für die Erde in Kilogramm beschriftet. Auf
-          dem Mars (3,71 m/s²) würde sie 38 % des gewohnten Werts anzeigen, auf dem Mond ein
+          dem Mars (3,72 m/s²) würde sie 38 % des gewohnten Werts anzeigen, auf dem Mond ein
           Sechstel. Saturn überrascht: 95 Erdmassen, aber so groß, dass der Zug an seiner
           Wolkenobergrenze nur wenig stärker ist als zu Hause. Die Riesenplaneten haben keinen festen
           Boden. Bei ihnen gilt der Wert für die Höhe, in der der Luftdruck 1 bar beträgt, wie auf
@@ -109,10 +109,10 @@ export const unit6De: Record<string, LessonContentDe> = {
         explain: "Die Masse bleibt überall gleich; das Gewicht ändert sich mit der Schwerkraft vor Ort.",
       },
       {
-        q: "Eine Waage zeigt auf der Erde 60 kg. Was würde sie auf dem Mars zeigen (3,71 m/s² gegenüber 9,81 m/s²)?",
+        q: "Eine Waage zeigt auf der Erde 60 kg. Was würde sie auf dem Mars zeigen (3,72 m/s² gegenüber 9,81 m/s²)?",
         choices: ["60 kg", "Etwa 23 kg", "Etwa 159 kg", "Etwa 10 kg"],
         answer: 1,
-        explain: "60 × 3,71 ÷ 9,81 ≈ 22,7.",
+        explain: "60 × 3,72 ÷ 9,81 ≈ 22,8.",
       },
       {
         q: "Jupiter hat keine feste Oberfläche. Für welche Höhe wird seine „Oberflächenschwere“ angegeben?",
@@ -196,7 +196,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <li><strong>Galaxien</strong>: jede ein eigenes System mit Milliarden von Sternen. Es gibt <strong>elliptische</strong>, glatt und rund bis oval, und <strong>Spiralgalaxien</strong>, flache Scheiben mit Armen, die je nach Blickrichtung wie ein Kreis oder wie ein Strich aussehen. Schwache und ferne sind bloße Pünktchen, schwer von Sternen zu unterscheiden.</li>
         </ul>
         <p>
-          Der Virgo-Haufen ist der nächste große Galaxienhaufen, mit weit über tausend Mitgliedern,
+          Der Virgo-Haufen ist ein großer Galaxienhaufen mit weit über tausend Mitgliedern,
           die die Schwerkraft zusammenhält, in rund 54 Millionen Lichtjahren Entfernung. Das Licht
           auf der Wand ist etwa zwölf Millionen Jahre nach dem Aussterben der Dinosaurier
           aufgebrochen. Hinter dem Haufen scheinen weit fernere Galaxien durch.
@@ -207,7 +207,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           Eine schwache Galaxie schickt nur ein Rinnsal an Licht. Je länger die Belichtung und je
           größer die Öffnung, desto mehr davon wird gesammelt und desto schwächere Dinge heben sich
           vom Leuchten des Nachthimmels ab. Und ein breiter Streifen Himmel muss aus vielen Feldern
-          zusammengesetzt werden. Die Fernrohre auf der Empore gegenüber sind für den letzten
+          zusammengesetzt werden. Die Fernrohre auf der Empore sind für den letzten
           Schritt da: die Wand so zu betrachten, wie Astronomen den Himmel betrachten, und Galaxien
           herauszusuchen, die das bloße Auge als Punkte sieht.
         </p>

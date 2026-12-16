@@ -22,8 +22,8 @@ type Ctx = CanvasRenderingContext2D;
 /** Name, mean radius in km, mean distance from the Sun in astronomical units, gravity at the surface (or the 1-bar level) in m/s². */
 const WORLDS: Array<[string, number, number, number, string]> = [
   ["Mercury", 2440, 0.387, 3.7, "#9c9388"], ["Venus", 6052, 0.723, 8.87, "#e0c58c"], ["Earth", 6371, 1, 9.81, "#4f8fd0"],
-  ["Mars", 3390, 1.524, 3.71, "#c1633d"], ["Jupiter", 69911, 5.203, 24.79, "#d6b48a"], ["Saturn", 58232, 9.537, 10.44, "#e2cf9a"],
-  ["Uranus", 25362, 19.19, 8.87, "#9fd6dc"], ["Neptune", 24622, 30.07, 11.15, "#4f6fd8"], ["Pluto", 1188, 39.48, 0.62, "#bfa78f"],
+  ["Mars", 3390, 1.524, 3.72, "#c1633d"], ["Jupiter", 69886, 5.204, 24.79, "#d6b48a"], ["Saturn", 58232, 9.583, 10.44, "#e2cf9a"],
+  ["Uranus", 25362, 19.19, 8.69, "#9fd6dc"], ["Neptune", 24622, 30.07, 11.27, "#4f6fd8"], ["Pluto", 1188, 39.48, 0.62, "#bfa78f"],
 ];
 const SUN_RADIUS_KM = 695700;
 const AU_KM = 149.6e6;

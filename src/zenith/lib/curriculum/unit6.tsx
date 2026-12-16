@@ -27,7 +27,7 @@ export const unit6: UnitModule = {
         <>
           <h2>You are standing at the bottom of the building</h2>
           <p>
-            The Gunther Depths of Space Hall is the lower level of the observatory. Along it are scale models of the planets, Pluto among them. Their sizes are set against a Sun as large as one of the building&apos;s theatres: its diameter stands for the Sun&apos;s. Below each model
+            The Gunther Depths of Space Hall is the lower level of the observatory. It holds scale models of the planets, Pluto among them. Their sizes are set against a Sun as large as one of the building&apos;s theatres: its diameter stands for the Sun&apos;s. Below each model
             are facts about the planet and a scale that shows what you would weigh there.
           </p>
           <p>
@@ -68,8 +68,7 @@ export const unit6: UnitModule = {
             weight there = weight on Earth × (gravity there ÷ 9.81 m/s²)
           </div>
           <p>
-            A bathroom scale measures force but is labelled in kilograms for the Earth. On Mars
-            (3.71 m/s²) it would show 38 % of the usual figure, on the Moon a sixth. Saturn is a
+            A bathroom scale measures force but is labelled in kilograms for the Earth. On Mars (3.72 m/s²) it would show 38 % of the usual figure, on the Moon a sixth. Saturn is a
             surprise: 95 times the Earth&apos;s mass, but so large that the pull at its cloud tops is
             only a little stronger than at home. The giant planets have no solid ground. For them
             the value is given at the level where the air pressure is 1 bar, as at sea level on
@@ -126,10 +125,10 @@ export const unit6: UnitModule = {
           explain: "Mass stays the same everywhere; weight changes with the local gravity.",
         },
         {
-          q: "A scale shows 60 kg on Earth. What would it show on Mars (gravity 3.71 m/s² against 9.81 m/s²)?",
+          q: "A scale shows 60 kg on Earth. What would it show on Mars (gravity 3.72 m/s² against 9.81 m/s²)?",
           choices: ["60 kg", "About 23 kg", "About 159 kg", "About 10 kg"],
           answer: 1,
-          explain: "60 × 3.71 ÷ 9.81 ≈ 22.7.",
+          explain: "60 × 3.72 ÷ 9.81 ≈ 22.8.",
         },
         {
           q: "Jupiter has no solid surface. For which level is its 'surface gravity' given?",
@@ -222,8 +221,7 @@ export const unit6: UnitModule = {
             <li><strong>Galaxies</strong>: each a system of its own with billions of stars. They come as <strong>ellipticals</strong>, smooth and round to oval, and as <strong>spirals</strong>, flat discs with arms, which look like anything from a circle to a line depending on how we see them. Faint and distant ones are mere specks, hard to tell from stars.</li>
           </ul>
           <p>
-            The Virgo Cluster is the nearest large cluster of galaxies, with well over a thousand
-            members held together by gravity at a distance of roughly 54 million light-years. The light on the wall set out some twelve million years after the dinosaurs died out. Behind the cluster,
+            The Virgo Cluster is a large cluster of galaxies, with well over a thousand members held together by gravity, at a distance of roughly 54 million light-years. The light on the wall set out some twelve million years after the dinosaurs died out. Behind the cluster,
             far more distant galaxies show through.
           </p>
 
@@ -232,7 +230,7 @@ export const unit6: UnitModule = {
             A faint galaxy sends only a trickle of light. The longer the exposure and the larger the
             aperture, the more of it is collected and the fainter the things that rise above the
             glow of the night sky. And a wide strip of sky has to be put together from many fields.
-            The telescopes on the mezzanine across the hall are for the last step: looking at the
+            The telescopes on the mezzanine are for the last step: looking at the
             wall as astronomers look at the sky, picking out galaxies that the naked eye sees as
             dots.
           </p>

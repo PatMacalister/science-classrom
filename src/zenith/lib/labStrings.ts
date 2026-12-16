@@ -86,7 +86,7 @@ export const LAB_DE: Record<string, string> = {
   "constellations behind the Sun's path": "Sternbilder hinter dem Weg der Sonne",
   "signs: twelve equal steps from the spring equinox": "Zeichen: zwölf gleiche Schritte ab dem Frühlingspunkt",
   "Sun on": "Sonne am",
-  "boundaries rounded to a degree; dates can be off by a day": "Grenzen auf ein Grad gerundet; Daten können um einen Tag abweichen",
+  "boundaries rounded to a degree; dates can be off by a day or two": "Grenzen auf ein Grad gerundet; Daten können um einen oder zwei Tage abweichen",
   "The zodiac as two rings around the Sun: thirteen constellations fixed among the stars and twelve equal signs counted from the spring equinox, with the line from the Earth through the Sun pointing at one of each; beside it the same band unrolled into two strips": "Der Tierkreis als zwei Ringe um die Sonne: dreizehn Sternbilder, fest unter den Sternen, und zwölf gleich große Zeichen, gezählt ab dem Frühlingspunkt; die Linie von der Erde durch die Sonne zeigt auf je eines davon; daneben dasselbe Band, zu zwei Streifen abgerollt",
   "Date": "Datum",
   "Year (slides the equinox: precession)": "Jahr (verschiebt den Frühlingspunkt: Präzession)",

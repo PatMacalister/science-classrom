@@ -116,19 +116,27 @@ export function TimelineLab() {
   );
 }
 
-/* =====================================================================
- * Lab 5.2 — An impact, to an order of magnitude. Kinetic energy from
- * size, density and speed; crater size from the scaling rule of Collins,
- * Melosh and Marcus (2005) for a simple crater in rock.
+/* ===================================================================== * Lab 5.2 — An impact, to an order of magnitude. Kinetic energy from
+ * size, density and speed; crater size from a power-law rule for a simple
+ * crater in rock, with the exponents of the scaling rule of Collins,
+ * Melosh and Marcus (2005) and a constant calibrated on Meteor Crater.
  * ===================================================================== */
 
 const SIZES = [1, 3, 10, 30, 50, 100, 300, 1000, 3000, 10000];
 type Body = "iron" | "stony" | "icy";
 const DENSITY: Record<Body, number> = { iron: 7800, stony: 3300, icy: 1000 };
 /** Below about this size our rough rule lets the air stop or shatter the body before it reaches the ground. */
-const AIRBURST_BELOW: Record<Body, number> = { iron: 3, stony: 50, icy: 100 };
+const AIRBURST_BELOW: Record<Body, number> = { iron: 3, stony: 60, icy: 100 };
 const TARGET_DENSITY = 2500;
 const MEGATON = 4.184e15;
+/**
+ * Constant of the crater rule. The published coefficient for the transient
+ * crater is 1.161, for an impact with no atmosphere; with it a 50 m iron
+ * body at 13 km/s and 45° digs 1.56 km. Meteor Crater, made by about such a
+ * body, is 1.19 km across, so we scale the constant by 1.19 / 1.56: the air
+ * that slowed and partly broke up the real body is folded into it.
+ */
+const CRATER_K = 0.885;
 /** Energies for comparison, in megatons of TNT (rounded; the last three are estimates). */
 const LADDER: Array<[string, number]> = [
   ["Hiroshima bomb", 0.015],
@@ -149,7 +157,7 @@ export function ImpactLab() {
   const v = speed * 1000;
   const energy = 0.5 * mass * v * v;
   const mt = energy / MEGATON;
-  const transient = 1.161 * (rho / TARGET_DENSITY) ** (1 / 3) * d ** 0.78 * v ** 0.44 * 9.81 ** -0.22 * Math.sin(angle * RAD) ** (1 / 3);
+  const transient = CRATER_K * (rho / TARGET_DENSITY) ** (1 / 3) * d ** 0.78 * v ** 0.44 * 9.81 ** -0.22 * Math.sin(angle * RAD) ** (1 / 3);
   const crater = 1.25 * transient;
   const airburst = d < AIRBURST_BELOW[body];
   const round1 = (x: number) => Number(x.toPrecision(1));

@@ -176,16 +176,13 @@ export const unit4: UnitModule = {
             astronauts trained under the same dome for the first flights to the Moon.
           </p>
           <p>
-            The star projector at the centre is made by Zeiss. A Mark IV served from 1964 until the
-            renovation; since 2006 a Mark IX Universarium has stood in its place. The older machine
+            The star projector at the centre is made by Zeiss. A Mark IV was installed in 1964; in 2006 a Mark IX Universarium took its place. The older machine
             is on show in the underground part of the building, which we reach in the last unit.
           </p>
 
           <h2>A sky machine</h2>
           <p>
-            A classical planetarium projector is a ball pierced with many lenses, each of which
-            throws one patch of the star field onto the dome from the inside. Because the stars keep
-            their places relative to each other, three slow turns of the whole ball reproduce every
+            A classical planetarium projector carries its stars in a ball studded with many lenses (in the older Zeiss machines two balls, one for each half of the sky), each lens throwing one patch of the star field onto the dome from the inside. Because the stars keep their places relative to each other, three slow turns of the whole star projector reproduce every
             motion of the starry sky:
           </p>
           <ul>
@@ -210,8 +207,7 @@ export const unit4: UnitModule = {
           <p>
             Today the north celestial pole lies less than one degree from Polaris. Precession carries
             it round a circle of radius 23.4° in the sky. When the pyramids were built, the star
-            Thuban in Draco marked the pole. In about 12,000 years brilliant Vega will stand within a
-            few degrees of it. The same motion has shifted the signs of the zodiac against the
+            Thuban in Draco marked the pole. In about 12,000 years brilliant Vega will stand about five degrees from it. The same motion has shifted the signs of the zodiac against the
             constellations since antiquity, as you saw on the rotunda ceiling.
           </p>
           <div className="callout note">
@@ -287,7 +283,7 @@ export const unit4: UnitModule = {
           q: "Which bright star will be near the north celestial pole in about 12,000 years?",
           choices: ["Sirius", "Betelgeuse", "Vega", "Antares"],
           answer: 2,
-          explain: "The pole's circle passes within a few degrees of Vega. Polaris is the pole star only for our era.",
+          explain: "The pole's circle passes about five degrees from Vega. Polaris is the pole star only for our era.",
         },
       ],
     },

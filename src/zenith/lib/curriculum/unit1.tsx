@@ -168,8 +168,7 @@ export const unit1: UnitModule = {
         <>
           <h2>You are standing among the telescopes of the east wing</h2>
           <p>
-            The hall is named after the oldest astronomical instrument, the eye, and follows the tools
-            that extended it. Our source does not list the single displays, so this stop is our own
+            The hall has the eye in its name, the oldest astronomical instrument of all, and follows the tools that extended it. Our source does not list the single displays, so this stop is our own
             summary of the hall&apos;s theme, with a model telescope to try.
           </p>
 
@@ -340,8 +339,7 @@ export const unit1: UnitModule = {
             On display here is a large Tesla coil. It has a history of its own: it is one of a pair built in
             1910 by Earle Ovington, who made high-voltage generators for medical X-ray apparatus and
             later became known as an aviator. He designed it to outdo a coil of 1893 that had thrown a
-            spark 64 inches long, and showed it at an electrical exhibition in Madison Square Garden
-            in New York under the name “Million Volt Oscillator”; an engineer of the day estimated its
+            spark 64 inches long, and showed it at an electrical exhibition in Madison Square Garden under the name “Million Volt Oscillator”; an engineer of the day estimated its
             discharges at 1.3 million volts or more. The pair was donated to the observatory in 1937.
             There was room for one. Parts were missing by then, and it was restored with the help of
             Kenneth Strickfaden, who had built the electrical effects for the film
@@ -386,7 +384,7 @@ export const unit1: UnitModule = {
           <h2>When air gives way</h2>
           <p>
             Air is an insulator until the electric field reaches about three million volts per metre.
-            Then electrons are torn from the molecules, the air conducts, and a spark jumps. Coils shown in public stand inside an earthed metal cage, which gives the sparks a place to land and keeps the fields inside.
+            Then electrons are torn from the molecules, the air conducts, and a spark jumps. In our model the coil stands inside an earthed metal cage, which gives the sparks a place to land and keeps the fields inside.
           </p>
           <div className="callout warn">
             <span className="co-title">Not a home project</span>

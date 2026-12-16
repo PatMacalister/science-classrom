@@ -54,8 +54,7 @@ export const unit0: UnitModule = {
 
           <h2>Six astronomers and a sphere of rings</h2>
           <p>
-            The <strong>Astronomers Monument</strong> was finished in 1934, a few months before the
-            building, as a public art project of the New Deal. Six local artists worked on it, and it
+            The <strong>Astronomers Monument</strong> was finished in 1934, about half a year before the building opened, as a public art project of the New Deal. Six local artists worked on it, and it
             honours six astronomers: <strong>Hipparchus</strong>, who catalogued the stars and found
             that the sky&apos;s grid slowly shifts; <strong>Copernicus</strong>, who put the Sun at the
             centre; <strong>Galileo</strong>, who turned a telescope to the sky; <strong>Kepler</strong>,
@@ -172,8 +171,7 @@ export const unit0: UnitModule = {
         <>
           <h2>You are standing at the rail in the rotunda</h2>
           <p>
-            Through the front doors you come into a round hall under painted walls. In the middle a
-            pendulum swings slowly to and fro. It was the first
+            Inside, you come into a round hall under painted walls, where a pendulum swings slowly to and fro. It was the first
             exhibit visitors met when the building opened in 1935, and it is there for one purpose: to
             show that the Earth rotates.
           </p>
@@ -212,15 +210,14 @@ export const unit0: UnitModule = {
 
           <h2>The pegs</h2>
           <p>
-            Eight degrees an hour is too slow to watch. Museums make it visible with a ring of small
+            Eight degrees an hour is too slow to watch. Some museums make it visible with a ring of small
             pegs around the pendulum: as the plane creeps round, the ball reaches the next peg and knocks it
             over. The row of fallen pegs is a record of how far the building has turned.
           </p>
           <div className="callout note">
             <span className="co-title">What a real pendulum needs</span>
             <p>
-              Air drag would stop any pendulum within hours, so museum pendulums get a small magnetic
-              push in step with each swing. The wire must be free to swing in every direction alike and
+              Air drag would stop any pendulum within hours, so many museum pendulums get a small magnetic push in step with each swing; others are simply restarted from time to time. The wire must be free to swing in every direction alike and
               the start must be clean, without a sideways shove: a pendulum that swings in a narrow
               ellipse turns by itself for reasons that have nothing to do with the Earth. Our model
               leaves these troubles out and shows the ideal result.
@@ -283,7 +280,7 @@ export const unit0: UnitModule = {
           explain: "The sine of a southern latitude is negative: the turn is the other way round from the north.",
         },
         {
-          q: "Why do museums put a ring of pegs around the pendulum?",
+          q: "Why do some museums put a ring of pegs around the pendulum?",
           choices: [
             "The pegs keep the ball from swinging too far",
             "The pegs give the ball a push at each swing",
@@ -369,9 +366,7 @@ export const unit0: UnitModule = {
             day, but we know where it is.
           </p>
           <p>
-            About two thousand years ago the ecliptic was divided into twelve equal <strong>signs</strong>
-            of 30° each, counted from the point where the Sun stands at the March equinox, and each
-            sign was named after the constellation that lay there. The signs are a ruler, and they
+            Around 400 BC Babylonian astronomers divided the ecliptic into twelve equal <strong>signs</strong> of 30° each and named them after constellations along it. In the form in use today the signs are counted from the point where the Sun stands at the March equinox. The signs are a ruler, and they
             are still the ruler of astrology.
           </p>
 
@@ -404,7 +399,7 @@ export const unit0: UnitModule = {
               The outer ring holds the thirteen constellations the ecliptic crosses, the inner ring the
               twelve signs, counted from the spring equinox (the arrow). The line from the Earth
               through the Sun shows where the Sun appears. The borders of the constellations are
-              rounded to a degree, so a date at a border can be off by a day.
+              rounded to a degree, so a date at a border can be off by a day or two.
             </p>
             <ul>
               <li>Set your birthday. Do the sign and the constellation agree?</li>

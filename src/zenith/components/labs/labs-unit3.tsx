@@ -368,9 +368,9 @@ const SUN_T = 5772;
 const MASSES = [0.1, 0.2, 0.5, 0.8, 1, 1.5, 2, 5, 10, 20, 40];
 /** Rounded temperatures (K) and luminosities (Sun = 1) of well-known stars. */
 const STARS: Array<[string, number, number]> = [
-  ["Sun", 5772, 1], ["Sirius A", 9900, 25], ["Vega", 9600, 40], ["Rigel", 12000, 120000], ["Betelgeuse", 3600, 100000],
-  ["Arcturus", 4300, 170], ["Aldebaran", 3900, 440], ["Proxima", 3000, 0.0016], ["Barnard's Star", 3100, 0.0035],
-  ["Sirius B", 25000, 0.026], ["Spica", 25000, 20000], ["Pollux", 4600, 33],
+  ["Sun", 5772, 1], ["Sirius A", 9900, 25], ["Vega", 9600, 47], ["Rigel", 12000, 120000], ["Betelgeuse", 3800, 65000],
+  ["Arcturus", 4300, 170], ["Aldebaran", 3900, 440], ["Proxima", 2800, 0.0016], ["Barnard's Star", 3300, 0.0034],
+  ["Sirius B", 25000, 0.025], ["Spica", 25000, 20000], ["Pollux", 4800, 38],
 ];
 
 /** Main-sequence luminosity (Sun = 1) for a mass in solar masses: the usual piecewise power law. */

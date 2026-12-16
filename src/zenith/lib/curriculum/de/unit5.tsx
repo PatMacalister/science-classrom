@@ -25,7 +25,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <span className="note">oder 300.000 Jahre pro Millimeter</span>
         </div>
         <p>
-          Geh den Gang in Gedanken ab. Die ersten Sterne leuchten schon im ersten Meter auf. Dann
+          Geh den Gang in Gedanken ab. Die ersten Sterne leuchten schon etwa im ersten Meter auf. Dann
           geschieht lange nichts, was uns unmittelbar betrifft: Sterne entstehen und vergehen und
           bauen die schwereren Elemente auf. Sonne und Erde erscheinen nach 30,7 Metern, nach zwei
           Dritteln des Wegs. Die ältesten Spuren von Leben folgen etwa 3,7 Meter später. Tiere mit
@@ -146,8 +146,7 @@ export const unit5De: Record<string, LessonContentDe> = {
 
         <h2>Auf das Tempo kommt es an</h2>
         <p>
-          Alles, was aus großer Ferne auf die Erde fällt, kommt mit mindestens 11 km/s an und
-          typischerweise mit 15 bis 20 km/s: zwanzigmal schneller als eine Gewehrkugel. Die
+          Alles, was aus großer Ferne auf die Erde fällt, kommt mit mindestens 11 km/s an und typischerweise eher mit 20 km/s, weit schneller als jede Kugel. Die
           Bewegungsenergie wächst mit dem Quadrat der Geschwindigkeit.
         </p>
         <div className="formula">
@@ -158,24 +157,21 @@ export const unit5De: Record<string, LessonContentDe> = {
           Bei 17 km/s trägt jedes Kilogramm etwa 35-mal so viel Energie wie ein Kilogramm TNT. Der
           Körper gräbt kein Loch wie eine Schaufel: Er kommt innerhalb seiner eigenen Länge zum
           Stehen, und seine Energie wird frei wie bei einer Explosion. Deshalb sind Einschlagkrater
-          rund, auch wenn der Körper schräg ankommt, und deshalb sind sie 10- bis 20-mal breiter als
-          der Körper.
+          rund, auch wenn der Körper schräg ankommt, und deshalb sind sie um ein Vielfaches breiter als der Körper: beim Meteor Crater etwa 24-mal.
         </p>
 
         <h2>Die Luft als Schild</h2>
         <p>
           Kleine Körper erreichen den Boden nie mit vollem Tempo. Der Druck der Luft vor ihnen
-          zerbricht Steinkörper von bis zu einigen zehn Metern in mehreren Kilometern Höhe. 1908
-          explodierte ein solcher Körper über dem Gebiet der Tunguska in Sibirien und legte den Wald
+          zerbricht Steinkörper von bis zu einigen zehn Metern in mehreren Kilometern Höhe. 1908 explodierte ein solcher Körper von 50 bis 60 Metern Durchmesser über dem Gebiet der Tunguska in Sibirien und legte den Wald
           auf etwa 2.000 Quadratkilometern um, ohne einen Krater zu hinterlassen. Eisen hält besser
           zusammen: Den Meteor Crater in Arizona, 1,2 km breit, schlug vor etwa 50.000 Jahren ein
           Eisenkörper von etwa 50 Metern Durchmesser.
         </p>
         <p>
-          Große Einschläge sind selten. Körper von 50 Metern kommen etwa alle tausend Jahre, Körper
-          von einem Kilometer vielleicht alle halbe Million Jahre. Der Körper, der vor 66 Millionen
+          Große Einschläge sind selten. Körper von der Größe des Tunguska-Körpers kommen einmal in einigen hundert bis wenigen tausend Jahren (die Schätzungen gehen weit auseinander), Körper von einem Kilometer etwa alle halbe Million Jahre. Der Körper, der vor 66 Millionen
           Jahren das Zeitalter der Dinosaurier beendete, war etwa 10 km groß und hinterließ den
-          Chicxulub-Krater in Mexiko, rund 180 km breit.
+          Chicxulub-Krater in Mexiko, 180 bis 200 km breit.
         </p>
       </>
     ),
@@ -186,9 +182,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Wähle einen Körper, sein Tempo und seinen Winkel. Das linke Feld zeigt den Körper und
             seinen Krater im selben Maßstab, das rechte seine Energie auf einer Leiter aus
-            Zehnerpotenzen. Die Kratergrößen folgen einem veröffentlichten Skalierungsgesetz für
-            Einschläge in Gestein und stimmen auf etwa einen Faktor zwei; die Regel für das
-            Zerbrechen in der Luft ist grob.
+            Zehnerpotenzen. Die Kratergrößen folgen einer Potenzregel, wie man sie für Einschläge in Gestein benutzt; ihre Konstante ist so gewählt, dass der Fall des Meteor Crater (Eisen, 50 m, etwa 13 km/s, unter 45°) nahe bei 1,2 km herauskommt. Nimm das Ergebnis als Größenordnung: Die Anzeige ist auf eine Ziffer gerundet, und für kilometergroße Körper greift die Regel zu kurz, weil sehr große Krater einstürzen und sich dabei weiten. Die Regel für das Zerbrechen in der Luft ist grob.
           </p>
           <ul>
             <li>Nimm Eisen, 50 m, etwa 13 km/s. Wie passt der Krater zum Meteor Crater?</li>
@@ -243,7 +237,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Der Krater ist seither von einem See aufgefüllt worden",
         ],
         answer: 2,
-        explain: "Ein Steinkörper von einigen zehn Metern wird vom Luftdruck zerrissen. Die Druckwelle erreichte den Boden, der Körper nicht.",
+        explain: "Ein Steinkörper von etwa fünfzig Metern wird vom Luftdruck zerrissen. Die Druckwelle erreichte den Boden, der Körper nicht.",
       },
     ],
     problems: [
@@ -431,8 +425,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <p>
           Die dunklen Flecken, die den „Mann im Mond“ bilden, hielten frühe Beobachter für Meere und
           nannten sie <strong>Maria</strong> (lateinisch für Meere, Einzahl <em>Mare</em>). Es sind
-          Ebenen aus dunkler Lava, die vor mehr als drei Milliarden Jahren riesige Einschlagbecken
-          geflutet hat. Die hellen Gebiete sind die älteren Hochländer, übersät mit Kratern. Die
+          Ebenen aus dunkler Lava, die riesige Einschlagbecken geflutet hat, zum größten Teil vor mehr als drei Milliarden Jahren. Die hellen Gebiete sind die älteren Hochländer, übersät mit Kratern. Die
           Rückseite hat fast keine Maria; ihre Kruste ist dicker.
         </p>
         <p>
@@ -493,7 +486,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Ebenen aus dunkler Lava in alten Einschlagbecken",
         ],
         answer: 3,
-        explain: "Lava hat vor mehr als drei Milliarden Jahren die größten Becken geflutet.",
+        explain: "Lava hat die größten Becken geflutet, zum größten Teil vor mehr als drei Milliarden Jahren.",
       },
       {
         q: "Wann liegt die Rückseite des Mondes im vollen Sonnenlicht?",

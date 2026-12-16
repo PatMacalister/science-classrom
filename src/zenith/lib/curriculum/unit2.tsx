@@ -26,8 +26,7 @@ export const unit2: UnitModule = {
         <>
           <h2>You are standing in the west wing, at the first alcoves</h2>
           <p>
-            Across the rotunda from the Hall of the Eye lies the Hall of the Sky. Along its walls are
-            alcoves on day and night, the paths of the Sun and the stars, and the seasons. We take
+            Across the rotunda from the Hall of the Eye lies the Hall of the Sky. It has alcoves on day and night, the paths of the Sun and the stars, and the seasons. We take
             the three together, because one model explains them all: the sphere of rings you turned
             on the lawn.
           </p>
