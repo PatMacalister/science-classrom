@@ -178,7 +178,11 @@ export default function FloorPlan() {
               type="button"
               className={`seg-btn${level === l ? " active" : ""}`}
               aria-pressed={level === l}
-              onClick={() => setLevel(l)}
+              onClick={() => {
+                setLevel(l);
+                // the detail follows the level: show its first station unless the picked one is already there
+                if (STATION_BY_ID[picked]?.level !== l) setPicked(STATIONS.find((s) => s.level === l)!.id);
+              }}
             >
               {t(LEVEL_KEYS[l])}
             </button>
