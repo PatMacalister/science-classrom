@@ -115,16 +115,49 @@ rock samples (the German Wikipedia article mentions some of these without
 citation), and the individual displays inside the Hall of the Eye beyond the
 three named above.
 
-## Written from memory (science, not the building)
+## Science (not the building)
 
-Checked only against the course's own models, not against a source: star
-positions and constellation boundaries, the Sun's differential rotation law,
-spectral line wavelengths, stellar masses, lifetimes and temperatures, planet
-sizes, distances and surface gravities, lunar feature coordinates and the
-libration amplitudes, the Sun's share of the tide (0.46 of the Moon's), the
-pinhole sharpness rule, eye and telescope limits (Dawes limit, limiting
-magnitude), the air's breakdown field, P- and S-wave speeds, the rate of
-precession, the dates on the cosmic timeline, the energy and crater-size
-rules of the impact lab and its comparison events, the shares of meteorite
-types, and the muon rate rule of the cloud chamber lab. Each lab states where
-it is a rough model.
+First written from memory, then checked against fetched Wikipedia articles
+and recomputed. All problem answers, tolerances and the numbers in quiz
+explanations were recomputed from the stated inputs.
+
+Confirmed against a fetched article: the positions of the 42 planetarium
+stars (each star's own article), the dates on which the Sun enters each
+constellation ("Zodiac"; our model is within a day or two), the rate of
+precession and the pole stars ("Axial precession", "Pole star", "Thuban",
+"Vega"), the Sun's differential rotation law ("Solar rotation"), the
+hydrogen, sodium, magnesium and main calcium and iron lines ("Fraunhofer
+lines", "Balmer series"), the mass-luminosity law ("Mass-luminosity
+relation"), planet sizes and distances (each planet's article), the lunar
+feature coordinates (each feature's article), the lunar months, the
+libration amplitudes and the 59 % ("Lunar month", "Libration"), the Sun's
+share of the tide ("Tide"), the pinhole rule ("Pinhole camera"), the
+Rayleigh limit ("Angular resolution"), the limiting magnitude of the eye
+("Limiting magnitude", "Naked eye"), the air's breakdown field ("Dielectric
+strength"), P- and S-wave speeds and the 8 km/s rule ("P wave", "S wave",
+"Seismic wave"), the timeline dates ("Chronology of the universe",
+"Earliest known life forms", "Great Oxidation Event", "Cambrian explosion"
+and others), the comparison
+events of the impact lab ("Meteor Crater", "Tunguska event", "Chicxulub
+crater", "Impact event"), the shares of meteorite types ("Meteorite
+classification") and the muon rate at sea level ("Muon").
+
+Corrected after the check: sunspot temperatures, the rotation period at
+60° latitude, the years of the Hertzsprung-Russell diagram, the age of the
+zodiac's division, Vega's distance from the pole, surface gravity of Mars,
+Uranus and Neptune, Saturn's distance, six stars of the H-R lab, typical
+impact speeds and crater ratios, the size and frequency of Tunguska-like
+bodies, the width of Chicxulub, the age of the maria, and the constant of
+the crater rule (see "Simulated").
+
+Not found in a fetched article and left as the course's own statement: the
+weaker helium lines (447.1, 471.3, 492.2, 501.6, 667.8 nm), calcium 422.7 nm
+and iron 440.5 and 532.8 nm in the spectrum lab; the rule that the muon rate
+grows by about 2.7 for every 5 km of height; the published form and
+coefficient of the crater rule; the depth of one fifth of the width and the
+sizes below which bodies burst in the air; the densities of the three kinds
+of body; the star colours of the H-R lab; the boundary longitudes of the
+zodiac constellations as such (only the resulting dates were compared); the
+origin of the word coelostat and the statement that the mirror turns once
+in 48 hours (derived from the law of reflection). Each lab states where it
+is a rough model.
