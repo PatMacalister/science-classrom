@@ -14,19 +14,19 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
       "Der Rundgang beginnt auf dem Rasen vor dem Haus, unter einem Denkmal für sechs Astronomen, und führt durch die Tür in die zentrale Rotunde: zu einem Pendel, das die Drehung der Erde zeigt, und einer bemalten Decke, die zum Tierkreis führt. Drei Simulationen: eine Armillarsphäre, das Pendel und der Weg der Sonne durch die Sternbilder.",
   },
   u1: {
-    title: "Halle des Auges",
+    title: "Hall of the Eye",
     blurb:
-      "Im Ostflügel geht es um die Werkzeuge des Sehens und ihre Entwicklung, mit denen Menschen immer weiter in den Raum blicken konnten. Ein dunkler Raum, der die Landschaft auf einen Tisch malt, das Fernrohr in seinen zwei Bauarten und eine Maschine von 1910, die Funken wirft.",
+      "Im Ostflügel, der „Hall of the Eye“ (Halle des Auges), geht es um die Werkzeuge des Sehens und ihre Entwicklung, mit denen Menschen immer weiter in den Weltraum blicken konnten. Ein dunkler Raum, der die Landschaft auf einen Tisch malt, das Fernrohr in seinen zwei Bauarten und eine Maschine von 1910, die Funken wirft.",
   },
   u2: {
-    title: "Halle des Himmels: die Zyklen",
+    title: "Hall of the Sky: die Zyklen",
     blurb:
-      "Im Westflügel geht es um das, was jeder am Himmel sehen kann, vor allem um Sonne und Mond. Seine Nischen nehmen sich die Zyklen einzeln vor: Tag und Nacht, die Bahnen von Sonne und Sternen, die Jahreszeiten, die Mondphasen, die Gezeiten und die Finsternisse.",
+      "Im Westflügel, der „Hall of the Sky“ (Halle des Himmels), geht es um das, was jeder am Himmel sehen kann, vor allem um Sonne und Mond. Seine Nischen nehmen sich die Zyklen einzeln vor: Tag und Nacht, die Bahnen von Sonne und Sternen, die Jahreszeiten, die Mondphasen, die Gezeiten und die Finsternisse.",
   },
   u3: {
-    title: "Halle des Himmels: Sonne und Sterne",
+    title: "Hall of the Sky: Sonne und Sterne",
     blurb:
-      "Die andere Hälfte des Westflügels: ein Sonnenteleskop, das von beweglichen Spiegeln gespeist wird, das Periodensystem und das Diagramm, das die Sterne ordnet. Am Ende steht ein eigenes Projekt: ein Stab und sein Schatten.",
+      "Die andere Hälfte der „Hall of the Sky“ (Halle des Himmels) im Westflügel: ein Sonnenteleskop, das von beweglichen Spiegeln gespeist wird, das Periodensystem und das Diagramm, das die Sterne ordnet. Am Ende steht ein eigenes Projekt: ein Stab und sein Schatten.",
   },
   u4: {
     title: "Die Kuppeln",
@@ -34,14 +34,14 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
       "Drei Kuppeln krönen das Gebäude. Unter der östlichen steht ein Linsenfernrohr, durch das Besucher schauen dürfen; unter der großen mittleren wirft ein Projektor den ganzen Himmel an die Decke.",
   },
   u5: {
-    title: "Cosmic Connection und Rand des Weltraums",
+    title: "Cosmic Connection und Edge of Space",
     blurb:
-      "Ein langer Gang führt hinunter in den neueren, unterirdischen Teil des Hauses und erzählt unterwegs die Geschichte des Universums. Eine Empore über der großen Halle behandelt unsere nähere Umgebung: Steine aus dem All, Teilchen aus dem All und den Mond.",
+      "Ein langer Gang, die „Cosmic Connection“ (kosmische Verbindung), führt hinunter in den neueren, unterirdischen Teil des Hauses und erzählt unterwegs die Geschichte des Universums. Die Empore „Edge of Space“ (Rand des Weltraums) über der großen Halle behandelt unsere nähere Umgebung: Steine aus dem All, Teilchen aus dem All und den Mond.",
   },
   u6: {
-    title: "Tiefen des Raums",
+    title: "Depths of Space",
     blurb:
-      "Die unterste Ebene des Hauses ist seine größte Halle. Modelle der Planeten reihen sich durch die Halle, ein einziges Foto voller Galaxien bedeckt die Nordwand, und ein kleiner Raum horcht in den Boden. Der Rundgang endet mit dem Plan für eine Nacht unter dem echten Himmel.",
+      "Die unterste Ebene des Hauses, „Depths of Space“ (Tiefen des Weltraums), ist seine größte Halle. Modelle der Planeten reihen sich durch die Halle, ein einziges Foto voller Galaxien bedeckt die Nordwand, und ein kleiner Raum horcht in den Boden. Der Rundgang endet mit dem Plan für eine Nacht unter dem echten Himmel.",
   },
 };
 
@@ -98,7 +98,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "the-solar-telescope": {
     title: "Das Sonnenteleskop",
     subtitle:
-      "Ein Teleskop, das stillsteht, während die Sonne wandert: Planspiegel unter der Westkuppel folgen der Sonne und schicken ihr Licht hinunter in die Halle. Warum der Spiegel nur halb so schnell dreht und was das Gesicht der Sonne zeigt.",
+      "Ein Teleskop, das stillsteht, während die Sonne wandert: Planspiegel unter der Westkuppel folgen der Sonne und schicken ihr Licht hinunter in die Halle. Warum sich der Spiegel nur halb so schnell dreht und was das Gesicht der Sonne zeigt.",
   },
   "elements-and-spectra": {
     title: "Elemente und Sternenlicht",
@@ -119,7 +119,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "the-zeiss-refractor": {
     title: "Das Fernrohr in der Ostkuppel",
     subtitle:
-      "Eine Linse von 305 mm Durchmesser auf einer Montierung, die den Sternen folgt. Was eine geneigte Achse und ein Uhrwerk leisten, was Vergrößerung bringt und kostet und warum in den meisten Nächten die Luft die Grenze setzt.",
+      "Eine Linse von 305\u00a0mm Durchmesser auf einer Montierung, die den Sternen folgt. Was eine geneigte Achse und eine Nachführung leisten, was Vergrößerung bringt und kostet und warum in den meisten Nächten die Luft die Grenze setzt.",
   },
   "the-planetarium": {
     title: "Das Planetarium",
@@ -135,7 +135,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "meteorites-and-impacts": {
     title: "Steine aus dem All",
     subtitle:
-      "Meteorite sind die einzigen Stücke anderer Welten, die die meisten von uns aus der Nähe sehen können. Was sie sind, wie schnell sie ankommen und warum ein Brocken von der Größe eines Hauses ein Loch von einem Kilometer reißen kann.",
+      "Meteorite sind die einzigen Stücke anderer Welten, die die meisten von uns aus der Nähe sehen können. Was sie sind, wie schnell sie ankommen und warum ein Brocken von der Größe eines Hauses ein kilometergroßes Loch reißen kann.",
   },
   "cloud-and-spark-chambers": {
     title: "Nebel- und Funkenkammer",
@@ -145,13 +145,13 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "the-moon-globe": {
     title: "Der Mondglobus",
     subtitle:
-      "Ein Globus zeigt, was am Himmel noch niemand von der Erde aus gesehen hat: den Mond von allen Seiten. Warum wir immer dieselbe Seite sehen, was die dunklen Flecken sind und warum wir trotzdem mehr als die Hälfte sehen.",
+      "Ein Globus zeigt, was am Himmel noch niemand von der Erde aus gesehen hat: den Mond von allen Seiten. Warum wir immer dieselbe Seite sehen, was die dunklen Flecken sind und warum wir trotzdem mehr als die Hälfte davon sehen.",
   },
   /* ---- unit 6 ---- */
   "planets-to-scale": {
     title: "Planeten im Maßstab",
     subtitle:
-      "Schrumpft man die Sonne auf die Größe eines Zimmers, werden die Planeten zu Bällen, die man tragen kann, aber sie gehören Kilometer voneinander entfernt. Größen, Abstände und was eine Personenwaage auf jeder Welt anzeigen würde.",
+      "Schrumpft man die Sonne auf die Größe eines Zimmers, werden die Planeten zu Bällen, die man tragen kann, aber sie gehören Kilometer voneinander entfernt. Größen, Abstände und was eine Personenwaage auf jeder dieser Welten anzeigen würde.",
   },
   "the-big-picture": {
     title: "Das große Bild",
@@ -161,7 +161,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "the-ground-beneath": {
     title: "Der Boden unter uns",
     subtitle:
-      "In einem kleinen Raum unter dem Erdmodell schreiben Stifte auf, wie sich der Boden bewegt. Wie eine aufgehängte Masse das Schwanken von allem um sie herum messen kann und wie zwei Arten von Wellen die Entfernung eines Erdbebens verraten.",
+      "In einem kleinen Raum unter dem Erdmodell schreiben Stifte auf, wie sich der Boden bewegt. Wie eine aufgehängte Masse messen kann, wie alles um sie herum schwankt, und wie zwei Arten von Wellen die Entfernung eines Erdbebens verraten.",
   },
   "observing-night": {
     title: "Projekt: Eine eigene Nacht",

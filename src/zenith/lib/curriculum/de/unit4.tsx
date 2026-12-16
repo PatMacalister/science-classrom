@@ -7,8 +7,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst unter der Ostkuppel</h2>
         <p>
-          In der östlichen Kuppel auf dem Dach steht ein Linsenfernrohr von Zeiss mit einer Linse von
-          12 Zoll, 305 mm. Es ist dort, seit das Haus 1935 eröffnet wurde, und es wurde für die
+          In der östlichen Kuppel auf dem Dach steht ein Linsenfernrohr von Zeiss mit einer Linse von 12 Zoll Durchmesser, das sind 305&nbsp;mm. Es ist dort, seit das Haus 1935 eröffnet wurde, und es wurde für die
           Öffentlichkeit aufgestellt: An klaren Abenden dürfen Besucher kostenlos hindurchschauen.
           Mehrere Millionen Menschen haben das getan; unsere Quelle nennt es das Fernrohr, durch das
           weltweit die meisten Menschen geschaut haben. Sieh auf der Website der Sternwarte nach, ob
@@ -29,8 +28,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Winkel dazu, stellt die Deklination ein und bleibt dann fest.
         </p>
         <p>
-          Ein <strong>Uhrwerk</strong> (die Nachführung) dreht die Polachse im Tempo des Himmels, 15°
-          pro Stunde. Ohne es trägt die Erddrehung jedes Ziel aus dem Blick. Am Himmelsäquator
+          Die <strong>Nachführung</strong> (ein Uhrwerksantrieb) dreht die Polachse im Tempo des Himmels, 15° pro Stunde. Ohne sie trägt die Erddrehung jedes Ziel aus dem Blick. Am Himmelsäquator
           wandert der Himmel in jeder Zeitsekunde um 15 Bogensekunden. In einem Okular, das ein
           Viertelgrad zeigt, durchquert ein Planet das ganze Feld in einer Minute.
         </p>
@@ -49,11 +47,10 @@ export const unit4De: Record<string, LessonContentDe> = {
         <h2>Zwei Grenzen für die Feinheit</h2>
         <p>
           Die erste Grenze ist die Linse: Die Beugung verwischt jeden Stern zu einem winzigen
-          Scheibchen. Bei 305 mm Öffnung liegt das feinste Detail bei etwa 0,45 Bogensekunden. Die
+          Scheibchen. Bei 305&nbsp;mm Öffnung liegt das feinste Detail bei etwa 0,45 Bogensekunden. Die
           zweite Grenze ist die Luft. Warme und kalte Luftpakete brechen das Licht mal so, mal so,
           und das Bild flimmert: Astronomen nennen das <strong>Seeing</strong>. In einer gewöhnlichen
-          Nacht verwischt es alles auf 1 bis 3 Bogensekunden, mehrfach schlechter, als die Linse
-          erlaubt. Mehr Vergrößerung zeigt dann nur einen größeren Fleck.
+          Nacht verwischt es alles auf 1 bis 3 Bogensekunden, um ein Mehrfaches schlechter, als die Linse erlaubt. Mehr Vergrößerung zeigt dann nur einen größeren Fleck.
         </p>
         <p>
           Deshalb hat man Sternwarten auf Berge gebaut, und deshalb nimmt man ein Fernrohr in der
@@ -72,7 +69,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             Okular. Die Ziele sind Zeichnungen, keine Fotos.
           </p>
           <ul>
-            <li>Schalte das Uhrwerk aus. Wie lange bleibt Saturn mit dem 25-mm-Okular im Bild, und wie lange mit dem 6-mm-Okular?</li>
+            <li>Schalte die Nachführung aus. Wie lange bleibt Saturn mit dem 25-mm-Okular im Bild, und wie lange mit dem 6-mm-Okular?</li>
             <li>Hol ein wegdriftendes Ziel mit den Feinbewegungen zurück. Welche der beiden Achsen brauchst du?</li>
             <li>Trenne den Doppelstern: mit welchem Okular, und wie ruhig muss die Luft sein?</li>
             <li>Stell das Seeing auf 3 Bogensekunden. Zeigt ein kürzeres Okular dann noch mehr?</li>
@@ -93,7 +90,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "Sie liegt parallel zur Erdachse; eine gleichmäßige Drehung um sie folgt dem Himmel.",
       },
       {
-        q: "Was tut das Uhrwerk?",
+        q: "Was tut die Nachführung?",
         choices: [
           "Es dreht das Fernrohr im Tempo des Himmels, damit das Ziel im Bild bleibt",
           "Es öffnet bei Sonnenuntergang die Kuppel",
@@ -101,10 +98,10 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Es zeigt dem Beobachter die genaue Uhrzeit an, damit jede Beobachtung notiert werden kann",
         ],
         answer: 0,
-        explain: "Die Erde dreht sich um 15° pro Stunde. Der Antrieb dreht die Polachse im selben Tempo dagegen.",
+        explain: "Die Erde dreht sich um 15° pro Stunde. Die Nachführung dreht die Polachse im selben Tempo dagegen.",
       },
       {
-        q: "Ein Fernrohr mit 5.000 mm Brennweite wird mit einem 25-mm-Okular benutzt. Wie stark vergrößert es?",
+        q: "Ein Fernrohr mit 5.000\u00a0mm Brennweite wird mit einem 25-mm-Okular benutzt. Wie stark vergrößert es?",
         choices: ["25-fach", "125-fach", "500-fach", "200-fach"],
         answer: 3,
         explain: "5.000 ÷ 25 = 200.",
@@ -174,7 +171,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           eines des Sommers: Vor jedem von ihnen steht einen Teil des Jahres die Sonne.
         </p>
 
-        <h2>Der Polarstern ist vorläufig</h2>
+        <h2>Polarstern auf Zeit</h2>
         <p>
           Heute liegt der Himmelsnordpol weniger als ein Grad vom Polarstern entfernt. Die
           Präzession führt ihn auf einem Kreis mit 23,4° Radius über den Himmel. Als die Pyramiden
@@ -186,8 +183,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <div className="callout note">
           <span className="co-title">Was das Labor weglässt</span>
           <p>
-            Unsere Kuppel zeigt 42 helle Sterne an gerundeten Positionen. Über Jahrtausende wandern
-            die Sterne auch von selbst, was das Labor nicht berücksichtigt; für die hellsten Sterne
+            Unsere Kuppel zeigt 42 helle Sterne an gerundeten Positionen. Über Jahrtausende bewegen sich die Sterne auch selbst, was das Labor nicht berücksichtigt; für die hellsten Sterne
             und die gezeigten Zeiten bleibt das Muster erkennbar.
           </p>
         </div>
@@ -204,7 +200,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Finde den Polarstern. Wie hoch steht er auf 34° Breite, auf 60°, am Äquator?</li>
-            <li>Halte die Zeit auf 22:00 Uhr und geh durch die Monate. Wann steht Orion am Abendhimmel?</li>
+            <li>Lass die Uhrzeit auf 22:00 Uhr stehen und geh durch die Monate. Wann steht Orion am Abendhimmel?</li>
             <li>Lass die Nacht laufen. Welche Sterne gehen nie unter?</li>
             <li>Dreh die Präzession vor und zurück. Welcher helle Stern steht in 12.000 Jahren dem Pol am nächsten, und welcher vor 4.700 Jahren?</li>
           </ul>
@@ -227,7 +223,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Um wie viel früher geht ein Stern von einer Nacht zur nächsten auf?",
         choices: ["Etwa 4 Minuten", "Etwa 50 Minuten", "Etwa 1 Stunde", "Gar nicht"],
         answer: 0,
-        explain: "Die Sterne laufen in 23 h 56 min um. Die vier Minuten summieren sich zu zwei Stunden im Monat und einem ganzen Tag im Jahr.",
+        explain: "Die Sterne laufen in 23\u00a0h 56\u00a0min um. Die vier Minuten summieren sich zu zwei Stunden im Monat und einem ganzen Tag im Jahr.",
       },
       {
         q: "Warum ist Orion nicht das ganze Jahr am Abendhimmel zu sehen?",

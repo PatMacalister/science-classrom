@@ -91,9 +91,9 @@ export const unit0De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Stell die Breite auf 34° und lies die Polhöhe ab. Probier dann den Äquator und den Nordpol. Was geschieht jeweils mit dem Himmelsäquator?</li>
-            <li>Dreh die Kugel durch 24 Stunden Sternzeit. Welche Ringe bewegen sich, welche bleiben stehen?</li>
-            <li>Schieb das Datum von Juni auf Dezember. Wie ändert sich die Mittagshöhe der Sonne, und zwischen welchen zwei gestrichelten Linien bleibt sie?</li>
-            <li>Geh nach Sydney. Welcher Pol steht jetzt über dem Horizont, und in welcher Richtung steht die Sonne am Mittag?</li>
+            <li>Dreh die Kugel einmal durch 24 Stunden Sternzeit. Welche Ringe bewegen sich, welche bleiben stehen?</li>
+            <li>Schieb das Datum von Juni auf Dezember. Wie ändert sich die Mittagshöhe der Sonne, und zwischen welchen beiden gestrichelten Linien bleibt sie?</li>
+            <li>Geh nach Sydney. Welcher Pol steht jetzt über dem Horizont, und in welcher Richtung steht die Sonne mittags?</li>
           </ul>
         </>
       ),
@@ -166,7 +166,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <p>
           Stell dir das Pendel am Nordpol vor. Schwingt es einmal, wirken nur noch die Schwerkraft
           und der Zug des Drahts, und beide liegen in der Schwingungsebene. Die Ebene bleibt also
-          gegenüber den Sternen fest, und die Erde dreht sich in einem Sterntag (23 h 56 min) einmal
+          gegenüber den Sternen fest, und die Erde dreht sich in einem Sterntag (23&nbsp;h 56&nbsp;min) einmal
           darunter hindurch. Wer auf dem Boden steht, sieht stattdessen die Schwingung sich drehen,
           im Uhrzeigersinn, einen vollen Kreis am Tag.
         </p>
@@ -178,17 +178,17 @@ export const unit0De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           Drehung der Schwingungsebene = 360° × sin(Breite) pro Sterntag
-          <span className="note">von oben gesehen auf der Nordhalbkugel im Uhrzeigersinn, auf der Südhalbkugel dagegen</span>
+          <span className="note">von oben gesehen auf der Nordhalbkugel im Uhrzeigersinn, auf der Südhalbkugel gegen den Uhrzeigersinn</span>
         </div>
         <p>
           Los Angeles liegt auf 34,1° nördlicher Breite, und sin 34,1° = 0,561. In einem Sterntag
           dreht sich die Ebene also um 360° × 0,561 = 202°, das sind etwa 8,4° in der Stunde. Ein
-          voller Kreis dauert 23,93 h ÷ 0,561, knapp <strong>42,7 Stunden</strong>.
+          voller Kreis dauert 23,93&nbsp;h ÷ 0,561, knapp <strong>42,7 Stunden</strong>.
         </p>
 
         <h2>Die Stifte</h2>
         <p>
-          Acht Grad in der Stunde sind zu langsam, um zuzusehen. Manche Museen machen es mit einem Kranz
+          Acht Grad in der Stunde sind zu langsam, um die Drehung mit bloßem Auge zu verfolgen. Manche Museen machen es mit einem Kranz
           kleiner Stifte rund um das Pendel sichtbar: Während die Ebene weiterwandert, erreicht die
           Kugel den nächsten Stift und stößt ihn um. Die Reihe der gefallenen Stifte hält fest, wie
           weit sich das Gebäude gedreht hat.
@@ -211,12 +211,12 @@ export const unit0De: Record<string, LessonContentDe> = {
         <>
           <p>
             Unser Modellpendel schwingt über einem Boden mit 48 Stiften. Das Hin und Her der Kugel
-            ist in einem Tempo gezeichnet, dem man folgen kann; die Uhr für die Drehung der
+            ist in einem Tempo gezeichnet, dem das Auge folgen kann; die Uhr für die Drehung der
             Schwingungsebene läuft im Zeitraffer. Im Modell gilt die exakte Regel für kleine
             Ausschläge.
           </p>
           <ul>
-            <li>Beginne in Los Angeles und lass es schwingen. Um wie viel Grad hat sich die Ebene nach 12 Stunden gedreht? Nach welcher Zeit liegen alle Stifte?</li>
+            <li>Beginne in Los Angeles und lass das Pendel schwingen. Um wie viel Grad hat sich die Ebene nach 12 Stunden gedreht? Nach welcher Zeit liegen alle Stifte?</li>
             <li>Geh zum Nordpol. Wie lange dauert dort eine volle Drehung, und warum sind es nicht genau 24 Stunden?</li>
             <li>Probier den Äquator. Was tun die Stifte?</li>
             <li>Vergleiche Los Angeles mit Sydney, das fast so weit südlich liegt wie Los Angeles nördlich.</li>
@@ -280,18 +280,18 @@ export const unit0De: Record<string, LessonContentDe> = {
         explain: "360° × 0,5 = 180° pro Sterntag.",
       },
       {
-        prompt: "Wie viele Stunden braucht die Schwingungsebene dieses Pendels (Breite 30°) für eine volle Drehung? Rechne mit einem Sterntag von 23,93 h.",
+        prompt: "Wie viele Stunden braucht die Schwingungsebene dieses Pendels (Breite 30°) für eine volle Drehung? Rechne mit einem Sterntag von 23,93\u00a0h.",
         answer: 47.86,
         unit: "h",
         hint: "Teile den Sterntag durch sin(Breite).",
-        explain: "23,93 h ÷ 0,5 = 47,86 h, fast zwei Tage.",
+        explain: "23,93\u00a0h ÷ 0,5 = 47,86\u00a0h, fast zwei Tage.",
       },
       {
         prompt: "In Los Angeles (sin 34,1° = 0,561) dreht sich die Ebene in 23,93 Stunden um 360° × 0,561. Wie viel Grad sind das pro Stunde?",
         answer: 8.44,
         unit: "°/h",
         hint: "Erst 360 × 0,561, dann durch 23,93 teilen.",
-        explain: "360° × 0,561 = 202°; 202° ÷ 23,93 h = 8,44° pro Stunde.",
+        explain: "360° × 0,561 = 202°; 202° ÷ 23,93\u00a0h = 8,44° pro Stunde.",
       },
     ],
   },
@@ -338,7 +338,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           wissen, wo sie steht.
         </p>
         <p>
-          Um 400 v. Chr. teilten babylonische Astronomen die Ekliptik in zwölf gleiche <strong>Zeichen</strong> von je 30° und benannten sie nach Sternbildern, die an ihr liegen. In der heute gebräuchlichen Form werden die Zeichen von dem Punkt aus gezählt, an dem die Sonne zur Tagundnachtgleiche im März steht. Die Zeichen sind ein
+          Um 400 v.&nbsp;Chr. teilten babylonische Astronomen die Ekliptik in zwölf gleiche <strong>Zeichen</strong> von je 30° und benannten sie nach Sternbildern, die an ihr liegen. In der heute gebräuchlichen Form werden die Zeichen von dem Punkt aus gezählt, an dem die Sonne zur Tagundnachtgleiche im März steht. Die Zeichen sind ein
           Maßstab, und sie sind bis heute der Maßstab der Astrologie.
         </p>
 
@@ -371,7 +371,9 @@ export const unit0De: Record<string, LessonContentDe> = {
           <p>
             Der äußere Ring trägt die dreizehn Sternbilder, die die Ekliptik durchquert, der innere
             die zwölf Zeichen, gezählt vom Frühlingspunkt (dem Pfeil). Die Linie von der Erde durch
-            die Sonne zeigt, wo die Sonne erscheint. Die Grenzen der Sternbilder sind auf ein Grad
+            die Sonne zeigt, wo die Sonne erscheint. Auf den Ringen stehen die ersten drei Buchstaben
+            der lateinischen Namen (Oph für Ophiuchus, den Schlangenträger, Sag für Sagittarius, den
+            Schützen); die Anzeigen nennen den deutschen Namen und dahinter dieses Kürzel. Die Grenzen der Sternbilder sind auf ein Grad
             gerundet, ein Datum an einer Grenze kann also um einen oder zwei Tage danebenliegen.
           </p>
           <ul>
@@ -404,7 +406,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Weil die Planeten die Sonne fast in derselben Ebene umlaufen wie die Erde",
         ],
         answer: 3,
-        explain: "Von innerhalb dieser Ebene gesehen erscheint alles darin entlang eines Kreises: der Ekliptik.",
+        explain: "Aus dieser Ebene heraus gesehen liegt alles darin auf einem Kreis: der Ekliptik.",
       },
       {
         q: "Was ist die Präzession?",
@@ -429,7 +431,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Sie sind breiter geworden",
           "Sie sind um fast ein ganzes Zeichen gegen die Sterne verrutscht",
           "Sie sind genau auf ihren Sternbildern geblieben, und das wird immer so sein",
-          "Sie sind nördlich der Ekliptik gewandert",
+          "Sie sind nach Norden über die Ekliptik hinausgewandert",
         ],
         answer: 1,
         explain: "Die Präzession verschiebt den Frühlingspunkt um 1° in etwa 72 Jahren, knapp 30° in zweitausend.",

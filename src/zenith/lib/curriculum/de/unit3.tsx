@@ -7,9 +7,8 @@ export const unit3De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst unter der Westkuppel</h2>
         <p>
-          Die Halle des Himmels hat ein großes Sonnenteleskop, und das Gerät, das es speist, sitzt
-          darüber in der westlichen Kuppel des Gebäudes: ein <strong>Coelostat</strong> mit drei
-          Strahlen. Wie die drei Strahlen im echten Instrument genutzt werden, steht nicht in
+          Die „Hall of the Sky“ (Halle des Himmels) hat ein großes Sonnenteleskop, und das Gerät, das es speist, sitzt
+          darüber in der westlichen Kuppel des Gebäudes: ein <strong>Zölostat</strong> (auch Coelostat geschrieben) mit drei Strahlen. Wie die drei Strahlen im echten Instrument genutzt werden, steht nicht in
           unseren Quellen; das Labor unten folgt einem Strahl, in einem eigenen Modell.
         </p>
         <div className="callout warn">
@@ -27,22 +26,21 @@ export const unit3De: Record<string, LessonContentDe> = {
           Ein Sonnenteleskop ist lang, und seine Instrumente sind schwer. Es ist einfacher, es fest
           stehen zu lassen und das Sonnenlicht mit Planspiegeln zu ihm zu bringen. Die Sonne wandert
           mit 15° pro Stunde über den Himmel (360° in 24 Stunden), der erste Spiegel muss sich also
-          bewegen. In einem Coelostaten (von lateinisch <em>caelum</em>, Himmel, und griechisch
+          bewegen. In einem Zölostaten (von lateinisch <em>caelum</em>, Himmel, und griechisch
           <em> statos</em>, stehend) dreht sich dieser Spiegel um eine Achse parallel zur Erdachse und
           schickt das Licht zu einem zweiten, festen Spiegel, der es zum Teleskop weiterleitet.
         </p>
         <p>
           Die Sache hat einen Haken. Dreht sich ein Spiegel um einen Winkel, schwenkt der reflektierte
           Strahl um das <strong>Doppelte</strong>, weil sich Einfallswinkel und Ausfallswinkel beide
-          ändern. Um eine Sonne auszugleichen, die 15° pro Stunde wandert, muss der Spiegel mit 7,5°
-          pro Stunde drehen: eine Umdrehung in 48 Stunden.
+          ändern. Um eine Sonne auszugleichen, die 15° pro Stunde wandert, muss sich der Spiegel mit 7,5° pro Stunde drehen: eine Umdrehung in 48 Stunden.
         </p>
         <div className="formula">
           Strahl schwenkt um 2 × (Drehwinkel des Spiegels)
           <span className="note">der Antrieb läuft also halb so schnell wie der Himmel</span>
         </div>
         <p>
-          Ein Coelostat hat noch einen Vorzug, der ihm den Namen gibt: Das Bild, das er liefert,
+          Ein Zölostat hat noch einen Vorzug, der ihm den Namen gibt: Das Bild, das er liefert,
           dreht sich im Lauf des Tages nicht, anders als bei einem Heliostaten mit nur einem Spiegel.
           Der Himmel steht still.
         </p>
@@ -51,7 +49,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Auf der projizierten Scheibe erscheint der Rand dunkler als die Mitte, und an den meisten
           Tagen gibt es <strong>Sonnenflecken</strong>: Gebiete, in denen starke Magnetfelder den
-          Wärmestrom von unten aufhalten. Ihre dunklen Kerne haben rund 3.000 bis 4.500 K, die Oberfläche ringsum etwa 5.800 K; dunkel sehen sie nur im Kontrast aus. Ihre Zahl steigt und fällt in
+          Wärmestrom von unten aufhalten. Ihre dunklen Kerne haben rund 3.000 bis 4.500&nbsp;K, die Oberfläche ringsum etwa 5.800&nbsp;K; dunkel sehen sie nur im Kontrast aus. Ihre Zahl steigt und fällt in
           einem Zyklus von etwa elf Jahren.
         </p>
         <p>
@@ -68,8 +66,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <>
           <p>
             Sonnenlicht trifft auf einen drehbaren Spiegel, läuft zu einem festen und hinunter auf
-            einen Tisch, wo das Sonnenbild in einem markierten Kreis bleiben soll. Die Winkel sind
-            achtfach zu groß gezeichnet. Du kannst den Knopf am ersten Spiegel ziehen oder die
+            einen Tisch, wo das Sonnenbild in einem markierten Kreis bleiben soll. Die Winkel sind achtfach vergrößert gezeichnet. Du kannst den Knopf am ersten Spiegel ziehen oder die
             Schaltflächen und Pfeiltasten benutzen.
           </p>
           <ul>
@@ -82,12 +79,12 @@ export const unit3De: Record<string, LessonContentDe> = {
       ),
     },
     extraLab: {
-      title: "Die Drehung der Sonne stoppen",
+      title: "Die Drehung der Sonne mit der Uhr messen",
       intro: (
         <>
           <p>
             Eine projizierte Sonne mit drei Flecken auf verschiedenen Breiten. Die Flecken sind
-            erfunden; die Drehrate auf jeder Breite folgt der gemessenen Regel für die echte Sonne.
+            erfunden; die Drehgeschwindigkeit auf jeder Breite folgt der gemessenen Regel für die echte Sonne.
           </p>
           <ul>
             <li>Markiere einen Tag, geh fünf Tage weiter und lies ab, wie viel Grad pro Tag ein Fleck gewandert ist.</li>
@@ -116,7 +113,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "360° in 24 Stunden sind 15° pro Stunde.",
       },
       {
-        q: "Warum dreht sich der Spiegel des Coelostaten nur halb so schnell wie der Himmel?",
+        q: "Warum dreht sich der Spiegel des Zölostaten nur halb so schnell wie der Himmel?",
         choices: [
           "Weil sonst der Motor überhitzen würde",
           "Weil die Sonne langsamer wandert als die Sterne",
@@ -135,7 +132,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Sie sind Schatten von Planeten",
         ],
         answer: 0,
-        explain: "Der Kern eines Flecks hat 3.000 bis 4.500 K, die Oberfläche ringsum etwa 5.800 K. Für sich allein würde er immer noch hell leuchten.",
+        explain: "Der Kern eines Flecks hat 3.000 bis 4.500\u00a0K, die Oberfläche ringsum etwa 5.800\u00a0K. Für sich allein würde er immer noch hell leuchten.",
       },
       {
         q: "Was bedeutet „differenzielle Rotation“ der Sonne?",
@@ -157,7 +154,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst vor dem Periodensystem</h2>
         <p>
-          Zu den Exponaten der Halle des Himmels gehört ein Periodensystem der Elemente. In eine
+          Zu den Exponaten der „Hall of the Sky“ (Halle des Himmels) gehört ein Periodensystem der Elemente. In eine
           Sternwarte gehört es aus einem Grund, der die Menschen vor zweihundert Jahren verblüfft
           hätte: Wir können sagen, woraus die Sonne und die Sterne bestehen, ohne je dort gewesen zu
           sein.
@@ -174,39 +171,36 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Jedes Element hat einen Fingerabdruck</h2>
         <p>
-          In einem Atom können die Elektronen nur bestimmte Energien haben. Ein Atom nimmt Licht nur
-          in Portionen auf oder gibt es ab, die zu einer Stufe zwischen zwei dieser Energien passen,
+          In einem Atom können die Elektronen nur bestimmte Energien haben. Ein Atom nimmt Licht nur in Portionen auf oder gibt es in Portionen ab, die zu einer Stufe zwischen zwei dieser Energien passen,
           und jede solche Portion hat eine ganz bestimmte Wellenlänge. Die Stufen sind bei jedem
           Element anders. Also:
         </p>
         <ul>
-          <li>Ein dünnes, heißes Gas leuchtet in wenigen scharfen Farben: helle <strong>Emissionslinien</strong>. Natrium leuchtet gelb bei 589 nm, Wasserstoff rot bei 656 nm.</li>
+          <li>Ein dünnes, heißes Gas leuchtet in wenigen scharfen Farben: helle <strong>Emissionslinien</strong>. Natrium leuchtet gelb bei 589&nbsp;nm, Wasserstoff rot bei 656&nbsp;nm.</li>
           <li>Dasselbe Gas vor einer heißeren Quelle weißen Lichts nimmt genau diese Farben heraus: dunkle <strong>Absorptionslinien</strong>.</li>
         </ul>
         <p>
           Ein Stern ist eine heiße, dichte Kugel, die in allen Farben leuchtet, eingehüllt in eine
           dünnere, kühlere äußere Schicht. Die Atome dieser Schicht nehmen ihre Wellenlängen aus dem
-          Licht. Vergleicht man die dunklen Linien mit den hellen Linien von Gasen im Labor, lässt
-          sich ablesen, welche Elemente dort sind. 1868 fand man im Spektrum der Sonne eine gelbe
+          Licht. Vergleicht man die dunklen Linien mit den hellen Linien von Gasen im Labor, lässt sich ablesen, welche Elemente dort vorkommen. 1868 fand man im Spektrum der Sonne eine gelbe
           Linie, die zu keinem bekannten Element passte. Das neue Element wurde nach der Sonne,
           <em> helios</em>, benannt: Helium. Auf der Erde fand man es erst 1895.
         </p>
 
         <h2>Woraus die Sterne bestehen</h2>
         <p>
-          Der Masse nach besteht die Sonne zu etwa 73 % aus Wasserstoff und zu 25 % aus Helium; alles
-          andere zusammen macht weniger als 2 % aus. Wasserstoff und das meiste Helium stammen aus
+          Der Masse nach besteht die Sonne zu etwa 73&nbsp;% aus Wasserstoff und zu 25&nbsp;% aus Helium; alles
+          andere zusammen macht weniger als 2&nbsp;% aus. Wasserstoff und das meiste Helium stammen aus
           den ersten Minuten des Universums. Fast alle schwereren Elemente wurden später im Inneren
           von Sternen aufgebaut und verstreut, als diese Sterne starben: der Kohlenstoff, der
           Sauerstoff und das Eisen im Periodensystem, und in uns.
         </p>
         <div className="callout note">
-          <span className="co-title">Eine starke Linie heißt nicht viel vom Element</span>
+          <span className="co-title">Eine starke Linie heißt nicht, dass viel vom Element da ist</span>
           <p>
             Wie dunkel eine Linie ist, hängt von der Temperatur des Sterns ebenso ab wie von der
-            Menge des Elements. Kalzium erzeugt zwei der stärksten Linien im Sonnenlicht, obwohl es
-            dort selten ist. Mengen zu bestimmen braucht Physik; herauszufinden, was vorhanden ist,
-            braucht nur einen Vergleich von Mustern.
+            Menge des Elements. Calcium erzeugt zwei der stärksten Linien im Sonnenlicht, obwohl es
+            dort selten ist. Um Mengen zu bestimmen, braucht man Physik; um herauszufinden, was vorhanden ist, genügt ein Vergleich von Mustern.
           </p>
         </div>
       </>
@@ -223,7 +217,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <ul>
             <li>Geh die sechs Gase durch. Bei welchen treffen alle Linien auf eine dunkle Linie im Stern?</li>
             <li>Stell deine Liste zusammen und prüfe sie.</li>
-            <li>Eine oder zwei Linien können zufällig passen. Woran unterscheidest du das von einem echten Fund?</li>
+            <li>Eine oder zwei Linien können zufällig passen. Wie unterscheidest du das von einem echten Fund?</li>
             <li>Probier einen anderen Stern.</li>
           </ul>
         </>
@@ -262,14 +256,14 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Woraus besteht die Sonne hauptsächlich?",
         choices: ["Aus Eisen und Nickel", "Aus Wasserstoff und Helium", "Aus Kohlenstoff und Sauerstoff", "Aus brennendem Kohlegas"],
         answer: 1,
-        explain: "Der Masse nach etwa 73 % Wasserstoff und 25 % Helium.",
+        explain: "Der Masse nach etwa 73\u00a0% Wasserstoff und 25\u00a0% Helium.",
       },
       {
-        q: "Ein Stern zeigt sehr starke Kalziumlinien. Was folgt daraus?",
+        q: "Ein Stern zeigt sehr starke Calciumlinien. Was folgt daraus?",
         choices: [
-          "Der Stern besteht hauptsächlich aus Kalzium",
+          "Der Stern besteht hauptsächlich aus Calcium",
           "Der Stern ist kälter als jeder andere Stern, der je vermessen wurde",
-          "Kalzium ist vorhanden; wie viel, hängt auch von der Temperatur ab",
+          "Calcium ist vorhanden; wie viel, hängt auch von der Temperatur ab",
           "Der Stern hat keinen Wasserstoff",
         ],
         answer: 2,
@@ -282,15 +276,15 @@ export const unit3De: Record<string, LessonContentDe> = {
   "the-hr-diagram": {
     Theory: () => (
       <>
-        <h2>Du stehst vor dem H-R-Diagramm</h2>
+        <h2>Du stehst vor dem Hertzsprung-Russell-Diagramm</h2>
         <p>
-          Die Halle des Himmels zeigt außerdem ein Hertzsprung-Russell-Diagramm. Zwischen 1911 und 1913 veröffentlichten Ejnar Hertzsprung und Henry Norris Russell unabhängig voneinander dieselbe Art von Darstellung, und seither ist sie das meistbenutzte Bild der Sternforschung.
+          Die „Hall of the Sky“ (Halle des Himmels) zeigt außerdem ein Hertzsprung-Russell-Diagramm, kurz HRD. Zwischen 1911 und 1913 veröffentlichten Ejnar Hertzsprung und Henry Norris Russell unabhängig voneinander dieselbe Art von Darstellung, und seither ist sie das meistbenutzte Bild der Sternforschung.
         </p>
 
         <h2>Zwei Zahlen je Stern</h2>
         <ul>
-          <li>Die <strong>Oberflächentemperatur</strong>, abgelesen an Farbe und Spektrum. Kühle Sterne mit 3.000 K leuchten orangerot, die Sonne mit 5.800 K gelblich weiß, Sterne über 10.000 K bläulich. Nach altem Brauch stehen die heißen Sterne <em>links</em>.</li>
-          <li>Die <strong>Leuchtkraft</strong>: die Leistung, die der Stern wirklich abgibt, mit der Sonne als 1. Man findet sie aus der Helligkeit, die wir sehen, und der Entfernung. Die Skala reicht von einem Zehntausendstel bis zu einer Million Sonnen und wird deshalb in Zehnerpotenzen gezeichnet.</li>
+          <li>Die <strong>Oberflächentemperatur</strong>, abgelesen an Farbe und Spektrum. Kühle Sterne mit 3.000&nbsp;K leuchten orangerot, die Sonne mit 5.800&nbsp;K gelblich weiß, Sterne über 10.000&nbsp;K bläulich. Nach altem Brauch stehen die heißen Sterne <em>links</em>.</li>
+          <li>Die <strong>Leuchtkraft</strong>: die Leistung, die der Stern wirklich abgibt, in Einheiten der Sonne (Sonne = 1). Man berechnet sie aus der Helligkeit, die wir sehen, und der Entfernung. Die Skala reicht von einem Zehntausendstel bis zu einer Million Sonnen und wird deshalb in Zehnerpotenzen gezeichnet.</li>
         </ul>
 
         <h2>Drei Gruppen</h2>
@@ -308,7 +302,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           L = R² × T⁴
-          <span className="note">mit L, R und T in Einheiten der Sonne (T der Sonne: 5.800 K). Ein Stern mit der Temperatur der Sonne und der 100-fachen Leuchtkraft hat den 10-fachen Radius.</span>
+          <span className="note">mit L, R und T in Einheiten der Sonne (T der Sonne: 5.800&nbsp;K). Ein Stern mit der Temperatur der Sonne und der 100-fachen Leuchtkraft hat den 10-fachen Radius.</span>
         </div>
 
         <h2>Die Masse entscheidet</h2>
@@ -316,8 +310,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           Wo ein Stern auf der Hauptreihe steht, hängt von seiner Masse ab. Mehr Masse bedeutet mehr
           Druck und Hitze im Kern und ein viel schnelleres Brennen: Bei Sternen wie der Sonne steigt
           die Leuchtkraft ungefähr mit der vierten Potenz der Masse. Ein Stern von zwei Sonnenmassen
-          leuchtet etwa 16-mal so hell, mit nur doppelt so viel Brennstoff, hält also etwa ein
-          Achtel so lange. Die Sonne hat etwa zehn Milliarden Jahre auf der Hauptreihe; die
+          leuchtet etwa 16-mal so hell, mit nur doppelt so viel Brennstoff, hält also nur etwa ein Achtel so lange durch. Die Sonne verbringt etwa zehn Milliarden Jahre auf der Hauptreihe; die
           massereichsten Sterne nur wenige Millionen.
         </p>
         <p>
@@ -334,7 +327,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <>
           <p>
             Das Diagramm zeigt ein Dutzend bekannter Sterne mit gerundeten Werten, die Hauptreihe als
-            Band und gestrichelte Linien gleichen Radius. Dein Modellstern ist eingekreist; neben dem
+            Band und gestrichelte Linien mit jeweils gleichem Radius. Dein Modellstern ist eingekreist; neben dem
             Diagramm ist er neben der Sonne gezeichnet. Der Weg nach der Hauptreihe ist eine Skizze,
             drei Stationen und keine Rechnung.
           </p>
@@ -349,7 +342,7 @@ export const unit3De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "Welche zwei Größen trägt das H-R-Diagramm gegeneinander auf?",
+        q: "Welche zwei Größen sind im Hertzsprung-Russell-Diagramm gegeneinander aufgetragen?",
         choices: [
           "Entfernung und Alter",
           "Masse und Geschwindigkeit",
@@ -357,7 +350,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Oberflächentemperatur und Leuchtkraft",
         ],
         answer: 3,
-        explain: "Die Temperatur waagrecht, heiß links; die Leuchtkraft nach oben.",
+        explain: "Die Temperatur waagerecht, heiß links; die Leuchtkraft nach oben.",
       },
       {
         q: "Was haben die Sterne der Hauptreihe gemeinsam?",
@@ -371,7 +364,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "Die Hauptreihe ist das lange, stabile Stadium der Wasserstofffusion. Die Sonne steht darauf.",
       },
       {
-        q: "Ein Stern ist kühl (3.500 K) und doch 100.000-mal so leuchtkräftig wie die Sonne. Was muss er sein?",
+        q: "Ein Stern ist kühl (3.500\u00a0K) und doch 100.000-mal so leuchtkräftig wie die Sonne. Was muss er sein?",
         choices: ["Sehr groß", "Sehr klein", "Uns sehr nah", "Sehr jung"],
         answer: 0,
         explain: "Eine kühle Oberfläche strahlt pro Quadratmeter wenig ab, es muss also eine riesige Oberfläche sein: ein Überriese.",
@@ -401,7 +394,7 @@ export const unit3De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Auf der Hauptreihe geht die Leuchtkraft ungefähr mit der vierten Potenz der Masse. Das Wievielfache der Sonnenleuchtkraft hat ein Stern von 2 Sonnenmassen?",
+        prompt: "Auf der Hauptreihe wächst die Leuchtkraft ungefähr mit der vierten Potenz der Masse. Das Wievielfache der Sonnenleuchtkraft hat ein Stern von 2 Sonnenmassen?",
         answer: 16,
         unit: "Sonnen",
         hint: "2 × 2 × 2 × 2.",
@@ -415,7 +408,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "R = √100 = 10.",
       },
       {
-        prompt: "Die Lebensdauer eines Sterns geht ungefähr wie Brennstoff durch Verbrauch, Masse ÷ Leuchtkraft. Die Sonne hält 10 Milliarden Jahre. Wie lange hält der Stern mit 2 Sonnenmassen und 16 Sonnenleuchtkräften?",
+        prompt: "Die Lebensdauer eines Sterns ist ungefähr Brennstoff durch Verbrauch, also Masse ÷ Leuchtkraft. Die Sonne hält 10 Milliarden Jahre. Wie lange hält der Stern mit 2 Sonnenmassen und 16 Sonnenleuchtkräften?",
         answer: 1.25,
         unit: "Milliarden Jahre",
         hint: "10 Milliarden Jahre × 2 ÷ 16.",
@@ -430,7 +423,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst wieder draußen, im Sonnenlicht</h2>
         <p>
-          Alles in der Halle des Himmels lässt sich mit dem ältesten Instrument der Astronomie
+          Alles in der „Hall of the Sky“ (Halle des Himmels) lässt sich mit dem ältesten Instrument der Astronomie
           nachprüfen: einem senkrechten Stab, dem <strong>Gnomon</strong>. Dieses Projekt braucht
           einen sonnigen Tag, etwa eine Stunde um die Mittagszeit und keine Ausrüstung außer einem
           Stab, einem ebenen Stück Boden, Kreide oder Steinchen und einem Maßband.
@@ -446,8 +439,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <h2>Die Idee</h2>
         <p>
           Die Sonne steht am höchsten, wenn sie die Nord-Süd-Linie überquert, am
-          <strong> wahren Mittag</strong>. In diesem Moment ist der Schatten am kürzesten. Der wahre
-          Mittag ist meist nicht um 12:00 Uhr auf der Uhr: Er hängt davon ab, wo du in deiner
+          <strong> wahren Mittag</strong>. In diesem Moment ist der Schatten am kürzesten. Der wahre Mittag fällt meist nicht auf 12:00 Uhr nach der Uhr: Er hängt davon ab, wo du in deiner
           Zeitzone bist, und von der Sommerzeit, und kann mehr als eine Stunde danebenliegen. Deshalb
           markierst du die Schattenspitze alle paar Minuten und nimmst den kürzesten Schatten.
         </p>
@@ -467,15 +459,15 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Die Sonne ist eine Scheibe von einem halben Grad Breite, die Spitze eines Schattens ist
           also unscharf. Ein Stab, der um ein Grad schief steht, verschiebt das Ergebnis um etwa ein
-          Grad. Mit Sorgfalt kommst du auf ein Grad an deine wahre Breite heran, das sind etwa
-          111 km auf dem Boden. Auch die Richtung des kürzesten Schattens ist eine Markierung wert:
+          Grad. Mit Sorgfalt kommst du bis auf ein Grad an deine wahre Breite heran, das sind etwa
+          111&nbsp;km auf dem Boden. Auch die Richtung des kürzesten Schattens ist eine Markierung wert:
           Sie zeigt genau nach Norden (auf der Nordhalbkugel außerhalb der Tropen), genauer als ein
           Kompass.
         </p>
         <p>
-          Um 240 v. Chr. nutzte Eratosthenes dieselbe Messung an zwei Orten zugleich, um die Größe
+          Um 240 v.&nbsp;Chr. nutzte Eratosthenes dieselbe Messung an zwei Orten zugleich, um die Größe
           der Erde zu bestimmen. Ein Grad Unterschied in der Mittagshöhe zwischen zwei Orten heißt,
-          dass sie in Nord-Süd-Richtung 111 km auseinanderliegen.
+          dass sie in Nord-Süd-Richtung 111&nbsp;km auseinanderliegen.
         </p>
       </>
     ),
@@ -486,12 +478,12 @@ export const unit3De: Record<string, LessonContentDe> = {
           <p>
             Gib den Tag ein, die Länge deines Stabs und die Länge des kürzesten Schattens. Das Labor
             liefert die Sonnenhöhe und die Breite, die daraus folgt. Stell auch deine wahre Breite
-            ein, dann zeigt das Diagramm die erwartete Mittagshöhe durchs Jahr und deine Messung als
+            ein, dann zeigt das Diagramm die erwartete Mittagshöhe im Jahreslauf und deine Messung als
             Linie.
           </p>
           <ul>
             <li>Vor dem Messen: Welchen Schatten sollte ein 1-m-Stab heute an deinem Wohnort werfen?</li>
-            <li>Nach dem Messen: Wie weit liegt deine Breite von der wahren entfernt?</li>
+            <li>Nach dem Messen: Wie weit liegt deine gemessene Breite von der wahren entfernt?</li>
             <li>Ändere die Schattenlänge um einen Zentimeter. Wie stark bewegt sich das Ergebnis?</li>
           </ul>
         </>

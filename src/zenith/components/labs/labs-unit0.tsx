@@ -296,6 +296,8 @@ const CONSTELLATIONS: Array<[string, number]> = [
 ];
 /** Latin three-letter abbreviation, the same in both languages: the zero-width space keeps "Leo" from being translated as a full name. */
 const abbr = (name: string) => `${name.slice(0, 3)}\u200b`;
+/** The full name in the reader's language with the abbreviation the rings use behind it: "Schlangenträger (Oph)". */
+const named = (name: string, tr: (s: string) => string) => `${tr(name)} (${name.slice(0, 3)})`;
 const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 /** Precession: the equinox slides once around the ecliptic in about 25,800 years. */
 const PRECESSION_YEARS = 25800;
@@ -378,8 +380,8 @@ export function ZodiacLab() {
     D.glow(ctx, sx, 174, 20, D.COL.sun, 0.5);
     D.disc(ctx, sx, 174, 8, D.COL.sun);
     D.label(ctx, `${ctl("Sun on")} ${fmtDate(doy, ctl)}`, clamp(sx, x0 + 70, x0 + w - 70), 284, { size: 13, color: D.COL.sun, maxW: 200 });
-    D.label(ctx, `${ctl("sign")}: ${ctl(SIGNS[sign])}`, 675, 330, { size: 15, color: D.COL.sky, bold: true, maxW: 380 });
-    D.label(ctx, `${ctl("constellation")}: ${ctl(CONSTELLATIONS[con][0])}`, 675, 358, { size: 15, color: D.COL.amber, bold: true, maxW: 380 });
+    D.label(ctx, `${ctl("sign")}: ${named(SIGNS[sign], ctl)}`, 675, 330, { size: 15, color: D.COL.sky, bold: true, maxW: 380 });
+    D.label(ctx, `${ctl("constellation")}: ${named(CONSTELLATIONS[con][0], ctl)}`, 675, 358, { size: 15, color: D.COL.amber, bold: true, maxW: 380 });
     D.label(ctx, "boundaries rounded to a degree; dates can be off by a day or two", 675, 404, { size: 11.5, color: D.COL.muted, maxW: 400 });
   };
 
@@ -402,11 +404,11 @@ export function ZodiacLab() {
       </Controls>
       <Readouts>
         <Readout label="Sun's ecliptic longitude" value={`${fmtNum(lon, 0)}°`} />
-        <Readout label="Astrological sign" value={SIGNS[sign]} />
-        <Readout label="Constellation behind the Sun" value={CONSTELLATIONS[con][0]} tone={same ? "good" : "amber"} />
+        <Readout label="Astrological sign" value={named(SIGNS[sign], t)} />
+        <Readout label="Constellation behind the Sun" value={named(CONSTELLATIONS[con][0], t)} tone={same ? "good" : "amber"} />
         <Readout label="Sign and constellation agree" value={same ? "yes" : "no"} />
         <Readout label="Signs have slipped against the stars of 2000 by" value={`${fmtNum(slip, 1)}°`} />
-        <Readout label="Spring equinox lies in" value={CONSTELLATIONS[equinoxIn][0]} />
+        <Readout label="Spring equinox lies in" value={named(CONSTELLATIONS[equinoxIn][0], t)} />
       </Readouts>
     </>
   );

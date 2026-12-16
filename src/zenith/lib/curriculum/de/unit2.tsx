@@ -7,16 +7,14 @@ export const unit2De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst im Westflügel, an den ersten Nischen</h2>
         <p>
-          Gegenüber der Halle des Auges, auf der anderen Seite der Rotunde, liegt die Halle des
-          Himmels. Sie hat Nischen zu Tag und Nacht, zu den Bahnen von Sonne und
+          Gegenüber der „Hall of the Eye“ (Halle des Auges), auf der anderen Seite der Rotunde, liegt die „Hall of the Sky“, die Halle des Himmels. Sie hat Nischen zu Tag und Nacht, zu den Bahnen von Sonne und
           Sternen und zu den Jahreszeiten. Wir nehmen die drei zusammen, denn ein Modell erklärt sie
           alle: die Kugel aus Ringen, die du auf dem Rasen gedreht hast.
         </p>
 
         <h2>Eine Drehung am Tag</h2>
         <p>
-          Die Erde dreht sich von West nach Ost. Wir stehen darauf und sehen den ganzen Himmel
-          andersherum drehen, um den Himmelspol, und jeder Stern zieht einen Kreis um diesen Pol.
+          Die Erde dreht sich von West nach Ost. Wir stehen darauf und sehen, wie sich der ganze Himmel andersherum dreht, um den Himmelspol, und jeder Stern zieht einen Kreis um diesen Pol.
           Wie viel von jedem Kreis über dem Horizont liegt, hängt davon ab, wo der Stern steht und
           wo du stehst:
         </p>
@@ -50,7 +48,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Es ist die Neigung, nicht der Abstand</h2>
         <p>
           Tatsächlich ist die Erde der Sonne Anfang Januar am nächsten, mitten im Winter der
-          Nordhalbkugel, und der Abstand schwankt nur um etwa 3 %. Die Jahreszeiten kommen von der
+          Nordhalbkugel, und der Abstand schwankt nur um etwa 3&nbsp;%. Die Jahreszeiten kommen von der
           Neigung der Achse, die im Raum immer in dieselbe Richtung zeigt, während die Erde umläuft.
           Im Juni neigt sich das Nordende zur Sonne hin, im Dezember von ihr weg. Deshalb sind die
           Jahreszeiten auf der Südhalbkugel auch vertauscht.
@@ -72,7 +70,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <>
           <p>
             Links siehst du die Kuppel des Himmels über einem flachen Horizont, von außen
-            betrachtet; rechts die geneigte Erde auf ihrer Bahn am selben Datum und die Stunden mit
+            betrachtet; rechts die geneigte Erde auf ihrer Bahn zum selben Datum und die Stunden mit
             Tageslicht als Balken.
           </p>
           <ul>
@@ -94,7 +92,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Weil der Mond den Himmel mitzieht",
         ],
         answer: 2,
-        explain: "Die Erde dreht sich von West nach Ost; wir sehen den Himmel andersherum um den Himmelspol drehen.",
+        explain: "Die Erde dreht sich von West nach Ost; wir sehen, wie sich der Himmel andersherum um den Himmelspol dreht.",
       },
       {
         q: "Was ist die Hauptursache der Jahreszeiten?",
@@ -162,7 +160,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst an den Nischen zum Mond</h2>
         <p>
-          Weiter hinten in der Halle des Himmels folgen die Mondphasen und die Finsternisse. Beide
+          Weiter hinten in der „Hall of the Sky“ (Halle des Himmels) folgen die Mondphasen und die Finsternisse. Beide
           ergeben sich aus einer Anordnung: einer Lampe, einer Kugel, die dich umkreist, und deinem
           eigenen Kopf.
         </p>
@@ -198,9 +196,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           Bei einer <strong>Sonnenfinsternis</strong> zieht der Neumond genau zwischen Sonne und Erde
           hindurch, und sein Schatten fällt auf einen Streifen der Erde. Bei einer
           <strong> Mondfinsternis</strong> läuft der Vollmond durch den Schatten der Erde. Ein
-          Schatten hat zwei Teile: den dunklen Kern, die <strong>Umbra</strong> (Kernschatten), wo die
-          Sonne ganz verdeckt ist, und darum die <strong>Penumbra</strong> (Halbschatten), wo sie
-          teilweise verdeckt ist. Durch einen bemerkenswerten Zufall erscheinen Sonne und Mond an
+          Schatten hat zwei Teile: den dunklen <strong>Kernschatten</strong> (Umbra), in dem die Sonne ganz verdeckt ist, und darum herum den <strong>Halbschatten</strong> (Penumbra), in dem sie teilweise verdeckt ist. Durch einen bemerkenswerten Zufall erscheinen Sonne und Mond an
           unserem Himmel fast gleich groß, etwa ein halbes Grad, sodass der Mond die Sonne gerade
           eben bedecken kann.
         </p>
@@ -209,9 +205,8 @@ export const unit2De: Record<string, LessonContentDe> = {
         <p>
           Die Mondbahn ist um etwa 5,1° gegen die Ebene der Erdbahn geneigt. Bei den meisten Neu- und
           Vollmonden zieht der Mond deshalb über oder unter der Linie von der Sonne zur Erde vorbei,
-          um bis zu das Zehnfache seiner eigenen Breite, und die Schatten gehen daneben. Die beiden
-          Bahnen schneiden sich entlang der <strong>Knotenlinie</strong>. Nur wenn ein Neu- oder
-          Vollmond nahe an einem Knoten eintritt, gibt es eine Finsternis. Die Knotenlinie zeigt in
+          um bis zum Zehnfachen seiner eigenen Breite, und die Schatten gehen daneben. Die beiden
+          Bahnen schneiden sich entlang der <strong>Knotenlinie</strong>. Nur wenn ein Neu- oder Vollmond nahe einem Knoten eintritt, gibt es eine Finsternis. Die Knotenlinie zeigt in
           etwas weniger als einem Jahr zweimal zur Sonne (alle 173 Tage), und so kommen Finsternisse
           in Zeiten, die etwa ein halbes Jahr auseinanderliegen.
         </p>
@@ -232,7 +227,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <>
           <p>
             Das linke Feld zeigt die Mondbahn von oben, mit Sonnenlicht von links; das rechte die
-            Phase und, nahe Neu- und Vollmond, in Nahaufnahme den Mond, wie er an der Sonne oder am
+            Phase und, um Neu- und Vollmond herum, in Nahaufnahme den Mond, wie er an der Sonne oder am
             Erdschatten vorbeizieht. Der Tagesregler reicht über zwölf Monate. Die Größen sind
             Mittelwerte, und die Mondbahn ist als Kreis gerechnet.
           </p>
@@ -259,7 +254,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       },
       {
         q: "Wann etwa geht der Vollmond auf?",
-        choices: ["Bei Sonnenuntergang", "Um Mitternacht", "Bei Sonnenaufgang", "Am Mittag"],
+        choices: ["Bei Sonnenuntergang", "Um Mitternacht", "Bei Sonnenaufgang", "Mittags"],
         answer: 0,
         explain: "Der Vollmond steht der Sonne gegenüber und kommt herauf, wenn sie untergeht.",
       },
@@ -281,7 +276,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Meist zieht der Mond über oder unter der Linie Sonne–Erde vorbei. Nur nahe einem Knoten treffen die Schatten.",
       },
       {
-        q: "Was ist die Umbra?",
+        q: "Was ist der Kernschatten (die Umbra)?",
         choices: [
           "Der helle Ring, der während einer Finsternis um die Sonne zu sehen ist",
           "Der Teil eines Schattens, in dem die Sonne ganz verdeckt ist",
@@ -289,7 +284,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Der Weg des Mondes über den Himmel",
         ],
         answer: 1,
-        explain: "In der Umbra ist die Lichtquelle ganz verdeckt, in der Penumbra nur zum Teil.",
+        explain: "Im Kernschatten ist die Lichtquelle ganz verdeckt, im Halbschatten (der Penumbra) nur zum Teil.",
       },
     ],
   },
@@ -301,14 +296,14 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Du stehst an der Nische zu den Gezeiten</h2>
         <p>
           Von der Sternwarte aus ist im Südwesten der Pazifik zu sehen. Sein Spiegel steigt und
-          fällt zweimal am Tag, und diese Nische der Halle des Himmels verbindet den Rhythmus mit dem
+          fällt zweimal am Tag, und diese Nische der „Hall of the Sky“ (Halle des Himmels) verbindet den Rhythmus mit dem
           Mond.
         </p>
 
-        <h2>Ein Unterschied im Zug</h2>
+        <h2>Ein Unterschied in der Anziehung</h2>
         <p>
           Die Schwerkraft nimmt mit dem Abstand ab. Die Seite der Erde, die dem Mond zugewandt ist,
-          wird etwas stärker gezogen als der Erdmittelpunkt, die abgewandte Seite etwas schwächer.
+          wird etwas stärker angezogen als der Erdmittelpunkt, die abgewandte Seite etwas schwächer.
           Verglichen mit dem Mittelpunkt wird die nahe Seite zum Mond hingezogen, und die ferne
           bleibt zurück. Das Ergebnis ist eine Dehnung entlang der Linie zum Mond:
           <strong> zwei Flutberge</strong>, einer unter dem Mond und einer auf der Gegenseite.
@@ -323,14 +318,13 @@ export const unit2De: Record<string, LessonContentDe> = {
 
         <h2>Der Anteil der Sonne</h2>
         <p>
-          Die Sonne zieht an der Erde weit stärker als der Mond, aber Gezeiten entstehen aus dem
-          <em> Unterschied</em> des Zugs quer über die Erde, und dieser Unterschied fällt mit der
-          dritten Potenz des Abstands. Die Sonne ist so weit entfernt, dass ihre Gezeit etwas weniger
-          als halb so groß ist wie die des Mondes: etwa 46 %.
+          Die Sonne zieht die Erde weit stärker an als der Mond, aber Gezeiten entstehen aus dem
+          <em> Unterschied</em> der Anziehung zwischen den beiden Seiten der Erde, und dieser Unterschied nimmt mit der dritten Potenz des Abstands ab. Die Sonne ist so weit entfernt, dass ihre Gezeit etwas weniger
+          als halb so groß ist wie die des Mondes: etwa 46&nbsp;%.
         </p>
         <ul>
           <li>Bei Neumond und Vollmond stehen Sonne, Erde und Mond in einer Linie. Die beiden Gezeiten addieren sich: <strong>Springtiden</strong>, mit hohem Hochwasser und niedrigem Niedrigwasser. (Mit dem Frühling hat das Wort nichts zu tun.)</li>
-          <li>Im ersten und letzten Viertel steht der Mond im rechten Winkel zur Sonne. Die Sonnengezeit füllt das Niedrigwasser des Mondes zum Teil auf: <strong>Nipptiden</strong>, mit kleinem Tidenhub.</li>
+          <li>Im ersten und letzten Viertel steht der Mond im rechten Winkel zur Sonne. Die Gezeit der Sonne füllt das Niedrigwasser der Mondgezeit zum Teil auf: <strong>Nipptiden</strong>, mit kleinem Tidenhub.</li>
         </ul>
         <div className="formula">
           Hub bei Springtide : Hub bei Nipptide ≈ (1 + 0,46) : (1 − 0,46) ≈ 2,7 : 1
@@ -355,8 +349,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Das linke Feld zeigt die Erde von oberhalb ihres Pols, mit gewaltig überhöhten
-            Flutbergen. Das rechte zeigt den Wasserstand an einer Küste über zwei Tage und den
+            Das linke Feld zeigt die Erde von oberhalb ihres Pols, mit stark überhöhten Flutbergen. Das rechte zeigt den Wasserstand an einer Küste über zwei Tage und den
             täglichen Tidenhub über einen Monat. Unsere Küste hat eine Mondgezeit von einem Meter
             nach oben und unten; das Modell ist die Gleichgewichtsgezeit.
           </p>
@@ -373,19 +366,19 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Warum gibt es zwei Flutberge und nicht einen?",
         choices: [
-          "Weil der Mond die nahe Seite stärker und die ferne schwächer zieht als den Erdmittelpunkt",
+          "Weil der Mond die nahe Seite stärker und die ferne schwächer anzieht als den Erdmittelpunkt",
           "Weil die Sonne den zweiten macht",
           "Weil die Erddrehung das Wasser auf der dem Mond abgewandten Seite nach außen schleudert, und zwar nur dort",
           "Weil der Mond die Erde zweimal am Tag umkreist",
         ],
         answer: 0,
-        explain: "Gezeiten entstehen aus dem Unterschied des Zugs quer über die Erde; er dehnt sie entlang der Linie zum Mond.",
+        explain: "Gezeiten entstehen aus dem Unterschied der Anziehung zwischen den beiden Seiten der Erde; er dehnt sie entlang der Linie zum Mond.",
       },
       {
         q: "Wie lange dauert es etwa von einem Hochwasser zum nächsten?",
         choices: ["6 Stunden", "24 Stunden", "12 Stunden 25 Minuten", "29,5 Tage"],
         answer: 2,
-        explain: "Ein Ort kommt nach 24 h 50 min wieder unter den Mond und passiert in dieser Zeit zwei Flutberge.",
+        explain: "Ein Ort kommt nach 24\u00a0h 50\u00a0min wieder unter den Mond und passiert in dieser Zeit zwei Flutberge.",
       },
       {
         q: "Wann treten Springtiden auf?",
@@ -399,15 +392,15 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Stehen Sonne, Erde und Mond in einer Linie, addieren sich die beiden Gezeiten. Das geschieht zweimal im Monat.",
       },
       {
-        q: "Die Sonne zieht viel stärker an der Erde als der Mond. Warum ist ihre Gezeit kleiner?",
+        q: "Die Sonne zieht die Erde viel stärker an als der Mond. Warum ist ihre Gezeit kleiner?",
         choices: [
           "Weil die Sonne aus Gas besteht",
-          "Weil Gezeiten vom Unterschied des Zugs quer über die Erde abhängen, und der ist bei einem sehr fernen Körper klein",
+          "Weil Gezeiten vom Unterschied der Anziehung zwischen den beiden Seiten der Erde abhängen, und der ist bei einem sehr fernen Körper klein",
           "Weil das Sonnenlicht das Wasser zurückdrückt",
           "Weil die Sonne nachts auf der anderen Seite der Erde steht und deshalb nur den halben Tag lang und viel schwächer am Wasser zieht",
         ],
         answer: 1,
-        explain: "Die Gezeitenwirkung fällt mit der dritten Potenz des Abstands; die der Sonne beträgt etwa 46 % der des Mondes.",
+        explain: "Die Gezeitenwirkung nimmt mit der dritten Potenz des Abstands ab; die der Sonne beträgt etwa 46\u00a0% der des Mondes.",
       },
       {
         q: "Warum kann die wirkliche Gezeit an einer Küste so stark vom einfachen Bild der zwei Flutberge abweichen?",

@@ -7,7 +7,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst am oberen Ende eines langen Gangs</h2>
         <p>
-          Die Cosmic Connection ist ein etwa 150 Fuß langer Gang, rund 46 Meter, der das alte
+          Die „Cosmic Connection“ (kosmische Verbindung) ist ein etwa 150 Fuß langer Gang, rund 46 Meter, der das alte
           Gebäude mit den unterirdisch angebauten Ausstellungshallen verbindet. An ihm entlang ist
           die Geschichte des Universums vom Urknall bis heute ausgelegt, und die schiere Länge der
           Zeit wird mit Hunderten von Schmuckstücken mit astronomischen Motiven sichtbar gemacht.
@@ -21,7 +21,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           das
         </p>
         <div className="formula">
-          13,8 Milliarden Jahre ÷ 46 m = 300 Millionen Jahre pro Meter
+          13,8 Milliarden Jahre ÷ 46&nbsp;m = 300 Millionen Jahre pro Meter
           <span className="note">oder 300.000 Jahre pro Millimeter</span>
         </div>
         <p>
@@ -62,8 +62,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Geh auf dem linearen Maßstab vom Urknall bis heute. Wo liegt die zeitliche Mitte des Wegs?</li>
-            <li>Wie weit vor dem Ende sterben die Dinosaurier in einem Gang von 46 m aus? Und in einem von einem Kilometer?</li>
-            <li>Wie viel Zeit überdeckt ein Schritt von 70 cm?</li>
+            <li>Wie weit vor dem Ende sterben die Dinosaurier in einem Gang von 46&nbsp;m aus? Und in einem von einem Kilometer?</li>
+            <li>Wie viel Zeit überdeckt ein Schritt von 70&nbsp;cm?</li>
             <li>Schalte auf den logarithmischen Maßstab um. Was hat er gewonnen, was verloren?</li>
           </ul>
         </>
@@ -85,13 +85,13 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Nach etwa zwei Dritteln des Wegs",
         ],
         answer: 3,
-        explain: "4,6 von 13,8 Milliarden Jahren vor dem Ende: ein Drittel vor dem Ende, zwei Drittel nach dem Anfang.",
+        explain: "Vor 4,6 von 13,8 Milliarden Jahren: ein Drittel vor dem Ende, also zwei Drittel nach dem Anfang.",
       },
       {
         q: "Bei 300 Millionen Jahren pro Meter: Wie weit vor dem Ende sterben die Dinosaurier aus (vor 66 Millionen Jahren)?",
-        choices: ["22 cm", "2,2 m", "6,6 m", "2 mm"],
+        choices: ["22\u00a0cm", "2,2\u00a0m", "6,6\u00a0m", "2\u00a0mm"],
         answer: 0,
-        explain: "66 ÷ 300 = 0,22 m.",
+        explain: "66 ÷ 300 = 0,22\u00a0m.",
       },
       {
         q: "Wie wird das Alter des Sonnensystems gemessen?",
@@ -113,7 +113,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Er läuft rückwärts",
         ],
         answer: 1,
-        explain: "Gleiche Schritte verzehnfachen. Jüngere Ereignisse rücken auseinander, und die wahren Verhältnisse verschwinden.",
+        explain: "Jeder gleich lange Schritt verzehnfacht die Zeit. Jüngere Ereignisse rücken auseinander, und die wahren Verhältnisse verschwinden.",
       },
     ],
   },
@@ -124,7 +124,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst auf der Empore</h2>
         <p>
-          Die Empore „Edge of Space“ überblickt die große Halle darunter. Ihr Thema ist, was uns aus
+          Von der Empore „Edge of Space“ (Rand des Weltraums) überblickt man die große Halle darunter. Ihr Thema ist, was uns aus
           der näheren Umgebung im All erreicht. Zu ihren Exponaten gehören Meteorite und ein
           Simulator für Asteroideneinschläge. Wie der echte Simulator arbeitet, steht nicht in
           unseren Quellen; das Labor unten ist unser eigenes.
@@ -137,8 +137,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           <li>Ein <strong>Meteorit</strong> ist, was den Boden erreicht.</li>
         </ul>
         <p>
-          Die meisten Meteorite sind Bruchstücke von Asteroiden. Etwa 94 % derer, deren Fall
-          beobachtet wurde, sind aus Stein, etwa 5 % aus Eisen und Nickel, der Rest ist ein Gemisch.
+          Die meisten Meteorite sind Bruchstücke von Asteroiden. Etwa 94&nbsp;% derer, deren Fall
+          beobachtet wurde, sind aus Gestein, etwa 5&nbsp;% aus Eisen und Nickel, der Rest ist ein Gemisch.
           Eisenmeteorite sind schwer, ziehen einen Magneten an und sehen gewöhnlichen Steinen so
           unähnlich, dass man sie weit häufiger findet, als es ihrem Anteil entspricht. Einige
           seltene Meteorite wurden durch Einschläge vom Mond und vom Mars losgeschlagen.
@@ -146,7 +146,7 @@ export const unit5De: Record<string, LessonContentDe> = {
 
         <h2>Auf das Tempo kommt es an</h2>
         <p>
-          Alles, was aus großer Ferne auf die Erde fällt, kommt mit mindestens 11 km/s an und typischerweise eher mit 20 km/s, weit schneller als jede Kugel. Die
+          Alles, was aus großer Ferne auf die Erde fällt, kommt mit mindestens 11&nbsp;km/s an und typischerweise eher mit 20&nbsp;km/s, weit schneller als jede Gewehrkugel. Die
           Bewegungsenergie wächst mit dem Quadrat der Geschwindigkeit.
         </p>
         <div className="formula">
@@ -154,24 +154,24 @@ export const unit5De: Record<string, LessonContentDe> = {
           <span className="note">m in Kilogramm, v in Metern pro Sekunde, E in Joule. Eine Megatonne TNT sind 4,2 × 10¹⁵ J.</span>
         </div>
         <p>
-          Bei 17 km/s trägt jedes Kilogramm etwa 35-mal so viel Energie wie ein Kilogramm TNT. Der
+          Bei 17&nbsp;km/s trägt jedes Kilogramm etwa 35-mal so viel Energie wie ein Kilogramm TNT. Der
           Körper gräbt kein Loch wie eine Schaufel: Er kommt innerhalb seiner eigenen Länge zum
           Stehen, und seine Energie wird frei wie bei einer Explosion. Deshalb sind Einschlagkrater
-          rund, auch wenn der Körper schräg ankommt, und deshalb sind sie um ein Vielfaches breiter als der Körper: beim Meteor Crater etwa 24-mal.
+          rund, auch wenn der Körper schräg ankommt, und deshalb sind sie ein Vielfaches so breit wie der Körper: beim Meteor Crater etwa 24-mal so breit.
         </p>
 
         <h2>Die Luft als Schild</h2>
         <p>
           Kleine Körper erreichen den Boden nie mit vollem Tempo. Der Druck der Luft vor ihnen
-          zerbricht Steinkörper von bis zu einigen zehn Metern in mehreren Kilometern Höhe. 1908 explodierte ein solcher Körper von 50 bis 60 Metern Durchmesser über dem Gebiet der Tunguska in Sibirien und legte den Wald
+          zerbricht Gesteinskörper von bis zu einigen Dutzend Metern in mehreren Kilometern Höhe. 1908 explodierte ein solcher Körper von 50 bis 60 Metern Durchmesser über dem Gebiet der Tunguska in Sibirien und legte den Wald
           auf etwa 2.000 Quadratkilometern um, ohne einen Krater zu hinterlassen. Eisen hält besser
-          zusammen: Den Meteor Crater in Arizona, 1,2 km breit, schlug vor etwa 50.000 Jahren ein
+          zusammen: Den Meteor Crater in Arizona, 1,2&nbsp;km breit, schlug vor etwa 50.000 Jahren ein
           Eisenkörper von etwa 50 Metern Durchmesser.
         </p>
         <p>
-          Große Einschläge sind selten. Körper von der Größe des Tunguska-Körpers kommen einmal in einigen hundert bis wenigen tausend Jahren (die Schätzungen gehen weit auseinander), Körper von einem Kilometer etwa alle halbe Million Jahre. Der Körper, der vor 66 Millionen
-          Jahren das Zeitalter der Dinosaurier beendete, war etwa 10 km groß und hinterließ den
-          Chicxulub-Krater in Mexiko, 180 bis 200 km breit.
+          Große Einschläge sind selten. Körper von der Größe des Tunguska-Körpers kommen einmal in einigen Hundert bis wenigen Tausend Jahren (die Schätzungen gehen weit auseinander), Körper von einem Kilometer etwa alle halbe Million Jahre. Der Körper, der vor 66 Millionen
+          Jahren das Zeitalter der Dinosaurier beendete, war etwa 10&nbsp;km groß und hinterließ den
+          Chicxulub-Krater in Mexiko, 180 bis 200&nbsp;km breit.
         </p>
       </>
     ),
@@ -182,13 +182,13 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Wähle einen Körper, sein Tempo und seinen Winkel. Das linke Feld zeigt den Körper und
             seinen Krater im selben Maßstab, das rechte seine Energie auf einer Leiter aus
-            Zehnerpotenzen. Die Kratergrößen folgen einer Potenzregel, wie man sie für Einschläge in Gestein benutzt; ihre Konstante ist so gewählt, dass der Fall des Meteor Crater (Eisen, 50 m, etwa 13 km/s, unter 45°) nahe bei 1,2 km herauskommt. Nimm das Ergebnis als Größenordnung: Die Anzeige ist auf eine Ziffer gerundet, und für kilometergroße Körper greift die Regel zu kurz, weil sehr große Krater einstürzen und sich dabei weiten. Die Regel für das Zerbrechen in der Luft ist grob.
+            Zehnerpotenzen. Die Kratergrößen folgen einer Potenzregel, wie man sie für Einschläge in Gestein benutzt; ihre Konstante ist so gewählt, dass der Fall des Meteor Crater (Eisen, 50&nbsp;m, etwa 13&nbsp;km/s, unter 45°) nahe bei 1,2&nbsp;km herauskommt. Nimm das Ergebnis als Größenordnung: Die Anzeige ist auf eine Ziffer gerundet, und für kilometergroße Körper greift die Regel zu kurz, weil sehr große Krater einstürzen und sich dabei weiten. Die Regel für das Zerbrechen in der Luft ist grob.
           </p>
           <ul>
-            <li>Nimm Eisen, 50 m, etwa 13 km/s. Wie passt der Krater zum Meteor Crater?</li>
+            <li>Nimm Eisen, 50&nbsp;m, etwa 13&nbsp;km/s. Wie passt der Krater zum Meteor Crater?</li>
             <li>Verdopple das Tempo. Um welchen Faktor wächst die Energie? Und der Krater?</li>
-            <li>Tausche Stein gegen Eis derselben Größe und dann gegen Eisen.</li>
-            <li>Wie groß muss ein Steinkörper sein, damit er in unserem Modell ganz den Boden erreicht?</li>
+            <li>Tausche Gestein gegen Eis derselben Größe und dann gegen Eisen.</li>
+            <li>Wie groß muss ein Gesteinskörper sein, damit er in unserem Modell unzerbrochen den Boden erreicht?</li>
           </ul>
         </>
       ),
@@ -207,9 +207,9 @@ export const unit5De: Record<string, LessonContentDe> = {
       },
       {
         q: "Woraus bestehen die meisten Meteorite, deren Fall beobachtet wird?",
-        choices: ["Aus Stein", "Aus Eisen", "Aus Eis", "Aus Glas"],
+        choices: ["Aus Gestein", "Aus Eisen", "Aus Eis", "Aus Glas"],
         answer: 0,
-        explain: "Etwa 94 % sind Steinmeteorite. Eisen ist leichter zu erkennen und wird deshalb öfter gefunden, als es fällt.",
+        explain: "Etwa 94\u00a0% sind Steinmeteorite. Eisen ist leichter zu erkennen und wird deshalb öfter gefunden, als es fällt.",
       },
       {
         q: "Ein Körper schlägt mit doppelter Geschwindigkeit ein. Wie ändert sich seine Bewegungsenergie?",
@@ -237,29 +237,29 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Der Krater ist seither von einem See aufgefüllt worden",
         ],
         answer: 2,
-        explain: "Ein Steinkörper von etwa fünfzig Metern wird vom Luftdruck zerrissen. Die Druckwelle erreichte den Boden, der Körper nicht.",
+        explain: "Ein Gesteinskörper von etwa fünfzig Metern wird vom Druck der Luft zerrissen. Die Druckwelle erreichte den Boden, der Körper nicht.",
       },
     ],
     problems: [
       {
-        prompt: "Ein Meteoroid von 1.000 kg trifft mit 20 km/s auf die Luft. Wie groß ist seine Bewegungsenergie in Milliarden Joule (GJ)?",
+        prompt: "Ein Meteoroid von 1.000\u00a0kg trifft mit 20\u00a0km/s auf die Luft. Wie groß ist seine Bewegungsenergie in Milliarden Joule (GJ)?",
         answer: 200,
         unit: "GJ",
         hint: "E = ½ × m × v² mit v = 20.000 m/s.",
-        explain: "½ × 1.000 × 20.000² = 2 × 10¹¹ J = 200 GJ.",
+        explain: "½ × 1.000 × 20.000² = 2 × 10¹¹ J = 200\u00a0GJ.",
       },
       {
-        prompt: "Eine Eisenkugel von 50 m Durchmesser hat ein Volumen von etwa 65.400 m³. Eisenmeteorite haben eine Dichte von etwa 7.800 kg/m³. Wie groß ist ihre Masse in Millionen Tonnen?",
+        prompt: "Eine Eisenkugel von 50\u00a0m Durchmesser hat ein Volumen von etwa 65.400\u00a0m³. Eisenmeteorite haben eine Dichte von etwa 7.800\u00a0kg/m³. Wie groß ist ihre Masse in Millionen Tonnen?",
         answer: 0.51,
         unit: "Mio. t",
-        hint: "Masse = Volumen × Dichte; 1 Tonne = 1.000 kg.",
-        explain: "65.400 × 7.800 = 5,1 × 10⁸ kg = 510.000 t = 0,51 Millionen Tonnen.",
+        hint: "Masse = Volumen × Dichte; 1 Tonne = 1.000\u00a0kg.",
+        explain: "65.400 × 7.800 = 5,1 × 10⁸ kg = 510.000\u00a0t = 0,51 Millionen Tonnen.",
       },
       {
-        prompt: "Der Meteor Crater ist 1.200 m breit, und der Körper war etwa 50 m groß. Wievielmal breiter als der Körper ist der Krater?",
+        prompt: "Der Meteor Crater ist 1.200\u00a0m breit, und der Körper war etwa 50\u00a0m groß. Wievielmal so breit wie der Körper ist der Krater?",
         answer: 24,
         unit: "-mal",
-        hint: "Teile die beiden Breiten.",
+        hint: "Teile die Breite des Kraters durch die des Körpers.",
         explain: "1.200 ÷ 50 = 24.",
       },
     ],
@@ -317,7 +317,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <span className="co-title">Weiter oben sind es mehr</span>
           <p>
             Die Luft schluckt einen Teil der Schauer, die Zahl der Myonen wächst also mit der Höhe.
-            Im Labor verwenden wir eine eigene grobe Regel: einen Faktor 2,7 je 5 km. Gemessene Werte
+            Im Labor verwenden wir eine eigene grobe Regel: einen Faktor 2,7 je 5&nbsp;km. Gemessene Werte
             hängen von Energie und Richtung ab.
           </p>
         </div>
@@ -328,8 +328,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Ein Blick von oben in eine Nebelkammer. Jeder Blick ist ein neuer, per Startwert
-            erzeugter Satz von Spuren, und eine davon ist markiert.
+            Ein Blick von oben in eine Nebelkammer. Jeder Blick zeigt einen neuen, aus einem Startwert erzeugten Satz von Spuren, und eine davon ist markiert.
           </p>
           <ul>
             <li>Benenne die markierte Spur nach ihrem Aussehen, zehnmal hintereinander.</li>
@@ -363,7 +362,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         explain: "Alphateilchen sind schwer und doppelt geladen: Sie ionisieren stark und bleiben nach wenigen Zentimetern stecken.",
       },
       {
-        q: "Was sind die meisten Teilchen der kosmischen Strahlung, die den Boden erreichen?",
+        q: "Was sind die meisten Teilchen aus der kosmischen Strahlung, die den Boden erreichen?",
         choices: ["Protonen", "Alphateilchen", "Lichtteilchen (Photonen)", "Myonen"],
         answer: 3,
         explain: "Die ursprünglichen Kerne treffen hoch oben auf die Luft; von den Schauern, die sie auslösen, erreichen vor allem Myonen die Meereshöhe.",
@@ -406,8 +405,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Eine Drehung pro Umlauf</h2>
         <p>
           Der Mond dreht sich genau einmal um seine Achse, während er einmal um die Erde läuft: in
-          27,3 Tagen. Das ist kein Zufall. Die Erde hob im Körper des jungen Mondes Gezeiten, und
-          deren Reibung bremste seine Drehung, bis uns für immer dieselbe Seite zugewandt war. Das
+          27,3 Tagen. Das ist kein Zufall. Die Erde rief im Körper des jungen Mondes Gezeiten hervor, und deren Reibung bremste seine Drehung, bis uns für immer dieselbe Seite zugewandt war. Das
           nennt man <strong>gebundene Rotation</strong>, und fast alle großen Monde des Sonnensystems
           sind auf dieselbe Weise gebunden.
         </p>
@@ -442,8 +440,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           beiden Seiten aus dem Takt, und wir sehen abwechselnd ein wenig um den östlichen und den
           westlichen Rand herum. Die Bahn ist außerdem gegen den Mondäquator geneigt, sodass wir
           abwechselnd über den Nordpol und den Südpol blicken. Dieses langsame Nicken heißt
-          <strong> Libration</strong>. Über die Zeit zusammengenommen zeigt es uns 59 % der
-          Oberfläche. Die übrigen 41 % sind von der Erde aus gar nicht zu sehen.
+          <strong> Libration</strong>. Über lange Zeit zusammengenommen zeigt es uns 59&nbsp;% der Oberfläche. Die übrigen 41&nbsp;% sind von der Erde aus gar nicht zu sehen.
         </p>
       </>
     ),
@@ -457,7 +454,7 @@ export const unit5De: Record<string, LessonContentDe> = {
             zeigt den Mond auf seiner Bahn mit einer Marke an einer Stelle seiner Oberfläche.
           </p>
           <ul>
-            <li>Finde auf der Vorderseite das Meer der Ruhe (Mare Tranquillitatis), Tycho und Kopernikus.</li>
+            <li>Finde auf der Vorderseite das Meer der Ruhe (Mare Tranquillitatis), Tycho und Copernicus.</li>
             <li>Dreh den Globus auf die Rückseite. Was ist anders?</li>
             <li>Lass im Blick von der Erde einen Monat ablaufen und beobachte den Rand. Welche Formation nahe dem Rand kommt und geht?</li>
             <li>Wie viel von der Oberfläche hast du nach einem Monat gesehen? Schalte dann die Drehung des Mondes aus.</li>
@@ -495,8 +492,8 @@ export const unit5De: Record<string, LessonContentDe> = {
         explain: "Bei Neumond steht die Sonne von der Erde aus gesehen hinter dem Mond und beleuchtet die von uns abgewandte Seite.",
       },
       {
-        q: "Wie viel von der Mondoberfläche ist von der Erde aus über die Zeit zu sehen?",
-        choices: ["Genau 50 %", "Etwa 41 %", "Etwa 59 %", "100 %"],
+        q: "Wie viel von der Mondoberfläche ist von der Erde aus im Lauf der Zeit zu sehen?",
+        choices: ["Genau 50\u00a0%", "Etwa 41\u00a0%", "Etwa 59\u00a0%", "100\u00a0%"],
         answer: 2,
         explain: "Die Libration lässt uns abwechselnd ein wenig um jeden Rand blicken.",
       },

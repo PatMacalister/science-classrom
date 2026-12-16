@@ -36,6 +36,8 @@ const clean = (s) =>
   s
     .replace(/\\"/g, '"')
     .replace(/\\n/g, " ")
+    // a "\u00a0" escape is scraped as six characters; it stands for a (non-breaking) space
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/\s+/g, " ")
     .trim();
 

@@ -7,31 +7,30 @@ export const unit6De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst ganz unten im Gebäude</h2>
         <p>
-          Die Halle „Gunther Depths of Space“ ist die untere Ebene der Sternwarte. Sie zeigt
+          Die Halle „Gunther Depths of Space“ (Depths of Space: Tiefen des Weltraums) ist die untere Ebene der Sternwarte. Sie zeigt
           maßstäbliche Modelle der Planeten, Pluto eingeschlossen. Ihre Größen sind an einer Sonne
           gemessen, die so groß ist wie einer der Theatersäle des Hauses: Sein Durchmesser steht für
           den der Sonne. Unter jedem Modell stehen Angaben zum Planeten und eine Waage, die zeigt,
           was du dort wiegen würdest.
         </p>
         <p>
-          Draußen ist ein zweites Modell in den Gehweg vor dem Gebäude eingelassen. Dort ist der
-          Maßstab 1 : 105 Milliarden: Die Sonne misst 1,3 cm, die Erde ist ein Körnchen von 0,12 mm
-          in 1,42 m Abstand, und Pluto liegt 56 m entfernt.
+          Draußen ist ein zweites Modell in den Gehweg vor dem Gebäude eingelassen. Dort beträgt der Maßstab 1&nbsp;:&nbsp;105&nbsp;Milliarden: Die Sonne misst 1,3&nbsp;cm, die Erde ist ein Körnchen von 0,12&nbsp;mm
+          in 1,42&nbsp;m Abstand, und Pluto liegt 56&nbsp;m entfernt.
         </p>
 
         <h2>Warum zwei Modelle?</h2>
         <p>
           Weil eines allein nicht geht. Die Sonne ist 109-mal so breit wie die Erde, und der Abstand
-          zwischen ihnen ist das 107-Fache der Breite der Sonne. Ist die Sonne eine Kugel von 1 m,
-          dann ist die Erde eine Erbse von 9 mm, gut 100 m entfernt; Jupiter ist eine Orange von
-          10 cm in 560 m, und Neptun eine Pflaume in 3,2 km. Ein Modell, in dem man die Planeten
+          zwischen ihnen ist das 107-Fache der Breite der Sonne. Ist die Sonne eine Kugel von 1&nbsp;m,
+          dann ist die Erde eine Erbse von 9&nbsp;mm, gut 100&nbsp;m entfernt; Jupiter ist eine Orange von
+          10&nbsp;cm in 560&nbsp;m, und Neptun eine Pflaume in 3,2&nbsp;km. Ein Modell, in dem man die Planeten
           sehen kann, kann ihre Abstände nicht in einem Raum zeigen, und ein Modell, das die
           Abstände in einen Raum bringt, macht aus den Planeten Staub. Das Sonnensystem ist fast
           ganz leerer Raum.
         </p>
         <div className="formula">
           Modellgröße = wahre Größe × (Modellsonne ÷ wahre Sonne)
-          <span className="note">wahre Sonne: 1.391.400 km Durchmesser. Abstand Sonne–Erde: 149,6 Millionen km, eine Astronomische Einheit (AE).</span>
+          <span className="note">wahre Sonne: 1.391.400&nbsp;km Durchmesser. Abstand Sonne–Erde: 149,6 Millionen km, eine Astronomische Einheit (AE).</span>
         </div>
 
         <h2>Zwei Familien und der Rest</h2>
@@ -49,14 +48,13 @@ export const unit6De: Record<string, LessonContentDe> = {
           hängt von Masse und Radius der Welt ab.
         </p>
         <div className="formula">
-          Gewicht dort = Gewicht auf der Erde × (Schwerebeschleunigung dort ÷ 9,81 m/s²)
+          Gewicht dort = Gewicht auf der Erde × (Schwerebeschleunigung dort ÷ 9,81&nbsp;m/s²)
         </div>
         <p>
           Eine Personenwaage misst eine Kraft, ist aber für die Erde in Kilogramm beschriftet. Auf
-          dem Mars (3,72 m/s²) würde sie 38 % des gewohnten Werts anzeigen, auf dem Mond ein
-          Sechstel. Saturn überrascht: 95 Erdmassen, aber so groß, dass der Zug an seiner
-          Wolkenobergrenze nur wenig stärker ist als zu Hause. Die Riesenplaneten haben keinen festen
-          Boden. Bei ihnen gilt der Wert für die Höhe, in der der Luftdruck 1 bar beträgt, wie auf
+          dem Mars (3,72&nbsp;m/s²) würde sie 38&nbsp;% des gewohnten Werts anzeigen, auf dem Mond ein
+          Sechstel. Saturn überrascht: 95 Erdmassen, aber so groß, dass die Schwerkraft an seiner Wolkenobergrenze nur wenig stärker ist als zu Hause. Die Riesenplaneten haben keinen festen
+          Boden. Bei ihnen gilt der Wert für die Höhe, in der der Luftdruck 1&nbsp;bar beträgt, wie auf
           der Erde auf Meereshöhe.
         </p>
       </>
@@ -68,11 +66,11 @@ export const unit6De: Record<string, LessonContentDe> = {
           <p>
             Wähle die Größe deiner Modellsonne. Das linke Feld zeigt die Planeten vor dem Rand der
             Sonne, alle im selben Größenmaßstab; das rechte ihre Abstände entlang einer Straße. Die
-            kleinste Einstellung ist das Gehwegmodell mit 1,32 cm.
+            kleinste Einstellung ist das Gehwegmodell mit 1,32&nbsp;cm.
           </p>
           <ul>
-            <li>Bei einer Sonne von 1 m: Wie groß ist die Erde, wie weit ist sie entfernt, und wo liegt Neptun?</li>
-            <li>Wie groß darf die Sonne sein, damit Pluto auf einen Vorplatz von 56 m passt?</li>
+            <li>Bei einer Sonne von 1&nbsp;m: Wie groß ist die Erde, wie weit ist sie entfernt, und wo liegt Neptun?</li>
+            <li>Wie groß darf die Sonne sein, damit Pluto auf einen Vorplatz von 56&nbsp;m passt?</li>
             <li>Wie lange braucht das Sonnenlicht bis zu jeder Welt?</li>
             <li>Gib deine Masse ein. Auf welchen Welten würde die Waage mehr anzeigen als auf der Erde?</li>
           </ul>
@@ -95,7 +93,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           "Wegen einer Regel unter Museen",
         ],
         answer: 0,
-        explain: "Bei einer Sonne von 1 m ist die Erde eine Erbse in 100 m Abstand. In einem Raum passt in einem Maßstab nichts Sichtbares.",
+        explain: "Bei einer Sonne von 1\u00a0m ist die Erde eine Erbse in 100\u00a0m Abstand. In einen einzigen Raum passt mit einem einzigen Maßstab nichts, was man noch sehen könnte.",
       },
       {
         q: "Was ist der Unterschied zwischen Masse und Gewicht?",
@@ -109,8 +107,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         explain: "Die Masse bleibt überall gleich; das Gewicht ändert sich mit der Schwerkraft vor Ort.",
       },
       {
-        q: "Eine Waage zeigt auf der Erde 60 kg. Was würde sie auf dem Mars zeigen (3,72 m/s² gegenüber 9,81 m/s²)?",
-        choices: ["60 kg", "Etwa 23 kg", "Etwa 159 kg", "Etwa 10 kg"],
+        q: "Eine Waage zeigt auf der Erde 60\u00a0kg. Was würde sie auf dem Mars zeigen (3,72\u00a0m/s² gegenüber 9,81\u00a0m/s²)?",
+        choices: ["60\u00a0kg", "Etwa 23\u00a0kg", "Etwa 159\u00a0kg", "Etwa 10\u00a0kg"],
         answer: 1,
         explain: "60 × 3,72 ÷ 9,81 ≈ 22,8.",
       },
@@ -119,33 +117,33 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Für seinen Mittelpunkt",
           "Für die Bahn seines innersten Mondes",
-          "Für die Höhe, in der der Druck 1 bar beträgt",
+          "Für die Höhe, in der der Druck 1\u00a0bar beträgt",
           "Für den Gipfel seines höchsten bekannten Berges",
         ],
         answer: 2,
-        explain: "Nach Übereinkunft die Höhe von 1 bar, dem Luftdruck auf Meereshöhe der Erde.",
+        explain: "Nach Übereinkunft die Höhe von 1\u00a0bar, dem Luftdruck auf Meereshöhe der Erde.",
       },
     ],
     problems: [
       {
-        prompt: "In einem Modell ist die Sonne 1 m groß (wirklich: 1.391.400 km). Wie groß ist die Erde (wirklich: 12.742 km), in Millimetern?",
+        prompt: "In einem Modell ist die Sonne 1\u00a0m groß (wirklich: 1.391.400\u00a0km). Wie groß ist die Erde (wirklich: 12.742\u00a0km), in Millimetern?",
         answer: 9.16,
         unit: "mm",
         hint: "12.742 ÷ 1.391.400 eines Meters.",
-        explain: "12.742 / 1.391.400 = 0,00916 m = 9,16 mm.",
+        explain: "12.742 / 1.391.400 = 0,00916\u00a0m = 9,16\u00a0mm.",
       },
       {
         prompt: "Wie weit ist die Erde im selben Modell von der Sonne entfernt (wirklich: 149,6 Millionen km), in Metern?",
         answer: 107.5,
         unit: "m",
         hint: "149.600.000 ÷ 1.391.400.",
-        explain: "149,6 Millionen / 1,3914 Millionen = 107,5 m.",
+        explain: "149,6 Millionen / 1,3914 Millionen = 107,5\u00a0m.",
       },
       {
-        prompt: "Im Maßstab 1 : 105 Milliarden liegt Pluto 56 m von der Sonne entfernt. Wie weit ist das in Wirklichkeit, in Milliarden Kilometern?",
+        prompt: "Im Maßstab 1\u00a0:\u00a0105\u00a0Milliarden liegt Pluto 56\u00a0m von der Sonne entfernt. Wie weit ist das in Wirklichkeit, in Milliarden Kilometern?",
         answer: 5.88,
         unit: "Mrd. km",
-        hint: "56 m × 105 Milliarden, dann Meter in Kilometer umrechnen.",
+        hint: "56\u00a0m × 105 Milliarden, dann Meter in Kilometer umrechnen.",
         explain: "56 × 105 × 10⁹ m = 5,88 × 10¹² m = 5,88 Milliarden km.",
       },
     ],
@@ -157,12 +155,12 @@ export const unit6De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst vor der Nordwand</h2>
         <p>
-          Die Nordwand der Halle ist ein einziges Foto, etwa 150 Fuß breit und 20 Fuß hoch (46 m mal
-          6 m), „The Big Picture“ genannt. Es zeigt einen Teil des Virgo-Galaxienhaufens, im Maßstab
+          Die Nordwand der Halle ist ein einziges Foto, etwa 150 Fuß breit und 20 Fuß hoch (46&nbsp;m mal
+          6&nbsp;m), „The Big Picture“ (Das große Bild) genannt. Es zeigt einen Teil des Virgo-Galaxienhaufens, im Maßstab
           von einem Zehntelgrad Himmel pro Fuß Wand. Aufgenommen wurde es in elf Nächten mit dem
           Samuel-Oschin-Teleskop auf dem Palomar Mountain, einem Weitwinkel-Kamerateleskop mit 48
           Zoll Öffnung. Auf einer Bank in der Halle sitzt ein bronzener Albert Einstein und hält
-          einen Finger etwa einen Fuß vor seine Augen: So wenig Himmel bedeckt die ganze Wand.
+          einen Finger etwa einen Fuß vor seine Augen: So wenig Himmel deckt die ganze Wand ab.
         </p>
         <div className="callout note">
           <span className="co-title">Unser Bild ist ein Platzhalter</span>
@@ -177,12 +175,12 @@ export const unit6De: Record<string, LessonContentDe> = {
         <h2>Größen am Himmel sind Winkel</h2>
         <p>
           Am Himmel messen wir keine Längen, sondern Winkel. Der Vollmond ist ein halbes Grad breit.
-          Ein Finger am ausgestreckten Arm bedeckt etwa ein Grad, eine Faust etwa zehn. Kleine Winkel
+          Ein Finger am ausgestreckten Arm verdeckt etwa ein Grad, eine Faust etwa zehn. Kleine Winkel
           teilt man weiter: Ein Grad hat 60 Bogenminuten, eine Bogenminute 60 Bogensekunden.
         </p>
         <div className="formula">
           Winkel in Grad ≈ 57,3 × Größe ÷ Entfernung
-          <span className="note">ein 1,5 cm breiter Finger in 60 cm Abstand: 57,3 × 1,5 ÷ 60 ≈ 1,4°</span>
+          <span className="note">ein 1,5&nbsp;cm breiter Finger in 60&nbsp;cm Abstand: 57,3 × 1,5 ÷ 60 ≈ 1,4°</span>
         </div>
         <p>
           Die Wand zeigt 150 × 0,1° = 15° Himmel in der Breite und 2° in der Höhe, 30 Quadratgrad.
@@ -223,7 +221,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Beginne mit dem weitesten Fenster. Was kannst du über die Punkte sagen?</li>
-            <li>Mach das Fenster enger. Ab welcher Breite kannst du Galaxien von Sternen unterscheiden und Spiralen von elliptischen?</li>
+            <li>Mach das Fenster enger. Ab welcher Breite kannst du Galaxien von Sternen unterscheiden und Spiralgalaxien von elliptischen?</li>
             <li>Geh an der Wand entlang. Ist das Feld überall gleich? Wo drängen sich die Galaxien?</li>
             <li>Zähle die Galaxien in einem Fenster von 1° und schätze die Zahl für die ganze Wand.</li>
           </ul>
@@ -274,7 +272,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           "Weil die Galaxien jede Nacht nur für wenige Minuten um Mitternacht herum sichtbar sind",
         ],
         answer: 1,
-        explain: "Mehr Zeit und mehr Öffnung heißt mehr gesammeltes Licht, und schwächere Objekte heben sich vom Himmelsleuchten ab.",
+        explain: "Mehr Zeit und mehr Öffnung heißen mehr gesammeltes Licht, und schwächere Objekte heben sich vom Himmelsleuchten ab.",
       },
     ],
   },
@@ -315,13 +313,13 @@ export const unit6De: Record<string, LessonContentDe> = {
         <p>
           Ein Erdbeben schickt zwei Arten von Wellen durch das Gestein. <strong>P-Wellen</strong>
           stauchen und dehnen das Gestein entlang ihres Wegs, wie Schall, und laufen in der Kruste
-          mit etwa 6 km/s. <strong>S-Wellen</strong> schütteln es seitwärts, sind langsamer, etwa
-          3,5 km/s, und meist stärker. Beide starten gemeinsam; je weiter sie laufen, desto weiter
+          mit etwa 6&nbsp;km/s. <strong>S-Wellen</strong> schütteln es seitwärts, sind langsamer, etwa
+          3,5&nbsp;km/s, und meist stärker. Beide starten gemeinsam; je weiter sie laufen, desto weiter
           fällt die S-Welle zurück. Es ist dieselbe Idee wie das Zählen der Sekunden zwischen Blitz
           und Donner.
         </p>
         <div className="formula">
-          Entfernung ≈ 8,4 km/s × (Zeit zwischen P und S)
+          Entfernung ≈ 8,4&nbsp;km/s × (Zeit zwischen P und S)
           <span className="note">aus 1 ÷ (1/3,5 − 1/6) = 8,4, für unsere gerundeten Geschwindigkeiten in der Kruste</span>
         </div>
         <p>
@@ -342,7 +340,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <ul>
             <li>Lass jemanden daneben springen. Welche Eigenperiode der Masse zeichnet den Ruck am besten auf?</li>
             <li>Nimm das ferne Erdbeben. Lies den Abstand zwischen P und S ab und berechne die Entfernung. Ändere dann die Entfernung.</li>
-            <li>Gib der Masse eine kurze Periode von 0,2 s. Was macht der Stift aus der langsamen S-Welle?</li>
+            <li>Gib der Masse eine kurze Periode von 0,2&nbsp;s. Was macht der Stift aus der langsamen S-Welle?</li>
             <li>Stell die Dämpfung auf den kleinsten Wert. Was zeigt die Aufzeichnung, wenn der Boden wieder ruhig ist?</li>
           </ul>
         </>
@@ -364,13 +362,13 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Welche Wellen eines Erdbebens kommen zuerst an?",
         choices: ["P-Wellen", "S-Wellen", "Beide gleichzeitig", "Die jeweils stärkere"],
         answer: 0,
-        explain: "P-Wellen laufen in der Kruste mit etwa 6 km/s, S-Wellen mit etwa 3,5 km/s.",
+        explain: "P-Wellen laufen in der Kruste mit etwa 6\u00a0km/s, S-Wellen mit etwa 3,5\u00a0km/s.",
       },
       {
-        q: "Die S-Welle kommt 20 Sekunden nach der P-Welle an. Wie weit war das Erdbeben ungefähr entfernt (Faktor 8,4 km/s)?",
-        choices: ["20 km", "70 km", "170 km", "1.700 km"],
+        q: "Die S-Welle kommt 20 Sekunden nach der P-Welle an. Wie weit war das Erdbeben ungefähr entfernt (Faktor 8,4\u00a0km/s)?",
+        choices: ["20\u00a0km", "70\u00a0km", "170\u00a0km", "1.700\u00a0km"],
         answer: 2,
-        explain: "8,4 km/s × 20 s = 168 km.",
+        explain: "8,4\u00a0km/s × 20\u00a0s = 168\u00a0km.",
       },
       {
         q: "Warum braucht ein Seismograf Dämpfung?",
@@ -410,14 +408,12 @@ export const unit6De: Record<string, LessonContentDe> = {
           dem Horizont steht: Das ist die <strong>Dämmerung</strong>. Erst danach ist der Himmel so
           dunkel, wie er wird, in der <strong>astronomischen Dunkelheit</strong>. Nahe dem Äquator
           dauert das wenig mehr als eine Stunde. In mittleren Breiten dauert es im Sommer viel
-          länger, und nördlich von etwa 48,5° gibt es um die Sonnenwende im Juni Wochen, in denen die
-          Sonne nie 18° tief kommt und die Nacht nie ganz dunkel wird.
+          länger, und nördlich von etwa 48,5° gibt es um die Sonnenwende im Juni Wochen, in denen die Sonne nie 18° unter den Horizont sinkt und die Nacht nie ganz dunkel wird.
         </p>
 
         <h2>Der Mond bestimmt das Programm</h2>
         <p>
-          Ein heller Mond hellt den ganzen Himmel auf und ertränkt schwache Sterne und die
-          Milchstraße. Aus der Lektion über die Phasen kennst du seinen Fahrplan: Der Vollmond steht
+          Ein heller Mond hellt den ganzen Himmel auf und überstrahlt schwache Sterne und die Milchstraße. Aus der Lektion über die Phasen kennst du seinen Fahrplan: Der Vollmond steht
           die ganze Nacht am Himmel, der Mond im ersten Viertel geht gegen Mitternacht unter, der im
           letzten Viertel geht gegen Mitternacht auf, und um Neumond gehört die Nacht den Sternen.
           Wer den Mond selbst ansehen will, nimmt am besten die Tage um das erste Viertel: Entlang
@@ -450,10 +446,10 @@ export const unit6De: Record<string, LessonContentDe> = {
             letzten Neumonds nach und zähle von dort weiter). Das Labor berechnet den
             Sonnenuntergang, die Stunden voller Dunkelheit und die Stunden, in denen auch der Mond
             unter dem Horizont ist. Die Zeiten sind wahre Ortszeit, die von deiner Uhr um eine Stunde
-            oder mehr abweichen kann; die Zeiten des Mondes stimmen auf etwa eine Stunde.
+            oder mehr abweichen kann; die Zeiten des Mondes stimmen auf etwa eine Stunde genau.
           </p>
           <ul>
-            <li>Wie lange dauert die Dämmerung an deinem Datum, und wie ändert sich das durchs Jahr?</li>
+            <li>Wie lange dauert die Dämmerung an deinem Datum, und wie ändert sich das im Lauf des Jahres?</li>
             <li>An welchen Tagen des Mondmonats ist der Abend dunkel?</li>
             <li>Finde eine Einstellung, bei der die Nacht nie ganz dunkel wird.</li>
           </ul>
@@ -465,8 +461,8 @@ export const unit6De: Record<string, LessonContentDe> = {
       { id: "obn-place", text: "Einen sicheren Beobachtungsplatz mit möglichst wenig direktem Licht gewählt und jemandem gesagt, wo ich bin." },
       { id: "obn-adapt", text: "20 Minuten im Dunkeln geblieben, ohne auf einen Bildschirm zu schauen, und notiert, wie die Zahl der sichtbaren Sterne wuchs." },
       { id: "obn-pole", text: "Den Himmelspol gefunden (im Norden der Polarstern), seine Höhe in Fäusten geschätzt und mit meiner Breite verglichen." },
-      { id: "obn-turn", text: "Den Ort eines hellen Sterns an einem Dach oder Baum gemerkt und nach 30 Minuten wieder geprüft: wohin und wie weit ist er gewandert?" },
-      { id: "obn-three", text: "Drei Sternbilder oder helle Sterne bestimmt, mit dem Planetariumslabor auf meinen Ort und meine Zeit gestellt." },
+      { id: "obn-turn", text: "Den Ort eines hellen Sterns an einem Dach oder Baum gemerkt und nach 30 Minuten wieder geprüft: Wohin und wie weit ist er gewandert?" },
+      { id: "obn-three", text: "Drei Sternbilder oder helle Sterne bestimmt, mithilfe des Planetariumslabors, eingestellt auf meinen Ort und meine Zeit." },
       { id: "obn-moon", text: "Den Mond mit seiner Phase und seinen dunklen Flecken skizziert oder notiert, warum er nicht am Himmel stand." },
       { id: "obn-colour", text: "Zwei Sterne von deutlich verschiedener Farbe gefunden und gesagt, welcher die heißere Oberfläche hat." },
       { id: "obn-count", text: "Die Sterne in einem festen Himmelsfeld gezählt (zum Beispiel in einem großen Dreieck aus hellen Sternen), als Maß dafür, wie dunkel mein Himmel ist." },

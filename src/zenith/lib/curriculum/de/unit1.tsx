@@ -7,7 +7,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst im Ostflügel, im Dunkeln</h2>
         <p>
-          Von der Rotunde biegst du in die Halle des Auges ab. Ihr Thema sind die Werkzeuge der
+          Von der Rotunde biegst du in die „Hall of the Eye“ ab, die Halle des Auges. Ihr Thema sind die Werkzeuge der
           Astronomie, vor allem Fernrohre, und wie sie sich entwickelt haben, damit Menschen weiter
           sehen konnten. Eines der Mitmach-Exponate ist eine Camera obscura, die laut unserer Quelle
           mit Spiegeln und Linsen Licht auf eine ebene Fläche bündelt. Unsere ist ein Modell des
@@ -31,8 +31,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           wie das Loch. Ein großes Loch gibt große, überlappende Scheibchen und ein verwaschenes
           Bild. Ein kleineres Loch gibt ein schärferes Bild, und ein dunkleres, weil weniger Licht
           hindurchkommt. Die Helligkeit hängt vom <strong>Öffnungsverhältnis</strong> ab, der Tiefe
-          des Raums geteilt durch die Breite des Lochs: Halbiert man das Loch, wird das Bild viermal
-          dunkler.
+          des Raums geteilt durch die Breite des Lochs: Halbiert man die Breite des Lochs, sinkt die Helligkeit des Bildes auf ein Viertel.
         </p>
         <p>
           Die Schärfe wächst nicht unbegrenzt. Licht ist eine Welle, und eine Welle, die durch eine
@@ -42,7 +41,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           schärfstes Loch: d ≈ √(2,44 × λ × L)
-          <span className="note">λ ist die Wellenlänge des Lichts (etwa 0,00055 mm für Grün), L die Tiefe des Raums; für L = 3 m ergibt das etwa 2 mm</span>
+          <span className="note">λ ist die Wellenlänge des Lichts (etwa 0,00055&nbsp;mm für Grün), L die Tiefe des Raums; für L = 3&nbsp;m ergibt das etwa 2&nbsp;mm</span>
         </div>
 
         <h2>Was eine Linse ändert</h2>
@@ -75,9 +74,9 @@ export const unit1De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Geh Schritt für Schritt vom 50-mm-Loch zum 0,5-mm-Loch. Wo ist das Bild am schärfsten? Was geschieht mit der Helligkeit?</li>
-            <li>Vergleiche die Anzeige „schärfstes einfaches Loch“ für einen 1 m und einen 5 m tiefen Raum.</li>
+            <li>Vergleiche die Anzeige „schärfstes einfaches Loch“ für einen Raum von 1&nbsp;m und einen von 5&nbsp;m Tiefe.</li>
             <li>Setz bei der größten Öffnung die Linse ein. Was macht sie mit Schärfe und Helligkeit?</li>
-            <li>Mach den Raum tiefer. Was geschieht mit der Breite des Ausschnitts und mit der Helligkeit?</li>
+            <li>Mach den Raum tiefer. Was geschieht mit der Breite des Blickfelds und mit der Helligkeit?</li>
             <li>Dreh das Türmchen einmal rundherum und finde den Mast, die Stadt und das Meer.</li>
           </ul>
         </>
@@ -99,7 +98,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Du halbierst den Durchmesser des Lochs. Was geschieht mit der Helligkeit des Bildes?",
         choices: ["Sie bleibt gleich", "Sie halbiert sich", "Sie verdoppelt sich", "Sie sinkt auf ein Viertel"],
         answer: 3,
-        explain: "Das durchgelassene Licht geht mit der Fläche des Lochs, und die Fläche mit dem Quadrat des Durchmessers.",
+        explain: "Die durchgelassene Lichtmenge wächst mit der Fläche des Lochs und die Fläche mit dem Quadrat des Durchmessers.",
       },
       {
         q: "Warum wird das Bild wieder unschärfer, wenn das Loch sehr klein wird?",
@@ -143,15 +142,15 @@ export const unit1De: Record<string, LessonContentDe> = {
       <>
         <h2>Du stehst zwischen den Fernrohren des Ostflügels</h2>
         <p>
-          Die Halle trägt das Auge im Namen, das älteste astronomische Instrument überhaupt, und folgt den Werkzeugen, die es erweitert haben. Unsere Quelle zählt die einzelnen Schaustücke nicht
+          Die „Hall of the Eye“ (Halle des Auges) trägt das Auge im Namen, das älteste astronomische Instrument überhaupt, und folgt den Werkzeugen, die es erweitert haben. Unsere Quelle zählt die einzelnen Schaustücke nicht
           auf; diese Station ist deshalb unsere eigene Zusammenfassung des Themas der Halle, mit
           einem Modellfernrohr zum Ausprobieren.
         </p>
 
         <h2>Das Auge als Empfänger</h2>
         <p>
-          Licht tritt durch die <strong>Pupille</strong> ins Auge. Bei Tageslicht ist sie 2 bis 3 mm
-          weit; im Dunkeln öffnet sie sich bei jungen Menschen auf etwa 7 mm. Wichtiger ist eine
+          Licht tritt durch die <strong>Pupille</strong> ins Auge. Bei Tageslicht ist sie 2 bis 3&nbsp;mm
+          weit; im Dunkeln öffnet sie sich bei jungen Menschen auf etwa 7&nbsp;mm. Wichtiger ist eine
           chemische Umstellung der Netzhaut, die 20 bis 30 Minuten dauert: die
           <strong> Dunkeladaptation</strong>. Die Netzhaut hat zwei Arten von Sinneszellen.
           <strong> Zapfen</strong> sehen Farben und feine Einzelheiten und sitzen in der Mitte des
@@ -173,7 +172,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           Flächen:
         </p>
         <div className="formula">
-          gesammeltes Licht = (D / 7 mm)² mal das Auge
+          gesammeltes Licht = (D / 7&nbsp;mm)² × Licht des Auges
           <span className="note">D ist der Durchmesser der Öffnung; ein 100-mm-Fernrohr sammelt etwa 200-mal so viel wie ein dunkeladaptiertes Auge</span>
         </div>
         <p>
@@ -206,7 +205,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           Mit dem Okular wechselt man die Vergrößerung nach Belieben, sie sagt also wenig über ein
           Fernrohr. Das Bündel, das aus dem Okular tritt, die <strong>Austrittspupille</strong>, ist
           so breit wie die Öffnung geteilt durch die Vergrößerung. Ist sie breiter als deine eigene
-          Pupille, geht Licht verloren; ist sie schmaler als etwa einen halben Millimeter, wird das
+          Pupille, geht Licht verloren; ist sie schmaler als etwa ein halber Millimeter, wird das
           Bild groß, dunkel und zeigt nichts Neues. Einzelheiten, die die Öffnung nicht aufgelöst
           hat, lassen sich nicht herbeivergrößern.
         </p>
@@ -221,10 +220,10 @@ export const unit1De: Record<string, LessonContentDe> = {
             der Mitte des Gesichtsfelds. Die Anzeigen folgen den Formeln dieser Lektion.
           </p>
           <ul>
-            <li>Stell den Doppelstern auf 1″ und die Öffnung auf 50 mm. Trennt ihn irgendein Okular? Welche Öffnung schafft es?</li>
-            <li>Geh bei 200 mm Öffnung und 2″ Abstand vom 40-mm- zum 6-mm-Okular. Was bringt die Vergrößerung, und ab wann hilft sie nicht mehr?</li>
-            <li>Beobachte die Austrittspupille. Bei welchen Einstellungen ist sie breiter als 7 mm, und was bedeutet das?</li>
-            <li>Wie viel mehr Licht als das Auge sammelt die 305-mm-Öffnung, und wie schwache Sterne zeigt sie?</li>
+            <li>Stell den Doppelstern auf 1″ und die Öffnung auf 50&nbsp;mm. Trennt ihn irgendein Okular? Welche Öffnung schafft es?</li>
+            <li>Geh bei 200&nbsp;mm Öffnung und 2″ Abstand vom 40-mm- zum 6-mm-Okular. Was bringt die Vergrößerung, und ab wann hilft sie nicht mehr?</li>
+            <li>Beobachte die Austrittspupille. Bei welchen Einstellungen ist sie breiter als 7&nbsp;mm, und was bedeutet das?</li>
+            <li>Wievielmal so viel Licht wie das Auge sammelt die 305-mm-Öffnung, und wie schwache Sterne zeigt sie?</li>
           </ul>
         </>
       ),
@@ -236,7 +235,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Die Pupille schließt sich, wenn man sich konzentriert",
           "Die Nase verdeckt das Licht des Sterns",
           "In der Mitte der Netzhaut fehlen die Stäbchen, die Sinneszellen für schwaches Licht",
-          "Das Auge verliert seine Dunkelanpassung sofort, sobald es einen einzelnen Lichtpunkt fixiert",
+          "Das Auge verliert seine Dunkeladaptation sofort, sobald es einen einzelnen Lichtpunkt fixiert",
         ],
         answer: 2,
         explain: "Die Zapfen in der Mitte brauchen mehr Licht. Blickt man leicht daneben, fällt der Stern auf die Stäbchen.",
@@ -248,10 +247,10 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "Das gesammelte Licht wächst mit der Fläche der Öffnung.",
       },
       {
-        q: "Ein Fernrohr hat ein Objektiv mit 1.000 mm Brennweite und ein Okular mit 25 mm. Wie stark vergrößert es?",
+        q: "Ein Fernrohr hat ein Objektiv mit 1.000\u00a0mm Brennweite und ein Okular mit 25\u00a0mm. Wie stark vergrößert es?",
         choices: ["25-fach", "1.025-fach", "250-fach", "40-fach"],
         answer: 3,
-        explain: "1.000 mm ÷ 25 mm = 40.",
+        explain: "1.000\u00a0mm ÷ 25\u00a0mm = 40.",
       },
       {
         q: "Warum sind alle großen Forschungsteleskope Reflektoren?",
@@ -265,9 +264,9 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "Eine große Linse biegt sich unter ihrem Gewicht durch und spaltet Farben auf; ein Spiegel tut beides nicht.",
       },
       {
-        q: "Zwei Sterne stehen 0,5″ auseinander. Ein Fernrohr hat eine Auflösungsgrenze von 1,4″. Was erreicht mehr Vergrößerung?",
+        q: "Zwei Sterne stehen 0,5″ auseinander. Ein Fernrohr hat eine Auflösungsgrenze von 1,4″. Was bewirkt eine stärkere Vergrößerung?",
         choices: [
-          "Sie trennt das Paar bei etwa 300-fach",
+          "Sie trennt das Paar bei etwa 300-facher Vergrößerung",
           "Sie trennt das Paar, wenn die Nacht dunkel genug ist",
           "Einen größeren Fleck, aber keine zwei Sterne",
           "Ein helleres Bild des Paars",
@@ -278,18 +277,18 @@ export const unit1De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Wie viel mehr Licht als ein dunkeladaptiertes Auge (Pupille 7 mm) sammelt ein Fernrohr mit 70 mm Öffnung?",
+        prompt: "Wievielmal so viel Licht wie ein dunkeladaptiertes Auge (Pupille 7\u00a0mm) sammelt ein Fernrohr mit 70\u00a0mm Öffnung?",
         answer: 100,
         unit: "×",
         hint: "Das Verhältnis der Durchmesser, quadriert.",
         explain: "(70 / 7)² = 10² = 100.",
       },
       {
-        prompt: "Ein Refraktor hat 100 mm Öffnung und 900 mm Brennweite. Mit einem 10-mm-Okular: Wie breit ist die Austrittspupille in Millimetern?",
+        prompt: "Ein Refraktor hat 100\u00a0mm Öffnung und 900\u00a0mm Brennweite. Mit einem 10-mm-Okular: Wie breit ist die Austrittspupille in Millimetern?",
         answer: 1.11,
         unit: "mm",
         hint: "Erst die Vergrößerung, dann Öffnung ÷ Vergrößerung.",
-        explain: "Vergrößerung 900 / 10 = 90; Austrittspupille 100 mm / 90 = 1,11 mm.",
+        explain: "Vergrößerung 900 / 10 = 90; Austrittspupille 100\u00a0mm / 90 = 1,11\u00a0mm.",
       },
       {
         prompt: "Wie groß ist die Auflösungsgrenze eines 305-mm-Fernrohrs in Bogensekunden nach der Regel 138″ / D?",
@@ -323,8 +322,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         <p>
           Ein <strong>Kondensator</strong> speichert Energie in einem elektrischen Feld, eine
           <strong> Spule</strong> in einem magnetischen. Verbindet man einen geladenen Kondensator
-          mit einer Spule, pendelt die Energie zwischen beiden hin und her wie bei einem Pendel
-          zwischen Höhe und Tempo. Der Kreis schwingt mit seiner eigenen Frequenz:
+          mit einer Spule, wandert die Energie zwischen beiden hin und her wie bei einem Pendel zwischen Höhe und Tempo. Der Kreis schwingt mit seiner eigenen Frequenz:
         </p>
         <div className="formula">
           f = 1 / (2π × √(L × C))
@@ -377,16 +375,16 @@ export const unit1De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Unser Modell hat einen Primärkondensator von 20 nF, der auf 20.000 Volt geladen ist,
-            eine Sekundärspule von 50 mH und eine Kugel von 30 pF. Du wählst, wie viele Windungen
+            Unser Modell hat einen Primärkondensator von 20&nbsp;nF, der auf 20.000 Volt geladen ist,
+            eine Sekundärspule von 50&nbsp;mH und eine Kugel von 30&nbsp;pF. Du wählst, wie viele Windungen
             der Primärspule in Gebrauch sind. Die beiden Kreisgleichungen werden Schritt für Schritt
             integriert; die Kurven zeigen das erste Fünftel einer tausendstel Sekunde nach dem
-            Zünden der Funkenstrecke. Die Käfigschwelle von 400 kV haben wir selbst gewählt, und die
+            Zünden der Funkenstrecke. Die Käfigschwelle von 400&nbsp;kV haben wir selbst gewählt, und die
             echte Funkenstrecke, die nach einer Weile nicht mehr leitet, ist weggelassen.
           </p>
           <ul>
-            <li>Das Labor startet abgestimmt. Sieh zu, wie die Primärspannung abklingt, während die sekundäre wächst: Wo ist die Energie nach etwa vier Schwingungen?</li>
-            <li>Nimm Windungen heraus, bis der Primärkreis 10 % zu schnell schwingt. Was bleibt von der Spitzenspannung?</li>
+            <li>Das Labor startet mit abgestimmten Kreisen. Sieh zu, wie die Primärspannung abklingt, während die sekundäre wächst: Wo ist die Energie nach etwa vier Schwingungen?</li>
+            <li>Nimm Windungen heraus, bis der Primärkreis 10&nbsp;% zu schnell schwingt. Was bleibt von der Spitzenspannung?</li>
             <li>Finde den Abstimmbereich, in dem die Entladung den Käfig noch erreicht.</li>
             <li>Vergleiche die Spitze mit der „Grenze ohne Verluste“. Wo ist der Rest geblieben?</li>
           </ul>
@@ -425,7 +423,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Weil in der Funkenstrecke bei jedem Zünden zusätzliche Energie erzeugt wird",
         ],
         answer: 1,
-        explain: "½CV² bleibt gleich; eine mehrere hundert Mal kleinere Kapazität braucht eine viel höhere Spannung.",
+        explain: "½CV² bleibt gleich; eine mehrere Hundert Mal kleinere Kapazität braucht eine viel höhere Spannung.",
       },
       {
         q: "Wann beginnt Luft zu leiten?",

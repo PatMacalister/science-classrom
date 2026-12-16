@@ -398,7 +398,9 @@ export const unit0: UnitModule = {
             <p>
               The outer ring holds the thirteen constellations the ecliptic crosses, the inner ring the
               twelve signs, counted from the spring equinox (the arrow). The line from the Earth
-              through the Sun shows where the Sun appears. The borders of the constellations are
+              through the Sun shows where the Sun appears. The rings are labelled with the first three
+              letters of the Latin names (Oph for Ophiuchus, Sag for Sagittarius); the readouts give
+              the full name with that abbreviation after it. The borders of the constellations are
               rounded to a degree, so a date at a border can be off by a day or two.
             </p>
             <ul>

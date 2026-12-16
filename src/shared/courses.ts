@@ -298,12 +298,12 @@ export const COURSES: CourseInfo[] = [
     field: { en: "Observatory Tour", de: "Sternwarten-Rundgang" },
     blurb: {
       en: "An unofficial walk through the exhibits of Griffith Observatory, each one a working simulation.",
-      de: "Ein inoffizieller Gang durch die Exponate des Griffith Observatory, jedes eine funktionierende Simulation.",
+      de: "Ein inoffizieller Rundgang durch die Exponate des Griffith Observatory, jedes als funktionierende Simulation.",
     },
     group: "earth",
     tagline: {
       en: "An unofficial tour of a public observatory, exhibit by exhibit — the Foucault pendulum, camera obscura and Tesla coil, seasons, Moon and tides, the solar telescope, spectra and the diagram of the stars, the refractor and the planetarium, cosmic time, meteorites, particle tracks, planets to scale and a wall of galaxies, each as a simulation you operate, plus a schematic floor plan with a memory hook for every station. Not affiliated with or endorsed by Griffith Observatory.",
-      de: "Ein inoffizieller Rundgang durch eine öffentliche Sternwarte, Exponat für Exponat — Foucaultsches Pendel, Camera obscura und Teslaspule, Jahreszeiten, Mond und Gezeiten, Sonnenteleskop, Spektren und das Diagramm der Sterne, Refraktor und Planetarium, kosmische Zeit, Meteorite, Teilchenspuren, Planeten im Maßstab und eine Wand voller Galaxien, jedes als Simulation zum Selbstbedienen, plus ein schematischer Grundriss mit einer Eselsbrücke für jede Station. Keine Verbindung zum Griffith Observatory und nicht von ihm unterstützt.",
+      de: "Ein inoffizieller Rundgang durch eine öffentliche Sternwarte, Exponat für Exponat — Foucaultsches Pendel, Camera obscura und Teslaspule, Jahreszeiten, Mond und Gezeiten, Sonnenteleskop, Spektren und das Diagramm der Sterne, Refraktor und Planetarium, kosmische Zeit, Meteorite, Teilchenspuren, Planeten im Maßstab und eine Wand voller Galaxien, jedes als Simulation, die du selbst bedienst, dazu ein schematischer Grundriss mit einer Eselsbrücke für jede Station. Keine Verbindung zum Griffith Observatory und nicht von ihm unterstützt.",
     },
     capstone: {
       en: "Ends outdoors: your own latitude from the shortest shadow of a stick at midday, and a planned night under the real sky with the pole, three constellations and a star count in your notebook.",
