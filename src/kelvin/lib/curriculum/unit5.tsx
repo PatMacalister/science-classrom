@@ -311,7 +311,9 @@ export const unit5: UnitModule = {
             <p>
               Pressure (logarithmic, from 1 mbar to 10,000 bar) against temperature. Move the point
               with the sliders or drag it. The curves are simple fits through the measured triple
-              and critical points, good for reading off a boiling point to a few degrees.
+              and critical points, good for reading off a boiling point to a few degrees. Above about
+              2,000 bar water freezes into denser kinds of ice that the chart leaves out, so the
+              melting line there is only a rough guide.
             </p>
             <ul>
               <li>Water at 20 °C: lower the pressure until it boils. At what pressure? What is the boiling point on the summit of Everest?</li>

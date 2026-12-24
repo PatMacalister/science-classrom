@@ -293,7 +293,8 @@ export const unit5De: Record<string, LessonContentDe> = {
             Druck (logarithmisch, von 1&nbsp;mbar bis 10.000&nbsp;bar) gegen Temperatur. Bewege den Punkt mit
             den Reglern oder zieh ihn. Die Kurven sind einfache Anpassungen durch die gemessenen
             Tripel- und kritischen Punkte, gut genug, um einen Siedepunkt auf ein paar Grad
-            abzulesen.
+            abzulesen. Oberhalb von etwa 2.000&nbsp;bar gefriert Wasser zu dichteren Eisformen,
+            die das Diagramm weglässt; die Schmelzlinie ist dort nur ein grober Anhalt.
           </p>
           <ul>
             <li>Wasser bei 20&nbsp;°C: Senke den Druck, bis es siedet. Bei welchem Druck? Wie hoch ist der Siedepunkt auf dem Gipfel des Everest?</li>

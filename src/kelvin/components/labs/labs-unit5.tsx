@@ -163,7 +163,8 @@ const STUFF: Record<string, Stuff> = {
     pc: 220.6e5,
     pSub: (T) => 611.7 * Math.exp(((2.834e6 * 0.018015) / 8.314462618) * (1 / 273.16 - 1 / T)),
     pVap: (T) => satPressureWater(T - T0C),
-    tMelt: (p) => 273.16 - (p - 611.7) / 1.35e7,
+    // above about 2,100 bar ordinary ice gives way to denser ice forms; the falling line stops there
+    tMelt: (p) => 273.16 - (Math.min(p, 2.1e8) - 611.7) / 1.35e7,
     tMin: 200,
     tMax: 720,
   },
