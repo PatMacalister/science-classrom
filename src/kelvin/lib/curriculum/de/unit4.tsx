@@ -402,7 +402,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Antwort und eine falsche. Eis schmilzt auf dem Tisch und nimmt dabei Wärme auf. Salz, das
           sich in Wasser löst, kann das Glas kälter machen. Der zweite Hauptsatz gibt das wahre
           Kriterium: Die Gesamtentropie muss steigen. Aber zur Summe gehört die Umgebung, und niemand
-          will über das ganze Labor Buch führen. Die freie Energie ist das Hilfsmittel, das die ganze
+          will über das ganze Labor Buch führen. Die freie Enthalpie ist das Hilfsmittel, das die ganze
           Rechnung ins System selbst verlegt.
         </p>
 

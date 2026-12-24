@@ -32,6 +32,7 @@ const sLiquid = (T: number) => (CW * Math.log(T / T0C)) / 1000;
 const sVapour = (T: number) => sLiquid(T) + latentWater(T) / T / 1000;
 
 export function RankineLab() {
+  const tl = useTl();
   const [bar, setBar] = useState(100);
   const [live, setLive] = useState(540);
   const [cond, setCond] = useState(30);
@@ -118,7 +119,7 @@ export function RankineLab() {
         <Readout label="With a real turbine (87 %)" value={fmtPct(rk.etaReal)} />
         <Readout label="Carnot limit between live steam and condenser" value={fmtPct(carnotLimit)} />
         <Readout label="Mean temperature at which heat is taken in" value={`${fmtNum(rk.Tmean - T0C, 0)} °C`} />
-        <Readout label="Steam at the turbine exit" value={dryness >= 1 ? "dry" : `${fmtNum(100 * (1 - dryness), 0)} % droplets`} tone={dryness < 0.88 ? "warn" : "good"} />
+        <Readout label="Steam at the turbine exit" value={dryness >= 1 ? "dry" : `${fmtNum(100 * (1 - dryness), 0)} % ${tl("droplets")}`} tone={dryness < 0.88 ? "warn" : "good"} />
         <Readout label="Pressure in the condenser" value={`${fmtNum(satPressureWater(cond) / 1e5, 3)} bar`} />
       </Readouts>
     </>

@@ -122,7 +122,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
       "Clausius’ ΔS = Q/T, die Entropiebilanz eines Wärmestroms, warum jeder echte Vorgang Entropie erzeugt und wie viel Arbeit das kostet.",
   },
   "free-energy": {
-    title: "Freie Energie",
+    title: "Freie Enthalpie",
     subtitle:
       "Enthalpie, Gibbs’ ΔG = ΔH − T·ΔS und das Tauziehen zwischen Energie und Entropie, das entscheidet, welche Reaktionen und Phasenübergänge von selbst ablaufen.",
   },
