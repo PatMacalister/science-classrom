@@ -92,7 +92,7 @@ export const unit5: UnitModule = {
           <h2>Where the rest goes</h2>
           <p>
             A plant with 40 % efficiency rejects 60 % of its heat at 30–40 °C. The plume above a
-            cooling tower is that heat leaving as evaporated water; it is water vapour, not smoke.
+            cooling tower is that heat leaving as evaporated water; it is water, not smoke.
             At that temperature the heat is nearly useless. But if the steam is taken out of the
             turbine a little earlier, at 80–120 °C, it can heat buildings through a district
             heating network. Such <strong>combined heat and power</strong> gives up a little
@@ -103,8 +103,7 @@ export const unit5: UnitModule = {
             <p>
               Engineers take the properties of water and steam from steam tables. The lab uses
               simple formulas instead (a vapour-pressure equation, a rule for the latent heat,
-              constant mean specific heats). Its efficiencies agree with table-based calculations
-              to within one or two percentage points, and all the trends are right.
+              constant mean specific heats). Its efficiencies agree with table-based calculations to within one or two percentage points, and all the trends are right. The share of droplets at the turbine exit comes out a few points too high: at the starting settings the lab shows about 25 %, steam tables give about 22 %.
             </p>
           </div>
         </>
@@ -151,7 +150,7 @@ export const unit5: UnitModule = {
           unit: "kg",
           tolerancePct: 2,
           hint: "1,500 MJ per second divided by 2.4 MJ/kg.",
-          explain: "1,500 / 2.4 = 625 kg every second, more than two tonnes a minute.",
+          explain: "1,500 / 2.4 = 625 kg every second, 37.5 tonnes a minute.",
         },
       ],
       quiz: [
@@ -297,8 +296,7 @@ export const unit5: UnitModule = {
           <h2>Water’s backward melting curve</h2>
           <p>
             For almost every substance the solid is denser than the liquid, and pressure favours
-            the solid: the melting curve leans to the right. Water is an exception. Ice is about
-            9 % less dense than water, so it floats, lakes freeze from the top and life survives
+            the solid: the melting curve leans to the right. Water is an exception. Ice is about 8 % less dense than water, so it floats, lakes freeze from the top and life survives
             underneath. Pressure favours the denser liquid, and the melting curve leans to the
             left: under pressure, ice melts below 0 °C. The effect is small, about 1 K per 135 bar.
             It is often said to explain ice skating, but a skate’s pressure lowers the melting

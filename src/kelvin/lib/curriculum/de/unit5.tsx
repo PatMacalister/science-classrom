@@ -78,8 +78,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Wohin der Rest geht</h2>
         <p>
           Ein Kraftwerk mit 40 % Wirkungsgrad gibt 60 % seiner Wärme bei 30–40 °C ab. Die Fahne über
-          einem Kühlturm ist diese Wärme, die als verdunstetes Wasser fortgeht; sie ist Wasserdampf,
-          kein Rauch. Bei dieser Temperatur ist die Wärme fast nutzlos. Entnimmt man den Dampf der
+          einem Kühlturm ist diese Wärme, die als verdunstetes Wasser fortgeht; sie ist Wasser, kein Rauch. Bei dieser Temperatur ist die Wärme fast nutzlos. Entnimmt man den Dampf der
           Turbine aber etwas früher, bei 80–120 °C, kann er über ein Fernwärmenetz Gebäude heizen.
           Solche <strong>Kraft-Wärme-Kopplung</strong> verzichtet auf etwas Strom und nutzt insgesamt
           80–90 % der Brennstoffenergie.
@@ -89,8 +88,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <p>
             Ingenieure entnehmen die Eigenschaften von Wasser und Dampf den Dampftafeln. Das Labor
             nutzt stattdessen einfache Formeln (eine Dampfdruckgleichung, eine Regel für die
-            Verdampfungswärme, konstante mittlere Wärmekapazitäten). Seine Wirkungsgrade stimmen mit
-            Tafelrechnungen auf ein bis zwei Prozentpunkte überein, und alle Trends stimmen.
+            Verdampfungswärme, konstante mittlere Wärmekapazitäten). Seine Wirkungsgrade stimmen mit Tafelrechnungen auf ein bis zwei Prozentpunkte überein, und alle Trends stimmen. Der Tröpfchenanteil am Turbinenaustritt fällt einige Punkte zu hoch aus: Bei den Starteinstellungen zeigt das Labor etwa 25 %, Dampftafeln ergeben etwa 22 %.
           </p>
         </div>
       </>
@@ -136,7 +134,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         unit: "kg",
         tolerancePct: 2,
         hint: "1.500 MJ pro Sekunde geteilt durch 2,4 MJ/kg.",
-        explain: "1.500 / 2,4 = 625 kg jede Sekunde, mehr als zwei Tonnen pro Minute.",
+        explain: "1.500 / 2,4 = 625 kg jede Sekunde, 37,5 Tonnen pro Minute.",
       },
     ],
     quiz: [
@@ -278,8 +276,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Die verkehrte Schmelzkurve des Wassers</h2>
         <p>
           Bei fast jedem Stoff ist der Feststoff dichter als die Flüssigkeit, und Druck begünstigt
-          den Feststoff: Die Schmelzkurve neigt sich nach rechts. Wasser ist eine Ausnahme. Eis ist
-          etwa 9 % weniger dicht als Wasser; es schwimmt also, Seen frieren von oben zu, und das
+          den Feststoff: Die Schmelzkurve neigt sich nach rechts. Wasser ist eine Ausnahme. Eis ist etwa 8 % weniger dicht als Wasser; es schwimmt also, Seen frieren von oben zu, und das
           Leben darunter übersteht den Winter. Druck begünstigt die dichtere Flüssigkeit, und die
           Schmelzkurve neigt sich nach links: Unter Druck schmilzt Eis unter 0 °C. Der Effekt ist
           klein, etwa 1 K pro 135 bar. Oft heißt es, er erkläre das Schlittschuhlaufen, aber der

@@ -207,7 +207,7 @@ const PLACES: Array<{ label: string; stuff: string; t: number; p: number }> = [
   { label: "Summit of Everest", stuff: "water", t: 60, p: 33700 },
   { label: "Pressure cooker", stuff: "water", t: 110, p: 2e5 },
   { label: "Surface of Mars", stuff: "", t: -60, p: 600 },
-  { label: "Fire extinguisher", stuff: "co2", t: 20, p: 57e5 },
+  { label: "Fire extinguisher", stuff: "co2", t: 20, p: 60e5 },
 ];
 
 const fmtP = (p: number) => (p >= 1e5 ? `${fmtNum(p / 1e5, p >= 1e7 ? 0 : p >= 1e6 ? 1 : 2)} bar` : `${fmtNum(p / 100, p >= 1e4 ? 0 : 1)} mbar`);
