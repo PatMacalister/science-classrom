@@ -10,7 +10,7 @@ import * as D from "@/kelvin/lib/sim/draw";
 import * as P from "@/kelvin/lib/sim/plot";
 
 const R_PARCEL: Region[] = [{ x: 90, y: 20, w: 760, h: 410, padL: 56, padR: 14, sy: 1 }];
-const R_BODY: Region[] = [{ x: 60, y: 20, w: 780, h: 410, square: true }];
+const R_BODY: Region[] = [{ x: 60, y: 20, w: 780, h: 420 }];
 const R_CHART: Region[] = [{ x: 90, y: 20, w: 760, h: 410, padL: 62, padR: 14, sy: 0.85 }];
 
 /* =====================================================================
@@ -111,7 +111,8 @@ export function ParcelLab() {
     P.line(ctx, f, s.z.map((h, k): [number, number] => [Math.max(-80, s.env[k] - T0C), h / 1000]), D.COL.cold, 2.5);
     P.line(ctx, f, s.z.map((h, k): [number, number] => [Math.max(-80, s.parcel[k] - T0C), h / 1000]), D.COL.accent, 3);
     if (s.base >= 0) {
-      P.hline(ctx, f, s.base / 1000, D.COL.muted, "cloud base");
+      P.hline(ctx, f, s.base / 1000, D.COL.muted);
+      D.label(ctx, "cloud base", f.x + 8, P.py(f, s.base / 1000) - 10, { size: 12, color: D.COL.muted, align: "left", plate: "#0b1119" });
     }
     P.mark(ctx, f, Math.max(-80, s.parcel[i] - T0C), s.z[i] / 1000, D.COL.text, 7);
     P.legend(ctx, 120, 20, [[D.COL.accent, "rising parcel"], [D.COL.cold, "surrounding air"]]);
@@ -177,17 +178,22 @@ export function BodyHeatLab() {
 
   const draw = (ctx: CanvasRenderingContext2D) => {
     backdrop(ctx);
+    // on a phone the drawing is squeezed sideways only: the body gets wider and each caption sits above its arrow
+    const ph = D.narrow() !== null;
+    const bx = ph ? 330 : 360;
+    const bw = ph ? 220 : 180;
+    const cx = bx + bw / 2;
     // the body as a store at 37 °C
     ctx.fillStyle = D.alpha("#ff6b4a", 0.25);
     ctx.beginPath();
-    ctx.roundRect(360, 130, 180, 180, 28);
+    ctx.roundRect(bx, 130, bw, 180, 28);
     ctx.fill();
-    D.label(ctx, "body, 37 °C", 450, 205, { size: 15, bold: true });
-    D.label(ctx, `${ctl("turns over")} ${a.power} W`, 450, 232, { size: 13, mono: true, maxW: 170 });
+    D.label(ctx, "body, 37 °C", cx, ph ? 196 : 205, { size: 15, bold: true });
+    D.label(ctx, `${ctl("turns over")} ${a.power} W`, cx, ph ? 226 : 232, { size: 13, mono: true, maxW: bw - 10, grow: ph ? "down" : undefined });
     const k = act === "run" ? 0.05 : 0.14;
     const wide = (v: number) => clamp(Math.abs(v) * k, 2, 46);
-    D.arrow(ctx, 180, 220, 350, 220, D.COL.sun, wide(a.power), 14);
-    D.label(ctx, "food", 230, 180, { size: 13, color: D.COL.sun });
+    D.arrow(ctx, ph ? 80 : 180, 220, bx - 10, 220, D.COL.sun, wide(a.power), 14);
+    D.label(ctx, "food", ph ? 190 : 230, 180, { size: 13, color: D.COL.sun });
     const outs: Array<[string, number, string, number]> = [
       ["radiation", rad, D.COL.hot, 110],
       ["moving air", conv, D.COL.cold, 180],
@@ -195,15 +201,19 @@ export function BodyHeatLab() {
       ["breath", breath, D.COL.s3, 320],
     ];
     for (const [name, v, c, y] of outs) {
-      if (Math.abs(v) >= 1) D.arrow(ctx, v >= 0 ? 550 : 700, y, v >= 0 ? 700 : 550, y, c, wide(v), 12);
-      D.label(ctx, `${ctl(name)}: ${fmtNum(v, 0)} W`, 790, y, { size: 13, color: c, mono: true, maxW: 160 });
+      const x0 = bx + bw + 10;
+      const x1 = ph ? 740 : 700;
+      const ay = ph ? y + 16 : y;
+      if (Math.abs(v) >= 1) D.arrow(ctx, v >= 0 ? x0 : x1, ay, v >= 0 ? x1 : x0, ay, c, ph ? Math.min(wide(v), 16) : wide(v), 12);
+      if (ph) D.label(ctx, `${ctl(name)}: ${fmtNum(v, 0)} W`, 836, y - 8, { size: 13, color: c, mono: true, align: "right" });
+      else D.label(ctx, `${ctl(name)}: ${fmtNum(v, 0)} W`, 790, y, { size: 13, color: c, mono: true, maxW: 160 });
     }
     if (a.work > 0) {
-      D.arrow(ctx, 450, 320, 450, 390, D.COL.good, wide(a.work), 12);
-      D.label(ctx, `${ctl("work")}: ${a.work} W`, 540, 380, { size: 13, color: D.COL.good, mono: true });
+      D.arrow(ctx, cx, 320, cx, ph ? 376 : 390, D.COL.good, wide(a.work), 12);
+      D.label(ctx, `${ctl("work")}: ${a.work} W`, ph ? 200 : 540, ph ? 356 : 380, { size: 13, color: D.COL.good, mono: true });
     }
     D.label(ctx, `${ctl("air")}: ${air} °C`, 450, 60, { size: 15, bold: true, mono: true, color: D.COL.cold });
-    D.label(ctx, "a simple balance for an adult; real bodies also adjust skin temperature and blood flow", 450, 420, { size: 11.5, color: D.COL.muted, maxW: 760 });
+    D.label(ctx, "a simple balance for an adult; real bodies also adjust skin temperature and blood flow", 450, ph ? 398 : 420, { size: 11.5, color: D.COL.muted, maxW: 760, grow: ph ? "down" : undefined });
   };
 
   return (
@@ -365,7 +375,7 @@ export function HeatStudyLab() {
     if (isFinite(tau)) P.curveOf(ctx, f, model, D.COL.accent, 2.5);
     TIMES.forEach((m, i) => P.mark(ctx, f, m, temps[i], D.COL.text, 6));
     P.legend(ctx, 120, 26, [[D.COL.text, "your readings"], [D.COL.accent, "fitted cooling law"]]);
-    D.label(ctx, "the example values are invented: replace them with your own", 600, 26, { size: 12, color: D.COL.muted, maxW: 460 });
+    D.label(ctx, "the example values are invented: replace them with your own", 834, 70, { size: 12, color: D.COL.muted, align: "right", maxW: 460 });
   };
 
   return (

@@ -56,7 +56,7 @@ export function RankineLab() {
     dome.push([sLiquid(T_CRIT_WATER), T_CRIT_WATER]);
     for (let T = T_CRIT_WATER - 0.5; T >= 280; T -= 4) dome.push([sVapour(T), T]);
     P.line(ctx, f, dome, D.COL.muted, 1.5, [5, 4]);
-    D.label(ctx, "water + steam", P.px(f, 7.6), P.py(f, 345), { size: 12, color: D.COL.muted, maxW: 140 });
+    D.label(ctx, "water + steam", P.px(f, 7.6), P.py(f, 345), { size: 12, color: D.COL.muted, maxW: 140, plate: "#0b1119" });
     D.label(ctx, "water", P.px(f, 0.6), P.py(f, 620), { size: 12, color: D.COL.muted });
     D.label(ctx, "steam", P.px(f, 9), P.py(f, 620), { size: 12, color: D.COL.muted });
     // heat rejected: the strip below the condenser line; work: the rest
@@ -86,8 +86,8 @@ export function RankineLab() {
     P.line(ctx, f, [[s4, Tsh], [s4, Tc]], D.COL.good, 3);
     P.line(ctx, f, [[s4, Tc], [s1, Tc]], D.COL.cold, 3);
     D.label(ctx, "boiler", P.px(f, (s2 + s3) / 2), P.py(f, rk.Tsat) - 15, { size: 12, color: D.COL.hot, plate: "#0b1119" });
-    D.label(ctx, "turbine", P.px(f, s4) + 32, P.py(f, (Tsh + Tc) / 2), { size: 12, color: D.COL.good });
-    D.label(ctx, "condenser", P.px(f, (s1 + s4) / 2), P.py(f, Tc) + 14, { size: 12, color: D.COL.cold });
+    D.label(ctx, "turbine", P.px(f, s4) + 10, P.py(f, (Tsh + Tc) / 2), { size: 12, color: D.COL.good, align: "left", plate: "#0b1119" });
+    D.label(ctx, "condensing", P.px(f, (s1 + s4) / 2), P.py(f, Tc) + 14, { size: 12, color: D.COL.cold });
     D.label(ctx, "heat rejected", P.px(f, (s1 + s4) / 2), P.py(f, Tc / 2), { size: 12, color: D.COL.s3, maxW: 150 });
     D.label(ctx, "work", P.px(f, (s2 + s3) / 2), P.py(f, (rk.Tsat + Tc) / 2), { size: 13, bold: true, color: D.COL.good });
     // efficiencies as bars
@@ -254,10 +254,10 @@ export function PhaseDiagramLab() {
     P.hline(ctx, f, 101325, D.COL.muted, "1 atm");
     P.mark(ctx, f, s.Tt - T0C, s.pt, D.COL.text, 5);
     P.mark(ctx, f, s.Tc - T0C, s.pc, D.COL.text, 5);
-    D.label(ctx, "triple point", P.px(f, s.Tt - T0C) + 50, P.py(f, s.pt) + 14, { size: 12, color: D.COL.muted });
+    D.label(ctx, "triple point", P.px(f, s.Tt - T0C) + 12, P.py(f, s.pt) + 14, { size: 12, color: D.COL.muted, align: "left", plate: "#0b1119" });
     D.label(ctx, "critical point", P.px(f, s.Tc - T0C) - 10, P.py(f, s.pc) - 16, { size: 12, color: D.COL.muted });
     const mid = (s.Tt + s.Tc) / 2 - T0C;
-    D.label(ctx, "solid", P.px(f, (f.x0 + s.Tt - T0C) / 2), P.py(f, 3e6), { size: 15, bold: true, color: D.COL.s1 });
+    D.label(ctx, "solid", f.x + 8, P.py(f, 3e6), { size: 15, bold: true, color: D.COL.s1, align: "left" });
     D.label(ctx, "liquid", P.px(f, mid), P.py(f, Math.min(2e8, s.pc * 3)), { size: 15, bold: true, color: D.COL.good });
     D.label(ctx, "gas", P.px(f, mid + (f.x1 - mid) * 0.4), P.py(f, 3e3), { size: 15, bold: true, color: D.COL.amber });
     D.label(ctx, "supercritical", P.px(f, (s.Tc - T0C + f.x1) / 2), P.py(f, 2e8), { size: 12, color: D.COL.muted, maxW: 120 });

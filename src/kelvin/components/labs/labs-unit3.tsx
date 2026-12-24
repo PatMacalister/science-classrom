@@ -17,7 +17,7 @@ const R_CARNOT: Region[] = [
   { x: 70, y: 20, w: 370, h: 410, padL: 56, padR: 14, sy: 0.8 },
   { x: 520, y: 20, w: 360, h: 410, padL: 56, padR: 14, sy: 0.8 },
 ];
-const R_LOOP: Region[] = [{ x: 60, y: 20, w: 780, h: 410, square: true }];
+const R_LOOP: Region[] = [{ x: 60, y: 20, w: 780, h: 420 }];
 const R_BARS: Region[] = [{ x: 150, y: 20, w: 600, h: 410, padL: 20, padR: 20, sy: 0.85 }];
 
 /** The state a fraction f of the way along step i of a cycle. */
@@ -141,7 +141,7 @@ export function CarnotLab() {
     P.axes(ctx, f, { xTicks: niceTicks(0, vTop, 4), yTicks: niceTicks(0, pTop, 5), xLabel: "volume in litres", yLabel: "pressure in kPa", title: "p–V diagram" });
     cycleLine(ctx, f, med, c, (s) => [s.V * 1e3, s.p / 1e3], cols);
     const s0 = c.steps[0].from.S;
-    const sTop = (c.steps[0].to.S - s0) * 1.25;
+    const sTop = (c.steps[0].to.S - s0) * 1.7;
     const g: P.Frame = { x: 530, y: 60, w: 340, h: 290, x0: -sTop * 0.1, x1: sTop, y0: 0, y1: 1100 };
     P.axes(ctx, g, { xTicks: niceTicks(0, sTop, 3), yTicks: [0, 200, 400, 600, 800, 1000], xLabel: "entropy of the gas in J/K", yLabel: "temperature in K", title: "T–S diagram" });
     P.hline(ctx, g, th, D.COL.hot, "hot reservoir");
@@ -206,6 +206,11 @@ export function HeatPumpLab() {
 
   const draw = (ctx: CanvasRenderingContext2D, _dt: number, t: number) => {
     backdrop(ctx);
+    // on a phone the drawing is squeezed sideways only, so the boxes get wider and the captions move apart
+    const ph = D.narrow() !== null;
+    const cw = ph ? 230 : 110;
+    const ew = ph ? 160 : 88;
+    const sOff = ph ? 50 : 34;
     // the loop: evaporator on the left, compressor on top, condenser on the right, valve below
     const L = 250, Rr = 650, T = 110, B = 330;
     ctx.fillStyle = D.alpha("#4cc9f0", 0.1);
@@ -229,29 +234,32 @@ export function HeatPumpLab() {
     }
     D.wire(ctx, [[L, T], [Rr, T], [Rr, B], [L, B], [L, T]], D.COL.line, 6);
     for (const [x, y, c] of path) D.dot(ctx, x, y, 5, c);
-    D.cell(ctx, 395, T - 24, 110, 48, "compressor", { size: 13, mono: false });
-    D.cell(ctx, 395, B - 24, 110, 48, "expansion valve", { size: 13, mono: false });
-    D.cell(ctx, L - 44, 190, 88, 60, "evaporator", { size: 12, mono: false, stroke: D.COL.cold });
-    D.cell(ctx, Rr - 44, 190, 88, 60, "condenser", { size: 12, mono: false, stroke: D.COL.hot });
+    D.cell(ctx, 450 - cw / 2, T - 24, cw, 48, "compressor", { size: 13, mono: false });
+    D.cell(ctx, 450 - cw / 2, B - 24, cw, 48, "expansion valve", { size: 13, mono: false });
+    D.cell(ctx, L - ew / 2, 190, ew, 60, "evaporator", { size: 12, mono: false, stroke: D.COL.cold });
+    D.cell(ctx, Rr - ew / 2, 190, ew, 60, "condenser", { size: 12, mono: false, stroke: D.COL.hot });
     // the four state points
     const pts: Array<[number, number, string, string]> = [
-      [L + 70, T - 34, "1", `${fmtNum(te - 273.15, 0)} °C`],
-      [Rr - 70, T - 34, "2", `${fmtNum(tk - 273.15 + 20, 0)} °C`],
-      [Rr - 70, B + 34, "3", `${fmtNum(tk - 273.15, 0)} °C`],
-      [L + 70, B + 34, "4", `${fmtNum(te - 273.15, 0)} °C`],
+      [L + (ph ? 30 : 70), T - sOff, "1", `${fmtNum(te - 273.15, 0)} °C`],
+      [Rr - (ph ? 30 : 70), T - sOff, "2", `${fmtNum(tk - 273.15 + 20, 0)} °C`],
+      [Rr - (ph ? 30 : 70), B + sOff, "3", `${fmtNum(tk - 273.15, 0)} °C`],
+      [L + (ph ? 30 : 70), B + sOff, "4", `${fmtNum(te - 273.15, 0)} °C`],
     ];
     for (const [x, y, n, txt] of pts) D.label(ctx, `${n}: ${txt}`, x, y, { size: 13, mono: true, bold: true });
-    D.label(ctx, "cold vapour, low pressure", L + 75, T + 26, { size: 11, color: D.COL.muted, maxW: 150 });
-    D.label(ctx, "hot vapour, high pressure", Rr - 75, T + 26, { size: 11, color: D.COL.muted, maxW: 150 });
-    D.label(ctx, "warm liquid, high pressure", Rr - 75, B - 26, { size: 11, color: D.COL.muted, maxW: 150 });
-    D.label(ctx, "cold mixture, low pressure", L + 75, B - 26, { size: 11, color: D.COL.muted, maxW: 150 });
+    const dx = ph ? 100 : 75;
+    const note = (text: string, x: number, y: number) =>
+      D.label(ctx, text, x, ph ? y + (y < 220 ? 14 : -40) : y, { size: 11, color: D.COL.muted, maxW: ph ? 176 : 150, grow: ph ? "down" : undefined });
+    note("cold vapour, low pressure", L + dx, T + 26);
+    note("hot vapour, high pressure", Rr - dx, T + 26);
+    note("warm liquid, high pressure", Rr - dx, B - 26);
+    note("cold mixture, low pressure", L + dx, B - 26);
     // energy arrows, widths to scale (electricity = 1)
     const wUnit = 7;
-    D.arrow(ctx, 150, 220, L - 50, 220, D.COL.cold, clamp(copCool * wUnit, 2, 34), 12);
-    D.arrow(ctx, Rr + 50, 220, 750, 220, D.COL.hot, clamp(copHeat * wUnit, 2, 40), 12);
+    D.arrow(ctx, ph ? 90 : 150, 220, L - ew / 2 - 6, 220, D.COL.cold, clamp(copCool * wUnit, 2, 34), 12);
+    D.arrow(ctx, Rr + ew / 2 + 6, 220, ph ? 810 : 750, 220, D.COL.hot, clamp(copHeat * wUnit, 2, 40), 12);
     D.arrow(ctx, 450, 30, 450, T - 28, D.COL.sun, wUnit, 10);
-    D.label(ctx, "electricity", 520, 40, { size: 12, color: D.COL.sun });
-    D.label(ctx, "schematic: temperatures of the refrigerant at four points", 450, 410, { size: 12, color: D.COL.muted, maxW: 560 });
+    D.label(ctx, "electricity", ph ? 560 : 520, ph ? 34 : 40, { size: 12, color: D.COL.sun });
+    D.label(ctx, "schematic: temperatures of the refrigerant at four points", 450, ph ? 404 : 410, { size: 12, color: D.COL.muted, maxW: 560, grow: ph ? "down" : undefined });
   };
 
   return (

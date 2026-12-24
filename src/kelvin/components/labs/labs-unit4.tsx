@@ -256,8 +256,8 @@ export function GibbsLab() {
     ctx.fillRect(f.x, P.py(f, 0), f.w, f.y + f.h - P.py(f, 0));
     P.axes(ctx, f, { xTicks: [0, 500, 1000, 1500, 2000], yTicks: niceTicks(-top, top, 6), xLabel: "temperature in K", yLabel: "ΔG in kJ/mol" });
     P.hline(ctx, f, 0, D.COL.muted);
-    D.label(ctx, "runs by itself (ΔG < 0)", f.x + f.w - 110, f.y + f.h - 16, { size: 12, color: D.COL.good, maxW: 210 });
-    D.label(ctx, "does not run by itself (ΔG > 0)", f.x + f.w - 125, f.y + 16, { size: 12, color: D.COL.bad, maxW: 240 });
+    D.label(ctx, "runs by itself (ΔG < 0)", f.x + f.w - 6, f.y + f.h - 16, { size: 12, color: D.COL.good, align: "right", maxW: f.w - 20, grow: "up", plate: "#0b1119" });
+    D.label(ctx, "does not run by itself (ΔG > 0)", f.x + f.w - 6, f.y + 16, { size: 12, color: D.COL.bad, align: "right", maxW: f.w - 20, grow: "down", plate: "#0b1119" });
     P.line(ctx, f, [[0, g0], [2000, g1]], D.COL.accent, 3);
     if (isFinite(turn) && turn > 0 && turn < 2000) {
       P.vline(ctx, f, turn, D.COL.amber);
