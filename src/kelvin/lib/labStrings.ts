@@ -22,6 +22,10 @@ export const LAB_DE: Record<string, string> = {
   no: "nein",
   "↺ Reset": "↺ Zurücksetzen",
   /* ---- labs ---- */
+  "The spectrum of a glowing body at the chosen temperature against wavelength, with the visible range shaded and the peak marked": "Das Spektrum eines glühenden Körpers der gewählten Temperatur über der Wellenlänge, mit schattiertem sichtbarem Bereich und markiertem Maximum",
+  "Cooling curves of a black cup and a silver cup of hot water against time": "Abkühlkurven einer schwarzen und einer silbernen Tasse mit heißem Wasser über der Zeit",
+  "Pressure ratio": "Druckverhältnis",
+  "Expansion ratio at the hot side": "Ausdehnungsverhältnis auf der heißen Seite",
   "New run": "Neuer Lauf",
   "Random start": "Zufälliger Start",
   "First run again": "Erster Lauf noch einmal",
