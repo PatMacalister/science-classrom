@@ -11,7 +11,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           Teilchen, das von einer Wand abprallt, kehrt einen Teil seines Impulses um, und die Wand
           spürt einen winzigen Schub. Es sind so viele Schübe pro Sekunde, dass sie zu einer stetigen
           Kraft verschwimmen. <strong>Druck</strong> ist diese Kraft pro Fläche, gemessen in Pascal
-          (1 Pa = 1 N/m²; der normale Luftdruck beträgt 101.325 Pa, etwa 1 bar).
+          (1&nbsp;Pa = 1&nbsp;N/m²; der normale Luftdruck beträgt 101.325&nbsp;Pa, etwa 1&nbsp;bar).
         </p>
         <p>
           Alles in dieser Lektion folgt aus der Frage, was die Zahl und die Wucht dieser Stöße
@@ -33,28 +33,28 @@ export const unit2De: Record<string, LessonContentDe> = {
             Ballon, der aus dem warmen Zimmer in den Frost kommt, schrumpft.
           </li>
           <li>
-            <strong>Gesetz von Gay-Lussac</strong> (auch Amontons zugeschrieben): Bei konstantem
+            <strong>Gesetz von Amontons</strong> (im Deutschen auch zweites Gesetz von Gay-Lussac): Bei konstantem
             Volumen wächst der Druck proportional zur absoluten Temperatur.
             <em> p / T = konstant</em>. Das ist das Gasthermometer aus Einheit 0 und der Grund, warum
             eine Spraydose nicht ins Feuer darf.
           </li>
         </ul>
         <p>
-          Alle drei brauchen die Temperatur in <strong>Kelvin</strong>. Ein Gas, das von 10 °C auf
-          20 °C erwärmt wird, hat nichts verdoppelt; es ist von 283 K auf 293 K gekommen, ein Anstieg
-          um 3,5 %.
+          Alle drei brauchen die Temperatur in <strong>Kelvin</strong>. Ein Gas, das von 10&nbsp;°C auf
+          20&nbsp;°C erwärmt wird, hat nichts verdoppelt; es ist von 283&nbsp;K auf 293&nbsp;K gekommen, ein Anstieg
+          um 3,5&nbsp;%.
         </p>
 
         <h2>Ein Gesetz</h2>
         <div className="formula">
           p · V = n · R · T &nbsp;&nbsp; oder &nbsp;&nbsp; p · V = N · k · T
-          <span className="note">n in mol, R = 8,314 J/(mol·K); N ist die Teilchenzahl, k = 1,381 × 10⁻²³ J/K</span>
+          <span className="note">n in mol, R = 8,314&nbsp;J/(mol·K); N ist die Teilchenzahl, k = 1,381 × 10⁻²³ J/K</span>
         </div>
         <p>
           Beide Formen sagen dasselbe, einmal zählt man die Teilchen in Mol (6,022 × 10²³ Stück),
           einmal einzeln. Beachte, was fehlt: die Art des Gases. Ein Mol Helium und ein Mol
           Kohlendioxid füllen bei gleicher Temperatur und gleichem Druck dasselbe Volumen, 22,4 Liter
-          bei 0 °C und 1,013 bar. Schwere Moleküle stoßen härter, sind aber langsamer, und die beiden
+          bei 0&nbsp;°C und 1,013&nbsp;bar. Schwere Moleküle stoßen härter, sind aber langsamer, und die beiden
           Effekte heben sich genau auf (nächste Lektion).
         </p>
 
@@ -86,7 +86,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       </>
     ),
     lab: {
-      title: "Ein Zylinder voller springender Teilchen",
+      title: "Ein Zylinder voller hüpfender Teilchen",
       intro: (
         <>
           <p>
@@ -97,8 +97,8 @@ export const unit2De: Record<string, LessonContentDe> = {
             vorhersagt.
           </p>
           <ul>
-            <li>Halte mit Punkten als Teilchen den Druck bei fünf verschiedenen Volumina fest. Folgen die Punkte der Kurve? Was zeigt p·V / (N·k·T)?</li>
-            <li>Stell das Diagramm auf „p gegen T“ und halte bei festem Volumen Punkte von 100 K bis 900 K fest. Wohin zeigt die Gerade durch sie?</li>
+            <li>Lass die Teilchen punktförmig und halte den Druck bei fünf verschiedenen Volumina fest. Folgen die Punkte der Kurve? Was zeigt p·V / (N·k·T)?</li>
+            <li>Stell das Diagramm auf „p gegen T“ und halte bei festem Volumen Punkte von 100&nbsp;K bis 900&nbsp;K fest. Wohin zeigt die Gerade durch sie?</li>
             <li>Verdopple die Teilchenzahl. Was geschieht mit dem Druck?</li>
             <li>Mach die Teilchen nun zu großen Scheiben und verdichte das Gas. In welche Richtung weicht der gemessene Druck vom Gasgesetz ab, und warum?</li>
           </ul>
@@ -107,26 +107,26 @@ export const unit2De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Eine Spritze enthält 2,0 L Luft bei 100 kPa. Sie wird langsam bei konstanter Temperatur auf 0,5 L zusammengedrückt. Wie groß ist der Druck in kPa?",
+        prompt: "Eine Spritze enthält 2,0\u00a0L Luft bei 100\u00a0kPa. Sie wird langsam bei konstanter Temperatur auf 0,5\u00a0L zusammengedrückt. Wie groß ist der Druck in kPa?",
         answer: 400,
         unit: "kPa",
         hint: "Boyle-Mariotte: p₁ · V₁ = p₂ · V₂.",
-        explain: "100 kPa · 2,0 L / 0,5 L = 400 kPa.",
+        explain: "100\u00a0kPa · 2,0\u00a0L / 0,5\u00a0L = 400\u00a0kPa.",
       },
       {
-        prompt: "Ein Autoreifen enthält Luft mit 250 kPa (absolut) bei 20 °C. Nach schneller Fahrt hat er 50 °C; sein Volumen ist unverändert. Wie groß ist der Druck in kPa?",
+        prompt: "Ein Autoreifen enthält Luft mit 250\u00a0kPa (absolut) bei 20\u00a0°C. Nach schneller Fahrt hat er 50\u00a0°C; sein Volumen ist unverändert. Wie groß ist der Druck in kPa?",
         answer: 275.6,
         unit: "kPa",
         tolerancePct: 1,
-        hint: "In Kelvin rechnen: 293,15 K und 323,15 K. p / T ist konstant.",
-        explain: "250 kPa · 323,15 / 293,15 ≈ 275,6 kPa.",
+        hint: "In Kelvin rechnen: 293,15\u00a0K und 323,15\u00a0K. p / T ist konstant.",
+        explain: "250\u00a0kPa · 323,15 / 293,15 ≈ 275,6\u00a0kPa.",
       },
       {
-        prompt: "Wie viele Mol Gas sind in einer 10-L-Flasche bei 200 kPa und 300 K? (R = 8,314 J/(mol·K))",
+        prompt: "Wie viele Mol Gas sind in einer 10-L-Flasche bei 200\u00a0kPa und 300\u00a0K? (R = 8,314\u00a0J/(mol·K))",
         answer: 0.802,
         unit: "mol",
-        hint: "n = p·V / (R·T), mit p in Pa und V in m³ (10 L = 0,010 m³).",
-        explain: "n = 200.000 · 0,010 / (8,314 · 300) = 2.000 / 2.494 ≈ 0,802 mol.",
+        hint: "n = p·V / (R·T), mit p in Pa und V in m³ (10\u00a0L = 0,010\u00a0m³).",
+        explain: "n = 200.000 · 0,010 / (8,314 · 300) = 2.000 / 2.494 ≈ 0,802\u00a0mol.",
       },
     ],
     quiz: [
@@ -148,10 +148,10 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Boyle-Mariotte: p · V ist konstant, ein Drittel des Volumens bedeutet also den dreifachen Druck.",
       },
       {
-        q: "Ein verschlossener starrer Gasbehälter wird von 27 °C auf 327 °C erwärmt. Was geschieht mit dem Druck?",
-        choices: ["Er steigt etwa auf das Zwölffache", "Er verdoppelt sich", "Er steigt um etwa 10 %", "Er vervierfacht sich"],
+        q: "Ein verschlossener starrer Gasbehälter wird von 27\u00a0°C auf 327\u00a0°C erwärmt. Was geschieht mit dem Druck?",
+        choices: ["Er steigt etwa auf das Zwölffache", "Er verdoppelt sich", "Er steigt um etwa 10\u00a0%", "Er vervierfacht sich"],
         answer: 1,
-        explain: "In Kelvin geht die Temperatur von 300 K auf 600 K, ein Faktor zwei, und ebenso der Druck bei konstantem Volumen.",
+        explain: "In Kelvin geht die Temperatur von 300\u00a0K auf 600\u00a0K, ein Faktor zwei, und ebenso der Druck bei konstantem Volumen.",
       },
       {
         q: "Ein Mol Helium und ein Mol Kohlendioxid haben dieselbe Temperatur und denselben Druck. Welches nimmt mehr Volumen ein?",
@@ -210,10 +210,10 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Wie schnell ist das?</h2>
         <p>
           Nach der Geschwindigkeit aufgelöst ergibt sich die quadratisch gemittelte Geschwindigkeit,
-          v = √(3kT/m). Für Stickstoffmoleküle bei 300 K (27 °C) sind das etwa 517 m/s, für Heliumatome etwa 1.370 m/s, für Wasserstoffmoleküle etwa 1.930 m/s. Bei gleicher Temperatur hat jedes
-          Gas dieselbe mittlere Bewegungsenergie, leichtere Teilchen müssen also schneller sein, um
-          die Wurzel aus dem Massenverhältnis. Das ist die in der letzten Lektion versprochene
-          Aufhebung: Ein schweres Molekül trifft eine Wand härter, aber seltener, und der Druck kommt
+          v = √(3kT/m). Für Stickstoffmoleküle bei 300&nbsp;K (27&nbsp;°C) sind das etwa 517&nbsp;m/s, für Heliumatome etwa 1.370&nbsp;m/s, für Wasserstoffmoleküle etwa 1.930&nbsp;m/s. Bei gleicher Temperatur hat jedes
+          Gas dieselbe mittlere Bewegungsenergie, leichtere Teilchen müssen also schneller sein, und zwar um
+          die Wurzel aus dem Massenverhältnis. Das ist der in der letzten Lektion versprochene
+          Ausgleich: Ein schweres Molekül trifft eine Wand härter, aber seltener, und der Druck kommt
           gleich heraus.
         </p>
         <p>
@@ -263,7 +263,7 @@ export const unit2De: Record<string, LessonContentDe> = {
 
         <h2>Schnelle Moleküle, langsame Gerüche</h2>
         <p>
-          Wenn sich Luftmoleküle mit 500 m/s bewegen, warum braucht Kaffeeduft eine Minute durch die
+          Wenn sich Luftmoleküle mit 500&nbsp;m/s bewegen, warum braucht Kaffeeduft eine Minute durch die
           Küche? Weil kein Molekül auf gerader Bahn irgendwohin kommt. In Zimmerluft fliegt ein
           Molekül nur etwa 70 Nanometer, bis es ein anderes trifft, rund sieben Milliarden Mal pro
           Sekunde, und jeder Stoß schickt es in eine neue Richtung. Das Ergebnis ist eine Irrfahrt:
@@ -281,12 +281,12 @@ export const unit2De: Record<string, LessonContentDe> = {
             140 Scheiben stoßen in einem Kasten. Die Säulen sind das Histogramm ihrer
             Geschwindigkeiten, über die letzten Sekunden aufgebaut; die Kurven sind die
             Maxwell-Boltzmann-Verteilung für die gewählte Temperatur (in ihrer zweidimensionalen
-            Form). Blau ist die leichte Sorte, Bernstein die mit der vierfachen Masse.
+            Form). Blau ist die leichte Sorte, Bernsteingelb die mit der vierfachen Masse.
           </p>
           <ul>
-            <li>Drück „Alle mit derselben Energie“. Das Histogramm beginnt für jede Sorte als einzelne Spitze. Wie viele Stöße dauert es, bis die Säulen zur Kurve passen?</li>
+            <li>Drück „Alle mit derselben Energie“. Das Histogramm beginnt für jede Sorte als einzelne Spitze. Wie viele Stöße braucht es, bis die Säulen zur Kurve passen?</li>
             <li>Bei halb und halb: Vergleiche die beiden mittleren Geschwindigkeiten. Wie ist ihr Verhältnis? Vergleiche die beiden mittleren Bewegungsenergien.</li>
-            <li>Erhöhe die Temperatur von 150 K auf 600 K. Um welchen Faktor wächst die mittlere Geschwindigkeit?</li>
+            <li>Erhöhe die Temperatur von 150&nbsp;K auf 600&nbsp;K. Um welchen Faktor wächst die mittlere Geschwindigkeit?</li>
             <li>Welcher Anteil der leichten Teilchen ist ungefähr schneller als das Doppelte der mittleren Geschwindigkeit? Achte darauf, wie oft einzelne Scheiben dorthin kommen.</li>
           </ul>
         </>
@@ -313,7 +313,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "langsamer, weil sie leichter sind",
         ],
         answer: 2,
-        explain: "Gleiche mittlere Bewegungsenergie heißt: Die Geschwindigkeit geht mit eins durch Wurzel aus der Masse: √7 ≈ 2,6.",
+        explain: "Gleiche mittlere Bewegungsenergie heißt: Die Geschwindigkeit ist umgekehrt proportional zur Wurzel aus der Masse: √7 ≈ 2,6.",
       },
       {
         q: "Alle Teilchen eines Gases starten mit genau derselben Geschwindigkeit. Was geschieht mit der Geschwindigkeitsverteilung?",
@@ -338,7 +338,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Drei Bewegungsrichtungen ergeben 3/2 kT pro Atom; ein Molekül, das auch rotieren kann, trägt mehr.",
       },
       {
-        q: "Luftmoleküle bewegen sich mit etwa 500 m/s. Warum braucht ein Geruch trotzdem lange, um durch ein Zimmer zu diffundieren?",
+        q: "Luftmoleküle bewegen sich mit etwa 500\u00a0m/s. Warum braucht ein Geruch trotzdem lange, um durch ein Zimmer zu diffundieren?",
         choices: [
           "Duftmoleküle sind viel schwerer und langsamer als Luftmoleküle",
           "Die Moleküle verlieren unterwegs ihre Energie",
@@ -346,7 +346,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Die Nase braucht Zeit, um die Moleküle zu erkennen",
         ],
         answer: 2,
-        explain: "Bei einer freien Weglänge von etwa 70 nm zwischen den Stößen geht es nur mit der Wurzel aus der Schrittzahl voran.",
+        explain: "Bei einer freien Weglänge von etwa 70\u00a0nm zwischen den Stößen geht es nur mit der Wurzel aus der Schrittzahl voran.",
       },
     ],
   },
@@ -392,7 +392,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           W = p · ΔV
-          <span className="note">Pascal × Kubikmeter = Joule; 100 kPa × 1 L = 100 J</span>
+          <span className="note">Pascal × Kubikmeter = Joule; 100&nbsp;kPa × 1&nbsp;L = 100&nbsp;J</span>
         </div>
         <p>
           Ändert sich der Druck unterwegs, summiert man die kleinen Schritte. Im
@@ -429,13 +429,13 @@ export const unit2De: Record<string, LessonContentDe> = {
           Pump einen Reifen schnell auf, und der Zylinder der Pumpe wird heiß. Das ist keine Reibung.
           Du verrichtest Arbeit an der Luft, schneller als Wärme entweichen kann; die Verdichtung ist
           also fast adiabatisch, und die Arbeit geht in die innere Energie: Die Luft erwärmt sich.
-          Luft so von 1 bar auf 4 bar zu verdichten brächte sie von 20 °C auf etwa 160 °C, wenn gar
+          Luft so von 1&nbsp;bar auf 4&nbsp;bar zu verdichten brächte sie von 20&nbsp;°C auf etwa 160&nbsp;°C, wenn gar
           keine Wärme entwiche. Ein Dieselmotor macht dasselbe mit Absicht: Er presst Luft auf etwa
-          ein Achtzehntel ihres Volumens, was sie auf über 600 °C erhitzt, heiß genug, den Kraftstoff
+          ein Achtzehntel ihres Volumens, was sie auf über 600&nbsp;°C erhitzt, heiß genug, den Kraftstoff
           ohne Funken zu zünden.
         </p>
         <p>
-          Umgekehrt kühlt es: Gas, das aus einer Spraydose oder einem Reifenventil strömt, dehnt sich
+          Umgekehrt kühlt Ausdehnung: Gas, das aus einer Spraydose oder einem Reifenventil strömt, dehnt sich
           aus, verrichtet Arbeit an der umgebenden Luft und kommt kalt heraus. Aufsteigende Luft in
           der Atmosphäre kühlt aus demselben Grund ab, und so entstehen Wolken (Einheit 6).
         </p>
@@ -455,15 +455,15 @@ export const unit2De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            0,04 mol Gas starten bei 1 Liter und 300 K (etwa 100 kPa). Wähle einen Prozess und bewege
+            0,04&nbsp;mol Gas starten bei 1 Liter und 300&nbsp;K (etwa 100&nbsp;kPa). Wähle einen Prozess und bewege
             den Endpunkt mit dem Regler oder durch Ziehen. Die schattierte Fläche ist die Arbeit des
             Schritts; die Säulen zeigen Q, W und ΔU. „Diesen Schritt behalten“ legt ihn fest und
             beginnt von dort den nächsten.
           </p>
           <ul>
-            <li>Dehne isotherm von 1 L auf 2 L aus. Wie verhalten sich Q und W zueinander, und wie groß ist ΔU?</li>
-            <li>Setz zurück und dehne stattdessen adiabatisch auf 2 L aus. Woher kommt die Arbeit jetzt? Lies die Endtemperatur ab.</li>
-            <li>Verdichte adiabatisch von 1 L auf 0,4 L. Wie heiß wird das Gas? Vergleiche einatomiges Gas und Luft.</li>
+            <li>Dehne isotherm von 1&nbsp;L auf 2&nbsp;L aus. Wie verhalten sich Q und W zueinander, und wie groß ist ΔU?</li>
+            <li>Setz zurück und dehne stattdessen adiabatisch auf 2&nbsp;L aus. Woher kommt die Arbeit jetzt? Lies die Endtemperatur ab.</li>
+            <li>Verdichte adiabatisch von 1&nbsp;L auf 0,4&nbsp;L. Wie heiß wird das Gas? Vergleiche einatomiges Gas und Luft.</li>
             <li>Bau eine geschlossene Schleife: bei konstantem Druck ausdehnen, bei konstantem Volumen abkühlen, bei konstantem Druck verdichten, bei konstantem Volumen zurück zum Start erwärmen. Wie lauten die drei Summen für den ganzen Weg?</li>
           </ul>
         </>
@@ -471,27 +471,27 @@ export const unit2De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Ein Gas nimmt 500 J Wärme auf und verrichtet 200 J Arbeit an einem Kolben. Um wie viel ändert sich seine innere Energie (in J)?",
+        prompt: "Ein Gas nimmt 500\u00a0J Wärme auf und verrichtet 200\u00a0J Arbeit an einem Kolben. Um wie viel ändert sich seine innere Energie (in J)?",
         answer: 300,
         unit: "J",
         hint: "ΔU = Q − W.",
-        explain: "500 J − 200 J = +300 J.",
+        explain: "500\u00a0J − 200\u00a0J = +300\u00a0J.",
       },
       {
-        prompt: "Ein Gas dehnt sich bei konstantem Druck von 100 kPa von 1,0 L auf 3,0 L aus. Wie viel Arbeit verrichtet es (in J)?",
+        prompt: "Ein Gas dehnt sich bei konstantem Druck von 100\u00a0kPa von 1,0\u00a0L auf 3,0\u00a0L aus. Wie viel Arbeit verrichtet es (in J)?",
         answer: 200,
         unit: "J",
-        hint: "W = p · ΔV, mit 100 kPa = 100.000 Pa und 2,0 L = 0,002 m³.",
-        explain: "100.000 Pa · 0,002 m³ = 200 J.",
+        hint: "W = p · ΔV, mit 100\u00a0kPa = 100.000\u00a0Pa und 2,0\u00a0L = 0,002\u00a0m³.",
+        explain: "100.000\u00a0Pa · 0,002\u00a0m³ = 200\u00a0J.",
       },
       {
         prompt:
-          "Luft von 300 K wird adiabatisch auf 1/18 ihres Volumens verdichtet (γ = 1,4). Welche Temperatur hat sie danach, in K? Benutze T · V^(γ−1) = konstant.",
+          "Luft von 300\u00a0K wird adiabatisch auf 1/18 ihres Volumens verdichtet (γ = 1,4). Welche Temperatur hat sie danach, in K? Benutze T · V^(γ−1) = konstant.",
         answer: 953,
         unit: "K",
         tolerancePct: 2,
         hint: "T₂ = T₁ · 18^0,4.",
-        explain: "18^0,4 ≈ 3,18, also T₂ ≈ 300 K · 3,18 ≈ 953 K, etwa 680 °C.",
+        explain: "18^0,4 ≈ 3,18, also T₂ ≈ 300\u00a0K · 3,18 ≈ 953\u00a0K, etwa 680\u00a0°C.",
       },
     ],
     quiz: [
@@ -518,10 +518,10 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "W ist die Summe von p · ΔV entlang des Wegs, also die Fläche zwischen Weg und Volumenachse.",
       },
       {
-        q: "Ein ideales Gas dehnt sich isotherm aus und verrichtet 150 J Arbeit. Wie viel Wärme nimmt es auf?",
-        choices: ["150 J", "0 J", "75 J", "300 J"],
+        q: "Ein ideales Gas dehnt sich isotherm aus und verrichtet 150\u00a0J Arbeit. Wie viel Wärme nimmt es auf?",
+        choices: ["150\u00a0J", "0\u00a0J", "75\u00a0J", "300\u00a0J"],
         answer: 0,
-        explain: "Bei konstanter Temperatur ändert sich die innere Energie eines idealen Gases nicht, also Q = W = 150 J.",
+        explain: "Bei konstanter Temperatur ändert sich die innere Energie eines idealen Gases nicht, also Q = W = 150\u00a0J.",
       },
       {
         q: "Warum wird eine Fahrradpumpe bei schnellem Pumpen heiß?",
@@ -535,7 +535,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         explain: "Eine schnelle Verdichtung ist fast adiabatisch: Q ≈ 0, die am Gas verrichtete Arbeit erhöht also seine Temperatur.",
       },
       {
-        q: "Ein Gas wird im p-V-Diagramm um eine geschlossene Schleife geführt und kehrt in seinen Ausgangszustand zurück. Welche Aussage stimmt?",
+        q: "Ein Gas wird im p-V-Diagramm durch eine geschlossene Schleife geführt und kehrt in seinen Ausgangszustand zurück. Welche Aussage stimmt?",
         choices: [
           "Q, W und ΔU sind alle null",
           "ΔU ist null, und die netto aufgenommene Wärme ist gleich der netto verrichteten Arbeit",

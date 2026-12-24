@@ -11,15 +11,15 @@ export const unit1De: Record<string, LessonContentDe> = {
           sich kein Metall bewegt hat. Die schnell zitternden Atome am heißen Ende stoßen ihre
           Nachbarn an, diese wieder ihre, und die Energie wandert den Löffel entlang. Das ist
           <strong> Wärmeleitung</strong>: Wärmetransport durch Materie, die selbst an ihrem Platz
-          bleibt. In Metallen tragen vor allem die freien Elektronen, deshalb sind gute elektrische
+          bleibt. In Metallen tragen vor allem die freien Elektronen die Energie, deshalb sind gute elektrische
           Leiter auch gute Wärmeleiter.
         </p>
 
         <h2>Das Fouriersche Gesetz</h2>
         <p>
-          Joseph Fourier fasste die Wärmeleitung Anfang des 19. Jahrhunderts in eine Formel. Durch
-          eine ebene Platte wächst der Wärmestrom pro Sekunde mit der Fläche und mit der
-          Temperaturdifferenz und sinkt mit der Dicke:
+          Joseph Fourier fasste die Wärmeleitung Anfang des 19. Jahrhunderts in eine Formel. Der
+          Wärmestrom durch eine ebene Platte, also die Wärme pro Sekunde, wächst mit der Fläche und
+          mit der Temperaturdifferenz und sinkt mit der Dicke:
         </p>
         <div className="formula">
           P = λ · A · ΔT / d
@@ -46,14 +46,14 @@ export const unit1De: Record<string, LessonContentDe> = {
           Ruhende Luft ist einer der besten Dämmstoffe überhaupt. Wolle, Daunen, Schaumstoff und
           Doppelverglasung funktionieren alle gleich: Sie halten Luft in Kammern fest, die zu klein
           sind, als dass sie zirkulieren könnte. Das Material selbst ist vor allem dazu da, die Luft
-          am Bewegen zu hindern.
+          an der Bewegung zu hindern.
         </p>
 
         <h2>Warum sich Metall kalt anfühlt</h2>
         <p>
           Ein Stahlgeländer und eine Holzbank, die die ganze Nacht im selben Raum standen, haben
           dieselbe Temperatur. Der Stahl fühlt sich trotzdem viel kälter an. Deine Haut ist mit etwa
-          33 °C wärmer als beide und verliert bei Berührung Wärme. Stahl führt diese Wärme schnell
+          33&nbsp;°C wärmer als beide und verliert bei Berührung Wärme. Stahl führt diese Wärme schnell
           ab, die Hautoberfläche kühlt also fast auf die Temperatur des Stahls ab; Holz führt sie
           langsam ab, und die Haut bleibt warm. Die Nerven melden die Temperatur der Haut, nicht die
           des Gegenstands. Die Hand ist ein schlechtes Thermometer und ein guter Wärmestrommesser.
@@ -65,7 +65,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           <strong> Wärmedurchlasswiderstand</strong> R = d / λ, in m²·K/W, und die Widerstände
           hintereinanderliegender Schichten addieren sich einfach. Zwei weitere kommen hinzu für die
           dünnen Luftschichten, die an der inneren und der äußeren Oberfläche haften (etwa 0,13 und
-          0,04 m²·K/W). Der Kehrwert der Summe ist der <strong>U-Wert</strong>:
+          0,04&nbsp;m²·K/W). Der Kehrwert der Summe ist der <strong>U-Wert</strong>:
         </p>
         <div className="formula">
           U = 1 / (R_si + d₁/λ₁ + d₂/λ₂ + … + R_se) &nbsp;&nbsp;&nbsp; P = U · A · ΔT
@@ -79,8 +79,8 @@ export const unit1De: Record<string, LessonContentDe> = {
             <tr><td>Einfachverglasung</td><td>etwa 5,8</td></tr>
             <tr><td>Moderne Zweifachverglasung</td><td>etwa 1,1</td></tr>
             <tr><td>Dreifachverglasung</td><td>etwa 0,6</td></tr>
-            <tr><td>Alte massive Ziegelwand, 24 cm</td><td>etwa 1,7</td></tr>
-            <tr><td>Dieselbe Wand mit 12 cm Mineralwolle</td><td>etwa 0,25</td></tr>
+            <tr><td>Alte massive Ziegelwand, 24&nbsp;cm</td><td>etwa 1,7</td></tr>
+            <tr><td>Dieselbe Wand mit 12&nbsp;cm Mineralwolle</td><td>etwa 0,25</td></tr>
           </tbody>
         </table>
         <p>
@@ -111,37 +111,37 @@ export const unit1De: Record<string, LessonContentDe> = {
             den Oberflächen. Die Anzeigen nennen den U-Wert und was er an einem Wintertag kostet.
           </p>
           <ul>
-            <li>Beginne mit der Ziegelwand allein (Schicht 2 auf „keine Schicht“). Wie kalt ist ihre Innenoberfläche bei −5 °C draußen?</li>
+            <li>Beginne mit der Ziegelwand allein (Schicht 2 auf „keine Schicht“). Wie kalt ist ihre Innenoberfläche bei −5&nbsp;°C draußen?</li>
             <li>Füge Mineralwolle Zentimeter für Zentimeter hinzu. Welche Zentimeter sparen am meisten: die ersten vier oder die letzten vier?</li>
             <li>Wo geschieht der größte Teil des Temperaturabfalls, sobald die Wolle drin ist? Spielt es für den U-Wert eine Rolle, ob die Wolle Schicht 1 oder Schicht 2 ist? Für die Temperatur des Ziegels?</li>
-            <li>Ersetze die Wolle durch dieselbe Dicke Beton, dann Stahl. Was schließt du über „dicke Wände halten warm“?</li>
+            <li>Ersetze die Wolle durch dieselbe Dicke Beton, dann Stahl. Was folgt daraus für die Regel „Dicke Wände halten warm“?</li>
           </ul>
         </>
       ),
     },
     problems: [
       {
-        prompt: "Wie groß ist der Wärmedurchlasswiderstand R = d/λ von 20 cm Mineralwolle mit λ = 0,035 W/(m·K)? Antwort in m²·K/W.",
+        prompt: "Wie groß ist der Wärmedurchlasswiderstand R = d/λ von 20\u00a0cm Mineralwolle mit λ = 0,035\u00a0W/(m·K)? Antwort in m²·K/W.",
         answer: 5.71,
         unit: "m²·K/W",
-        hint: "In Metern rechnen: 0,20 m geteilt durch 0,035 W/(m·K).",
-        explain: "R = 0,20 / 0,035 ≈ 5,71 m²·K/W.",
+        hint: "In Metern rechnen: 0,20\u00a0m geteilt durch 0,035\u00a0W/(m·K).",
+        explain: "R = 0,20 / 0,035 ≈ 5,71\u00a0m²·K/W.",
       },
       {
-        prompt: "Eine Wand von 30 m² hat einen U-Wert von 0,25 W/(m²·K). Innen sind es 20 °C, außen −5 °C. Wie viele Watt fließen hindurch?",
+        prompt: "Eine Wand von 30\u00a0m² hat einen U-Wert von 0,25\u00a0W/(m²·K). Innen sind es 20\u00a0°C, außen −5\u00a0°C. Wie viele Watt fließen hindurch?",
         answer: 187.5,
         unit: "W",
-        hint: "P = U · A · ΔT mit ΔT = 25 K.",
-        explain: "0,25 · 30 · 25 = 187,5 W.",
+        hint: "P = U · A · ΔT mit ΔT = 25\u00a0K.",
+        explain: "0,25 · 30 · 25 = 187,5\u00a0W.",
       },
       {
         prompt:
-          "Eine Wand besteht aus 24 cm Ziegel (λ = 0,6) und 10 cm Mineralwolle (λ = 0,035), mit den Übergangswiderständen 0,13 und 0,04 m²·K/W. Wie groß ist ihr U-Wert in W/(m²·K)?",
+          "Eine Wand besteht aus 24\u00a0cm Ziegel (λ = 0,6) und 10\u00a0cm Mineralwolle (λ = 0,035), mit den Übergangswiderständen 0,13 und 0,04\u00a0m²·K/W. Wie groß ist ihr U-Wert in W/(m²·K)?",
         answer: 0.292,
         unit: "W/(m²·K)",
         tolerancePct: 3,
         hint: "Die vier Widerstände addieren, dann den Kehrwert nehmen.",
-        explain: "R = 0,13 + 0,24/0,6 + 0,10/0,035 + 0,04 = 0,13 + 0,40 + 2,857 + 0,04 = 3,427. U = 1/3,427 ≈ 0,29 W/(m²·K).",
+        explain: "R = 0,13 + 0,24/0,6 + 0,10/0,035 + 0,04 = 0,13 + 0,40 + 2,857 + 0,04 = 3,427. U = 1/3,427 ≈ 0,29\u00a0W/(m²·K).",
       },
     ],
     quiz: [
@@ -171,13 +171,13 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Sie halten Luft in Kammern fest, die zum Zirkulieren zu klein sind",
         ],
         answer: 3,
-        explain: "Ruhende Luft hat eine sehr geringe Wärmeleitfähigkeit. Die Hauptaufgabe des Materials ist, die Luft am Bewegen zu hindern.",
+        explain: "Ruhende Luft hat eine sehr geringe Wärmeleitfähigkeit. Die Hauptaufgabe des Materials ist, die Luft an der Bewegung zu hindern.",
       },
       {
-        q: "Ein Fenster hat U = 1,1 W/(m²·K) und 2 m² Fläche. Innen sind es 20 °C, außen 0 °C. Wie groß ist der Wärmestrom?",
-        choices: ["22 W", "44 W", "110 W", "11 W"],
+        q: "Ein Fenster hat U = 1,1\u00a0W/(m²·K) und 2\u00a0m² Fläche. Innen sind es 20\u00a0°C, außen 0\u00a0°C. Wie groß ist der Wärmestrom?",
+        choices: ["22\u00a0W", "44\u00a0W", "110\u00a0W", "11\u00a0W"],
         answer: 1,
-        explain: "P = U · A · ΔT = 1,1 · 2 · 20 = 44 W.",
+        explain: "P = U · A · ΔT = 1,1 · 2 · 20 = 44\u00a0W.",
       },
       {
         q: "Im Wand-Labor wird eine nackte Ziegelwand gedämmt. Was geschieht mit der Temperatur ihrer Innenoberfläche?",
@@ -197,7 +197,7 @@ export const unit1De: Record<string, LessonContentDe> = {
   convection: {
     Theory: () => (
       <>
-        <h2>Das Fluid trägt selbst</h2>
+        <h2>Das Fluid trägt die Wärme selbst</h2>
         <p>
           Wasser und Luft leiten schlecht, und doch ist ein Topf Wasser in Minuten durchgewärmt, und
           ein Heizkörper wärmt ein ganzes Zimmer. Das Fluid selbst bewegt sich und nimmt seine innere
@@ -217,7 +217,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           der Sommersonne erwärmter See in der Tiefe kalt.
         </p>
         <p>
-          Bewegt stattdessen ein Ventilator oder eine Pumpe das Fluid, ist es
+          Bewegt stattdessen ein Ventilator oder eine Pumpe das Fluid, heißt das
           <strong> erzwungene Konvektion</strong>: der Umluftofen, der Autokühler, das Pusten auf
           heiße Suppe.
         </p>
@@ -256,8 +256,8 @@ export const unit1De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Windchill.</strong> Eine dünne Schicht ruhender Luft haftet an der Haut und
-            dämmt sie. Wind reißt die Schicht weg, bewegte Luft von 0 °C kühlt dich also viel
-            schneller als ruhende Luft von 0 °C, obwohl die Temperatur dieselbe ist.
+            dämmt sie. Wind reißt die Schicht weg, bewegte Luft von 0&nbsp;°C kühlt dich also viel
+            schneller als ruhende Luft von 0&nbsp;°C, obwohl die Temperatur dieselbe ist.
           </li>
         </ul>
 
@@ -265,7 +265,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         <p>
           Für einen Gegenstand, der Wärme an bewegte Luft oder Wasser verliert, taugt eine einfache
           Regel, solange der Temperaturunterschied nicht zu groß ist: Der Wärmestrom ist proportional
-          zur Oberfläche und zum Unterschied.
+          zur Oberfläche und zum Temperaturunterschied.
         </p>
         <div className="formula">
           P = h · A · (T − T_Raum)
@@ -281,7 +281,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         <p>
           Ein offener Topf verliert Wärme auf zwei Wegen, die ein Deckel versperrt. Warme, feuchte
           Luft steigt ungehindert von der Oberfläche auf und wird durch frische ersetzt (Konvektion),
-          und mit ihr geht Wasserdampf, von dem jedes Gramm dem Wasser 2,3 kJ Umwandlungswärme
+          und mit ihr geht Wasserdampf, von dem jedes Gramm dem Wasser 2,3&nbsp;kJ Umwandlungswärme
           entzogen hat. Bei einem Topf kurz vor dem Sieden ist das Verdunsten der größere der beiden
           Verluste. Ein Deckel hält die gesättigte Luft an Ort und Stelle. Wasser mit Deckel zum
           Kochen zu bringen braucht merklich weniger Energie und Zeit, und es am Köcheln zu halten
@@ -364,7 +364,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Mit Deckel leitet der Topfboden besser",
         ],
         answer: 1,
-        explain: "Jedes Gramm Dampf, das entweicht, nimmt etwa 2,3 kJ mit. Ein normaler Deckel erhöht den Druck nur unerheblich.",
+        explain: "Jedes Gramm Dampf, das entweicht, nimmt etwa 2,3\u00a0kJ mit. Ein normaler Deckel erhöht den Druck nur unerheblich.",
       },
     ],
   },
@@ -391,8 +391,8 @@ export const unit1De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Die vierte Potenz ist steil. Verdoppelt man die absolute Temperatur, versechzehnfacht sich
-          die abgestrahlte Leistung. Ein Quadratmeter bei Raumtemperatur (293 K) strahlt etwa 420 W
-          ab; bei 1.000 K sind es 57 kW. Josef Stefan fand das Gesetz 1879 aus Messungen, und sein
+          die abgestrahlte Leistung. Ein Quadratmeter bei Raumtemperatur (293&nbsp;K) strahlt etwa 420&nbsp;W
+          ab; bei 1.000&nbsp;K sind es 57&nbsp;kW. Josef Stefan fand das Gesetz 1879 aus Messungen, und sein
           früherer Schüler Ludwig Boltzmann leitete es 1884 theoretisch her.
         </p>
         <p>
@@ -403,7 +403,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           P_netto = ε · σ · A · (T⁴ − T_Raum⁴)
         </div>
         <p>
-          Für einen Menschen (etwa 1,8 m² Haut und Kleidung bei rund 30 °C in einem Raum von 20 °C)
+          Für einen Menschen (etwa 1,8&nbsp;m² Haut und Kleidung bei rund 30&nbsp;°C in einem Raum von 20&nbsp;°C)
           sind das grob hundert Watt, ein großer Teil des Wärmeverlusts des ruhenden Körpers.
         </p>
 
@@ -417,10 +417,10 @@ export const unit1De: Record<string, LessonContentDe> = {
           <span className="note">b = 2,898 × 10⁻³ m·K; in handlichen Einheiten: λ_max in µm ≈ 2.898 / T in K</span>
         </div>
         <p>
-          Bei Raumtemperatur liegt das Maximum nahe 10 µm, tief im Infraroten, für das Auge
-          unsichtbar, für eine Wärmebildkamera deutlich. Eine Herdplatte bei 1.000 K hat ihr Maximum
-          bei 2,9 µm; nur der kurzwellige Ausläufer ihres Spektrums reicht ins Sichtbare, und sie
-          glüht dunkelrot. Die Sonnenoberfläche mit etwa 5.800 K hat ihr Maximum nahe 0,5 µm, mitten
+          Bei Raumtemperatur liegt das Maximum nahe 10&nbsp;µm, tief im Infraroten, für das Auge
+          unsichtbar, für eine Wärmebildkamera deutlich. Eine Herdplatte bei 1.000&nbsp;K hat ihr Maximum
+          bei 2,9&nbsp;µm; nur der kurzwellige Ausläufer ihres Spektrums reicht ins Sichtbare, und sie
+          glüht dunkelrot. Die Sonnenoberfläche mit etwa 5.800&nbsp;K hat ihr Maximum nahe 0,5&nbsp;µm, mitten
           in dem Bereich, für den sich unsere Augen entwickelt haben. Die genaue Form des Spektrums
           ist das Plancksche Gesetz, dessen Erklärung 1900 die Quantenphysik eröffnete.
         </p>
@@ -444,17 +444,17 @@ export const unit1De: Record<string, LessonContentDe> = {
         <h2>Die Energiebilanz der Erde in einer Zeile</h2>
         <p>
           Ein Planet kann Wärme nur loswerden, indem er sie in den Weltraum abstrahlt. Das
-          Sonnenlicht liefert im Erdabstand etwa 1.361 W/m²; der Planet wirft etwa 30 % zurück und
+          Sonnenlicht liefert im Erdabstand etwa 1.361&nbsp;W/m²; der Planet wirft etwa 30&nbsp;% zurück und
           nimmt den Rest über seine Scheibe auf, während er von seiner ganzen Oberfläche abstrahlt,
           dem Vierfachen der Scheibenfläche:
         </p>
         <div className="formula">
-          (1 − 0,30) · 1361 / 4 = σ · T⁴ &nbsp;⟹&nbsp; T ≈ 255 K
-          <span className="note">1361 W/m² ist die Solarkonstante; 255 K sind −18 °C</span>
+          (1 − 0,30) · 1.361 / 4 = σ · T⁴ &nbsp;⟹&nbsp; T ≈ 255&nbsp;K
+          <span className="note">1.361&nbsp;W/m² ist die Solarkonstante; 255&nbsp;K sind −18&nbsp;°C</span>
         </div>
         <p>
           Das ist die Temperatur, mit der die Erde in den Weltraum strahlt, und sie passt zu dem, was
-          Satelliten sehen. Die Oberfläche ist etwa 33 K wärmer (im Mittel rund +15 °C), weil die
+          Satelliten sehen. Die Oberfläche ist etwa 33&nbsp;K wärmer (im Mittel rund +15&nbsp;°C), weil die
           Atmosphäre für Sonnenlicht recht durchlässig ist, aber viel von dem Infrarot aufnimmt, das
           vom Boden kommt, und einen Teil davon nach unten zurückstrahlt: der Treibhauseffekt. Von
           dort an erzählt Nimbus die Geschichte weiter.
@@ -468,39 +468,39 @@ export const unit1De: Record<string, LessonContentDe> = {
           <p>
             Zwei Ansichten. „Spektrum“ zeigt, wie ein Körper der gewählten Temperatur seine Strahlung
             über die Wellenlängen verteilt, mit dem sichtbaren Band schattiert. „Abkühlrennen“ lässt
-            eine mattschwarze und eine blank versilberte Tasse, jede mit 300 g Wasser von 90 °C und
-            Deckel, in einem Raum von 20 °C abkühlen; die Kurven werden aus dem Strahlungsgesetz plus
+            eine mattschwarze und eine blank versilberte Tasse, jede mit 300&nbsp;g Wasser von 90&nbsp;°C und
+            Deckel, in einem Raum von 20&nbsp;°C abkühlen; die Kurven werden aus dem Strahlungsgesetz plus
             Konvektion berechnet.
           </p>
           <ul>
-            <li>Geh mit der Temperatur von 300 K bis 5.800 K. Bei welcher Temperatur tritt das Maximum ins sichtbare Band? Um welchen Faktor wächst die Leistung von 300 K auf 600 K?</li>
-            <li>Wie viel der Kurve liegt bei 2.700 K (eine alte Glühlampe) im sichtbaren Band? Was sagt das über den Wirkungsgrad einer solchen Lampe?</li>
+            <li>Geh mit der Temperatur von 300&nbsp;K bis 5.800&nbsp;K. Bei welcher Temperatur tritt das Maximum ins sichtbare Band? Um welchen Faktor wächst die Leistung von 300&nbsp;K auf 600&nbsp;K?</li>
+            <li>Welcher Teil der Kurve liegt bei 2.700&nbsp;K (eine alte Glühlampe) im sichtbaren Band? Was sagt das über den Wirkungsgrad einer solchen Lampe?</li>
             <li>Wie weit liegt die Silbertasse im Abkühlrennen nach einer Stunde in Zimmerluft vorn?</li>
-            <li>Schalte auf Vakuum. Was ist die Silbertasse jetzt? Wie lange bliebe die schwarze über 60 °C?</li>
+            <li>Schalte auf Vakuum. Was ist die Silbertasse jetzt? Wie lange bliebe die schwarze über 60&nbsp;°C?</li>
           </ul>
         </>
       ),
     },
     problems: [
       {
-        prompt: "Bei welcher Wellenlänge (in µm) hat die Strahlung eines 3.000 K heißen Glühfadens ihr Maximum? Nimm λ_max = 2.898 µm·K / T.",
+        prompt: "Bei welcher Wellenlänge (in µm) hat die Strahlung eines 3.000\u00a0K heißen Glühfadens ihr Maximum? Nimm λ_max = 2.898\u00a0µm·K / T.",
         answer: 0.966,
         unit: "µm",
         hint: "Teile 2.898 durch die Temperatur in Kelvin.",
-        explain: "2.898 / 3.000 ≈ 0,966 µm, knapp jenseits des roten Endes des sichtbaren Bereichs: Das meiste ist Infrarot.",
+        explain: "2.898 / 3.000 ≈ 0,966\u00a0µm, knapp jenseits des roten Endes des sichtbaren Bereichs: Das meiste ist Infrarot.",
       },
       {
-        prompt: "Welche Leistung strahlt ein Quadratmeter einer schwarzen Fläche bei 500 K ab? (σ = 5,67 × 10⁻⁸ W/(m²·K⁴); Antwort in W.)",
+        prompt: "Welche Leistung strahlt ein Quadratmeter einer schwarzen Fläche bei 500\u00a0K ab? (σ = 5,67 × 10⁻⁸ W/(m²·K⁴); Antwort in W.)",
         answer: 3544,
         unit: "W",
         hint: "500⁴ = 6,25 × 10¹⁰.",
-        explain: "5,67 × 10⁻⁸ · 6,25 × 10¹⁰ = 3.544 W.",
+        explain: "5,67 × 10⁻⁸ · 6,25 × 10¹⁰ = 3.544\u00a0W.",
       },
       {
         prompt: "Ein Stern hat die doppelte Oberflächentemperatur der Sonne und dieselbe Größe. Um welchen Faktor ist seine Strahlungsleistung größer?",
         answer: 16,
         unit: "-fach",
-        hint: "Die Leistung geht mit der vierten Potenz der Temperatur.",
+        hint: "Die Leistung wächst mit der vierten Potenz der Temperatur.",
         explain: "2⁴ = 16.",
       },
     ],
@@ -540,7 +540,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         explain: "Das Vakuum unterbindet Leitung und Konvektion; die Verspiegelung (niedriger Emissionsgrad) unterbindet den größten Teil der Strahlung.",
       },
       {
-        q: "Die Bilanz aus aufgenommenem Sonnenlicht und abgegebener Strahlung ergibt für die Erde etwa 255 K. Warum ist die Oberfläche rund 33 K wärmer?",
+        q: "Die Bilanz aus aufgenommenem Sonnenlicht und abgegebener Strahlung ergibt für die Erde etwa 255\u00a0K. Warum ist die Oberfläche rund 33\u00a0K wärmer?",
         choices: [
           "Wärme aus dem heißen Erdinneren strömt durch die Kruste nach oben und gleicht den Unterschied aus",
           "Die Ozeane speichern Wärme aus früheren, wärmeren Zeitaltern",

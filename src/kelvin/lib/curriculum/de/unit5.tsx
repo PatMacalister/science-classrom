@@ -17,7 +17,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <h2>Vier Stationen</h2>
         <ol>
           <li>
-            <strong>Speisepumpe.</strong> Flüssiges Wasser wird auf Kesseldruck gepumpt, 100 bar oder
+            <strong>Speisepumpe.</strong> Flüssiges Wasser wird auf Kesseldruck gepumpt, 100&nbsp;bar oder
             mehr. Flüssigkeiten sind fast inkompressibel, das kostet also sehr wenig Arbeit, etwa ein
             Prozent dessen, was die Turbine liefert. Das ist der große Vorteil eines Stoffs, der
             kondensiert: Eine Gasturbine verbraucht mehr als die Hälfte ihrer Turbinenarbeit für den
@@ -25,8 +25,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Kessel.</strong> Das Wasser wird auf seinen Siedepunkt bei diesem Druck erhitzt
-            (311 °C bei 100 bar), verdampft, und der Dampf wird dann weit über den Siedepunkt
-            <strong> überhitzt</strong>, typischerweise auf 540–600 °C.
+            (311&nbsp;°C bei 100&nbsp;bar), verdampft, und der Dampf wird dann weit über den Siedepunkt
+            <strong> überhitzt</strong>, typischerweise auf 540–600&nbsp;°C.
           </li>
           <li>
             <strong>Turbine.</strong> Der Dampf entspannt sich durch Schaufelreihen bis auf den Druck
@@ -35,8 +35,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           </li>
           <li>
             <strong>Kondensator.</strong> Der Abdampf kondensiert an Rohren, die von Flusswasser oder
-            einem Kühlturm gekühlt werden, bei 30–40 °C. Dampf dieser Temperatur hat nur etwa
-            0,05 bar Druck; die Turbine bläst also in ein Beinahe-Vakuum, und das ist ein großer Teil
+            einem Kühlturm gekühlt werden, bei 30–40&nbsp;°C. Dampf dieser Temperatur hat nur etwa
+            0,05&nbsp;bar Druck; die Turbine bläst also in ein Beinahe-Vakuum, und das ist ein großer Teil
             des Grundes, warum sie so viel Arbeit liefert. Die hier abgegebene Umwandlungswärme ist
             die Wärme, die der Prozess abgeben muss.
           </li>
@@ -49,7 +49,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Dampf. Der Prozess läuft die linke Flanke hinauf (Wasser erwärmen), waagerecht hinüber bei
           Siedetemperatur (verdampfen), nach rechts oben (überhitzen), senkrecht hinunter
           (Entspannung in einer idealen Turbine: keine Wärme, keine Entropieänderung) und am Boden
-          zurück (kondensieren). Nach der letzten Einheit ist die Fläche unter dem oberen Weg die
+          zurück (kondensieren). Wie die letzte Einheit gezeigt hat, ist die Fläche unter dem oberen Weg die
           aufgenommene Wärme, der Streifen unter der Kondensatorlinie bis zum absoluten Nullpunkt die
           abgegebene Wärme und die Fläche dazwischen die Arbeit.
         </p>
@@ -63,31 +63,31 @@ export const unit5De: Record<string, LessonContentDe> = {
         </p>
         <ul>
           <li><strong>Höherer Kesseldruck</strong> hebt die Siedetemperatur und damit die Höhe der langen waagerechten Strecke.</li>
-          <li><strong>Überhitzen</strong> führt oben Wärme zu und hält, ebenso wichtig, den Dampf am Turbinenaustritt trockener. Tröpfchen, die mit mehreren hundert Metern pro Sekunde auf Schaufeln treffen, tragen sie ab; man will nicht mehr als etwa 10–12 % Nässe.</li>
+          <li><strong>Überhitzen</strong> führt oben Wärme zu und hält, ebenso wichtig, den Dampf am Turbinenaustritt trockener. Tröpfchen, die mit mehreren hundert Metern pro Sekunde auf Schaufeln treffen, tragen sie ab; man will nicht mehr als etwa 10–12&nbsp;% Nässe.</li>
           <li><strong>Ein kälterer Kondensator</strong> senkt den Boden. Deshalb stehen Kraftwerke an Flüssen und Meeren und sind im Winter etwas effizienter.</li>
           <li><strong>Zwischenüberhitzung</strong> des Dampfs auf halbem Weg durch die Turbine und <strong>Vorwärmung</strong> des Speisewassers mit Anzapfdampf gehen in dieselbe Richtung weiter (das Labor lässt beides weg).</li>
         </ul>
         <p>
-          Die besten Kohlekraftwerke erreichen etwa 45 %. Ein Gas-und-Dampf-Kraftwerk setzt eine
-          Gasturbine (Wärmezufuhr bei 1.400 °C und mehr) auf einen Dampfprozess, der mit ihrem Abgas
-          läuft, und übertrifft 60 %. Kernkraftwerke des verbreiteten Druckwassertyps müssen ihren
-          Dampf unter etwa 290 °C halten und schaffen etwa 33 %.
+          Die besten Kohlekraftwerke erreichen etwa 45&nbsp;%. Ein Gas-und-Dampf-Kraftwerk setzt eine
+          Gasturbine (Wärmezufuhr bei 1.400&nbsp;°C und mehr) auf einen Dampfprozess, der mit ihrem Abgas
+          läuft, und übertrifft 60&nbsp;%. Kernkraftwerke des verbreiteten Druckwassertyps müssen ihren
+          Dampf unter etwa 290&nbsp;°C halten und schaffen etwa 33&nbsp;%.
         </p>
 
         <h2>Wohin der Rest geht</h2>
         <p>
-          Ein Kraftwerk mit 40 % Wirkungsgrad gibt 60 % seiner Wärme bei 30–40 °C ab. Die Fahne über
+          Ein Kraftwerk mit 40&nbsp;% Wirkungsgrad gibt 60&nbsp;% seiner Wärme bei 30–40&nbsp;°C ab. Die Fahne über
           einem Kühlturm ist diese Wärme, die als verdunstetes Wasser fortgeht; sie ist Wasser, kein Rauch. Bei dieser Temperatur ist die Wärme fast nutzlos. Entnimmt man den Dampf der
-          Turbine aber etwas früher, bei 80–120 °C, kann er über ein Fernwärmenetz Gebäude heizen.
-          Solche <strong>Kraft-Wärme-Kopplung</strong> verzichtet auf etwas Strom und nutzt insgesamt
-          80–90 % der Brennstoffenergie.
+          Turbine aber etwas früher, bei 80–120&nbsp;°C, kann er über ein Fernwärmenetz Gebäude heizen.
+          Diese <strong>Kraft-Wärme-Kopplung</strong> verzichtet auf etwas Strom und nutzt insgesamt
+          80–90&nbsp;% der Brennstoffenergie.
         </p>
         <div className="callout note">
           <span className="co-title">Zum Dampf des Labors</span>
           <p>
             Ingenieure entnehmen die Eigenschaften von Wasser und Dampf den Dampftafeln. Das Labor
             nutzt stattdessen einfache Formeln (eine Dampfdruckgleichung, eine Regel für die
-            Verdampfungswärme, konstante mittlere Wärmekapazitäten). Seine Wirkungsgrade stimmen mit Tafelrechnungen auf ein bis zwei Prozentpunkte überein, und alle Trends stimmen. Der Tröpfchenanteil am Turbinenaustritt fällt einige Punkte zu hoch aus: Bei den Starteinstellungen zeigt das Labor etwa 25 %, Dampftafeln ergeben etwa 22 %.
+            Verdampfungswärme, konstante mittlere Wärmekapazitäten). Seine Wirkungsgrade stimmen mit Rechnungen nach Dampftafeln auf ein bis zwei Prozentpunkte überein, und alle Trends stimmen. Der Tröpfchenanteil am Turbinenaustritt fällt einige Prozentpunkte zu hoch aus: Bei den Starteinstellungen zeigt das Labor etwa 25&nbsp;%, Dampftafeln ergeben etwa 22&nbsp;%.
           </p>
         </div>
       </>
@@ -103,37 +103,37 @@ export const unit5De: Record<string, LessonContentDe> = {
             zwischen denselben äußersten Temperaturen.
           </p>
           <ul>
-            <li>Bei 100 bar und 540 °C liegt die Carnot-Grenze weit über dem Prozess. Lies die mittlere Temperatur der Wärmezufuhr ab und erkläre die Lücke.</li>
+            <li>Bei 100&nbsp;bar und 540&nbsp;°C liegt die Carnot-Grenze weit über dem Prozess. Lies die mittlere Temperatur der Wärmezufuhr ab und erkläre die Lücke.</li>
             <li>Senke die Frischdampftemperatur, bis der Dampf gerade noch gesättigt ist. Was geschieht mit dem Wirkungsgrad, was mit den Tröpfchen am Turbinenaustritt?</li>
-            <li>Selbst bei 540 °C ist der Abdampf nasser, als eine Turbine verträgt. Echte Kraftwerke dieses Drucks überhitzen den Dampf auf halbem Weg noch einmal. Welche Einstellung würdest du ändern, um ohne Zwischenüberhitzung unter 12 % Tröpfchen zu kommen, und was kostet das?</li>
-            <li>Erhöhe den Druck bei 540 °C von 20 auf 180 bar. Der Wirkungsgrad steigt. Was wird schlechter?</li>
-            <li>Wie viele Prozentpunkte gewinnt ein Kondensator bei 20 °C gegenüber einem bei 50 °C?</li>
+            <li>Selbst bei 540&nbsp;°C ist der Abdampf nasser, als eine Turbine verträgt. Echte Kraftwerke dieses Drucks überhitzen den Dampf auf halbem Weg noch einmal. Welche Einstellung würdest du ändern, um ohne Zwischenüberhitzung unter 12&nbsp;% Tröpfchen zu kommen, und was kostet das?</li>
+            <li>Erhöhe den Druck bei 540&nbsp;°C von 20 auf 180&nbsp;bar. Der Wirkungsgrad steigt. Was wird schlechter?</li>
+            <li>Wie viele Prozentpunkte gewinnt ein Kondensator bei 20&nbsp;°C gegenüber einem bei 50&nbsp;°C?</li>
           </ul>
         </>
       ),
     },
     problems: [
       {
-        prompt: "Ein Kraftwerk verbrennt Brennstoff, der 2.500 MW Wärme freisetzt, und liefert 1.000 MW Strom. Wie viel Wärme muss sein Kühlsystem abführen, in MW?",
+        prompt: "Ein Kraftwerk verbrennt Brennstoff, der 2.500\u00a0MW Wärme freisetzt, und liefert 1.000\u00a0MW Strom. Wie viel Wärme muss sein Kühlsystem abführen, in MW?",
         answer: 1500,
         unit: "MW",
         hint: "Erster Hauptsatz für einen Kreisprozess: Wärme hinein = Arbeit + Wärme hinaus.",
-        explain: "2.500 − 1.000 = 1.500 MW. Der Wirkungsgrad ist 40 %.",
+        explain: "2.500 − 1.000 = 1.500\u00a0MW. Der Wirkungsgrad ist 40\u00a0%.",
       },
       {
-        prompt: "Ein idealer Dampfprozess nimmt seine Wärme bei einer mittleren Temperatur von 600 K auf und kondensiert bei 300 K. Wie groß ist sein Wirkungsgrad in Prozent?",
+        prompt: "Ein idealer Dampfprozess nimmt seine Wärme bei einer mittleren Temperatur von 600\u00a0K auf und kondensiert bei 300\u00a0K. Wie groß ist sein Wirkungsgrad in Prozent?",
         answer: 50,
         unit: "%",
         hint: "η = 1 − T_Kondensator / T_mittel.",
-        explain: "1 − 300/600 = 50 %.",
+        explain: "1 − 300/600 = 50\u00a0%.",
       },
       {
-        prompt: "Ein Kühlturm muss 1.500 MW loswerden, indem er Wasser verdunstet (etwa 2,4 MJ pro kg bei Turmtemperatur). Wie viele Kilogramm Wasser verdunsten pro Sekunde?",
+        prompt: "Ein Kühlturm muss 1.500\u00a0MW loswerden, indem er Wasser verdunstet (etwa 2,4\u00a0MJ pro kg bei Turmtemperatur). Wie viele Kilogramm Wasser verdunsten pro Sekunde?",
         answer: 625,
         unit: "kg",
         tolerancePct: 2,
-        hint: "1.500 MJ pro Sekunde geteilt durch 2,4 MJ/kg.",
-        explain: "1.500 / 2,4 = 625 kg jede Sekunde, 37,5 Tonnen pro Minute.",
+        hint: "1.500\u00a0MJ pro Sekunde geteilt durch 2,4\u00a0MJ/kg.",
+        explain: "1.500 / 2,4 = 625\u00a0kg jede Sekunde, 37,5 Tonnen pro Minute.",
       },
     ],
     quiz: [
@@ -239,20 +239,20 @@ export const unit5De: Record<string, LessonContentDe> = {
         <p>
           Die drei Kurven treffen sich in einem Punkt, dem einzigen Druck und der einzigen
           Temperatur, bei denen Feststoff, Flüssigkeit und Gas nebeneinander bestehen. Für Wasser
-          liegt er bei 0,01 °C und 6,1 mbar. Er ist so scharf bestimmt, dass er bis 2019 zur
+          liegt er bei 0,01&nbsp;°C und 6,1&nbsp;mbar. Er ist so scharf bestimmt, dass er bis 2019 zur
           Definition des Kelvin diente. Unterhalb des Tripelpunktdrucks gibt es gar keine
           Flüssigkeit: Der Feststoff geht direkt in Gas über.
         </p>
         <p>
-          Das ist Alltagserfahrung mit Kohlendioxid, dessen Tripelpunkt bei 5,2 bar liegt. Bei
-          normalem Luftdruck sublimiert festes CO₂, „Trockeneis“, bei −78,5 °C, ohne je nass zu
+          Das ist Alltagserfahrung mit Kohlendioxid, dessen Tripelpunkt bei 5,2&nbsp;bar liegt. Bei
+          normalem Luftdruck sublimiert festes CO₂, „Trockeneis“, bei −78,5&nbsp;°C, ohne je nass zu
           werden. Flüssiges CO₂ gibt es nur unter Druck, etwa in einem Feuerlöscher. Und auf dem
-          Mars, wo der Luftdruck etwa 6 mbar beträgt, sublimiert Wassereis aus demselben Grund.
+          Mars, wo der Luftdruck etwa 6&nbsp;mbar beträgt, sublimiert Wassereis aus demselben Grund.
         </p>
         <div className="callout warn">
           <span className="co-title">Nichts für Versuche zu Hause</span>
           <p>
-            Trockeneis mit −78,5 °C und flüssiger Stickstoff mit −196 °C verursachen binnen Sekunden
+            Trockeneis mit −78,5&nbsp;°C und flüssiger Stickstoff mit −196&nbsp;°C verursachen binnen Sekunden
             Kälteverbrennungen, und in einem geschlossenen Behälter oder einem kleinen Raum kann das
             Gas, das sie abgeben, den Behälter sprengen oder die Atemluft verdrängen. Sie gehören in
             ein Labor mit geschultem Personal, nicht in eine Küche.
@@ -264,21 +264,21 @@ export const unit5De: Record<string, LessonContentDe> = {
           Folge der Dampfdruckkurve nach oben. Die Flüssigkeit dehnt sich aus, wenn sie heißer wird,
           und der Dampf wird dichter, wenn der Druck steigt, bis am <strong>kritischen Punkt</strong>
           beide dieselbe Dichte haben und der Unterschied zwischen ihnen verschwindet. Die Kurve
-          endet einfach. Bei Wasser geschieht das bei 374 °C und 221 bar, bei CO₂ bei 31 °C und
-          74 bar. Jenseits davon gibt es ein einziges <strong>überkritisches Fluid</strong>, dicht
+          endet einfach. Bei Wasser geschieht das bei 374&nbsp;°C und 221&nbsp;bar, bei CO₂ bei 31&nbsp;°C und
+          74&nbsp;bar. Jenseits davon gibt es ein einziges <strong>überkritisches Fluid</strong>, dicht
           wie eine Flüssigkeit und beweglich wie ein Gas. Überkritisches CO₂ ist ein gutes und
           harmloses Lösungsmittel: Es holt das Koffein aus Kaffeebohnen. Oberhalb seiner kritischen
           Temperatur kann kein Druck ein Gas verflüssigen, weshalb Sauerstoff und Stickstoff
-          (−119 °C und −147 °C) allen Versuchen widerstanden, bis man sie zuerst kühlte.
+          (−119&nbsp;°C und −147&nbsp;°C) allen Versuchen widerstanden, bis man sie zuerst kühlte.
         </p>
 
         <h2>Die verkehrte Schmelzkurve des Wassers</h2>
         <p>
           Bei fast jedem Stoff ist der Feststoff dichter als die Flüssigkeit, und Druck begünstigt
-          den Feststoff: Die Schmelzkurve neigt sich nach rechts. Wasser ist eine Ausnahme. Eis ist etwa 8 % weniger dicht als Wasser; es schwimmt also, Seen frieren von oben zu, und das
+          den Feststoff: Die Schmelzkurve neigt sich nach rechts. Wasser ist eine Ausnahme. Eis ist etwa 8&nbsp;% weniger dicht als Wasser; es schwimmt also, Seen frieren von oben zu, und das
           Leben darunter übersteht den Winter. Druck begünstigt die dichtere Flüssigkeit, und die
-          Schmelzkurve neigt sich nach links: Unter Druck schmilzt Eis unter 0 °C. Der Effekt ist
-          klein, etwa 1 K pro 135 bar. Oft heißt es, er erkläre das Schlittschuhlaufen, aber der
+          Schmelzkurve neigt sich nach links: Unter Druck schmilzt Eis unter 0&nbsp;°C. Der Effekt ist
+          klein, etwa 1&nbsp;K pro 135&nbsp;bar. Oft heißt es, er erkläre das Schlittschuhlaufen, aber der
           Druck einer Kufe senkt den Schmelzpunkt höchstens um den Bruchteil eines Grads; die Glätte
           von Eis kommt vor allem von einer dünnen beweglichen Schicht an seiner Oberfläche und von
           Reibungswärme.
@@ -290,15 +290,15 @@ export const unit5De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Druck (logarithmisch, von 1 mbar bis 10.000 bar) gegen Temperatur. Bewege den Punkt mit
+            Druck (logarithmisch, von 1&nbsp;mbar bis 10.000&nbsp;bar) gegen Temperatur. Bewege den Punkt mit
             den Reglern oder zieh ihn. Die Kurven sind einfache Anpassungen durch die gemessenen
             Tripel- und kritischen Punkte, gut genug, um einen Siedepunkt auf ein paar Grad
             abzulesen.
           </p>
           <ul>
-            <li>Wasser bei 20 °C: Senke den Druck, bis es siedet. Bei welchem Druck? Wie hoch ist der Siedepunkt auf dem Gipfel des Everest?</li>
-            <li>Bring Wasser bei −10 °C von 1 bar auf 1 mbar. Welche Phasen durchquerst du? Das ist Gefriertrocknung.</li>
-            <li>Schalte auf Kohlendioxid bei 1 bar und erwärme es von −100 °C aus. Wo ist die Flüssigkeit? Welchen Druck brauchst du, um bei 20 °C eine zu sehen?</li>
+            <li>Wasser bei 20&nbsp;°C: Senke den Druck, bis es siedet. Bei welchem Druck? Wie hoch ist der Siedepunkt auf dem Gipfel des Everest?</li>
+            <li>Bring Wasser bei −10&nbsp;°C von 1&nbsp;bar auf 1&nbsp;mbar. Welche Phasen durchquerst du? Das ist Gefriertrocknung.</li>
+            <li>Schalte auf Kohlendioxid bei 1&nbsp;bar und erwärme es von −100&nbsp;°C aus. Wo ist die Flüssigkeit? Welchen Druck brauchst du, um bei 20&nbsp;°C eine zu sehen?</li>
             <li>Geh von der Flüssigkeit zum Gas um den kritischen Punkt herum, ohne eine Kurve zu kreuzen. Was sagt das über den Unterschied zwischen Flüssigkeit und Gas?</li>
           </ul>
         </>
@@ -331,12 +331,12 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Warum schmilzt Trockeneis (festes CO₂) bei normalem Luftdruck nicht zu einer Pfütze?",
         choices: [
           "Weil es zum Schmelzen zu kalt ist",
-          "Weil 1 bar unter dem Druck seines Tripelpunkts liegt, der Feststoff also direkt zu Gas wird",
+          "Weil 1\u00a0bar unter dem Druck seines Tripelpunkts liegt, der Feststoff also direkt zu Gas wird",
           "Weil CO₂ überhaupt keine flüssige Phase hat",
           "Weil die Luft es am Schmelzen hindert",
         ],
         answer: 1,
-        explain: "Flüssiges CO₂ gibt es nur oberhalb von 5,2 bar. Bei 1 bar sublimiert der Feststoff bei −78,5 °C.",
+        explain: "Flüssiges CO₂ gibt es nur oberhalb von 5,2\u00a0bar. Bei 1\u00a0bar sublimiert der Feststoff bei −78,5\u00a0°C.",
       },
       {
         q: "Was geschieht am kritischen Punkt?",
@@ -397,7 +397,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           η_Brayton = 1 − 1 / r_p^((γ−1)/γ)
-          <span className="note">r_p = 30 und γ = 1,4 ergeben 62 %</span>
+          <span className="note">r_p = 30 und γ = 1,4 ergeben 62&nbsp;%</span>
         </div>
         <p>
           Ein Strahltriebwerk ist ein Brayton-Prozess, der seiner Turbine nur so viel Arbeit
@@ -414,7 +414,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           tiefsten hinausgeht. Im Otto-Prozess kommt Wärme entlang der ganzen schrägen Linie vom Ende
           der Verdichtung bis zum Gipfel hinein und geht entlang der ganzen Linie vom Ende der
           Ausdehnung abwärts hinaus; seine mittleren Temperaturen von Zufuhr und Abgabe liegen weit
-          von den Extremen. Das ist dieselbe Lehre wie beim Dampfkraftwerk.
+          von den Extremen entfernt. Das ist dieselbe Lehre wie beim Dampfkraftwerk.
         </p>
 
         <h2>Stirlings Regenerator</h2>
@@ -423,7 +423,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Maschine patentieren, deren Idee den Kern der Sache trifft. Sein Gas ist eingeschlossen und
           wird von außen beheizt. Es wird verdichtet, während es Kontakt zur kalten Seite hat, und
           dehnt sich aus, während es Kontakt zur heißen Seite hat; dazwischen wird es durch einen
-          <strong> Regenerator</strong> hin- und hergeschoben, eine Masse aus Metallgeflecht. Auf dem
+          <strong> Regenerator</strong> hin- und hergeschoben, ein Paket aus Metallgeflecht. Auf dem
           Weg zur kalten Seite lässt das heiße Gas seine Wärme im Geflecht; auf dem Rückweg nimmt es
           sie wieder auf.
         </p>
@@ -431,7 +431,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Mit einem idealen Regenerator kosten das Erwärmen und Abkühlen bei konstantem Volumen von
           außen nichts. Wärme aus der Quelle kommt nur während der isothermen Ausdehnung bei der
           Höchsttemperatur hinein und geht nur während der isothermen Verdichtung bei der tiefsten
-          hinaus. Aller Austausch mit der Außenwelt geschieht bei den beiden äußersten Temperaturen;
+          hinaus. Der gesamte Austausch mit der Außenwelt geschieht bei den beiden äußersten Temperaturen;
           der ideale Stirling-Prozess erreicht also den Carnot-Wirkungsgrad, obwohl er kein
           Carnot-Prozess ist. Schalte den Regenerator im Labor ab, um zu sehen, was er wert ist.
         </p>
@@ -441,12 +441,12 @@ export const unit5De: Record<string, LessonContentDe> = {
           Der Wirkungsgrad auf dem Papier ist eine Anforderung unter mehreren.
         </p>
         <ul>
-          <li><strong>Leistung.</strong> Isotherme Schritte verlangen, dass Wärme einströmt, während das Gas Arbeit verrichtet, über einen kleinen Temperaturunterschied: Das ist langsam. Ein Carnot-Prozess umschließt im p-V-Diagramm zudem nur einen schmalen Streifen, liefert also wenig Arbeit für seine Größe und seinen Spitzendruck. Probier es im Labor.</li>
+          <li><strong>Leistung.</strong> Isotherme Schritte verlangen, dass Wärme einströmt, während das Gas Arbeit verrichtet, über einen kleinen Temperaturunterschied: Das ist langsam. Ein Carnot-Prozess umschließt im p-V-Diagramm zudem nur einen schmalen Streifen, liefert also wenig Arbeit für seine Größe und seinen Spitzendruck. Probier es im Labor aus.</li>
           <li><strong>Wärmeübertragung.</strong> Brennt der Kraftstoff im Zylinder (Otto, Diesel), ist die Wärme sofort im Gas, ohne Wand dazwischen. Stirlingmotoren müssen ihre ganze Wärme durch Erhitzerrohre drücken, was sie schwer und träge macht.</li>
-          <li><strong>Werkstoffe.</strong> Das Gas in einem Benzinmotor erreicht für Millisekunden 2.500 K, während die Wände kühl bleiben. Eine Turbinenschaufel sitzt ständig im heißen Strom, was das Gas am Eintritt einer Kraftwerksturbine selbst mit gekühlten Einkristallschaufeln auf grob 1.700–1.900 K begrenzt.</li>
+          <li><strong>Werkstoffe.</strong> Das Gas in einem Benzinmotor erreicht für Millisekunden 2.500&nbsp;K, während die Wände kühl bleiben. Eine Turbinenschaufel sitzt ständig im heißen Strom, was das Gas am Eintritt einer Kraftwerksturbine selbst mit gekühlten Einkristallschaufeln auf grob 1.700–1.900&nbsp;K begrenzt.</li>
         </ul>
         <p>
-          Stirlingmotoren überleben dort, wo ihre Stärken zählen: Sie laufen leise mit jeder
+          Stirlingmotoren halten sich dort, wo ihre Stärken zählen: Sie laufen leise mit jeder
           Wärmequelle. Man nutzt sie in manchen U-Booten, mit Sonnenkonzentratoren und, rückwärts
           betrieben, als Kühler, die sehr tiefe Temperaturen erreichen.
         </p>
@@ -457,7 +457,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Alle Prozesse nutzen dieselbe Luftmenge und starten bei 300 K; du wählst die
+            Alle Prozesse nutzen dieselbe Luftmenge und starten bei 300&nbsp;K; du wählst die
             Höchsttemperatur und das Verdichtungsverhältnis (bei Brayton das Druckverhältnis). Das
             gestrichelte Rechteck rechts ist der Carnot-Prozess zwischen denselben Extremen.
           </p>
@@ -480,15 +480,15 @@ export const unit5De: Record<string, LessonContentDe> = {
         explain: "1 − 1/2,354 = 0,575.",
       },
       {
-        prompt: "Ein idealer Stirlingmotor mit vollkommenem Regenerator arbeitet zwischen 900 K und 300 K. Wie groß ist sein Wirkungsgrad in Prozent?",
+        prompt: "Ein idealer Stirlingmotor mit vollkommenem Regenerator arbeitet zwischen 900\u00a0K und 300\u00a0K. Wie groß ist sein Wirkungsgrad in Prozent?",
         answer: 66.7,
         unit: "%",
         tolerancePct: 1,
         hint: "Mit vollkommenem Regenerator erreicht er den Carnot-Wert.",
-        explain: "1 − 300/900 = 66,7 %.",
+        explain: "1 − 300/900 = 66,7\u00a0%.",
       },
       {
-        prompt: "In einer Gasturbine liefert die Turbine 800 kJ pro kg Luft, und der Verdichter braucht 450 kJ pro kg. Zugeführt werden 900 kJ Wärme pro kg. Wie groß ist der Wirkungsgrad in Prozent?",
+        prompt: "In einer Gasturbine liefert die Turbine 800\u00a0kJ pro kg Luft, und der Verdichter braucht 450\u00a0kJ pro kg. Zugeführt werden 900\u00a0kJ Wärme pro kg. Wie groß ist der Wirkungsgrad in Prozent?",
         answer: 38.9,
         unit: "%",
         tolerancePct: 1,
@@ -545,7 +545,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Turbinen haben ein niedrigeres Druckverhältnis",
         ],
         answer: 2,
-        explain: "Die Spitzentemperatur eines Kolbenmotors dauert Millisekunden pro Umlauf. Turbinenschaufeln müssen die Gastemperatur dauernd aushalten.",
+        explain: "Die Spitzentemperatur eines Kolbenmotors hält nur Millisekunden pro Umlauf an. Turbinenschaufeln müssen die Gastemperatur dauernd aushalten.",
       },
     ],
   },

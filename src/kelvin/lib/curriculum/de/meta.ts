@@ -11,7 +11,7 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
   u0: {
     title: "Temperatur und Wärme",
     blurb:
-      "Zwei Wörter, die der Alltag vermischt und die Physik streng trennt. Finde heraus, was ein Thermometer wirklich anzeigt, warum eine Wanne lauwarmes Wasser mehr thermische Energie enthält als ein glühender Nagel und wohin die Energie geht, während Eis schmilzt und das Thermometer sich nicht rührt.",
+      "Zwei Wörter, die der Alltag vermischt und die Physik streng trennt. Finde heraus, was ein Thermometer wirklich anzeigt, warum eine Wanne lauwarmes Wasser mehr innere Energie enthält als ein glühender Nagel und wohin die Energie geht, während Eis schmilzt und das Thermometer sich nicht rührt.",
   },
   u1: {
     title: "Wärme unterwegs",
@@ -26,7 +26,7 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
   u3: {
     title: "Motoren und Kühlschränke",
     blurb:
-      "Eine Wärmekraftmaschine nimmt Wärme auf, macht einen Teil davon zu Arbeit und muss den Rest wegwerfen. Lass den Kreisprozess eines Benzinmotors im p-V-Diagramm laufen, finde die Grenze, die keine Maschine schlägt, und ihren Grund, dreh die Maschine zum Kühlschrank um und schließe den Grundkurs mit einem Thermometer in der eigenen Küche ab.",
+      "Eine Wärmekraftmaschine nimmt Wärme auf, macht einen Teil davon zu Arbeit und muss den Rest abgeben. Lass den Kreisprozess eines Benzinmotors im p-V-Diagramm laufen, finde die Grenze, die keine Maschine schlägt, und ihren Grund, dreh die Maschine zum Kühlschrank um und schließe den Grundkurs mit einem Thermometer in der eigenen Küche ab.",
   },
   u4: {
     title: "Entropie",
@@ -69,7 +69,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   convection: {
     title: "Konvektion",
     subtitle:
-      "Wärme, die ein strömendes Fluid mitträgt: Auftrieb, Konvektionszellen, der Seewind, warum Heizkörper vor allem nicht strahlen und warum ein Deckel so viel Energie spart.",
+      "Wärme, die ein strömendes Fluid mitträgt: Auftrieb, Konvektionszellen, der Seewind, warum Heizkörper ihre Wärme vor allem nicht abstrahlen und warum ein Deckel so viel Energie spart.",
   },
   radiation: {
     title: "Strahlung",
@@ -79,7 +79,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "gas-laws": {
     title: "Die Gasgesetze",
     subtitle:
-      "Druck als Hagel von Stößen, die Gesetze von Boyle, Charles und Gay-Lussac, ihre Vereinigung in p·V = n·R·T und wo echte Gase aufhören, ihr zu gehorchen.",
+      "Druck als Hagel von Stößen, die Gesetze von Boyle, Charles und Gay-Lussac, ihre Vereinigung in p·V = n·R·T und wo echte Gase davon abweichen.",
   },
   "kinetic-theory": {
     title: "Kinetische Gastheorie",
@@ -94,7 +94,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "heat-engines": {
     title: "Wärmekraftmaschinen",
     subtitle:
-      "Wärme hinein, Arbeit heraus, Wärme abgegeben: was Wirkungsgrad bedeutet, wie mit der Dampfmaschine alles begann und die Prozesse von Otto und Diesel im Umriss.",
+      "Wärme hinein, Arbeit heraus, Wärme abgegeben: was Wirkungsgrad bedeutet, wie mit der Dampfmaschine alles begann und die Prozesse von Otto und Diesel in Grundzügen.",
   },
   "carnot-and-the-second-law": {
     title: "Carnot und der zweite Hauptsatz",
@@ -149,7 +149,7 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "life-and-energy": {
     title: "Leben und Energie",
     subtitle:
-      "Lebewesen als offene Systeme: Ordnung, aufgebaut durch ausgeführte Entropie, die 100 Watt des Körpers und seine Wärmebilanz, warum große Tiere langsam leben und warum Nahrungsketten kurz sind.",
+      "Lebewesen als offene Systeme: Ordnung, erkauft mit Entropie, die nach außen geht, die 100 Watt des Körpers und seine Wärmebilanz, warum große Tiere langsam leben und warum Nahrungsketten kurz sind.",
   },
   "heat-death-and-black-holes": {
     title: "Wärmetod und Schwarze Löcher",
@@ -159,6 +159,6 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "home-heat-study": {
     title: "Projekt: Eine Wärmestudie zu Hause",
     subtitle:
-      "Der Abschluss des Aufbaukurses: Nimm die Abkühlkurve einer Tasse warmen Wassers auf, passe Newtons Abkühlungsgesetz an und vergleiche damit einen Deckel, eine andere Tasse oder eine eingewickelte.",
+      "Der Abschluss des Aufbaukurses: Nimm die Abkühlkurve einer Tasse warmen Wassers auf, passe Newtons Abkühlungsgesetz an und vergleiche sie mit derselben Tasse mit Deckel, einer eingewickelten oder einer anderen Tasse.",
   },
 };

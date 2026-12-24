@@ -7,8 +7,8 @@ export const unit3De: Record<string, LessonContentDe> = {
       <>
         <h2>Arbeit aus Wärme</h2>
         <p>
-          Arbeit in Wärme zu verwandeln ist leicht: Reib die Hände. Das Umgekehrte dauerte bis ins
-          18. Jahrhundert. Eine <strong>Wärmekraftmaschine</strong> ist jedes Gerät, das es
+          Arbeit in Wärme zu verwandeln ist leicht: Reib die Hände. Das Umgekehrte gelang erst im
+          18. Jahrhundert. Eine <strong>Wärmekraftmaschine</strong> ist jedes Gerät, das dies
           fortlaufend tut, und alle haben denselben Aufbau. Ein Arbeitsstoff (Dampf, Luft,
           verbranntes Gas) durchläuft einen geschlossenen Kreisprozess. Unterwegs nimmt er Wärme
           Q<sub>zu</sub> von etwas Heißem auf, gibt Arbeit W ab und gibt Wärme Q<sub>ab</sub> an etwas
@@ -20,7 +20,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <span className="note">Q_zu: pro Umlauf aufgenommene Wärme; Q_ab: pro Umlauf abgegebene Wärme; hier beide positiv gezählt</span>
         </div>
         <p>
-          Der <strong>Wirkungsgrad</strong> ist der Anteil der bezahlten Wärme, der als Arbeit
+          Der <strong>Wirkungsgrad</strong> ist der Anteil der zugeführten Wärme, der als Arbeit
           herauskommt. Im p-V-Diagramm ist der Kreisprozess eine geschlossene Schleife, im
           Uhrzeigersinn durchlaufen, und die Arbeit ist die Fläche, die sie umschließt (letzte
           Lektion). Die abgegebene Wärme ist kein Versehen der Ingenieure. Jede Maschine hat einen
@@ -32,7 +32,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Thomas Newcomens Maschine von 1712 pumpte Wasser aus Bergwerken. Sie ließ Dampf in einen
           Zylinder und kondensierte ihn dann mit einem Strahl kalten Wassers, sodass der Luftdruck
-          von außen den Kolben hinunterdrückte. Sie funktionierte, und sie verwandelte weniger als ein Prozent der Wärme ihrer Kohle in Arbeit, weil der ganze Zylinder bei jedem
+          von außen den Kolben hinunterdrückte. Sie funktionierte, verwandelte aber weniger als ein Prozent der Wärme ihrer Kohle in Arbeit, weil der ganze Zylinder bei jedem
           Hub aufgeheizt und wieder abgekühlt wurde. James Watts Verbesserung, 1769 patentiert,
           bestand darin, den Dampf in einem getrennten Gefäß zu kondensieren, das kalt blieb, während
           der Zylinder heiß blieb. Diese eine Idee senkte den Kohlebedarf für dieselbe Arbeit um mehr als die Hälfte und machte Dampfkraft auch außerhalb von Kohlegruben lohnend. Die Thermodynamik als Wissenschaft
@@ -58,7 +58,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         </p>
         <div className="formula">
           η_Otto = 1 − 1 / r^(γ−1)
-          <span className="note">γ = 1,4 für Luft; r = 10 ergibt η = 60 %</span>
+          <span className="note">γ = 1,4 für Luft; r = 10 ergibt η = 60&nbsp;%</span>
         </div>
         <p>
           Höhere Verdichtung heißt höherer Wirkungsgrad, und Motorenbauer haben r ein Jahrhundert
@@ -80,8 +80,8 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Ideal und real</h2>
         <p>
-          Die Formel verspricht 60 % bei r = 10. Ein echter Benzinmotor liefert 25 bis 35 % der
-          Kraftstoffenergie an der Kurbelwelle, ein guter Diesel 40 bis 45 %. Der ideale Prozess
+          Die Formel verspricht 60&nbsp;% bei r = 10. Ein echter Benzinmotor liefert 25 bis 35&nbsp;% der
+          Kraftstoffenergie an der Kurbelwelle, ein guter Diesel 40 bis 45&nbsp;%. Der ideale Prozess
           lässt die Wärmeverluste an die Zylinderwände aus, die Reibung, die Dauer der Verbrennung,
           die Arbeit für den Gaswechsel und die Tatsache, dass heißes verbranntes Gas ein kleineres γ
           hat als kalte Luft. Den letzten dieser Effekte zeigt das Labor; die anderen sind das
@@ -94,7 +94,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Ein idealer Otto-Prozess für einen halben Liter Gas, das bei 300 K und 1 bar startet.
+            Ein idealer Otto-Prozess für einen halben Liter Gas, das bei 300&nbsp;K und 1&nbsp;bar startet.
             Jeder Zustand wird aus den Gasgleichungen berechnet; der Wirkungsgrad in der Anzeige ist
             die Arbeit der Schleife geteilt durch die aufgenommene Wärme, und die Formel steht zum
             Vergleich daneben.
@@ -110,11 +110,11 @@ export const unit3De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Eine Maschine nimmt pro Umlauf 2.000 J Wärme auf und gibt 1.300 J ab. Wie groß ist ihr Wirkungsgrad in Prozent?",
+        prompt: "Eine Maschine nimmt pro Umlauf 2.000\u00a0J Wärme auf und gibt 1.300\u00a0J ab. Wie groß ist ihr Wirkungsgrad in Prozent?",
         answer: 35,
         unit: "%",
         hint: "W = Q_zu − Q_ab, dann η = W / Q_zu.",
-        explain: "W = 700 J; 700 / 2.000 = 0,35 = 35 %.",
+        explain: "W = 700\u00a0J; 700 / 2.000 = 0,35 = 35\u00a0%.",
       },
       {
         prompt: "Wie groß ist der Wirkungsgrad (in Prozent) eines idealen Otto-Prozesses mit Verdichtungsverhältnis 10 und γ = 1,4?",
@@ -122,31 +122,31 @@ export const unit3De: Record<string, LessonContentDe> = {
         unit: "%",
         tolerancePct: 1,
         hint: "η = 1 − 1 / r^0,4, und 10^0,4 ≈ 2,512.",
-        explain: "1 − 1 / 2,512 = 0,602, etwa 60 %.",
+        explain: "1 − 1 / 2,512 = 0,602, etwa 60\u00a0%.",
       },
       {
         prompt:
-          "Ein Automotor liefert 30 kW bei einem Wirkungsgrad von 30 %. Benzin setzt etwa 32 MJ pro Liter frei. Wie viele Liter verbrennt der Motor pro Stunde?",
+          "Ein Automotor liefert 30\u00a0kW bei einem Wirkungsgrad von 30\u00a0%. Benzin setzt etwa 32\u00a0MJ pro Liter frei. Wie viele Liter verbrennt der Motor pro Stunde?",
         answer: 11.25,
         unit: "L",
         tolerancePct: 3,
-        hint: "Nötige Wärme pro Sekunde = 30 kW / 0,30. Mit 3.600 s malnehmen und durch 32 MJ/L teilen.",
-        explain: "100 kW Wärme · 3.600 s = 360 MJ pro Stunde; 360 / 32 = 11,25 L.",
+        hint: "Nötige Wärme pro Sekunde = 30\u00a0kW / 0,30. Mit 3.600\u00a0s malnehmen und durch 32\u00a0MJ/L teilen.",
+        explain: "100\u00a0kW Wärme · 3.600\u00a0s = 360\u00a0MJ pro Stunde; 360 / 32 = 11,25\u00a0L.",
       },
     ],
     quiz: [
       {
-        q: "Eine Maschine nimmt pro Umlauf 800 J Wärme auf und gibt 200 J Arbeit ab. Wie viel Wärme gibt sie ab?",
-        choices: ["200 J", "600 J", "800 J", "1.000 J"],
+        q: "Eine Maschine nimmt pro Umlauf 800\u00a0J Wärme auf und gibt 200\u00a0J Arbeit ab. Wie viel Wärme gibt sie ab?",
+        choices: ["200\u00a0J", "600\u00a0J", "800\u00a0J", "1.000\u00a0J"],
         answer: 1,
-        explain: "Nach einem vollen Umlauf ist die innere Energie unverändert, also Q_ab = Q_zu − W = 600 J.",
+        explain: "Nach einem vollen Umlauf ist die innere Energie unverändert, also Q_ab = Q_zu − W = 600\u00a0J.",
       },
       {
         q: "Was war James Watts entscheidende Verbesserung der Dampfmaschine?",
         choices: [
           "Er ersetzte Dampf durch brennendes Benzin",
           "Er erfand den Kolben",
-          "Er erhöhte die Kesseltemperatur auf 1.000 °C",
+          "Er erhöhte die Kesseltemperatur auf 1.000\u00a0°C",
           "Er kondensierte den Dampf in einem getrennten Gefäß, sodass der Zylinder heiß bleiben konnte",
         ],
         answer: 3,
@@ -223,10 +223,10 @@ export const unit3De: Record<string, LessonContentDe> = {
           <span className="note">Temperaturen in Kelvin; das ist die Obergrenze für JEDE Maschine zwischen diesen beiden Temperaturen</span>
         </div>
         <p>
-          Ein Kraftwerk mit Dampf von 600 °C (873 K) und Kühlwasser von 30 °C (303 K) kann
-          bestenfalls 1 − 303/873 = 65 % erreichen. Echte schaffen etwa 45 %. Eine Maschine, die mit
-          den 20 K Unterschied zwischen warmem Oberflächenwasser und dem kalten tiefen Ozean
-          arbeitet, ist auf unter 7 % begrenzt, was immer ihre Erbauer tun. Um mehr Arbeit aus Wärme
+          Ein Kraftwerk mit Dampf von 600&nbsp;°C (873&nbsp;K) und Kühlwasser von 30&nbsp;°C (303&nbsp;K) kann
+          bestenfalls 1 − 303/873 = 65&nbsp;% erreichen. Echte Kraftwerke schaffen etwa 45&nbsp;%. Eine Maschine, die mit
+          den 20&nbsp;K Unterschied zwischen warmem Oberflächenwasser und dem kalten tiefen Ozean
+          arbeitet, ist auf unter 7&nbsp;% begrenzt, was immer ihre Erbauer tun. Um mehr Arbeit aus Wärme
           zu holen, gibt es nur zwei Hebel: eine heißere heiße Seite oder eine kältere kalte Seite.
         </p>
 
@@ -262,7 +262,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <strong> Perpetuum mobile zweiter Art</strong> ist raffinierter. Es würde die
           Energieerhaltung einhalten: ein Schiff etwa, das dem Meer Wärme entzieht, sie in Arbeit für
           seine Schraube verwandelt und ein Kielwasser aus etwas kühlerem Wasser hinterlässt. Die
-          Ozeane enthalten genug innere Energie, um die Zivilisation für Zeitalter zu versorgen. Der
+          Ozeane enthalten genug innere Energie, um die Zivilisation über Zeitalter hinweg zu versorgen. Der
           zweite Hauptsatz ist der Grund, warum das nicht geht: Mit nur einer Temperatur gibt es
           nichts, wohin die Wärme fallen könnte.
         </p>
@@ -279,8 +279,8 @@ export const unit3De: Record<string, LessonContentDe> = {
         </ul>
         <p>
           Eine Maschine ganz ohne Gefälle würde Carnots Grenze erreichen und gäbe keine Leistung ab, denn
-          Wärme fließt nur über einen Temperaturunterschied mit brauchbarer Rate. Echte Konstruktion
-          ist ein Abwägen zwischen Wirkungsgrad und Leistung, immer unterhalb von Carnots Linie. In
+          Wärme fließt nur über einen Temperaturunterschied mit brauchbarer Rate. Jede echte Konstruktion
+          ist ein Kompromiss zwischen Wirkungsgrad und Leistung, immer unterhalb von Carnots Linie. In
           Einheit 4 bekommen diese Verluste einen Namen und eine Zahl: Entropie.
         </p>
       </>
@@ -296,9 +296,9 @@ export const unit3De: Record<string, LessonContentDe> = {
             Verlustregler auf null, liegt die Maschine genau auf Carnots Grenze.
           </p>
           <ul>
-            <li>Stell 600 K und 300 K ein. Welchen Wirkungsgrad liest du ab? Prüfe ihn mit 1 − T_k/T_h.</li>
-            <li>Was hilft mehr: das heiße Reservoir um 100 K anzuheben oder das kalte um 100 K abzusenken?</li>
-            <li>Gib jedem Wärmeübertrager ein Gefälle von 50 K. Was geschieht mit dem Rechteck und mit dem Wirkungsgrad?</li>
+            <li>Stell 600&nbsp;K und 300&nbsp;K ein. Welchen Wirkungsgrad liest du ab? Prüfe ihn mit 1 − T_k/T_h.</li>
+            <li>Was hilft mehr: das heiße Reservoir um 100&nbsp;K anzuheben oder das kalte um 100&nbsp;K abzusenken?</li>
+            <li>Gib jedem Wärmeübertrager ein Gefälle von 50&nbsp;K. Was geschieht mit dem Rechteck und mit dem Wirkungsgrad?</li>
             <li>Füge Reibung hinzu. Welche Anzeige verrät, dass etwas Irreversibles geschieht?</li>
           </ul>
         </>
@@ -306,26 +306,26 @@ export const unit3De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Wie groß ist der Carnot-Wirkungsgrad (in Prozent) zwischen Reservoiren von 600 K und 300 K?",
+        prompt: "Wie groß ist der Carnot-Wirkungsgrad (in Prozent) zwischen Reservoiren von 600\u00a0K und 300\u00a0K?",
         answer: 50,
         unit: "%",
         hint: "η = 1 − T_k / T_h.",
-        explain: "1 − 300/600 = 0,5 = 50 %.",
+        explain: "1 − 300/600 = 0,5 = 50\u00a0%.",
       },
       {
-        prompt: "Ein Kraftwerk nutzt Dampf von 565 °C und Kühlwasser von 25 °C. Welchen Wirkungsgrad könnte irgendeine Maschine zwischen diesen Temperaturen höchstens erreichen, in Prozent?",
+        prompt: "Ein Kraftwerk nutzt Dampf von 565\u00a0°C und Kühlwasser von 25\u00a0°C. Welchen Wirkungsgrad könnte irgendeine Maschine zwischen diesen Temperaturen höchstens erreichen, in Prozent?",
         answer: 64.4,
         unit: "%",
         tolerancePct: 1,
-        hint: "Erst in Kelvin umrechnen: 838,15 K und 298,15 K.",
-        explain: "1 − 298,15 / 838,15 = 0,644, etwa 64 %.",
+        hint: "Erst in Kelvin umrechnen: 838,15\u00a0K und 298,15\u00a0K.",
+        explain: "1 − 298,15 / 838,15 = 0,644, etwa 64\u00a0%.",
       },
       {
-        prompt: "Eine Maschine entnimmt einem Reservoir von 500 K die Wärme 1.000 J und gibt Wärme bei 300 K ab. Wie viel Wärme muss sie mindestens abgeben, in J?",
+        prompt: "Eine Maschine entnimmt einem Reservoir von 500\u00a0K die Wärme 1.000\u00a0J und gibt Wärme bei 300\u00a0K ab. Wie viel Wärme muss sie mindestens abgeben, in J?",
         answer: 600,
         unit: "J",
         hint: "Bestenfalls gilt Q_ab / Q_zu = T_k / T_h.",
-        explain: "Q_ab ≥ 1.000 J · 300/500 = 600 J. Höchstens 400 J können zu Arbeit werden.",
+        explain: "Q_ab ≥ 1.000\u00a0J · 300/500 = 600\u00a0J. Höchstens 400\u00a0J können zu Arbeit werden.",
       },
     ],
     quiz: [
@@ -341,8 +341,8 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "η ≤ 1 − T_k / T_h, gleich welcher Stoff oder welche Bauart.",
       },
       {
-        q: "Eine Maschine arbeitet zwischen 800 K und 200 K. Wie groß ist ihre Carnot-Grenze?",
-        choices: ["75 %", "25 %", "60 %", "100 %"],
+        q: "Eine Maschine arbeitet zwischen 800\u00a0K und 200\u00a0K. Wie groß ist ihre Carnot-Grenze?",
+        choices: ["75\u00a0%", "25\u00a0%", "60\u00a0%", "100\u00a0%"],
         answer: 0,
         explain: "1 − 200/800 = 0,75.",
       },
@@ -351,11 +351,11 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Ein Rad, das sich nach einem Anstoß ewig dreht und einen Generator antreibt, ganz ohne Energiezufuhr von außen",
           "Ein Schiff, das sich antreibt, indem es dem Meer Wärme entzieht und kühleres Wasser zurücklässt",
-          "Ein Kraftwerk mit 45 % Wirkungsgrad",
+          "Ein Kraftwerk mit 45\u00a0% Wirkungsgrad",
           "Ein Kühlschrank, der Strom braucht",
         ],
         answer: 1,
-        explain: "Das Schiff erhält die Energie, würde aber Wärme aus einem einzigen Reservoir vollständig in Arbeit verwandeln: ein Perpetuum mobile zweiter Art.",
+        explain: "Das Schiff hält die Energieerhaltung ein, würde aber Wärme aus einem einzigen Reservoir vollständig in Arbeit verwandeln: ein Perpetuum mobile zweiter Art.",
       },
       {
         q: "Clausius’ Fassung des zweiten Hauptsatzes sagt, dass …",
@@ -377,7 +377,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Weil echte Brennstoffe zu wenig Energie enthalten",
         ],
         answer: 1,
-        explain: "Jeder irreversible Vorgang — Wärmefluss über ein endliches Gefälle, Reibung, ungebremste Ausdehnung — kostet Arbeit, die der ideale Prozess geliefert hätte.",
+        explain: "Jeder irreversible Vorgang – Wärmefluss über ein endliches Gefälle, Reibung, ungebremste Ausdehnung – kostet Arbeit, die der ideale Prozess geliefert hätte.",
       },
     ],
   },
@@ -417,7 +417,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           mit einer Leistungszahl von 4 erzeugt keine Energie: Sie <em>verschiebt</em> drei Einheiten
           Wärme von draußen und fügt die eine Einheit elektrischer Arbeit hinzu, die ebenfalls als
           Wärme im Haus landet. Ein Elektroheizer macht aus einer Einheit Strom eine Einheit Wärme.
-          Die Wärmepumpe liefert für dieselbe Rechnung vier, weil drei davon gratis waren und nur
+          Die Wärmepumpe liefert für dasselbe Geld vier, weil drei davon gratis waren und nur
           angehoben werden mussten.
         </p>
         <p>Der zweite Hauptsatz setzt die Obergrenze, mit demselben Argument wie bei den Kraftmaschinen:</p>
@@ -426,8 +426,8 @@ export const unit3De: Record<string, LessonContentDe> = {
           <span className="note">Temperaturen in Kelvin</span>
         </div>
         <p>
-          Je kleiner der Temperaturhub, desto besser. Von 0 °C draußen auf 35 °C Fußbodenheizung
-          liegt die Grenze bei 308/35 ≈ 8,8; auf 60 °C für Heizkörper bei 333/60 ≈ 5,6. Echte
+          Je kleiner der Temperaturhub, desto besser. Von 0&nbsp;°C draußen auf 35&nbsp;°C Fußbodenheizung
+          liegt die Grenze bei 308/35 ≈ 8,8; auf 60&nbsp;°C für Heizkörper bei 333/60 ≈ 5,6. Echte
           Maschinen erreichen grob die Hälfte der Grenze; typische Jahresmittel sind 3 bis 4 für eine
           gut abgestimmte Anlage und deutlich weniger für eine, die an kalten Tagen heiße Heizkörper
           versorgen muss. Deshalb gehören Wärmepumpen und große, lauwarme Heizflächen zusammen.
@@ -441,9 +441,9 @@ export const unit3De: Record<string, LessonContentDe> = {
           Teilen:
         </p>
         <ol>
-          <li><strong>Verdampfer</strong> (kalte Seite). Bei niedrigem Druck siedet das Kältemittel bei, sagen wir, −10 °C. Sieden braucht Umwandlungswärme, und die nimmt es aus dem, was das Rohr umgibt: dem Inneren des Kühlschranks oder der Außenluft.</li>
+          <li><strong>Verdampfer</strong> (kalte Seite). Bei niedrigem Druck siedet das Kältemittel bei, sagen wir, −10&nbsp;°C. Sieden braucht Umwandlungswärme, und die nimmt es aus dem, was das Rohr umgibt: dem Inneren des Kühlschranks oder der Außenluft.</li>
           <li><strong>Verdichter.</strong> Der kalte Dampf wird verdichtet. Hier geht die elektrische Arbeit hinein; der Dampf kommt mit hohem Druck und heiß heraus.</li>
-          <li><strong>Verflüssiger</strong> (warme Seite). Bei hohem Druck kondensiert der Dampf bei, sagen wir, +45 °C und gibt seine Umwandlungswärme ab: an die Küche über das Gitter auf der Rückseite des Kühlschranks oder an das Heizwasser.</li>
+          <li><strong>Verflüssiger</strong> (warme Seite). Bei hohem Druck kondensiert der Dampf bei, sagen wir, +45&nbsp;°C und gibt seine Umwandlungswärme ab: an die Küche über das Gitter auf der Rückseite des Kühlschranks oder an das Heizwasser.</li>
           <li><strong>Expansionsventil.</strong> Die Flüssigkeit strömt durch eine enge Öffnung auf niedrigen Druck. Ein Teil verdampft schlagartig, und der Strom kühlt stark ab. Dann beginnt die Runde von vorn.</li>
         </ol>
         <p>
@@ -467,7 +467,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <p>
             Die verwendeten Stoffe haben sich aus gutem Grund geändert. Die bis in die 1980er-Jahre
             üblichen FCKW schädigen die Ozonschicht und wurden mit dem Montrealer Protokoll von 1987
-            abgeschafft; viele ihrer Nachfolger erwiesen sich als starke Treibhausgase.
+            schrittweise abgeschafft; viele ihrer Nachfolger erwiesen sich als starke Treibhausgase.
             Haushaltskühlschränke nutzen heute meist einige zehn Gramm Isobutan. Ein
             Kältemittelkreislauf wird zu Hause niemals geöffnet.
           </p>
@@ -487,45 +487,45 @@ export const unit3De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Vergleiche „Fußbodenheizung“ mit „alte Heizkörper“. Wie viel Strom braucht jede für dieselbe Wärme?</li>
-            <li>Stell die kalte Seite auf −15 °C. Was geschieht mit der Leistungszahl der Wärmepumpe an den kältesten Tagen, gerade wenn am meisten Wärme gebraucht wird?</li>
+            <li>Stell die kalte Seite auf −15&nbsp;°C. Was geschieht mit der Leistungszahl der Wärmepumpe an den kältesten Tagen, gerade wenn am meisten Wärme gebraucht wird?</li>
             <li>Kühl- und Gefrierschrank stehen in derselben Küche. Welcher hat die kleinere Leistungszahl fürs Kühlen, und warum?</li>
-            <li>Stell den Gütegrad auf 100 %. Warum liegt die Leistungszahl immer noch unter der Carnot-Grenze zwischen den beiden Seiten?</li>
+            <li>Stell den Gütegrad auf 100&nbsp;%. Warum liegt die Leistungszahl immer noch unter der Carnot-Grenze zwischen den beiden Seiten?</li>
           </ul>
         </>
       ),
     },
     problems: [
       {
-        prompt: "Eine Wärmepumpe liefert 8 kW Wärme und nimmt dabei 2 kW elektrische Leistung auf. Wie groß ist ihre Leistungszahl fürs Heizen?",
+        prompt: "Eine Wärmepumpe liefert 8\u00a0kW Wärme und nimmt dabei 2\u00a0kW elektrische Leistung auf. Wie groß ist ihre Leistungszahl fürs Heizen?",
         answer: 4,
         unit: "",
         hint: "Leistungszahl = gelieferte Wärme / hineingesteckte Arbeit.",
-        explain: "8 kW / 2 kW = 4. Die übrigen 6 kW kommen aus der Umgebung.",
+        explain: "8\u00a0kW / 2\u00a0kW = 4. Die übrigen 6\u00a0kW kommen aus der Umgebung.",
       },
       {
-        prompt: "Wie groß ist die Carnot-Grenze der Leistungszahl fürs Heizen bei einer Wärmepumpe, die zwischen 0 °C und 35 °C arbeitet?",
+        prompt: "Wie groß ist die Carnot-Grenze der Leistungszahl fürs Heizen bei einer Wärmepumpe, die zwischen 0\u00a0°C und 35\u00a0°C arbeitet?",
         answer: 8.8,
         unit: "",
         tolerancePct: 2,
-        hint: "COP ≤ T_h / (T_h − T_k), mit T_h = 308,15 K.",
+        hint: "COP ≤ T_h / (T_h − T_k), mit T_h = 308,15\u00a0K.",
         explain: "308,15 / 35 ≈ 8,8.",
       },
       {
-        prompt: "Ein Kühlschrank mit einer Leistungszahl fürs Kühlen von 2,5 entzieht seinem Inneren 500 kJ Wärme. Wie viel Wärme (in kJ) gibt er an die Küche ab?",
+        prompt: "Ein Kühlschrank mit einer Leistungszahl fürs Kühlen von 2,5 entzieht seinem Inneren 500\u00a0kJ Wärme. Wie viel Wärme (in kJ) gibt er an die Küche ab?",
         answer: 700,
         unit: "kJ",
         hint: "W = Q_k / COP, und Q_h = Q_k + W.",
-        explain: "W = 500 / 2,5 = 200 kJ; Q_h = 500 + 200 = 700 kJ.",
+        explain: "W = 500 / 2,5 = 200\u00a0kJ; Q_h = 500 + 200 = 700\u00a0kJ.",
       },
     ],
     quiz: [
       {
         q: "Eine Wärmepumpe hat eine Leistungszahl fürs Heizen von 4. Was bedeutet das?",
         choices: [
-          "Sie macht aus Strom mit 400 % Wirkungsgrad Wärme, indem sie Energie erzeugt",
+          "Sie macht aus Strom mit 400\u00a0% Wirkungsgrad Wärme, indem sie Energie erzeugt",
           "Sie braucht vier Einheiten Strom pro Einheit Wärme",
           "Für eine Einheit elektrischer Arbeit liefert sie vier Einheiten Wärme, drei davon aus der Umgebung",
-          "Sie arbeitet nur oberhalb von 4 °C Außentemperatur",
+          "Sie arbeitet nur oberhalb von 4\u00a0°C Außentemperatur",
         ],
         answer: 2,
         explain: "Q_h = Q_k + W: Eine Einheit Arbeit hebt drei Einheiten Umgebungswärme an, und alle vier kommen im Haus an.",
@@ -537,10 +537,10 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "Sieden braucht Umwandlungswärme, und die wird der Umgebung des Verdampfers entzogen.",
       },
       {
-        q: "Warum arbeitet eine Wärmepumpe mit Fußbodenheizung bei 35 °C besser als mit Heizkörpern bei 60 °C?",
+        q: "Warum arbeitet eine Wärmepumpe mit Fußbodenheizung bei 35\u00a0°C besser als mit Heizkörpern bei 60\u00a0°C?",
         choices: [
           "Fußböden haben eine deutlich größere Wärmekapazität als Heizkörper",
-          "Wasser von 35 °C fließt leichter durch Rohre",
+          "Wasser von 35\u00a0°C fließt leichter durch Rohre",
           "Heizkörper verlieren mehr Wärme durch die Fenster",
           "Der kleinere Temperaturhub erlaubt eine höhere Leistungszahl",
         ],
@@ -586,15 +586,15 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Was du brauchst</h2>
         <ul>
-          <li>Ein Küchenthermometer, das auf mindestens 1 °C genau anzeigt (ein digitales Einstichthermometer ist ideal).</li>
+          <li>Ein Küchenthermometer, das auf mindestens 1&nbsp;°C genau anzeigt (ein digitales Einstichthermometer ist ideal).</li>
           <li>Eine Küchenwaage, einen Becher, ein zweites Gefäß, einen Löffel zum Rühren, Stift und Papier.</li>
           <li>Kaltes und warmes Leitungswasser.</li>
         </ul>
         <div className="callout warn">
           <span className="co-title">Sicherheit</span>
           <p>
-            Nimm warmes Wasser aus dem Hahn, nicht aus dem Wasserkocher: 45 bis 50 °C reichen für ein
-            klares Ergebnis völlig, und Wasser über 60 °C verbrüht binnen Sekunden. Arbeite auf einer
+            Nimm warmes Wasser aus dem Hahn, nicht aus dem Wasserkocher: 45 bis 50&nbsp;°C reichen für ein
+            klares Ergebnis völlig, und Wasser über 60&nbsp;°C verbrüht binnen Sekunden. Arbeite auf einer
             stabilen Unterlage, weg von der Kante. Wisch Verschüttetes sofort auf. Kinder machen
             diesen Versuch zusammen mit einem Erwachsenen. Erhitze nichts in einem verschlossenen
             Gefäß, und verwende zu Hause kein Trockeneis und keine anderen sehr kalten Stoffe.
@@ -603,8 +603,8 @@ export const unit3De: Record<string, LessonContentDe> = {
 
         <h2>Das Vorgehen</h2>
         <ol>
-          <li>Wiege den leeren Becher. Gieß etwa 150 g kaltes Wasser hinein, wiege erneut und notiere die Masse des Wassers.</li>
-          <li>Wiege etwa 150 g warmes Wasser in das zweite Gefäß.</li>
+          <li>Wiege den leeren Becher. Gieß etwa 150&nbsp;g kaltes Wasser hinein, wiege erneut und notiere die Masse des Wassers.</li>
+          <li>Wiege etwa 150&nbsp;g warmes Wasser in das zweite Gefäß.</li>
           <li>Miss beide Temperaturen unter sanftem Rühren und schreib sie auf. Warte jedes Mal, bis die Anzeige ruhig steht.</li>
           <li><strong>Vor dem Mischen</strong> berechnest du die erwartete Temperatur: das mit den Massen gewichtete Mittel der beiden Temperaturen. Schreib die Vorhersage auf.</li>
           <li>Gieß das warme Wasser in den Becher, rühre zehn Sekunden und lies die höchste stabile Temperatur ab.</li>
@@ -619,7 +619,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           Teilt man die fehlende Wärme durch den Temperaturanstieg der kalten Seite, erhält man eine
           wirksame Wärmekapazität für „alles außer dem Wasser“, in J/K. Kommt sie bei jeder
           Wiederholung ungefähr gleich heraus, hast du eine Eigenschaft deines Bechers gemessen.
-          Streut sie wild, sieh dir deine Thermometerablesungen an: Ein Fehler von 1 K bei einer
+          Streut sie wild, sieh dir deine Thermometerablesungen an: Ein Fehler von 1&nbsp;K bei einer
           davon verschiebt das Ergebnis stark, und das abzuschätzen gehört zur Aufgabe.
         </p>
         <p>
@@ -646,7 +646,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       ),
     },
     checklist: [
-      { id: "kc-safety", text: "Den Sicherheitshinweis gelesen: nur warmes Leitungswasser (höchstens etwa 50 °C), eine stabile Unterlage, Kinder mit einem Erwachsenen." },
+      { id: "kc-safety", text: "Den Sicherheitshinweis gelesen: nur warmes Leitungswasser (höchstens etwa 50\u00a0°C), eine stabile Unterlage, Kinder mit einem Erwachsenen." },
       { id: "kc-kit", text: "Thermometer, Küchenwaage, Becher, zweites Gefäß, Löffel, Stift und Papier bereitgelegt." },
       { id: "kc-weigh", text: "Das kalte Wasser im Becher und das warme Wasser im zweiten Gefäß gewogen und beide Massen notiert." },
       { id: "kc-temps", text: "Beide Anfangstemperaturen nach dem Rühren gemessen und notiert." },

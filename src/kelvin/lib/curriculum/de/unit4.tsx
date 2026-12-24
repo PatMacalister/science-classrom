@@ -21,7 +21,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <strong> Mikrozustand</strong> ist die vollständige Beschreibung: welches Teilchen auf
           welcher Seite ist (und, ganz genau, jeder Ort und jede Geschwindigkeit). Ein
           <strong> Makrozustand</strong> ist, was man von außen sieht: wie viele Teilchen links sind.
-          Zu einem Makrozustand gehören viele Mikrozustände. Mit vier Teilchen:
+          Zu einem Makrozustand gehören viele Mikrozustände. Bei vier Teilchen:
         </p>
         <table>
           <thead>
@@ -35,7 +35,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Insgesamt gibt es 2⁴ = 16 Mikrozustände, und die gleichmäßige Aufteilung hat die meisten.
           Bei vier Teilchen kommt „alle links“ noch in einem von sechzehn Fällen vor. Aber die Zahlen
           laufen schnell davon. Bei 100 Teilchen decken Aufteilungen zwischen 40 und 60 links mehr
-          als 96 % aller Mikrozustände ab, und „alle links“ ist ein Mikrozustand von 2¹⁰⁰ ≈ 10³⁰. Bei
+          als 96&nbsp;% aller Mikrozustände ab, und „alle links“ ist ein Mikrozustand von 2¹⁰⁰ ≈ 10³⁰. Bei
           den 10²² Molekülen in einem Atemzug Luft ist die Chance eins zu einer Zahl mit etwa
           3 × 10²¹ Stellen.
         </p>
@@ -63,7 +63,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Ein Gas, das sein Volumen verdoppelt, gibt jedem Teilchen doppelt so viele Aufenthaltsorte;
           W wächst also um den Faktor 2ᴺ und die Entropie um N·k·ln 2. Für ein Mol sind das
-          R · ln 2 = 5,76 J/K, genau das, was die nächste Lektion aus Wärme und Temperatur erhält,
+          R · ln 2 = 5,76&nbsp;J/K, genau das, was die nächste Lektion aus Wärme und Temperatur erhält,
           ohne Teilchen überhaupt zu erwähnen.
         </p>
 
@@ -74,7 +74,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           entgegen. Die Antwort: Solche Zustände gibt es, aber sie sind absurd speziell. Der kleinste
           Fehler in den Geschwindigkeiten, und das Gas breitet sich stattdessen wieder aus. Im Labor
           genügen schon die Rundungsfehler des Rechners, ein paar Teile in 10¹⁶, um die Rückkehr nach
-          einigen hundert Stößen zu verderben. Der zweite Hauptsatz ist statistisch. Abnahme ist
+          einigen hundert Stößen zu verderben. Der zweite Hauptsatz ist statistisch. Eine Abnahme ist
           nicht verboten; aber bei allem, was groß genug ist, um es zu sehen, müsste man viele
           Weltalter warten, um eine zu beobachten.
         </p>
@@ -92,10 +92,10 @@ export const unit4De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Die Verbindung ist physikalisch, nicht bloß ein Wortspiel. Rolf Landauer argumentierte
-          1961, dass das Löschen eines Bits Information mindestens k·T·ln 2 an Wärme abgeben muss,
+          1961, dass beim Löschen eines Bits Information mindestens k·T·ln 2 an Wärme frei werden muss,
           etwa 3 × 10⁻²¹ J bei Raumtemperatur. Das ist der Preis, der den Maxwellschen Dämon, ein
           gedachtes Wesen, das schnelle von langsamen Molekülen trennt, daran hindert, den zweiten
-          Hauptsatz zu schlagen: Früher oder später muss er sein Gedächtnis leeren.
+          Hauptsatz zu schlagen: Früher oder später muss er sein Gedächtnis löschen.
         </p>
       </>
     ),
@@ -132,14 +132,14 @@ export const unit4De: Record<string, LessonContentDe> = {
         unit: "%",
         tolerancePct: 3,
         hint: "Ein Mikrozustand von 2¹⁰.",
-        explain: "1 / 1.024 ≈ 0,00098 = 0,098 %.",
+        explain: "1 / 1.024 ≈ 0,00098 = 0,098\u00a0%.",
       },
       {
-        prompt: "Ein Mol eines idealen Gases dehnt sich ins Vakuum aus, bis es das doppelte Volumen füllt. Um wie viel steigt seine Entropie, in J/K? (R = 8,314 J/(mol·K))",
+        prompt: "Ein Mol eines idealen Gases dehnt sich ins Vakuum aus, bis es das doppelte Volumen füllt. Um wie viel steigt seine Entropie, in J/K? (R = 8,314\u00a0J/(mol·K))",
         answer: 5.76,
         unit: "J/K",
         hint: "ΔS = N·k·ln 2 = n·R·ln 2.",
-        explain: "8,314 · 0,693 = 5,76 J/K.",
+        explain: "8,314 · 0,693 = 5,76\u00a0J/K.",
       },
     ],
     quiz: [
@@ -209,7 +209,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Rudolf Clausius führte die Entropie 1865 ein, Jahre vor Boltzmanns Zählen und ohne jeden
           Bezug auf Teilchen. Ihm war aufgefallen, dass für eine Carnot-Maschine
-          Q<sub>h</sub>/T<sub>h</sub> = Q<sub>k</sub>/T<sub>k</sub> gilt: Etwas, das mit der Wärme auf
+          Q<sub>zu</sub>/T<sub>h</sub> = Q<sub>ab</sub>/T<sub>k</sub> gilt: Etwas, das mit der Wärme auf
           der heißen Seite hineinkommt, geht in gleicher Menge auf der kalten Seite hinaus. Er gab
           diesem Etwas einen Namen:
         </p>
@@ -222,24 +222,24 @@ export const unit4De: Record<string, LessonContentDe> = {
           er Wärme ab, sinkt seine Entropie. Dasselbe Joule trägt bei tiefer Temperatur mehr Entropie
           als bei hoher. Die Entropie ist eine Eigenschaft des Zustands, wie die innere Energie; die
           Änderung zwischen zwei Zuständen lässt sich also auf jedem bequemen reversiblen Weg
-          berechnen. 1 kg Eis bei 273 K schmelzen: ΔS = 334.000 J / 273 K = 1.223 J/K. Ändert sich
+          berechnen. 1&nbsp;kg Eis bei 273&nbsp;K schmelzen: ΔS = 334.000&nbsp;J / 273&nbsp;K = 1.223&nbsp;J/K. Ändert sich
           die Temperatur unterwegs, summieren sich die kleinen Portionen zu einem Logarithmus:
           ΔS = m·c·ln(T<sub>Ende</sub>/T<sub>Anfang</sub>).
         </p>
 
         <h2>Die Bilanz eines Wärmestroms</h2>
         <p>
-          Lass 1.000 J Wärme von einem Körper mit 400 K zu einem Körper mit 250 K fließen, beide so
+          Lass 1.000&nbsp;J Wärme von einem Körper mit 400&nbsp;K zu einem Körper mit 250&nbsp;K fließen, beide so
           groß, dass sich ihre Temperaturen kaum ändern.
         </p>
         <ul>
-          <li>Der heiße Körper verliert 1.000/400 = 2,5 J/K.</li>
-          <li>Der kalte Körper gewinnt 1.000/250 = 4,0 J/K.</li>
-          <li>Zusammen: +1,5 J/K.</li>
+          <li>Der heiße Körper verliert 1.000/400 = 2,5&nbsp;J/K.</li>
+          <li>Der kalte Körper gewinnt 1.000/250 = 4,0&nbsp;J/K.</li>
+          <li>Zusammen: +1,5&nbsp;J/K.</li>
         </ul>
         <p>
           Die Energie blieb erhalten, und Entropie wurde <strong>erzeugt</strong>. Liefe der Strom
-          andersherum, wäre die Summe −1,5 J/K, und genau das verbietet Clausius’ Fassung des zweiten
+          andersherum, wäre die Summe −1,5&nbsp;J/K, und genau das verbietet Clausius’ Fassung des zweiten
           Hauptsatzes. So bekommt der Satz seine knappe Form:
         </p>
         <div className="formula">
@@ -253,11 +253,11 @@ export const unit4De: Record<string, LessonContentDe> = {
 
         <h2>Maschinen in der Bilanz</h2>
         <p>
-          Eine Maschine nimmt Q<sub>h</sub> bei T<sub>h</sub> auf und darf die Gesamtentropie nicht
-          sinken lassen. Das heiße Reservoir verliert Q<sub>h</sub>/T<sub>h</sub>, das kalte muss also
-          mindestens so viel erhalten: Q<sub>k</sub>/T<sub>k</sub> ≥ Q<sub>h</sub>/T<sub>h</sub>. Die
+          Eine Maschine nimmt Q<sub>zu</sub> bei T<sub>h</sub> auf und darf die Gesamtentropie nicht
+          sinken lassen. Das heiße Reservoir verliert Q<sub>zu</sub>/T<sub>h</sub>, das kalte muss also
+          mindestens so viel erhalten: Q<sub>ab</sub>/T<sub>k</sub> ≥ Q<sub>zu</sub>/T<sub>h</sub>. Die
           abgegebene Wärme ist der billigste Weg, die Entropie fortzuschaffen, und sie ist
-          unvermeidlich. In η = 1 − Q<sub>k</sub>/Q<sub>h</sub> eingesetzt, ist das wieder Carnots
+          unvermeidlich. In η = 1 − Q<sub>ab</sub>/Q<sub>zu</sub> eingesetzt, ist das wieder Carnots
           Grenze. Die ganze zweite Hälfte von Einheit 3 ist eine Zeile Buchführung.
         </p>
         <p>
@@ -274,11 +274,11 @@ export const unit4De: Record<string, LessonContentDe> = {
           W_verloren = T₀ · S_erzeugt
         </div>
         <p>
-          Im Beispiel oben, mit dem kalten Körper von 250 K als Umgebung, bedeuten 1,5 J/K einen
-          Verlust von 375 J: genau die Arbeit, die eine Carnot-Maschine aus jenen 1.000 J geliefert
-          hätte (1 − 250/400 = 37,5 %). Wärme einfach über einen Temperaturunterschied fließen zu
+          Im Beispiel oben, mit dem kalten Körper von 250&nbsp;K als Umgebung, bedeuten 1,5&nbsp;J/K einen
+          Verlust von 375&nbsp;J: genau die Arbeit, die eine Carnot-Maschine aus jenen 1.000&nbsp;J geliefert
+          hätte (1 − 250/400 = 37,5&nbsp;%). Wärme einfach über einen Temperaturunterschied fließen zu
           lassen heißt, einen Wasserfall zu verschwenden. Das ist das eigentliche Argument dagegen,
-          ein Haus zu heizen, indem man Gas bei 1.500 °C verbrennt, um Wasser von 50 °C zu machen,
+          ein Haus zu heizen, indem man Gas bei 1.500&nbsp;°C verbrennt, um Wasser von 50&nbsp;°C zu machen,
           und für Wärmepumpen und Kraft-Wärme-Kopplung. Das Labor vergleicht die beiden Wege für ein
           Paar Blöcke.
         </p>
@@ -300,13 +300,13 @@ export const unit4De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Ein heißer Block (Wärmekapazität 1.000 J/K) wird mit einem kalten Block oder mit der
+            Ein heißer Block (Wärmekapazität 1.000&nbsp;J/K) wird mit einem kalten Block oder mit der
             Umgebung auf eine gemeinsame Temperatur gebracht. Entweder berühren sich die beiden
             einfach, oder eine ideale Maschine sitzt dazwischen und entnimmt dem Strom Arbeit. Die
             Balken zeigen die Entropieänderung jeder Seite und die Summe.
           </p>
           <ul>
-            <li>Direkter Kontakt, 400 K und 250 K, gleiche Blöcke. Welcher Balken ist länger, der Verlust des heißen Blocks oder der Gewinn des kalten? Ist die Summe unterwegs jemals negativ?</li>
+            <li>Direkter Kontakt, 400&nbsp;K und 250&nbsp;K, gleiche Blöcke. Welcher Balken ist länger, der Verlust des heißen Blocks oder der Gewinn des kalten? Ist die Summe unterwegs jemals negativ?</li>
             <li>Schalte auf die ideale Maschine. Wie groß ist die Summe jetzt? Warum ist die Endtemperatur niedriger als bei direktem Kontakt?</li>
             <li>Vergleiche die Arbeit, die die Maschine liefert, mit der Anzeige „verlorene Arbeit“ des direkten Wegs. Mit der Umgebung als kalter Seite stimmen beide genau überein, mit zwei Blöcken nur ungefähr, weil sich der kalte Block unterwegs erwärmt.</li>
             <li>Mach die Anfangstemperaturen fast gleich. Was geschieht mit der erzeugten Entropie?</li>
@@ -316,34 +316,34 @@ export const unit4De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Um wie viel steigt die Entropie von 1 kg Eis, wenn es bei 273 K schmilzt? (Schmelzwärme 334 kJ/kg; Antwort in J/K.)",
+        prompt: "Um wie viel steigt die Entropie von 1\u00a0kg Eis, wenn es bei 273\u00a0K schmilzt? (Schmelzwärme 334\u00a0kJ/kg; Antwort in J/K.)",
         answer: 1223,
         unit: "J/K",
         tolerancePct: 1,
         hint: "ΔS = Q / T.",
-        explain: "334.000 J / 273 K ≈ 1.223 J/K.",
+        explain: "334.000\u00a0J / 273\u00a0K ≈ 1.223\u00a0J/K.",
       },
       {
-        prompt: "600 J Wärme fließen von einem großen Körper mit 300 K zu einem großen Körper mit 200 K. Wie viel Entropie wird erzeugt, in J/K?",
+        prompt: "600\u00a0J Wärme fließen von einem großen Körper mit 300\u00a0K zu einem großen Körper mit 200\u00a0K. Wie viel Entropie wird erzeugt, in J/K?",
         answer: 1,
         unit: "J/K",
         hint: "−600/300 + 600/200.",
-        explain: "−2 J/K + 3 J/K = +1 J/K.",
+        explain: "−2\u00a0J/K + 3\u00a0J/K = +1\u00a0J/K.",
       },
       {
-        prompt: "Ein Vorgang erzeugt 2 J/K Entropie in einer Umgebung von 300 K. Wie viel Arbeit, die man hätte gewinnen können, geht verloren, in J?",
+        prompt: "Ein Vorgang erzeugt 2\u00a0J/K Entropie in einer Umgebung von 300\u00a0K. Wie viel Arbeit, die man hätte gewinnen können, geht verloren, in J?",
         answer: 600,
         unit: "J",
         hint: "W_verloren = T₀ · S_erzeugt.",
-        explain: "300 K · 2 J/K = 600 J.",
+        explain: "300\u00a0K · 2\u00a0J/K = 600\u00a0J.",
       },
     ],
     quiz: [
       {
-        q: "Ein Körper nimmt bei konstant 250 K die Wärme 500 J auf. Um wie viel ändert sich seine Entropie?",
-        choices: ["+0,5 J/K", "+2 J/K", "−2 J/K", "+125.000 J/K"],
+        q: "Ein Körper nimmt bei konstant 250\u00a0K die Wärme 500\u00a0J auf. Um wie viel ändert sich seine Entropie?",
+        choices: ["+0,5\u00a0J/K", "+2\u00a0J/K", "−2\u00a0J/K", "+125.000\u00a0J/K"],
         answer: 1,
-        explain: "ΔS = Q/T = 500 J / 250 K = 2 J/K.",
+        explain: "ΔS = Q/T = 500\u00a0J / 250\u00a0K = 2\u00a0J/K.",
       },
       {
         q: "Wärme fließt von einem heißen zu einem kalten Körper. Was geschieht mit den Entropien?",
@@ -365,7 +365,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Gefrieren ist bei jeder Temperatur ein reversibler Vorgang, die Entropie zählt also nicht",
         ],
         answer: 0,
-        explain: "Der Satz betrifft die Summe. Die Umwandlungswärme geht an eine Umgebung unter 0 °C, wo sie mehr Entropie hinzufügt, als das Wasser verloren hat.",
+        explain: "Der Satz betrifft die Summe. Die Umwandlungswärme geht an eine Umgebung unter 0\u00a0°C, wo sie mehr Entropie hinzufügt, als das Wasser verloren hat.",
       },
       {
         q: "Warum muss jede Wärmekraftmaschine Wärme an ein kaltes Reservoir abgeben?",
@@ -376,7 +376,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Weil sonst die Energie über einen vollständigen Umlauf der Maschine nicht erhalten bliebe",
         ],
         answer: 2,
-        explain: "Arbeit trägt keine Entropie. Die Entropie Q_h/T_h muss mit Wärme auf der kalten Seite hinaus, mindestens Q_k = T_k · Q_h/T_h.",
+        explain: "Arbeit trägt keine Entropie. Die Entropie Q_zu/T_h muss mit Wärme auf der kalten Seite hinaus, mindestens Q_ab = T_k · Q_zu/T_h.",
       },
       {
         q: "Was stellt in einem Temperatur-Entropie-Diagramm die von einem Kreisprozess umschlossene Fläche dar?",
@@ -451,15 +451,15 @@ export const unit4De: Record<string, LessonContentDe> = {
           <tbody>
             <tr><td>−</td><td>+</td><td>bei jeder Temperatur</td><td>Holz verbrennen</td></tr>
             <tr><td>+</td><td>−</td><td>bei keiner Temperatur</td><td>Ozon aus Sauerstoff bilden</td></tr>
-            <tr><td>+</td><td>+</td><td>oberhalb von T = ΔH/ΔS</td><td>Schmelzen, Sieden, Kalkstein spalten</td></tr>
+            <tr><td>+</td><td>+</td><td>oberhalb von T = ΔH/ΔS</td><td>Schmelzen, Sieden, Kalkstein brennen</td></tr>
             <tr><td>−</td><td>−</td><td>unterhalb von T = ΔH/ΔS</td><td>Gefrieren, Ammoniak bilden</td></tr>
           </tbody>
         </table>
         <p>
-          Eis schmelzen: ΔH = +6,01 kJ/mol, ΔS = +22,0 J/(mol·K). Die beiden halten sich bei
-          6.010/22,0 = 273 K die Waage. Darüber gewinnt der Entropieterm, und Eis schmilzt; darunter
+          Eis schmelzen: ΔH = +6,01&nbsp;kJ/mol, ΔS = +22,0&nbsp;J/(mol·K). Die beiden halten sich bei
+          6.010/22,0 = 273&nbsp;K die Waage. Darüber gewinnt der Entropieterm, und Eis schmilzt; darunter
           gewinnt der Enthalpieterm, und Wasser gefriert. Der Schmelzpunkt ist nichts anderes als die
-          Temperatur, bei der ΔG das Vorzeichen wechselt. Für siedendes Wasser: 40.700/109 = 373 K.
+          Temperatur, bei der ΔG das Vorzeichen wechselt. Für siedendes Wasser: 40.700/109 = 373&nbsp;K.
           Phasenübergänge sind das sichtbar gemachte Tauziehen.
         </p>
 
@@ -495,7 +495,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             gerundete Standardwerte und behandeln ΔH und ΔS als temperaturunabhängig.
           </p>
           <ul>
-            <li>„Eis schmilzt“: Bei welcher Temperatur kreuzt die Gerade die Null? Mach dasselbe für siedendes Wasser.</li>
+            <li>„Eis schmilzt“: Bei welcher Temperatur schneidet die Gerade die Nulllinie? Mach dasselbe für siedendes Wasser.</li>
             <li>„Ammoniak entsteht“ gibt Wärme ab. Warum läuft es bei hoher Temperatur nicht mehr von selbst? Wo liegt die Grenze?</li>
             <li>„Kalkstein zerfällt“ ist der erste Schritt der Zementherstellung. Wie heiß muss der Ofen mindestens sein?</li>
             <li>Stell ΔH positiv und ΔS negativ ein. Gibt es eine Temperatur, die hilft? Sieh auf die letzte Anzeige.</li>
@@ -505,28 +505,28 @@ export const unit4De: Record<string, LessonContentDe> = {
     },
     problems: [
       {
-        prompt: "Für einen Vorgang gilt ΔH = +44 kJ/mol und ΔS = +118 J/(mol·K). Wie groß ist ΔG bei 298 K, in kJ/mol?",
+        prompt: "Für einen Vorgang gilt ΔH = +44\u00a0kJ/mol und ΔS = +118\u00a0J/(mol·K). Wie groß ist ΔG bei 298\u00a0K, in kJ/mol?",
         answer: 8.8,
         unit: "kJ/mol",
         tolerancePct: 2,
-        hint: "ΔS in kJ umrechnen: 0,118 kJ/(mol·K). ΔG = ΔH − T·ΔS.",
-        explain: "44 − 298 · 0,118 = 44 − 35,2 = +8,8 kJ/mol: Bei Standardbedingungen läuft er nicht von selbst ab.",
+        hint: "ΔS in kJ umrechnen: 0,118\u00a0kJ/(mol·K). ΔG = ΔH − T·ΔS.",
+        explain: "44 − 298 · 0,118 = 44 − 35,2 = +8,8\u00a0kJ/mol: Bei Standardbedingungen läuft er nicht von selbst ab.",
       },
       {
-        prompt: "Eine Reaktion hat ΔH = +178 kJ/mol und ΔS = +161 J/(mol·K). Oberhalb welcher Temperatur (in K) läuft sie von selbst ab?",
+        prompt: "Eine Reaktion hat ΔH = +178\u00a0kJ/mol und ΔS = +161\u00a0J/(mol·K). Oberhalb welcher Temperatur (in K) läuft sie von selbst ab?",
         answer: 1106,
         unit: "K",
         tolerancePct: 1,
         hint: "ΔG = 0 bei T = ΔH / ΔS, beide in derselben Energieeinheit.",
-        explain: "178.000 / 161 ≈ 1.106 K, etwa 830 °C.",
+        explain: "178.000 / 161 ≈ 1.106\u00a0K, etwa 830\u00a0°C.",
       },
       {
-        prompt: "Bildung von Ammoniak: ΔH = −92 kJ/mol, ΔS = −199 J/(mol·K). Wie groß ist ΔG bei 298 K, in kJ/mol?",
+        prompt: "Bildung von Ammoniak: ΔH = −92\u00a0kJ/mol, ΔS = −199\u00a0J/(mol·K). Wie groß ist ΔG bei 298\u00a0K, in kJ/mol?",
         answer: -32.7,
         unit: "kJ/mol",
         tolerancePct: 2,
         hint: "−92 − 298 · (−0,199).",
-        explain: "−92 + 59,3 = −32,7 kJ/mol: Sie läuft bei Raumtemperatur von selbst ab (ohne Katalysator allerdings viel zu langsam).",
+        explain: "−92 + 59,3 = −32,7\u00a0kJ/mol: Sie läuft bei Raumtemperatur von selbst ab (ohne Katalysator allerdings viel zu langsam).",
       },
     ],
     quiz: [
@@ -556,12 +556,12 @@ export const unit4De: Record<string, LessonContentDe> = {
           "ΔG hat dort seinen größten Wert",
         ],
         answer: 1,
-        explain: "Bei 273 K gilt ΔH = T·ΔS. Darüber hat das Schmelzen ΔG < 0, darunter das Gefrieren.",
+        explain: "Bei 273\u00a0K gilt ΔH = T·ΔS. Darüber hat das Schmelzen ΔG < 0, darunter das Gefrieren.",
       },
       {
         q: "Wasserstoff und Sauerstoff lassen sich bei Raumtemperatur mischen, ohne zu reagieren, obwohl ΔG für die Bildung von Wasser stark negativ ist. Warum?",
         choices: [
-          "Weil ΔG nur oberhalb von 100 °C gilt",
+          "Weil ΔG nur oberhalb von 100\u00a0°C gilt",
           "Weil das Gemisch bei Raumtemperatur schon im Gleichgewicht ist",
           "Weil ΔG sagt, ob ein Vorgang ablaufen kann, nicht wie schnell",
           "Weil die Reaktion endotherm ist",
