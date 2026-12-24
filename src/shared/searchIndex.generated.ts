@@ -826,7 +826,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "Convection",
     "subtitle": "Heat carried by moving fluid: buoyancy, convection cells, the sea breeze, why radiators mostly do not radiate, and why a lid saves so much energy.",
     "titleDe": "Konvektion",
-    "subtitleDe": "Wärme, die ein strömendes Fluid mitträgt: Auftrieb, Konvektionszellen, der Seewind, warum Heizkörper vor allem nicht strahlen und warum ein Deckel so viel Energie spart."
+    "subtitleDe": "Wärme, die ein strömendes Fluid mitträgt: Auftrieb, Konvektionszellen, der Seewind, warum Heizkörper ihre Wärme vor allem nicht abstrahlen und warum ein Deckel so viel Energie spart."
   },
   {
     "course": "kelvin",
@@ -848,7 +848,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "The Gas Laws",
     "subtitle": "Pressure as a hail of collisions, the laws of Boyle, Charles and Gay-Lussac, their union in p·V = n·R·T, and where real gases stop obeying it.",
     "titleDe": "Die Gasgesetze",
-    "subtitleDe": "Druck als Hagel von Stößen, die Gesetze von Boyle, Charles und Gay-Lussac, ihre Vereinigung in p·V = n·R·T und wo echte Gase aufhören, ihr zu gehorchen."
+    "subtitleDe": "Druck als Hagel von Stößen, die Gesetze von Boyle, Charles und Gay-Lussac, ihre Vereinigung in p·V = n·R·T und wo echte Gase davon abweichen."
   },
   {
     "course": "kelvin",
@@ -881,7 +881,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "Heat Engines",
     "subtitle": "Heat in, work out, heat rejected: what efficiency means, how the steam engine started it all, and the Otto and Diesel cycles in outline.",
     "titleDe": "Wärmekraftmaschinen",
-    "subtitleDe": "Wärme hinein, Arbeit heraus, Wärme abgegeben: was Wirkungsgrad bedeutet, wie mit der Dampfmaschine alles begann und die Prozesse von Otto und Diesel im Umriss."
+    "subtitleDe": "Wärme hinein, Arbeit heraus, Wärme abgegeben: was Wirkungsgrad bedeutet, wie mit der Dampfmaschine alles begann und die Prozesse von Otto und Diesel in Grundzügen."
   },
   {
     "course": "kelvin",
@@ -1002,7 +1002,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "Life and Energy",
     "subtitle": "Organisms as open systems: order built by exporting entropy, the body’s 100 watts and its heat balance, why big animals live slowly, and why food chains are short.",
     "titleDe": "Leben und Energie",
-    "subtitleDe": "Lebewesen als offene Systeme: Ordnung, aufgebaut durch ausgeführte Entropie, die 100 Watt des Körpers und seine Wärmebilanz, warum große Tiere langsam leben und warum Nahrungsketten kurz sind."
+    "subtitleDe": "Lebewesen als offene Systeme: Ordnung, erkauft mit Entropie, die nach außen geht, die 100 Watt des Körpers und seine Wärmebilanz, warum große Tiere langsam leben und warum Nahrungsketten kurz sind."
   },
   {
     "course": "kelvin",
@@ -1024,7 +1024,7 @@ export const SEARCH_INDEX: SearchRow[] = [
     "title": "Project: A Home Heat Study",
     "subtitle": "The final capstone: record the cooling curve of a cup of warm water, fit Newton’s law of cooling, and use it to compare a lid, a different cup or a wrapped one.",
     "titleDe": "Projekt: Eine Wärmestudie zu Hause",
-    "subtitleDe": "Der Abschluss des Aufbaukurses: Nimm die Abkühlkurve einer Tasse warmen Wassers auf, passe Newtons Abkühlungsgesetz an und vergleiche damit einen Deckel, eine andere Tasse oder eine eingewickelte."
+    "subtitleDe": "Der Abschluss des Aufbaukurses: Nimm die Abkühlkurve einer Tasse warmen Wassers auf, passe Newtons Abkühlungsgesetz an und vergleiche sie mit derselben Tasse mit Deckel, einer eingewickelten oder einer anderen Tasse."
   },
   {
     "course": "kernel",
