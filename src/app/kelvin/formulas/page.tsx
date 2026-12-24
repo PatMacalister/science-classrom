@@ -7,7 +7,7 @@ import { useT } from "@/kelvin/lib/i18n";
 import { useHashTarget, useScrollToTarget, useTargetState } from "@/shared/hashTarget";
 
 /**
- * The formula sheet: the grouped reference (click any tile for what it says,
+ * The Engine Room: the grouped reference (click any tile for what it says,
  * when to use it and its memory hook), a searchable list with every hook
  * visible at once, and a drill whose misses feed the review deck — the counterpart to Catalyst's
  * periodic table, Helix's genetic code and Vector's SI table.

@@ -7,7 +7,7 @@ import { useProgress } from "@/shared/progress";
 import { HookText, KIND_KEYS } from "./FormulaTable";
 
 /**
- * The formula-sheet drill, Kelvin's counterpart to Catalyst's element drill,
+ * The Engine Room drill, Kelvin's counterpart to Catalyst's element drill,
  * Helix's codon drill and Vector's units drill. Quantities, laws, processes
  * and machines with their key facts in both directions;
  * the hook is never the prompt (most hooks name their own entry) — it
