@@ -542,8 +542,8 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Die Bilanz aus aufgenommenem Sonnenlicht und abgegebener Strahlung ergibt für die Erde etwa 255 K. Warum ist die Oberfläche rund 33 K wärmer?",
         choices: [
-          "Wärme aus dem Erdinneren gleicht den Unterschied aus",
           "Wärme aus dem heißen Erdinneren strömt durch die Kruste nach oben und gleicht den Unterschied aus",
+          "Die Ozeane speichern Wärme aus früheren, wärmeren Zeitaltern",
           "Die Rechnung übersieht, dass die Erde eine Kugel ist",
           "Die Atmosphäre nimmt Infrarot vom Boden auf und strahlt einen Teil nach unten zurück",
         ],

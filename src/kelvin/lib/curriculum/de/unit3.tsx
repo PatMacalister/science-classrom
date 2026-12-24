@@ -362,8 +362,8 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Clausius’ Fassung des zweiten Hauptsatzes sagt, dass …",
         choices: [
-          "Energie bei jedem Vorgang erhalten bleibt",
           "Energie bei jedem Vorgang erhalten bleibt, was auch geschieht",
+          "alle Maschinen denselben Wirkungsgrad haben",
           "Arbeit nie in Wärme verwandelt werden kann",
           "Wärme nicht von selbst von kalt nach warm fließt",
         ],
@@ -552,10 +552,10 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Ein Kühlschrank steht in einer geschlossenen, gedämmten Küche mit weit offener Tür und läuft stundenlang. Was geschieht mit der Raumtemperatur?",
         choices: [
-          "Sie sinkt, weil der Kühlschrank Kälte erzeugt",
+          "Sie sinkt, weil der Kühlschrank Kälte erzeugt und die offene Tür sie hinauslässt",
           "Sie steigt, weil die elektrische Arbeit als Wärme im Raum landet",
           "Sie bleibt genau gleich",
-          "Sie sinkt, weil der Kühlschrank Kälte erzeugt und die offene Tür sie hinauslässt",
+          "Sie sinkt erst und bleibt dann dauerhaft niedrig",
         ],
         answer: 1,
         explain: "Der Kühlschrank entnimmt dem Raum Q_k und gibt ihm Q_k + W zurück. Der Nettogewinn ist W.",

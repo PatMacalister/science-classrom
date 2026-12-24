@@ -319,9 +319,9 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Alle Teilchen eines Gases starten mit genau derselben Geschwindigkeit. Was geschieht mit der Geschwindigkeitsverteilung?",
         choices: [
-          "Sie bleibt eine einzelne Spitze, weil die Energie erhalten bleibt",
-          "Alle Teilchen werden allmählich langsamer",
           "Sie bleibt für immer eine einzelne Spitze, weil die Gesamtenergie erhalten bleibt",
+          "Alle Teilchen werden allmählich langsamer",
+          "Die Teilchen spalten sich in eine schnelle und eine langsame Gruppe",
           "Stöße verbreitern sie zur Maxwell-Boltzmann-Form",
         ],
         answer: 3,
@@ -330,9 +330,9 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was besagt der Gleichverteilungssatz?",
         choices: [
-          "Alle Gase haben bei gleicher Temperatur genau dieselbe Dichte",
+          "Alle Teilchen eines Gases haben dieselbe Geschwindigkeit",
           "Im Mittel trägt jeder Freiheitsgrad die Energie ½ k·T",
-          "Alle Gase haben bei gleicher Temperatur dieselbe Dichte",
+          "Alle Gase haben bei gleicher Temperatur genau dieselbe Dichte",
           "Der Druck verteilt sich gleichmäßig auf die Wände",
         ],
         answer: 1,
@@ -341,10 +341,10 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Luftmoleküle bewegen sich mit etwa 500 m/s. Warum braucht ein Geruch trotzdem lange, um durch ein Zimmer zu diffundieren?",
         choices: [
-          "Duftmoleküle sind viel langsamer als Luftmoleküle",
+          "Duftmoleküle sind viel schwerer und langsamer als Luftmoleküle",
           "Die Moleküle verlieren unterwegs ihre Energie",
           "Ständige Stöße machen jeden Weg zu einer Irrfahrt",
-          "Duftmoleküle sind viel schwerer und langsamer als Luftmoleküle",
+          "Die Nase braucht Zeit, um die Moleküle zu erkennen",
         ],
         answer: 2,
         explain: "Bei einer freien Weglänge von etwa 70 nm zwischen den Stößen geht es nur mit der Wurzel aus der Schrittzahl voran.",
@@ -540,8 +540,8 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Q, W und ΔU sind alle null",
           "ΔU ist null, und die netto aufgenommene Wärme ist gleich der netto verrichteten Arbeit",
-          "Die Arbeit ist null, aber es wurde Wärme aufgenommen",
           "Die Arbeit ist null, aber unterwegs wurde netto Wärme aufgenommen, die im Gas gespeichert bleibt",
+          "ΔU ist gleich der von der Schleife umschlossenen Fläche",
         ],
         answer: 1,
         explain: "U hängt nur vom Zustand ab, über eine Schleife ist also ΔU = 0. Dann ist Q = W, und W ist die umschlossene Fläche.",

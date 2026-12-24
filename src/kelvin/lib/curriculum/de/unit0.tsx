@@ -156,8 +156,8 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Die im Tee gespeicherte Wärme",
           "Seine eigene Temperatur, die der des Tees gleich geworden ist",
+          "Die Geschwindigkeit der schnellsten Moleküle",
           "Die Energie, die der Tee pro Sekunde an das Zimmer abgibt, in Watt",
-          "Die Energie, die der Tee pro Sekunde abgibt",
         ],
         answer: 1,
         explain: "Ein Thermometer liest sich selbst ab. Die Anzeige ist brauchbar, weil es mit dem Tee ins thermische Gleichgewicht gekommen ist.",
@@ -188,10 +188,10 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Warum nennt man den Nullpunkt der Gasthermometer-Geraden eine Extrapolation?",
         choices: [
-          "Weil jedes Gas bei der Messung einen ganz anderen Nullpunkt liefert, je nach Sorte",
+          "Weil die Gerade nur geraten ist und keine Daten hat",
           "Weil die Gerade weit über den gemessenen Bereich hinaus verlängert wird",
           "Weil sich Druck unter 0 °C nicht messen lässt",
-          "Weil jedes Gas einen ganz anderen Nullpunkt liefert",
+          "Weil jedes Gas bei der Messung einen ganz anderen Nullpunkt liefert, je nach Sorte",
         ],
         answer: 1,
         explain: "Die Messungen liegen zwischen 0 und 100 °C; der Nullpunkt liegt 273 K weiter draußen. Verschiedene verdünnte Gase sind sich über ihn einig, und das gibt ihm Bedeutung.",
@@ -360,9 +360,9 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Gleiche Massen Wasser und Eisen erhalten je 1.000 J Wärme. Was erwärmt sich stärker?",
         choices: [
           "Das Eisen, etwa neunmal so stark wie das Wasser",
-          "Das Wasser, weil es Energie besser speichert",
-          "Beide gleich stark",
           "Das Wasser, weil es Energie besser speichert als jedes Metall",
+          "Beide gleich stark",
+          "Das Eisen, etwa doppelt so stark wie das Wasser",
         ],
         answer: 0,
         explain: "ΔT = Q / (m · c). Das c von Eisen ist etwa ein Neuntel von dem des Wassers, sein Temperaturanstieg also etwa neunmal so groß.",
@@ -389,8 +389,8 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Meerwasser ist salzig, und Salz nimmt Wärme auf",
           "Die große Wärmekapazität des Meeres speichert Sommerenergie und gibt sie langsam ab",
-          "Seeluft ist immer feuchter und hält die Kälte ab",
           "Seeluft ist immer feuchter, und feuchte Luft hält die Kälte ab wie eine dicke Wolldecke",
+          "Das Meer spiegelt im Sommer das meiste Sonnenlicht zurück",
         ],
         answer: 1,
         explain: "Wasser braucht viel Energie pro Kelvin, und es ist sehr viel davon da; das Meer ändert seine Temperatur also langsam und puffert das Land daneben.",
@@ -575,10 +575,10 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Auf einer Berghütte in 3.000 m Höhe brauchen Kartoffeln länger. Warum?",
         choices: [
-          "Die Flamme brennt wegen der Kälte und der dünnen Bergluft kühler",
+          "Die dünne Luft bringt weniger Wärme an den Topf",
           "Wasser siedet dort bei etwa 90 °C, heißer wird es also nie",
           "Kartoffeln sind in großer Höhe dichter",
-          "Die Flamme brennt wegen der Kälte kühler",
+          "Die Flamme brennt wegen der Kälte und der dünnen Bergluft kühler",
         ],
         answer: 1,
         explain: "Niedrigerer Druck bedeutet einen niedrigeren Siedepunkt. Das Wasser sprudelt, aber bei 90 °C, und die Gargeschwindigkeit hängt von der Temperatur ab.",

@@ -313,9 +313,9 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Welche zwei Eigenschaften echter Moleküle fügt die Van-der-Waals-Gleichung dem idealen Gas hinzu?",
         choices: [
           "Ihr Eigenvolumen und ihre gegenseitige Anziehung",
-          "Ihre Rotation und ihre Schwingung bei hoher Temperatur",
+          "Ihre Masse und ihre Geschwindigkeit",
           "Ihre Farbe und ihre Ladung",
-          "Ihre Rotation und ihre Schwingung",
+          "Ihre Rotation und ihre Schwingung bei hoher Temperatur",
         ],
         answer: 0,
         explain: "Die Konstante b steht für den Raum, den die Moleküle einnehmen, die Konstante a für die Anziehung zwischen ihnen.",
@@ -345,8 +345,8 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Was geschieht am kritischen Punkt?",
         choices: [
-          "Der Stoff zerfällt chemisch",
           "Der Stoff zerfällt chemisch in seine Elemente",
+          "Feststoff, Flüssigkeit und Gas bestehen nebeneinander",
           "Flüssigkeit und Gas werden ununterscheidbar",
           "Der Druck fällt auf null",
         ],

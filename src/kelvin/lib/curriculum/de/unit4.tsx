@@ -371,9 +371,9 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Warum muss jede Wärmekraftmaschine Wärme an ein kaltes Reservoir abgeben?",
         choices: [
           "Wegen der Reibung in ihren Lagern",
-          "Weil sonst die Energie über einen vollständigen Umlauf der Maschine nicht erhalten bliebe",
+          "Weil Brennstoffe immer unvollständig verbrennen",
           "Weil die mit der Wärme aufgenommene Entropie irgendwohin weitergereicht werden muss",
-          "Weil sonst die Energie nicht erhalten bliebe",
+          "Weil sonst die Energie über einen vollständigen Umlauf der Maschine nicht erhalten bliebe",
         ],
         answer: 2,
         explain: "Arbeit trägt keine Entropie. Die Entropie Q_h/T_h muss mit Wärme auf der kalten Seite hinaus, mindestens Q_k = T_k · Q_h/T_h.",
