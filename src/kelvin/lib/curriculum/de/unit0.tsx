@@ -18,7 +18,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           der Suppe überein und später mit dem Tee, dann wären auch Suppe und Tee miteinander im
           Gleichgewicht, wenn man sie zusammenbrächte. Das klingt zu selbstverständlich, um es
           auszusprechen, ist aber eine Erfahrungstatsache über die Welt, und sie trägt die ganze Idee
-          des Thermometers. Als Gesetz wurde sie erst in den 1930er-Jahren formuliert, als der erste
+          des Thermometers. Den Rang eines Hauptsatzes bekam sie erst in den 1930er-Jahren, als der erste
           und der zweite Hauptsatz ihre Nummern längst hatten, und so wurde sie zum
           <strong> nullten Hauptsatz der Thermodynamik</strong>.
         </p>

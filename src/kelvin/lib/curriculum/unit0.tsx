@@ -32,8 +32,7 @@ export const unit0: UnitModule = {
             For this to work as a measurement, one more fact is needed. If the thermometer agrees
             with the soup, and later with the tea, then soup and tea would also be in equilibrium with
             each other if you brought them together. This sounds too obvious to need saying, but it is
-            an experimental fact about the world and it carries the whole idea of a thermometer. It
-            was written down as a law only in the 1930s, after the first and second laws already had
+            an experimental fact about the world and it carries the whole idea of a thermometer. It was given the name of a law only in the 1930s, after the first and second laws already had
             their numbers, and so it became the <strong>zeroth law of thermodynamics</strong>.
           </p>
           <div className="formula">
