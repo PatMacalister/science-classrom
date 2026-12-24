@@ -24,7 +24,7 @@ export interface Frame {
 }
 
 const unit = (v: number, a: number, b: number, log?: boolean) =>
-  log ? (Math.log(Math.max(v, 1e-12)) - Math.log(a)) / (Math.log(b) - Math.log(a)) : (v - a) / (b - a);
+  log ? (Math.log(Math.max(v, a * 1e-3)) - Math.log(a)) / (Math.log(b) - Math.log(a)) : (v - a) / (b - a);
 
 /** Data x → canvas x. */
 export const px = (f: Frame, v: number) => f.x + unit(v, f.x0, f.x1, f.logX) * f.w;

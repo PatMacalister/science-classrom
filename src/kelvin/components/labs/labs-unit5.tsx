@@ -15,7 +15,7 @@ const R_RANKINE: Region[] = [
   { x: 70, y: 20, w: 520, h: 410, padL: 56, padR: 14, sy: 0.85 },
   { x: 620, y: 20, w: 270, h: 410, square: true },
 ];
-const R_PHASE: Region[] = [{ x: 90, y: 20, w: 760, h: 410, padL: 62, padR: 14, sy: 0.95 }];
+const R_PHASE: Region[] = [{ x: 90, y: 20, w: 760, h: 410, padL: 76, padR: 14, sy: 0.95 }];
 const R_TWO: Region[] = [
   { x: 70, y: 20, w: 370, h: 410, padL: 56, padR: 14, sy: 0.8 },
   { x: 520, y: 20, w: 360, h: 410, padL: 56, padR: 14, sy: 0.8 },
@@ -185,9 +185,9 @@ const P_MIN = 100;
 const P_MAX = 1e9;
 
 function phaseOf(s: Stuff, T: number, p: number): string {
-  if (T >= s.Tc && p >= s.pc) return "supercritical fluid";
   if (p < s.pt) return T < s.Tt && p > s.pSub(T) ? "solid" : "gas";
   if (T < s.tMelt(p)) return "solid";
+  if (T >= s.Tc && p >= s.pc) return "supercritical fluid";
   if (T >= s.Tc) return "gas";
   return p > s.pVap(T) ? "liquid" : "gas";
 }
@@ -247,10 +247,15 @@ export function PhaseDiagramLab() {
     const vap: Array<[number, number]> = [];
     for (let t = s.Tt; t < s.Tc; t += 1) vap.push([t - T0C, s.pVap(t)]);
     vap.push([s.Tc - T0C, s.pc]);
-    const melt: Array<[number, number]> = [[s.Tt - T0C, s.pt], [s.tMelt(3e8) - T0C, 3e8], [s.tMelt(P_MAX) - T0C, P_MAX]];
+    // the melting line is straight in p, so on this logarithmic axis it has to be sampled, not joined by a ruler
+    const melt: Array<[number, number]> = [];
+    for (let i = 0; i <= 80; i++) {
+      const pm = s.pt * Math.pow(P_MAX / s.pt, i / 80);
+      melt.push([s.tMelt(pm) - T0C, pm]);
+    }
     P.line(ctx, f, sub.filter(([, v]) => v > P_MIN), D.COL.s3, 2.5);
     P.line(ctx, f, vap, D.COL.accent, 2.5);
-    P.line(ctx, f, melt.filter(([t]) => t >= f.x0), D.COL.s1, 2.5);
+    P.line(ctx, f, melt.filter(([t]) => t >= f.x0 && t <= f.x1), D.COL.s1, 2.5);
     P.hline(ctx, f, 101325, D.COL.muted, "1 atm");
     P.mark(ctx, f, s.Tt - T0C, s.pt, D.COL.text, 5);
     P.mark(ctx, f, s.Tc - T0C, s.pc, D.COL.text, 5);
@@ -258,7 +263,7 @@ export function PhaseDiagramLab() {
     D.label(ctx, "critical point", P.px(f, s.Tc - T0C) - 10, P.py(f, s.pc) - 16, { size: 12, color: D.COL.muted });
     const mid = (s.Tt + s.Tc) / 2 - T0C;
     D.label(ctx, "solid", f.x + 8, P.py(f, 3e6), { size: 15, bold: true, color: D.COL.s1, align: "left" });
-    D.label(ctx, "liquid", P.px(f, mid), P.py(f, Math.min(2e8, s.pc * 3)), { size: 15, bold: true, color: D.COL.good });
+    D.label(ctx, "liquid", P.px(f, mid), P.py(f, Math.min(2e8, s.pc * 12)), { size: 15, bold: true, color: D.COL.good });
     D.label(ctx, "gas", P.px(f, mid + (f.x1 - mid) * 0.4), P.py(f, 3e3), { size: 15, bold: true, color: D.COL.amber });
     D.label(ctx, "supercritical", P.px(f, (s.Tc - T0C + f.x1) / 2), P.py(f, 2e8), { size: 12, color: D.COL.muted, maxW: 120 });
     P.mark(ctx, f, T - T0C, p, D.COL.hot, 9);

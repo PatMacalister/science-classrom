@@ -283,16 +283,16 @@ export function CmbLab() {
       P.axes(ctx, f, {
         xTicks: [1e-8, 1e-4, 1, 1e4, 1e8],
         yTicks: [1e-16, 1e-12, 1e-8, 1e-4, 1],
-        fmtX: (v) => fmtSci(v, 1),
-        fmtY: (v) => fmtSci(v, 1),
+        fmtX: (v) => fmtSci(v, 1).replace("1 × ", ""),
+        fmtY: (v) => fmtSci(v, 1).replace("1 × ", ""),
         xLabel: "mass of the black hole in solar masses",
         yLabel: "temperature in K",
       });
       P.line(ctx, f, [[1e-9, Math.min(100, hawkingT(1e-9))], [1e10, hawkingT(1e10)]], D.COL.accent, 2.5);
       P.hline(ctx, f, T_CMB, D.COL.cold, "the sky today: 2.725 K");
       P.mark(ctx, f, solar, clamp(th, 1e-18, 100), D.COL.text, 7);
-      D.label(ctx, "hotter than the sky: shrinks", P.px(f, 1e-8) + 110, P.py(f, 30), { size: 12, color: D.COL.hot, maxW: 230 });
-      D.label(ctx, "colder than the sky: takes in more than it gives off", P.px(f, 1e3), P.py(f, 1e-14), { size: 12, color: D.COL.cold, maxW: 380 });
+      D.label(ctx, "hotter than the sky: shrinks", f.x + 140, f.y - 14, { size: 12, color: D.COL.hot, maxW: 440 });
+      D.label(ctx, "colder than the sky: takes in more than it gives off", P.px(f, 1e-3), P.py(f, 1e-14), { size: 12, color: D.COL.cold, maxW: 380 });
     }
   };
 
