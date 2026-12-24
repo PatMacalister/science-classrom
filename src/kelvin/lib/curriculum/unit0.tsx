@@ -87,7 +87,7 @@ export const unit0: UnitModule = {
             long before that, so the line is an extrapolation, but the point it aims at is real:
             <strong> absolute zero</strong>, 0 K or −273.15 °C. Laboratories have cooled matter to
             within a billionth of a kelvin of it. Reaching it exactly is impossible, which is one way
-            of stating the third law (unit 4).
+            of stating the third law (unit 6).
           </p>
           <div className="callout note">
             <span className="co-title">Cold is not a thing</span>
