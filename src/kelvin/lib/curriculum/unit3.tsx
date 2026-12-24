@@ -297,7 +297,7 @@ export const unit3: UnitModule = {
             <li>Gas expands without pushing anything, or hot and cold gas mix.</li>
           </ul>
           <p>
-            An engine with no gaps at all would be perfectly efficient and would deliver no power,
+            An engine with no gaps at all would reach Carnot’s limit and would deliver no power,
             since heat only flows at a useful rate across a temperature difference. Real design is
             a trade between efficiency and power, always below Carnot’s line. In unit 4 these
             losses get a name and a number: entropy.

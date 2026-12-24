@@ -280,7 +280,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           <li>Gas dehnt sich aus, ohne etwas zu schieben, oder heißes und kaltes Gas mischen sich.</li>
         </ul>
         <p>
-          Eine Maschine ganz ohne Gefälle wäre vollkommen effizient und gäbe keine Leistung ab, denn
+          Eine Maschine ganz ohne Gefälle würde Carnots Grenze erreichen und gäbe keine Leistung ab, denn
           Wärme fließt nur über einen Temperaturunterschied mit brauchbarer Rate. Echte Konstruktion
           ist ein Abwägen zwischen Wirkungsgrad und Leistung, immer unterhalb von Carnots Linie. In
           Einheit 4 bekommen diese Verluste einen Namen und eine Zahl: Entropie.
