@@ -139,6 +139,7 @@ export const LAB_DE: Record<string, string> = {
   "Outside temperature": "Außentemperatur",
   "U-value": "U-Wert",
   "Heat flow per square metre": "Wärmestrom pro Quadratmeter",
+  "heat flow": "Wärmestrom",
   "Loss through 10 m² in a day": "Verlust durch 10\u00a0m² an einem Tag",
   "Inner surface of the wall": "Innenoberfläche der Wand",
   "Total resistance": "Gesamtwiderstand",

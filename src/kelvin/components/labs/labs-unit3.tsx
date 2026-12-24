@@ -11,7 +11,7 @@ import * as P from "@/kelvin/lib/sim/plot";
 
 const R_OTTO: Region[] = [
   { x: 80, y: 20, w: 470, h: 410, padL: 56, padR: 14, sy: 0.85 },
-  { x: 580, y: 40, w: 310, h: 330, square: true },
+  { x: 580, y: 40, w: 310, h: 370, square: true },
 ];
 const R_CARNOT: Region[] = [
   { x: 70, y: 20, w: 370, h: 410, padL: 56, padR: 14, sy: 0.8 },
@@ -59,7 +59,7 @@ export function OttoLab() {
     const f: P.Frame = { x: 90, y: 60, w: 450, h: 290, x0: 0, x1: 0.55, y0: 0, y1: pTop };
     P.axes(ctx, f, { xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], yTicks: niceTicks(0, pTop, 5), xLabel: "volume in litres", yLabel: "pressure in kPa" });
     cycleLine(ctx, f, med, c, (s) => [s.V * 1e3, s.p / 1e3], STROKE_COL);
-    c.steps.forEach((s, k) => D.label(ctx, String(k + 1), P.px(f, s.from.V * 1e3) + (k < 2 ? -12 : 12), P.py(f, s.from.p / 1e3) + (k === 0 || k === 3 ? -10 : 0), { size: 13, bold: true, color: D.COL.muted }));
+    c.steps.forEach((s, k) => D.label(ctx, String(k + 1), P.px(f, s.from.V * 1e3) + (k === 1 ? -12 : 12), P.py(f, s.from.p / 1e3) + (k === 3 ? -14 : 0), { size: 13, bold: true, color: D.COL.muted }));
     P.mark(ctx, f, now.V * 1e3, now.p / 1e3, D.COL.text, 6);
     D.label(ctx, STROKES[i], f.x + f.w / 2, 38, { size: 13, bold: true, color: STROKE_COL[i], maxW: 440 });
     // the cylinder: the piston stands where the volume is

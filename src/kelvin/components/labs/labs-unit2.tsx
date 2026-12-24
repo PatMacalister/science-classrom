@@ -16,7 +16,7 @@ const R_PISTON: Region[] = [
 ];
 const R_SPEEDS: Region[] = [
   { x: 20, y: 40, w: 330, h: 300, square: true },
-  { x: 420, y: 20, w: 460, h: 410, padL: 50, padR: 14, sy: 0.8 },
+  { x: 428, y: 20, w: 452, h: 410, padL: 48, padR: 14, sy: 0.8 },
 ];
 const R_PV: Region[] = [
   { x: 80, y: 20, w: 500, h: 410, padL: 52, padR: 14, sy: 0.9 },

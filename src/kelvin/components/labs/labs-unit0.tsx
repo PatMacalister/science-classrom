@@ -13,7 +13,7 @@ import * as P from "@/kelvin/lib/sim/plot";
 /* The phone layouts of this unit's labs: the parts of the 900 × 440 design that LabCanvas stacks (see Region in common.tsx). */
 const R_BOXES: Region[] = [
   { x: 20, y: 20, w: 440, h: 370, square: true },
-  { x: 530, y: 20, w: 350, h: 410, padL: 50, padR: 14, sy: 0.75 },
+  { x: 530, y: 20, w: 350, h: 410, padL: 60, padR: 14, sy: 0.75 },
 ];
 const R_THERMO: Region[] = [
   { x: 20, y: 20, w: 300, h: 370, square: true },
@@ -21,7 +21,7 @@ const R_THERMO: Region[] = [
 ];
 const R_CUP: Region[] = [
   { x: 20, y: 20, w: 330, h: 400, square: true },
-  { x: 420, y: 20, w: 460, h: 410, padL: 50, padR: 14, sy: 0.75 },
+  { x: 420, y: 20, w: 460, h: 410, padL: 56, padR: 14, sy: 0.75 },
 ];
 const R_CURVE: Region[] = [
   { x: 20, y: 20, w: 250, h: 400, square: true },
@@ -202,7 +202,7 @@ export function GasThermometerLab() {
       P.line(ctx, f, [[-20, fit.a + fit.b * -20], [120, fit.a + fit.b * 120]], D.COL.amber, 2);
       if (fit.zero > -300 && fit.zero < 0) {
         P.mark(ctx, f, fit.zero, 0, D.COL.amber, 6);
-        D.label(ctx, `${fmtNum(fit.zero, 0)} °C`, P.px(f, fit.zero), P.py(f, 0) - 20, { size: 14, bold: true, mono: true, color: D.COL.amber });
+        D.label(ctx, `${fmtNum(fit.zero, 0)} °C`, P.px(f, fit.zero) + 70, P.py(f, 0) - 11, { size: 14, bold: true, mono: true, color: D.COL.amber });
       }
     }
     for (const [x, y] of pts) P.mark(ctx, f, x, y, D.COL.s1, 5);
@@ -466,7 +466,7 @@ export function HeatingCurveLab() {
     // the two plateaus, named where they are long enough to carry a name
     const tm = stages[0].dur + stages[1].dur / 2;
     const tb = stages[0].dur + stages[1].dur + stages[2].dur + stages[3].dur / 2;
-    D.label(ctx, "melting", P.px(f, tm / 60), P.py(f, s.melt) + 18, { size: 12, color: D.COL.cold, maxW: 120 });
+    D.label(ctx, "melting", P.px(f, tm / 60), P.py(f, s.melt) - 16, { size: 12, color: D.COL.cold, maxW: 120 });
     D.label(ctx, "boiling", P.px(f, tb / 60), P.py(f, boil) - 16, { size: 12, color: D.COL.amber, maxW: 160 });
     D.label(ctx, `${ctl(s.name)}: ${grams} g, ${fmtNum(bar, 2)} bar`, 605, 36, { size: 13, bold: true, maxW: 500 });
   };

@@ -10,9 +10,9 @@ import { tl as ctl } from "@/kelvin/lib/labStrings";
 import * as D from "@/kelvin/lib/sim/draw";
 import * as P from "@/kelvin/lib/sim/plot";
 
-const R_WALL: Region[] = [{ x: 60, y: 20, w: 800, h: 410, padL: 46, padR: 46, sy: 0.85 }];
+const R_WALL: Region[] = [{ x: 60, y: 20, w: 800, h: 410, padL: 60, padR: 46, sy: 0.85 }];
 const R_CELL: Region[] = [
-  { x: 30, y: 30, w: 520, h: 370, square: true },
+  { x: 30, y: 30, w: 520, h: 392, square: true },
   { x: 630, y: 20, w: 250, h: 410, padL: 50, padR: 14, sy: 0.7 },
 ];
 const R_SPECTRUM: Region[] = [{ x: 90, y: 20, w: 780, h: 410, padL: 50, padR: 14, sy: 0.85 }];
@@ -82,6 +82,7 @@ export function WallLab() {
     for (const v of [-20, -10, 0, 10, 20, 30]) D.label(ctx, `${v} °C`, 52, yOf(v), { size: 12, color: D.COL.muted, align: "right", mono: true });
     D.dashed(ctx, [[60, yOf(0)], [860, yOf(0)]], D.COL.line, 1, [4, 5]);
     D.arrow(ctx, x0 - 120, bot - 30, x0 + wAll + 110, bot - 30, D.COL.hot, 2 + Math.min(8, q / 6), 10);
+    D.label(ctx, "heat flow", x0 - 60, bot - 46, { size: 12, color: D.COL.hot, maxW: 110 });
     D.label(ctx, "temperature through the wall", 450, 44, { size: 13, color: D.COL.amber, bold: true, maxW: 500 });
   };
 
@@ -215,7 +216,7 @@ export function ConvectionLab() {
     ctx.fillRect(ox, oy - 8, cw, 8);
     D.label(ctx, "cold plate", ox + cw / 2, oy - 22, { size: 12, color: D.COL.cold });
     D.label(ctx, "hot plate", ox + cw / 2, oy + ch + 24, { size: 12, color: D.COL.hot });
-    D.label(ctx, "three-mode model of a fluid layer (not a full flow simulation)", ox + cw / 2, 44, { size: 12, color: D.COL.muted, maxW: 500 });
+    D.label(ctx, "three-mode model of a fluid layer (not a full flow simulation)", ox + cw / 2, oy + ch + 60, { size: 12, color: D.COL.muted, maxW: 500 });
     // the roll speed against time
     const top = Math.max(4, ...c.hist.map((v) => Math.abs(v))) * 1.15;
     const f: P.Frame = { x: 640, y: 80, w: 230, h: 250, x0: 0, x1: 240, y0: -top, y1: top };
@@ -295,7 +296,7 @@ export function RadiationLab() {
       }
       P.line(ctx, f, pts, D.COL.accent, 3);
       P.vline(ctx, f, peak * 1e6, D.COL.amber);
-      D.label(ctx, `${ctl("peak at")} ${fmtSig(peak * 1e6, 3)} µm`, clamp(P.px(f, peak * 1e6), 180, 780), f.y - 14, { size: 13, color: D.COL.amber, bold: true, maxW: 300 });
+      D.label(ctx, `${ctl("peak at")} ${fmtSig(peak * 1e6, 3)} µm`, clamp(P.px(f, peak * 1e6), 180, 780), f.y - 14, { size: 13, color: D.COL.amber, bold: true, maxW: 440 });
       D.label(ctx, `${T} K`, 820, 40, { size: 16, bold: true, mono: true, align: "right" });
     } else {
       const f: P.Frame = { x: 100, y: 70, w: 760, h: 270, x0: 0, x1: 120, y0: 20, y1: 95 };

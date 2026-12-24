@@ -12,11 +12,11 @@ import * as P from "@/kelvin/lib/sim/plot";
 const R_MICRO: Region[] = [
   { x: 20, y: 30, w: 430, h: 330, square: true },
   { x: 520, y: 20, w: 360, h: 200, padL: 50, padR: 14, sy: 1 },
-  { x: 520, y: 225, w: 360, h: 205, padL: 50, padR: 14, sy: 1 },
+  { x: 520, y: 225, w: 360, h: 215, padL: 50, padR: 14, sy: 1 },
 ];
 const R_LEDGER: Region[] = [
   { x: 20, y: 30, w: 460, h: 380, square: true },
-  { x: 500, y: 20, w: 390, h: 410, square: true },
+  { x: 500, y: 20, w: 390, h: 420, square: true },
 ];
 const R_GIBBS: Region[] = [{ x: 90, y: 20, w: 760, h: 410, padL: 62, padR: 14, sy: 0.8 }];
 
