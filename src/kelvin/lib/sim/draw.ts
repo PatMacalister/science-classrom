@@ -1,5 +1,5 @@
 /**
- * Canvas drawing primitives for the statistics labs: labels, meters, panels,
+ * Canvas drawing primitives for the thermodynamics labs: labels, meters, panels,
  * wrapped text, plots, polygons and the keyboard pointer. Everything works in
  * the SimCanvas logical coordinate space. All text funnels through label() or
  * wrapText(), which translate via the exact-match lab dictionary (see
@@ -11,7 +11,7 @@
 import { tl } from "@/kelvin/lib/labStrings";
 
 export const COL = {
-  accent: "#f97316",
+  accent: "#ff6b4a",
   amber: "#f6b26b",
   good: "#47c26b",
   bad: "#f26d6d",
@@ -25,6 +25,9 @@ export const COL = {
   cell: "#101825",
   cellLit: "#1b2638",
   sun: "#ffd166",
+  /* hot and cold */
+  hot: "#ff6b4a",
+  cold: "#4cc9f0",
   /* series colours that stay apart for colour-blind readers */
   s1: "#4cc9f0",
   s2: "#f6b26b",
@@ -286,7 +289,7 @@ export function wire(ctx: Ctx, pts: Array<[number, number]>, color = COL.muted, 
 
 /**
  * Filled polygon, optionally outlined. The labs use it for small markers
- * (the triangle under a mean): on a phone it keeps its shape around its
+ * (a triangle under a mark): on a phone it keeps its shape around its
  * first point instead of being squeezed with the chart.
  */
 export function poly(ctx: Ctx, pts: Array<[number, number]>, fill: string, stroke?: string, width = 1) {

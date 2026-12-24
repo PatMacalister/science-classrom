@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import SimCanvas, { type PointerInfo, type SimView } from "@/shared/SimCanvas";
 import { Actions, Readout } from "@/kelvin/components/controls";
 import { tl } from "@/kelvin/lib/labStrings";
+import type { Gas } from "@/kelvin/lib/thermo/gas";
 import * as D from "@/kelvin/lib/sim/draw";
 
 /**
- * The seed of a lab. Every random draw of this course comes from a seeded
- * generator, so a sample has a number and can be drawn again exactly. "New
- * sample" moves on to the next number, and the number is shown.
+ * The seed of a lab. Every random start of this course comes from a seeded
+ * generator, so a run has a number and can be repeated exactly. "New run"
+ * moves on to the next number, and the number is shown.
  */
 export interface Seed {
   seed: number;
@@ -23,22 +24,22 @@ export function useSeed(home = 1): Seed {
   return { seed, next: () => setSeed((s) => s + 1), first: () => setSeed(home), home };
 }
 
-/** "New sample" and "First sample again". */
-export function SeedBar({ s, label = "New sample" }: { s: Seed; label?: string }) {
+/** "New run" and "First run again". */
+export function SeedBar({ s, label = "New run" }: { s: Seed; label?: string }) {
   return (
     <Actions
-      label="Random draw"
+      label="Random start"
       actions={[
         { label, onClick: s.next },
-        { label: "First sample again", onClick: s.first, disabled: s.seed === s.home },
+        { label: "First run again", onClick: s.first, disabled: s.seed === s.home },
       ]}
     />
   );
 }
 
-/** The readout tile that shows which sample is on screen. */
+/** The readout tile that shows which run is on screen. */
 export function SeedReadout({ s }: { s: Seed }) {
-  return <Readout label="Sample no." value={String(s.seed - s.home + 1)} />;
+  return <Readout label="Run no." value={String(s.seed - s.home + 1)} />;
 }
 
 /* ---------------------------------------------------------------------
@@ -338,59 +339,101 @@ export function backdrop(ctx: CanvasRenderingContext2D, w = 900, h = 440) {
   D.panel(ctx, 10, 10, w - 20, h - 20);
 }
 
+/* ---------------------------------------------------------------------
+ * Pieces the thermodynamics labs share.
+ * --------------------------------------------------------------------- */
+
+const mix = (a: number, b: number, f: number) => Math.round(a + (b - a) * f);
+
+const COLD = [76, 201, 240];
+const PALE = [230, 236, 243];
+const HOT = [255, 107, 74];
+
+/** A colour for "how hot", from 0 (cold, blue) through pale to 1 (hot, ember red). */
+export function heat(f: number): string {
+  const t = Math.min(1, Math.max(0, f));
+  const a = t < 0.5 ? COLD : PALE;
+  const b = t < 0.5 ? PALE : HOT;
+  const u = t < 0.5 ? t * 2 : t * 2 - 1;
+  return `rgb(${mix(a[0], b[0], u)},${mix(a[1], b[1], u)},${mix(a[2], b[2], u)})`;
+}
+
 /**
- * Values as stacked dots over an axis: equal values (after rounding to
- * `step`) pile up. Returns nothing; `r` is the dot radius, and piles taller
- * than `maxH` are squeezed.
+ * The particles of a gas, drawn into a box whose top left corner is (ox, oy)
+ * at `k` design pixels per model unit. Each disc is coloured by its speed
+ * (`vHot` is the speed drawn fully red) unless `color` says otherwise, and
+ * is never drawn smaller than a visible dot.
  */
-export function dotStack(
-  ctx: CanvasRenderingContext2D,
-  values: readonly number[],
-  toX: (v: number) => number,
-  baseY: number,
-  opts: { step?: number; r?: number; color?: string; maxH?: number } = {}
-) {
-  const step = opts.step ?? 1;
-  const r = opts.r ?? 4;
-  const piles = new Map<number, number>();
-  for (const v of values) {
-    const k = Math.round(v / step);
-    piles.set(k, (piles.get(k) ?? 0) + 1);
-  }
-  const tallest = Math.max(1, ...piles.values());
-  // phone layout: the dots are drawn smaller than the design is tall, and pile up at their own size
-  const nv = D.narrow();
-  const k = nv ? nv.u / nv.sy : 1;
-  const dy = Math.min((2 * r + 1) * k, (opts.maxH ?? 1e9) / tallest);
-  const color = opts.color ?? D.COL.s1;
-  for (const [pile, count] of piles) {
-    const x = toX(pile * step);
-    for (let i = 0; i < count; i++) D.dot(ctx, x, baseY - r * k - i * dy, r, color);
+export function drawGas(ctx: CanvasRenderingContext2D, g: Gas, ox: number, oy: number, k: number, vHot: number, color?: (i: number) => string) {
+  const r = Math.max(2.4, g.r * k);
+  for (let i = 0; i < g.n; i++) {
+    const c = color ? color(i) : heat(Math.hypot(g.vx[i], g.vy[i]) / vHot);
+    D.dot(ctx, ox + g.x[i] * k, oy + g.y[i] * k, r, c);
   }
 }
 
-/** A horizontal box plot: box from q1 to q3, median line, whiskers, outliers as rings. */
-export function boxPlot(
-  ctx: CanvasRenderingContext2D,
-  f: { q1: number; median: number; q3: number; whiskerLo: number; whiskerHi: number; outliers: number[] },
-  toX: (v: number) => number,
-  y: number,
-  h: number,
-  color: string
-) {
-  const x1 = toX(f.q1);
-  const x3 = toX(f.q3);
-  ctx.fillStyle = D.alpha(color, 0.22);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
+/** A thermometer: a tube from (x, y) down by h, filled to `f` (0 … 1) in the colour of that temperature. */
+export function thermometer(ctx: CanvasRenderingContext2D, x: number, y: number, h: number, f: number) {
+  const t = Math.min(1, Math.max(0, f));
+  ctx.fillStyle = "#101825";
+  ctx.strokeStyle = D.COL.line;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.rect(x1, y - h / 2, Math.max(1, x3 - x1), h);
+  ctx.roundRect(x - 5, y, 10, h, 5);
   ctx.fill();
   D.strokeEven(ctx);
-  D.wire(ctx, [[toX(f.median), y - h / 2], [toX(f.median), y + h / 2]], D.COL.text, 3);
-  D.wire(ctx, [[toX(f.whiskerLo), y], [x1, y]], color, 2);
-  D.wire(ctx, [[x3, y], [toX(f.whiskerHi), y]], color, 2);
-  D.wire(ctx, [[toX(f.whiskerLo), y - h / 4], [toX(f.whiskerLo), y + h / 4]], color, 2);
-  D.wire(ctx, [[toX(f.whiskerHi), y - h / 4], [toX(f.whiskerHi), y + h / 4]], color, 2);
-  for (const o of f.outliers) D.ring(ctx, toX(o), y, 5, color, 2);
+  ctx.fillStyle = heat(t);
+  ctx.fillRect(x - 3, y + 3 + (h - 6) * (1 - t), 6, (h - 6) * t);
+  D.dot(ctx, x, y + h + 5, 9, heat(t));
+}
+
+/** A filled bar from a baseline, for the energy and entropy ledgers: positive values go up, negative down. */
+export function ledgerBar(ctx: CanvasRenderingContext2D, x: number, base: number, w: number, value: number, perUnit: number, color: string) {
+  const h = value * perUnit;
+  ctx.fillStyle = color;
+  ctx.fillRect(x, h >= 0 ? base - h : base, w, Math.abs(h));
+}
+
+/**
+ * A clock for a lab that plays a process from 0 to `total`: the exact time
+ * lives in a ref and is advanced by the drawing loop, while `shown` follows
+ * it in steps coarse enough that React is not asked to render every frame.
+ */
+export interface Clock {
+  shown: number;
+  running: boolean;
+  /** Call from draw(): advances the clock by dt (if it runs) and returns the exact time. */
+  tick: (dt: number) => number;
+  set: (t: number) => void;
+  setRunning: (on: boolean) => void;
+}
+
+export function useClock(total: number, rate: number, autoplay = true, loop = false): Clock {
+  const live = useRef(0);
+  const [shown, setShown] = useState(0);
+  const [running, setRunning] = useState(autoplay);
+  return {
+    shown: Math.min(shown, total),
+    running,
+    tick: (dt) => {
+      if (running && dt > 0) {
+        let t = live.current + dt * rate;
+        if (t >= total) {
+          if (loop) t -= total;
+          else {
+            t = total;
+            setRunning(false);
+          }
+          setShown(t);
+        } else if (Math.abs(t - shown) >= total / 240) setShown(t);
+        live.current = t;
+      }
+      return Math.min(live.current, total);
+    },
+    set: (t) => {
+      live.current = t;
+      setShown(t);
+    },
+    setRunning,
+  };
 }

@@ -1,22 +1,17 @@
 import type { Lesson, Unit, UnitModule } from "./types";
 import { unit0 } from "./unit0";
-import { unit1 } from "./unit1";
-import { unit2 } from "./unit2";
-import { unit3 } from "./unit3";
-import { unit4 } from "./unit4";
-import { unit5 } from "./unit5";
-import { unit6 } from "./unit6";
 
 /**
  * The curriculum, in teaching order. Units 0–3 are the core course —
- * describing data, chance, distributions and samples, relationships, ending
- * with 200 real dice rolls — and units 4–6 the advanced course: estimating
- * and testing, comparing and explaining, thinking with uncertainty, ending
- * with a small study of the learner's own. Tier presentation lives in tiers.ts. To extend,
- * create a unit file exporting a UnitModule and append it here — routing,
- * navigation, numbering and progress all pick it up automatically.
+ * temperature and heat, heat on the move, gases, engines and fridges, ending
+ * with a calorimetry experiment in the kitchen — and units 4–6 the advanced
+ * course: entropy, real machines and real matter, thermodynamics everywhere,
+ * ending with a thermal measurement of the learner's own. Tier presentation
+ * lives in tiers.ts. To extend, create a unit file exporting a UnitModule and
+ * append it here — routing, navigation, numbering and progress all pick it up
+ * automatically.
  */
-const MODULES: UnitModule[] = [unit0, unit1, unit2, unit3, unit4, unit5, unit6];
+const MODULES: UnitModule[] = [unit0];
 
 export const UNITS: Unit[] = MODULES.map((m) => m.unit);
 export const LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);

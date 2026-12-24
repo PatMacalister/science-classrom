@@ -21,7 +21,7 @@ export interface ChecklistItem {
  */
 export interface NumericProblem {
   prompt: string;
-  /** The exact numeric answer, as a plain number (a probability, a mean, a z-score, a count…). */
+  /** The exact numeric answer, as a plain number in the unit named (a temperature, an energy, an efficiency…). */
   answer: number;
   unit: string;
   tolerancePct?: number;

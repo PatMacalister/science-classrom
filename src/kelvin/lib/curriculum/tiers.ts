@@ -17,13 +17,13 @@ export const TIERS: TierInfo[] = [
     id: "core",
     name: "Core Course",
     tagline:
-      "Data and chance — plots, centre and spread, honest and dishonest graphs, probability, conditional probability and expected value, the normal distribution, sampling and the central limit theorem, correlation and regression, ending with 200 dice rolls at your own table.",
+      "Heat you can feel — temperature and the zeroth law, specific and latent heat, conduction, convection and radiation, the gas laws from bouncing particles, the first law on a p–V diagram, heat engines, Carnot's limit, fridges and heat pumps, ending with a calorimetry experiment in your own kitchen.",
   },
   {
     id: "advanced",
     name: "Advanced Course",
     tagline:
-      "Inference — confidence intervals, hypothesis tests and what a p-value is not, power and p-hacking, comparing groups, tables of counts, experiments and causation, Bayesian updating and reading the numbers in the news, ending with a small study of your own.",
+      "Entropy and beyond — microstates and the arrow of time, entropy and heat flow, free energy, steam power plants, real gases and phase diagrams, Stirling, Diesel and jet-engine cycles, the atmosphere as an engine, living things and the heat death of the universe, ending with a thermal measurement of your own.",
   },
 ];
 
