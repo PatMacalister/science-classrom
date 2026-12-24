@@ -308,7 +308,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           <ul>
             <li>Direkter Kontakt, 400 K und 250 K, gleiche Blöcke. Welcher Balken ist länger, der Verlust des heißen Blocks oder der Gewinn des kalten? Ist die Summe unterwegs jemals negativ?</li>
             <li>Schalte auf die ideale Maschine. Wie groß ist die Summe jetzt? Warum ist die Endtemperatur niedriger als bei direktem Kontakt?</li>
-            <li>Vergleiche die Arbeit, die die Maschine liefert, mit der Anzeige „verlorene Arbeit“ des direkten Wegs.</li>
+            <li>Vergleiche die Arbeit, die die Maschine liefert, mit der Anzeige „verlorene Arbeit“ des direkten Wegs. Mit der Umgebung als kalter Seite stimmen beide genau überein, mit zwei Blöcken nur ungefähr, weil sich der kalte Block unterwegs erwärmt.</li>
             <li>Mach die Anfangstemperaturen fast gleich. Was geschieht mit der erzeugten Entropie?</li>
           </ul>
         </>

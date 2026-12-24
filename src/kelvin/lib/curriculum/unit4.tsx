@@ -328,7 +328,7 @@ export const unit4: UnitModule = {
             <ul>
               <li>Direct contact, 400 K and 250 K, equal blocks. Which bar is longer, the loss of the hot block or the gain of the cold one? Is the sum ever negative on the way?</li>
               <li>Switch to the ideal engine. What is the sum now? Why is the final temperature lower than with direct contact?</li>
-              <li>Compare the work the engine delivers with the “work lost” readout of the direct route.</li>
+              <li>Compare the work the engine delivers with the “work lost” readout of the direct route. With the surroundings as the cold side the two agree exactly; with two blocks only roughly, because the cold block warms up on the way.</li>
               <li>Make the starting temperatures nearly equal. What happens to the entropy created?</li>
             </ul>
           </>
