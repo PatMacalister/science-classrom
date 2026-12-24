@@ -25,8 +25,7 @@ export const unit5: UnitModule = {
           <p>
             Coal, gas, nuclear fission, biomass, concentrated sunlight and geothermal heat have one
             thing in common: in a power plant each is a way of boiling water. The steam drives a
-            turbine, the turbine drives a generator. Roughly two thirds of the world’s electricity
-            is made this way or with gas turbines. The cycle the water goes through is named after
+            turbine, the turbine drives a generator. Well over half of the world’s electricity is made this way or with gas turbines. The cycle the water goes through is named after
             the Scottish engineer William Rankine, who analysed it in the 1850s.
           </p>
 

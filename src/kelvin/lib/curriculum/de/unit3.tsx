@@ -32,12 +32,10 @@ export const unit3De: Record<string, LessonContentDe> = {
         <p>
           Thomas Newcomens Maschine von 1712 pumpte Wasser aus Bergwerken. Sie ließ Dampf in einen
           Zylinder und kondensierte ihn dann mit einem Strahl kalten Wassers, sodass der Luftdruck
-          von außen den Kolben hinunterdrückte. Sie funktionierte, und sie verwandelte deutlich
-          weniger als ein Prozent der Wärme ihrer Kohle in Arbeit, weil der ganze Zylinder bei jedem
+          von außen den Kolben hinunterdrückte. Sie funktionierte, und sie verwandelte weniger als ein Prozent der Wärme ihrer Kohle in Arbeit, weil der ganze Zylinder bei jedem
           Hub aufgeheizt und wieder abgekühlt wurde. James Watts Verbesserung, 1769 patentiert,
           bestand darin, den Dampf in einem getrennten Gefäß zu kondensieren, das kalt blieb, während
-          der Zylinder heiß blieb. Diese eine Idee verdreifachte den Wirkungsgrad ungefähr und machte
-          Dampfkraft auch außerhalb von Kohlegruben lohnend. Die Thermodynamik als Wissenschaft
+          der Zylinder heiß blieb. Diese eine Idee senkte den Kohlebedarf für dieselbe Arbeit um mehr als die Hälfte und machte Dampfkraft auch außerhalb von Kohlegruben lohnend. Die Thermodynamik als Wissenschaft
           begann als Versuch zu verstehen, wie viel besser solche Maschinen noch werden können.
         </p>
 

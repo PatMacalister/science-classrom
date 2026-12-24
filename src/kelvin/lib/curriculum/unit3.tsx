@@ -46,11 +46,9 @@ export const unit3: UnitModule = {
           <p>
             Thomas Newcomen’s engine of 1712 pumped water out of mines. It let steam into a
             cylinder and then condensed it with a spray of cold water, so that the air pressure
-            outside pushed the piston down. It worked, and it turned well under one per cent of its
-            coal’s heat into work, because the whole cylinder was heated and cooled again on every
+            outside pushed the piston down. It worked, and it turned less than one per cent of its coal’s heat into work, because the whole cylinder was heated and cooled again on every
             stroke. James Watt’s improvement, patented in 1769, was to condense the steam in a
-            separate vessel that stayed cold while the cylinder stayed hot. That one idea roughly
-            tripled the efficiency and made steam power pay outside coal mines. Thermodynamics as a
+            separate vessel that stayed cold while the cylinder stayed hot. That one idea cut the coal needed for the same work by more than half and made steam power pay outside coal mines. Thermodynamics as a
             science began as the attempt to understand how much better such engines could get.
           </p>
 

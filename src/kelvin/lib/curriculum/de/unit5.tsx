@@ -9,8 +9,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <p>
           Kohle, Gas, Kernspaltung, Biomasse, gebündeltes Sonnenlicht und Erdwärme haben eines
           gemeinsam: In einem Kraftwerk ist jedes davon eine Art, Wasser zu kochen. Der Dampf treibt
-          eine Turbine, die Turbine einen Generator. Grob zwei Drittel des Stroms der Welt entstehen
-          so oder mit Gasturbinen. Der Kreisprozess, den das Wasser durchläuft, ist nach dem
+          eine Turbine, die Turbine einen Generator. Weit mehr als die Hälfte des Stroms der Welt entsteht so oder mit Gasturbinen. Der Kreisprozess, den das Wasser durchläuft, ist nach dem
           schottischen Ingenieur William Rankine benannt, der ihn in den 1850er-Jahren untersuchte
           (im Deutschen oft Clausius-Rankine-Prozess).
         </p>
