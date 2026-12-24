@@ -235,8 +235,7 @@ export const unit2: UnitModule = {
           <h2>How fast is that?</h2>
           <p>
             Solving for the speed gives the root-mean-square speed, v = √(3kT/m). For nitrogen
-            molecules in room air this is about 517 m/s; for helium atoms about 1,370 m/s; for
-            hydrogen molecules about 1,900 m/s. At the same temperature every gas has the same mean
+            molecules at 300 K (27 °C) this is about 517 m/s; for helium atoms about 1,370 m/s; for hydrogen molecules about 1,930 m/s. At the same temperature every gas has the same mean
             kinetic energy, so lighter particles must be faster, by the square root of the mass
             ratio. This is the cancellation promised in the last lesson: a heavy molecule hits a
             wall harder but less often, and the pressure comes out the same.

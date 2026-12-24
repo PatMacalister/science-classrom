@@ -210,8 +210,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Wie schnell ist das?</h2>
         <p>
           Nach der Geschwindigkeit aufgelöst ergibt sich die quadratisch gemittelte Geschwindigkeit,
-          v = √(3kT/m). Für Stickstoffmoleküle in Zimmerluft sind das etwa 517 m/s, für Heliumatome
-          etwa 1.370 m/s, für Wasserstoffmoleküle etwa 1.900 m/s. Bei gleicher Temperatur hat jedes
+          v = √(3kT/m). Für Stickstoffmoleküle bei 300 K (27 °C) sind das etwa 517 m/s, für Heliumatome etwa 1.370 m/s, für Wasserstoffmoleküle etwa 1.930 m/s. Bei gleicher Temperatur hat jedes
           Gas dieselbe mittlere Bewegungsenergie, leichtere Teilchen müssen also schneller sein, um
           die Wurzel aus dem Massenverhältnis. Das ist die in der letzten Lektion versprochene
           Aufhebung: Ein schweres Molekül trifft eine Wand härter, aber seltener, und der Druck kommt
