@@ -134,7 +134,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Woher kommt der Druck eines Gases auf seinen Behälter?",
         choices: [
           "Vom Gewicht des Gases, das auf dem Boden lastet",
-          "Davon, dass sich die Teilchen auf Abstand abstoßen",
+          "Davon, dass sich die Teilchen auf Abstand abstoßen, wie gleiche Ladungen",
           "Vom Impuls, den die Teilchen beim Abprallen an die Wände abgeben",
           "Von der Wärme, die das Gas enthält",
         ],
@@ -170,7 +170,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Große Teilchen sind schwerer und stoßen härter",
           "Die Teilchen haben weniger freien Raum, erreichen die Wände also öfter",
           "Große Teilchen sind heißer als kleine",
-          "Der Kolben ist undicht, wenn die Teilchen groß sind",
+          "Der Kolben ist undicht, wenn die Teilchen groß sind, die Anzeige ist also falsch",
         ],
         answer: 1,
         explain: "Die Scheiben versperren einander einen Teil des Volumens. Das wirksame freie Volumen ist kleiner, und die Stoßrate an den Wänden steigt.",
@@ -321,7 +321,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Sie bleibt eine einzelne Spitze, weil die Energie erhalten bleibt",
           "Alle Teilchen werden allmählich langsamer",
-          "Die Teilchen spalten sich in eine schnelle und eine langsame Gruppe",
+          "Sie bleibt für immer eine einzelne Spitze, weil die Gesamtenergie erhalten bleibt",
           "Stöße verbreitern sie zur Maxwell-Boltzmann-Form",
         ],
         answer: 3,
@@ -330,7 +330,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was besagt der Gleichverteilungssatz?",
         choices: [
-          "Alle Teilchen eines Gases haben dieselbe Geschwindigkeit",
+          "Alle Gase haben bei gleicher Temperatur genau dieselbe Dichte",
           "Im Mittel trägt jeder Freiheitsgrad die Energie ½ k·T",
           "Alle Gase haben bei gleicher Temperatur dieselbe Dichte",
           "Der Druck verteilt sich gleichmäßig auf die Wände",
@@ -344,7 +344,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Duftmoleküle sind viel langsamer als Luftmoleküle",
           "Die Moleküle verlieren unterwegs ihre Energie",
           "Ständige Stöße machen jeden Weg zu einer Irrfahrt",
-          "Die Nase braucht Zeit, um die Moleküle zu erkennen",
+          "Duftmoleküle sind viel schwerer und langsamer als Luftmoleküle",
         ],
         answer: 2,
         explain: "Bei einer freien Weglänge von etwa 70 nm zwischen den Stößen geht es nur mit der Wurzel aus der Schrittzahl voran.",
@@ -512,7 +512,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Die Länge des Wegs",
           "Die Fläche unter dem Weg",
-          "Die Steigung des Wegs",
+          "Die Steigung des Wegs am Ende",
           "Der Druck am Endpunkt",
         ],
         answer: 1,
@@ -541,7 +541,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Q, W und ΔU sind alle null",
           "ΔU ist null, und die netto aufgenommene Wärme ist gleich der netto verrichteten Arbeit",
           "Die Arbeit ist null, aber es wurde Wärme aufgenommen",
-          "ΔU ist gleich der von der Schleife umschlossenen Fläche",
+          "Die Arbeit ist null, aber unterwegs wurde netto Wärme aufgenommen, die im Gas gespeichert bleibt",
         ],
         answer: 1,
         explain: "U hängt nur vom Zustand ab, über eine Schleife ist also ΔU = 0. Dann ist Q = W, und W ist die umschlossene Fläche.",

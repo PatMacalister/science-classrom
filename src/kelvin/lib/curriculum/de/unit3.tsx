@@ -158,7 +158,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Wovon hängt der Wirkungsgrad des idealen Otto-Prozesses ab?",
         choices: [
           "Vom Verdichtungsverhältnis (und vom γ des Gases)",
-          "Von der Kraftstoffmenge pro Umlauf",
+          "Von der Kraftstoffmenge, die pro Umlauf verbrannt wird",
           "Von der Drehzahl des Motors",
           "Von der Größe des Zylinders",
         ],
@@ -168,7 +168,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum kann ein Dieselmotor ein viel höheres Verdichtungsverhältnis nutzen als ein Benzinmotor?",
         choices: [
-          "Diesel verbrennt kühler als Benzin",
+          "Diesel verbrennt viel kühler als Benzin, es überhitzt also nichts dabei",
           "Seine Zylinderwände sind dünner",
           "Er verdichtet nur Luft, es kann sich also nichts zu früh entzünden",
           "Er läuft mit höheren Drehzahlen",
@@ -181,7 +181,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Beim Zünden bei konstantem Volumen",
           "Beim Verdichten",
-          "Beim Ausstoßen bei konstantem Volumen",
+          "Beim Ausstoßen, wenn der Druck bei konstantem Volumen fällt",
           "Bei der adiabatischen Ausdehnung nach dem Zünden",
         ],
         answer: 3,
@@ -334,7 +334,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Was bestimmt den höchsten Wirkungsgrad, den eine Wärmekraftmaschine erreichen kann?",
         choices: [
-          "Der Arbeitsstoff: Dampf ist besser als Luft",
+          "Der Arbeitsstoff: Dampf schneidet grundsätzlich besser ab als Luft",
           "Größe und Drehzahl der Maschine",
           "Die Temperaturen ihres heißen und ihres kalten Reservoirs",
           "Allein die Güte der Schmierung",
@@ -351,7 +351,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Welche Maschine würde den zweiten Hauptsatz verletzen, den ersten aber nicht?",
         choices: [
-          "Ein Rad, das sich ewig dreht und einen Generator antreibt, ohne Energiezufuhr",
+          "Ein Rad, das sich nach einem Anstoß ewig dreht und einen Generator antreibt, ganz ohne Energiezufuhr von außen",
           "Ein Schiff, das sich antreibt, indem es dem Meer Wärme entzieht und kühleres Wasser zurücklässt",
           "Ein Kraftwerk mit 45 % Wirkungsgrad",
           "Ein Kühlschrank, der Strom braucht",
@@ -363,7 +363,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         q: "Clausius’ Fassung des zweiten Hauptsatzes sagt, dass …",
         choices: [
           "Energie bei jedem Vorgang erhalten bleibt",
-          "alle Maschinen denselben Wirkungsgrad haben",
+          "Energie bei jedem Vorgang erhalten bleibt, was auch geschieht",
           "Arbeit nie in Wärme verwandelt werden kann",
           "Wärme nicht von selbst von kalt nach warm fließt",
         ],
@@ -373,7 +373,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum bleibt eine echte Maschine unter dem Carnot-Wirkungsgrad?",
         choices: [
-          "Weil echte Maschinen den ersten Hauptsatz nicht genau einhalten",
+          "Weil echte Maschinen den ersten Hauptsatz nicht genau einhalten und Energie verlieren",
           "Weil Wärme Temperaturgefälle überquert und Reibung Arbeit in Wärme verwandelt",
           "Weil Carnots Formel nur für Dampf gilt",
           "Weil echte Brennstoffe zu wenig Energie enthalten",
@@ -534,14 +534,14 @@ export const unit3De: Record<string, LessonContentDe> = {
       },
       {
         q: "In welchem Teil des Kreislaufs nimmt das Kältemittel Wärme von der kalten Seite auf?",
-        choices: ["Im Verdampfer, wo es bei niedrigem Druck siedet", "Im Verdichter", "Im Verflüssiger", "Im Expansionsventil"],
+        choices: ["Im Verdampfer, wo es bei niedrigem Druck siedet", "Im Verdichter", "Im Verflüssiger", "Im Expansionsventil, wo sein Druck plötzlich abfällt"],
         answer: 0,
         explain: "Sieden braucht Umwandlungswärme, und die wird der Umgebung des Verdampfers entzogen.",
       },
       {
         q: "Warum arbeitet eine Wärmepumpe mit Fußbodenheizung bei 35 °C besser als mit Heizkörpern bei 60 °C?",
         choices: [
-          "Fußböden haben eine größere Wärmekapazität als Heizkörper",
+          "Fußböden haben eine deutlich größere Wärmekapazität als Heizkörper",
           "Wasser von 35 °C fließt leichter durch Rohre",
           "Heizkörper verlieren mehr Wärme durch die Fenster",
           "Der kleinere Temperaturhub erlaubt eine höhere Leistungszahl",
@@ -555,7 +555,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Sie sinkt, weil der Kühlschrank Kälte erzeugt",
           "Sie steigt, weil die elektrische Arbeit als Wärme im Raum landet",
           "Sie bleibt genau gleich",
-          "Sie sinkt erst und bleibt dann dauerhaft niedrig",
+          "Sie sinkt, weil der Kühlschrank Kälte erzeugt und die offene Tür sie hinauslässt",
         ],
         answer: 1,
         explain: "Der Kühlschrank entnimmt dem Raum Q_k und gibt ihm Q_k + W zurück. Der Nettogewinn ist W.",
@@ -563,7 +563,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum kann das Kältemittel im kalten Verdampfer sieden und im warmen Verflüssiger kondensieren?",
         choices: [
-          "Weil in den beiden Teilen zwei verschiedene Stoffe verwendet werden",
+          "Weil in den beiden Teilen zwei verschiedene Stoffe verwendet werden, ein leicht siedender und ein schwer siedender",
           "Weil der Verdichter den Druck ändert und der Siedepunkt vom Druck abhängt",
           "Weil das Ventil die Flüssigkeit erwärmt",
           "Weil das Kältemittel keine Umwandlungswärme hat",

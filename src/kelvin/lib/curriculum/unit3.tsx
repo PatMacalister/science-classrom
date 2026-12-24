@@ -169,7 +169,7 @@ export const unit3: UnitModule = {
           q: "On what does the efficiency of the ideal Otto cycle depend?",
           choices: [
             "On the compression ratio (and γ of the gas)",
-            "On the amount of fuel burnt per cycle",
+            "On the amount of fuel that is burnt in each cycle",
             "On the speed of the engine",
             "On the size of the cylinder",
           ],
@@ -179,7 +179,7 @@ export const unit3: UnitModule = {
         {
           q: "Why can a diesel engine use a much higher compression ratio than a petrol engine?",
           choices: [
-            "Diesel fuel burns cooler than petrol",
+            "Diesel fuel burns much cooler than petrol, so nothing overheats",
             "Its cylinder walls are thinner",
             "It compresses only air, so nothing can ignite too early",
             "It runs at higher speeds",
@@ -192,7 +192,7 @@ export const unit3: UnitModule = {
           choices: [
             "During ignition at constant volume",
             "During compression",
-            "During the exhaust at constant volume",
+            "During the exhaust, when the pressure falls at constant volume",
             "During the adiabatic expansion after ignition",
           ],
           answer: 3,
@@ -352,7 +352,7 @@ export const unit3: UnitModule = {
         {
           q: "What determines the highest efficiency any heat engine can reach?",
           choices: [
-            "The working substance: steam is better than air",
+            "The working substance: steam always does better than air",
             "The size and speed of the engine",
             "The temperatures of its hot and its cold reservoir",
             "The quality of the lubrication alone",
@@ -369,7 +369,7 @@ export const unit3: UnitModule = {
         {
           q: "Which machine would violate the second law but not the first?",
           choices: [
-            "A wheel that turns for ever and drives a generator, with no energy supplied",
+            "A wheel that, once pushed, turns for ever and drives a generator with no energy supplied at all",
             "A ship that drives itself by drawing heat from the sea and leaving cooler water behind",
             "A power station with 45 % efficiency",
             "A fridge that needs electricity",
@@ -380,7 +380,7 @@ export const unit3: UnitModule = {
         {
           q: "Clausius’s statement of the second law says that …",
           choices: [
-            "energy is conserved in every process",
+            "energy is conserved in every process, whatever happens",
             "all engines have the same efficiency",
             "work can never be turned into heat",
             "heat does not flow by itself from cold to hot",
@@ -391,7 +391,7 @@ export const unit3: UnitModule = {
         {
           q: "Why does a real engine stay below the Carnot efficiency?",
           choices: [
-            "Because real engines do not obey the first law exactly",
+            "Because real engines do not obey the first law exactly and lose some energy",
             "Because heat crosses temperature gaps and friction turns work into heat",
             "Because Carnot’s formula only holds for steam",
             "Because real fuels contain too little energy",
@@ -557,7 +557,7 @@ export const unit3: UnitModule = {
         },
         {
           q: "In which part of the loop does the refrigerant take up heat from the cold side?",
-          choices: ["In the evaporator, where it boils at low pressure", "In the compressor", "In the condenser", "In the expansion valve"],
+          choices: ["In the evaporator, where it boils at low pressure", "In the compressor", "In the condenser", "In the expansion valve, where its pressure suddenly drops"],
           answer: 0,
           explain: "Boiling needs latent heat, which is drawn from the surroundings of the evaporator.",
         },
@@ -575,7 +575,7 @@ export const unit3: UnitModule = {
         {
           q: "A fridge stands in a closed, insulated kitchen with its door wide open and runs for hours. What happens to the room temperature?",
           choices: [
-            "It falls, because the fridge produces cold",
+            "It falls, because the fridge produces cold and the open door lets it out",
             "It rises, because the electrical work ends up as heat in the room",
             "It stays exactly the same",
             "It falls first and then stays low for good",
@@ -586,7 +586,7 @@ export const unit3: UnitModule = {
         {
           q: "Why can the refrigerant boil in the cold evaporator and condense in the warm condenser?",
           choices: [
-            "Because two different fluids are used in the two parts",
+            "Because two different fluids are used in the two parts, one that boils easily and one that does not",
             "Because the compressor changes the pressure, and the boiling point depends on pressure",
             "Because the valve heats the liquid",
             "Because the refrigerant has no latent heat",

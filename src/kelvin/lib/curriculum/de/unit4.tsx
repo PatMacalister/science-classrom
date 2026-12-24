@@ -146,7 +146,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Was ist ein Makrozustand?",
         choices: [
-          "Der genaue Ort und die genaue Geschwindigkeit jedes Teilchens",
+          "Der genaue Ort und die genaue Geschwindigkeit jedes einzelnen Teilchens im Kasten",
           "Ein Zustand, den nur sehr große Systeme haben",
           "Was man von außen sieht, etwa wie viele Teilchen in jeder Hälfte sind",
           "Der Zustand mit der niedrigsten Energie",
@@ -159,7 +159,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         choices: [
           "Weil weit mehr Mikrozustände gleichmäßig verteilt aussehen als zusammengeballt",
           "Weil sich die Teilchen gegenseitig abstoßen",
-          "Weil eine Kraft jedes Teilchen in den leeren Raum zieht",
+          "Weil eine Kraft jedes Teilchen in den leeren Raum zieht, bis dieser gleichmäßig gefüllt ist",
           "Weil die Teilchen beim Ausbreiten Energie verlieren",
         ],
         answer: 0,
@@ -168,7 +168,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Was ist W in S = k · ln W?",
         choices: [
-          "Die vom System verrichtete Arbeit",
+          "Die vom System in einem Schritt an der Umgebung verrichtete Arbeit",
           "Die Zahl der Mikrozustände, die zum Makrozustand gehören",
           "Die Zahl der Teilchen",
           "Das Volumen des Behälters",
@@ -191,7 +191,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Wie hängen Boltzmanns Entropie und Shannons Informationsentropie zusammen?",
         choices: [
           "Sie tragen nur zufällig denselben Namen",
-          "Shannons Entropie misst Energie, Boltzmanns misst Temperatur",
+          "Shannons Entropie misst Energie und Boltzmanns misst Temperatur, die beiden haben also nur den Namen gemeinsam",
           "Die thermodynamische Entropie misst die fehlende Information über den Mikrozustand, in anderen Einheiten",
           "Sie sind Gegensätze: Die eine steigt, wenn die andere fällt",
         ],
@@ -362,7 +362,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Die abgegebene Wärme erhöht die Entropie der kälteren Luft stärker",
           "Der zweite Hauptsatz gilt nicht für Wasser",
           "Eis hat mehr Entropie als flüssiges Wasser",
-          "Gefrieren ist bei jeder Temperatur ein reversibler Vorgang",
+          "Gefrieren ist bei jeder Temperatur ein reversibler Vorgang, die Entropie zählt also nicht",
         ],
         answer: 0,
         explain: "Der Satz betrifft die Summe. Die Umwandlungswärme geht an eine Umgebung unter 0 °C, wo sie mehr Entropie hinzufügt, als das Wasser verloren hat.",
@@ -371,7 +371,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Warum muss jede Wärmekraftmaschine Wärme an ein kaltes Reservoir abgeben?",
         choices: [
           "Wegen der Reibung in ihren Lagern",
-          "Weil Brennstoffe immer unvollständig verbrennen",
+          "Weil sonst die Energie über einen vollständigen Umlauf der Maschine nicht erhalten bliebe",
           "Weil die mit der Wärme aufgenommene Entropie irgendwohin weitergereicht werden muss",
           "Weil sonst die Energie nicht erhalten bliebe",
         ],
@@ -540,7 +540,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Ein Vorgang ist endotherm (ΔH > 0) und erhöht die Entropie des Systems (ΔS > 0). Wann läuft er von selbst ab?",
         choices: [
           "Nur bei genügend hoher Temperatur",
-          "Nur bei genügend tiefer Temperatur",
+          "Nur bei ausreichend tiefer Temperatur",
           "Bei jeder Temperatur",
           "Bei keiner Temperatur",
         ],
@@ -552,7 +552,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         choices: [
           "ΔH des Schmelzens ist dort null",
           "ΔG des Schmelzens ist dort null: Eis und Wasser sind im Gleichgewicht",
-          "Die Entropien von Eis und Wasser sind dort gleich",
+          "Die Entropie des Eises und die des Wassers sind dort genau gleich groß",
           "ΔG hat dort seinen größten Wert",
         ],
         answer: 1,
@@ -562,7 +562,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Wasserstoff und Sauerstoff lassen sich bei Raumtemperatur mischen, ohne zu reagieren, obwohl ΔG für die Bildung von Wasser stark negativ ist. Warum?",
         choices: [
           "Weil ΔG nur oberhalb von 100 °C gilt",
-          "Weil das Gemisch schon im Gleichgewicht ist",
+          "Weil das Gemisch bei Raumtemperatur schon im Gleichgewicht ist",
           "Weil ΔG sagt, ob ein Vorgang ablaufen kann, nicht wie schnell",
           "Weil die Reaktion endotherm ist",
         ],

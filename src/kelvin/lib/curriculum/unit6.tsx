@@ -173,7 +173,7 @@ export const unit6: UnitModule = {
           choices: [
             "It loses heat to the colder air around it",
             "It expands against the falling pressure and does work at the cost of its internal energy",
-            "It moves away from the warm ground and receives less radiation",
+            "It moves away from the warm ground and so receives less and less radiation from the surface below it",
             "Its water vapour evaporates",
           ],
           answer: 1,
@@ -184,7 +184,7 @@ export const unit6: UnitModule = {
           choices: [
             "Moist air is heavier",
             "Clouds absorb sunlight",
-            "Water vapour conducts heat better",
+            "Water vapour conducts heat from the ground much better than dry air",
             "Condensing vapour releases latent heat into the parcel",
           ],
           answer: 3,
@@ -205,7 +205,7 @@ export const unit6: UnitModule = {
           q: "Where does a hurricane take in its heat, and where does it reject it?",
           choices: [
             "In from the Sun directly, out into the sea",
-            "In from the cold upper air, out at the sea surface",
+            "In from the cold upper air, out at the sea surface, where the rain falls",
             "In at the warm sea surface, out at the cold top of the troposphere",
             "In from the land, out over the ocean",
           ],
@@ -391,7 +391,7 @@ export const unit6: UnitModule = {
         },
         {
           q: "Which way of losing heat still works when the air is warmer than the skin?",
-          choices: ["Radiation", "Convection", "Conduction", "Evaporation of sweat"],
+          choices: ["Radiation", "Convection in still air", "Conduction", "Evaporation of sweat"],
           answer: 3,
           explain: "The other three then carry heat into the body. Evaporation takes 2.4 kJ per gram as long as the air is not saturated.",
         },
@@ -400,7 +400,7 @@ export const unit6: UnitModule = {
           choices: [
             "It has much more surface per kilogram, so it loses heat faster",
             "Its food contains less energy",
-            "Its body temperature is much higher",
+            "Its body temperature is very much higher than that of a full-grown elephant",
             "It moves more slowly",
           ],
           answer: 0,
@@ -551,7 +551,7 @@ export const unit6: UnitModule = {
         {
           q: "What does the third law of thermodynamics imply about absolute zero?",
           choices: [
-            "It was reached in laboratories in 1995",
+            "It was reached in several laboratories as early as 1995",
             "It is the temperature of empty space",
             "It cannot be reached in a finite number of steps",
             "Below it, entropy becomes negative",

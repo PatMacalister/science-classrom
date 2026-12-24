@@ -153,7 +153,7 @@ export const unit2: UnitModule = {
           q: "Where does the pressure of a gas on its container come from?",
           choices: [
             "From the weight of the gas resting on the bottom",
-            "From the particles repelling each other at a distance",
+            "From the particles repelling each other at a distance, like equal charges",
             "From the momentum the particles hand to the walls when they bounce off",
             "From the heat that the gas contains",
           ],
@@ -189,7 +189,7 @@ export const unit2: UnitModule = {
             "Large particles are heavier and hit harder",
             "The particles have less free room, so they reach the walls more often",
             "Large particles are hotter than small ones",
-            "The piston leaks when the particles are large",
+            "The piston leaks when the particles are large, so the reading comes out wrong",
           ],
           answer: 1,
           explain: "The discs exclude each other from part of the volume. The effective free volume is smaller, and the collision rate with the walls goes up.",
@@ -341,7 +341,7 @@ export const unit2: UnitModule = {
         {
           q: "All particles of a gas are started with exactly the same speed. What happens to the distribution of speeds?",
           choices: [
-            "It stays a single spike, because energy is conserved",
+            "It stays a single spike for ever, because the total energy is conserved",
             "All particles gradually slow down",
             "The particles split into one fast and one slow group",
             "Collisions spread it into the Maxwell–Boltzmann shape",
@@ -354,7 +354,7 @@ export const unit2: UnitModule = {
           choices: [
             "All particles of a gas have the same speed",
             "On average, every degree of freedom carries ½ k·T of energy",
-            "All gases have the same density at the same temperature",
+            "All gases have exactly the same density at the same temperature",
             "Pressure is shared equally among the walls",
           ],
           answer: 1,
@@ -363,7 +363,7 @@ export const unit2: UnitModule = {
         {
           q: "Air molecules move at about 500 m/s. Why does a smell still need a long time to diffuse across a room?",
           choices: [
-            "Smell molecules are far slower than air molecules",
+            "Smell molecules are far heavier and slower than air molecules",
             "The molecules lose their energy on the way",
             "Constant collisions turn every path into a random walk",
             "The nose needs time to detect the molecules",
@@ -539,7 +539,7 @@ export const unit2: UnitModule = {
           choices: [
             "The length of the path",
             "The area under the path",
-            "The slope of the path",
+            "The slope of the path at its end",
             "The pressure at the end point",
           ],
           answer: 1,
@@ -567,7 +567,7 @@ export const unit2: UnitModule = {
           choices: [
             "Q, W and ΔU are all zero",
             "ΔU is zero, and the net heat taken in equals the net work done",
-            "The work is zero, but heat has been taken in",
+            "The work is zero, but net heat has been taken in and stays stored in the gas",
             "ΔU equals the area enclosed by the loop",
           ],
           answer: 1,

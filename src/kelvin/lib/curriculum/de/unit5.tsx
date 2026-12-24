@@ -146,7 +146,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Weil sie mit einem eigenen Brennstoff läuft",
           "Weil flüssiges Wasser fast inkompressibel ist",
           "Weil das Wasser beim Pumpen heiß ist",
-          "Weil die Pumpe nur bei niedrigem Druck arbeitet",
+          "Weil die Pumpe immer nur bei sehr niedrigem Druck arbeitet",
         ],
         answer: 1,
         explain: "Arbeit ist p·ΔV, und das Volumen einer Flüssigkeit ändert sich kaum. Ein Gas auf denselben Druck zu verdichten kostet weit mehr.",
@@ -164,14 +164,14 @@ export const unit5De: Record<string, LessonContentDe> = {
       },
       {
         q: "Was ist im T-s-Diagramm die von einem idealen Kreisprozess umschlossene Fläche?",
-        choices: ["Die Nettoarbeit pro Kilogramm", "Die abgegebene Wärme", "Die erzeugte Entropie", "Der Kesseldruck"],
+        choices: ["Die Nettoarbeit pro Kilogramm", "Die abgegebene Wärme", "Die pro Umlauf erzeugte Entropie", "Der Kesseldruck"],
         answer: 0,
         explain: "Wärme ist die Fläche unter einem Weg; zugeführte minus abgegebene Wärme ist die Fläche dazwischen.",
       },
       {
         q: "Warum hält man den Kondensator so kalt, wie Fluss oder Wetter es erlauben?",
         choices: [
-          "Um die Turbine vor Überhitzung zu schützen",
+          "Um die Turbinenschaufeln und den Generator dahinter vor Überhitzung zu schützen",
           "Damit sich der Dampf leichter pumpen lässt",
           "Um Kühlwasser zu sparen",
           "Weil eine niedrigere Temperatur der Wärmeabgabe den Wirkungsgrad hebt",
@@ -313,7 +313,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Welche zwei Eigenschaften echter Moleküle fügt die Van-der-Waals-Gleichung dem idealen Gas hinzu?",
         choices: [
           "Ihr Eigenvolumen und ihre gegenseitige Anziehung",
-          "Ihre Masse und ihre Geschwindigkeit",
+          "Ihre Rotation und ihre Schwingung bei hoher Temperatur",
           "Ihre Farbe und ihre Ladung",
           "Ihre Rotation und ihre Schwingung",
         ],
@@ -323,7 +323,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Was ist am Tripelpunkt eines Stoffs besonders?",
         choices: [
-          "Er ist die höchste Temperatur, bei der es den Feststoff gibt",
+          "Er ist die höchste Temperatur, bei der es den Feststoff überhaupt noch geben kann, ganz gleich bei welchem Druck",
           "Der Stoff hat dort das Dreifache seiner normalen Dichte",
           "Oberhalb davon lässt sich der Stoff nicht verflüssigen",
           "Er ist der eine Druck und die eine Temperatur, bei denen Feststoff, Flüssigkeit und Gas nebeneinander bestehen",
@@ -346,7 +346,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Was geschieht am kritischen Punkt?",
         choices: [
           "Der Stoff zerfällt chemisch",
-          "Feststoff, Flüssigkeit und Gas bestehen nebeneinander",
+          "Der Stoff zerfällt chemisch in seine Elemente",
           "Flüssigkeit und Gas werden ununterscheidbar",
           "Der Druck fällt auf null",
         ],
@@ -503,7 +503,7 @@ export const unit5De: Record<string, LessonContentDe> = {
     quiz: [
       {
         q: "Wovon hängt der Wirkungsgrad des idealen Brayton-Prozesses ab?",
-        choices: ["Nur von der Höchsttemperatur", "Von der Größe der Turbine", "Vom Druckverhältnis (und von γ)", "Vom verwendeten Brennstoff"],
+        choices: ["Allein von der Höchsttemperatur im Prozess", "Von der Größe der Turbine", "Vom Druckverhältnis (und von γ)", "Vom verwendeten Brennstoff"],
         answer: 2,
         explain: "η = 1 − r_p^(−(γ−1)/γ). Die Höchsttemperatur bestimmt, wie viel Arbeit jedes Kilogramm Luft liefert.",
       },

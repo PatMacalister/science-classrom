@@ -156,7 +156,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Die im Tee gespeicherte Wärme",
           "Seine eigene Temperatur, die der des Tees gleich geworden ist",
-          "Die Geschwindigkeit der schnellsten Moleküle",
+          "Die Energie, die der Tee pro Sekunde an das Zimmer abgibt, in Watt",
           "Die Energie, die der Tee pro Sekunde abgibt",
         ],
         answer: 1,
@@ -188,7 +188,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Warum nennt man den Nullpunkt der Gasthermometer-Geraden eine Extrapolation?",
         choices: [
-          "Weil die Gerade nur geraten ist und keine Daten hat",
+          "Weil jedes Gas bei der Messung einen ganz anderen Nullpunkt liefert, je nach Sorte",
           "Weil die Gerade weit über den gemessenen Bereich hinaus verlängert wird",
           "Weil sich Druck unter 0 °C nicht messen lässt",
           "Weil jedes Gas einen ganz anderen Nullpunkt liefert",
@@ -362,7 +362,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Das Eisen, etwa neunmal so stark wie das Wasser",
           "Das Wasser, weil es Energie besser speichert",
           "Beide gleich stark",
-          "Das Eisen, etwa doppelt so stark wie das Wasser",
+          "Das Wasser, weil es Energie besser speichert als jedes Metall",
         ],
         answer: 0,
         explain: "ΔT = Q / (m · c). Das c von Eisen ist etwa ein Neuntel von dem des Wassers, sein Temperaturanstieg also etwa neunmal so groß.",
@@ -378,7 +378,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Dass man Wasser nicht durch Rühren erwärmen kann",
           "Dass eine feste Menge mechanischer Arbeit immer dieselbe Erwärmung bewirkt",
-          "Dass Wärme eine gewichtslose Flüssigkeit namens Wärmestoff ist",
+          "Dass Wärme eine gewichtslose Flüssigkeit namens Wärmestoff ist, die beim Reiben aus dem Körper strömt",
           "Dass fallende Gewichte beim Fallen Masse verlieren",
         ],
         answer: 1,
@@ -390,7 +390,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Meerwasser ist salzig, und Salz nimmt Wärme auf",
           "Die große Wärmekapazität des Meeres speichert Sommerenergie und gibt sie langsam ab",
           "Seeluft ist immer feuchter und hält die Kälte ab",
-          "Das Meer spiegelt im Sommer das meiste Sonnenlicht zurück",
+          "Seeluft ist immer feuchter, und feuchte Luft hält die Kälte ab wie eine dicke Wolldecke",
         ],
         answer: 1,
         explain: "Wasser braucht viel Energie pro Kelvin, und es ist sehr viel davon da; das Meer ändert seine Temperatur also langsam und puffert das Land daneben.",
@@ -575,7 +575,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Auf einer Berghütte in 3.000 m Höhe brauchen Kartoffeln länger. Warum?",
         choices: [
-          "Die dünne Luft bringt weniger Wärme an den Topf",
+          "Die Flamme brennt wegen der Kälte und der dünnen Bergluft kühler",
           "Wasser siedet dort bei etwa 90 °C, heißer wird es also nie",
           "Kartoffeln sind in großer Höhe dichter",
           "Die Flamme brennt wegen der Kälte kühler",
@@ -587,7 +587,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Warum ist eine Verbrühung durch Dampf von 100 °C schlimmer als durch Wasser von 100 °C?",
         choices: [
           "Dampf ist immer viel heißer als 100 °C",
-          "Dampf bewegt sich schneller und trifft die Haut härter",
+          "Dampf bewegt sich schneller als Wasser und trifft die Haut viel härter, wie ein Strahl",
           "Kondensierender Dampf gibt seine große Umwandlungswärme an die Haut ab",
           "Dampf enthält mehr Sauerstoff als Wasser",
         ],

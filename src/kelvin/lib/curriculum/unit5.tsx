@@ -161,7 +161,7 @@ export const unit5: UnitModule = {
             "Because it runs on a separate fuel",
             "Because liquid water is almost incompressible",
             "Because the water is hot when pumped",
-            "Because the pump works at low pressure only",
+            "Because the pump only ever works at very low pressure",
           ],
           answer: 1,
           explain: "Work is p·ΔV, and a liquid’s volume hardly changes. Compressing a gas to the same pressure costs far more.",
@@ -179,14 +179,14 @@ export const unit5: UnitModule = {
         },
         {
           q: "On a T–s diagram, what is the area enclosed by an ideal cycle?",
-          choices: ["The net work per kilogram", "The heat rejected", "The entropy created", "The boiler pressure"],
+          choices: ["The net work per kilogram", "The heat rejected", "The entropy created per cycle", "The boiler pressure"],
           answer: 0,
           explain: "Heat is the area under a path; heat in minus heat out is the area in between.",
         },
         {
           q: "Why is the condenser kept as cold as the river or the weather allows?",
           choices: [
-            "To protect the turbine from overheating",
+            "To protect the turbine blades and the generator behind them from overheating",
             "To make the steam easier to pump",
             "To save cooling water",
             "Because a lower temperature of heat rejection raises the efficiency",
@@ -333,7 +333,7 @@ export const unit5: UnitModule = {
             "Their own volume and their mutual attraction",
             "Their mass and their speed",
             "Their colour and their charge",
-            "Their rotation and their vibration",
+            "Their rotation and their vibration at high temperature",
           ],
           answer: 0,
           explain: "The constant b accounts for the space the molecules occupy, the constant a for the attraction between them.",
@@ -341,7 +341,7 @@ export const unit5: UnitModule = {
         {
           q: "What is special about the triple point of a substance?",
           choices: [
-            "It is the highest temperature at which the solid exists",
+            "It is the highest temperature at which the solid can exist, whatever the pressure",
             "The substance has three times its normal density there",
             "Above it the substance cannot be liquefied",
             "It is the one pressure and temperature at which solid, liquid and gas coexist",
@@ -363,7 +363,7 @@ export const unit5: UnitModule = {
         {
           q: "What happens at the critical point?",
           choices: [
-            "The substance decomposes chemically",
+            "The substance breaks down into its chemical elements",
             "Solid, liquid and gas coexist",
             "Liquid and gas become indistinguishable",
             "The pressure falls to zero",
@@ -525,7 +525,7 @@ export const unit5: UnitModule = {
       quiz: [
         {
           q: "On what does the efficiency of the ideal Brayton cycle depend?",
-          choices: ["On the peak temperature only", "On the size of the turbine", "On the pressure ratio (and γ)", "On the fuel used"],
+          choices: ["On the peak temperature and nothing else", "On the size of the turbine", "On the pressure ratio (and γ)", "On the fuel used"],
           answer: 2,
           explain: "η = 1 − r_p^(−(γ−1)/γ). The peak temperature sets how much work each kilogram of air delivers.",
         },

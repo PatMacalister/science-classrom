@@ -148,7 +148,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Ein Stahlgeländer und eine Holzbank stehen seit Stunden im selben Raum. Der Stahl fühlt sich kälter an, weil …",
         choices: [
-          "Stahl eine niedrigere Temperatur hat als Holz",
+          "Stahl wirklich eine niedrigere Temperatur hat als das Holz daneben",
           "Stahl mehr Kälte speichert als Holz",
           "Stahl die Wärme schneller von der Haut ableitet",
           "Holz ein wenig eigene Wärme erzeugt",
@@ -165,7 +165,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Warum dämmen Wolle, Daunen und Schaumstoff gut?",
         choices: [
-          "Ihre Fasern leiten schlecht und sind sehr dicht",
+          "Ihre Fasern sind sehr dicht und leiten viel schlechter als ruhende Luft",
           "Sie werfen Wärmestrahlung zum Körper zurück",
           "Sie erzeugen Wärme durch Reibung",
           "Sie halten Luft in Kammern fest, die zum Zirkulieren zu klein sind",
@@ -315,7 +315,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Warum sitzt die Heizspirale eines Wasserkochers unten?",
         choices: [
           "Damit das dort erwärmte Wasser aufsteigt und der ganze Inhalt umgewälzt wird",
-          "Weil Wärme immer nach oben wandert, auch in Festkörpern",
+          "Weil Wärme immer nach oben wandert, in Flüssigkeiten und sogar in festem Metall",
           "Damit die Spirale vor dem Dampf geschützt ist",
           "Weil kaltes Wasser Strom besser leitet",
         ],
@@ -326,7 +326,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Eine dünne Fluidschicht wird sehr sanft von unten beheizt. Was geschieht?",
         choices: [
           "Sofort setzt Turbulenz ein",
-          "Konvektionswalzen bilden sich bei jedem noch so kleinen Temperaturunterschied",
+          "Konvektionswalzen bilden sich sofort, bei jedem noch so kleinen Temperaturunterschied",
           "Nichts bewegt sich; die Wärme wird geleitet, bis eine Schwelle überschritten ist",
           "Das Fluid bewegt sich an der beheizten Platte nach unten",
         ],
@@ -336,7 +336,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "In welche Richtung weht an einem sonnigen Nachmittag an der Küste der Wind in Bodennähe meist?",
         choices: [
-          "Vom Land zum Meer, weil das Land wärmer ist",
+          "Vom Land zum Meer, weil das Land wärmer ist und seine Luft nach außen drückt, zur See hin",
           "Die Küste entlang, parallel zum Ufer",
           "Es gibt kein regelmäßiges Muster",
           "Vom Meer zum Land, als Ersatz für die Luft, die über dem warmen Land aufsteigt",
@@ -347,7 +347,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Warum fühlt sich kalte Luft bei Wind kälter an?",
         choices: [
-          "Bewegte Luft hat eine niedrigere Temperatur als ruhende",
+          "Bewegte Luft hat immer eine niedrigere Temperatur als ruhende Luft",
           "Er entfernt die dämmende Schicht ruhender Luft an der Haut",
           "Wind presst die Luft gegen die Haut",
           "Er verstärkt die Abstrahlung der Haut",
@@ -360,7 +360,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         choices: [
           "Der Deckel wirft Wärmestrahlung ins Wasser zurück",
           "Er unterbindet das Verdunsten, das große Mengen Umwandlungswärme fortträgt",
-          "Der Deckel hebt den Siedepunkt des Wassers beträchtlich",
+          "Der Deckel hebt den Siedepunkt des Wassers beträchtlich, wie bei einem Schnellkochtopf",
           "Mit Deckel leitet der Topfboden besser",
         ],
         answer: 1,
@@ -513,7 +513,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       },
       {
         q: "Die absolute Temperatur eines glühenden Körpers wird verdoppelt. Was geschieht mit der abgestrahlten Leistung?",
-        choices: ["Sie verdoppelt sich", "Sie steigt auf das Achtfache", "Sie steigt auf das Sechzehnfache", "Sie steigt auf das Vierfache"],
+        choices: ["Sie verdoppelt sich", "Sie steigt genau auf das Achtfache", "Sie steigt auf das Sechzehnfache", "Sie steigt auf das Vierfache"],
         answer: 2,
         explain: "Stefan-Boltzmann: P ist proportional zu T⁴, und 2⁴ = 16.",
       },
@@ -521,7 +521,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Ein Eisenstab wird erhitzt, und sein Glühen wechselt von Dunkelrot über Orange zu Gelbweiß. Welches Gesetz beschreibt das?",
         choices: [
           "Das Wiensche Gesetz: Das Maximum wandert mit steigender Temperatur zu kürzeren Wellenlängen",
-          "Das Fouriersche Gesetz: Der Stab leitet heiß besser",
+          "Das Fouriersche Gesetz: Der Stab leitet die Wärme immer besser, je weiter seine Temperatur steigt",
           "Newtons Abkühlungsgesetz",
           "Der nullte Hauptsatz der Thermodynamik",
         ],
@@ -531,7 +531,7 @@ export const unit1De: Record<string, LessonContentDe> = {
       {
         q: "Warum sind die Innenwände einer Thermoskanne verspiegelt?",
         choices: [
-          "Silber leitet Wärme von der Flüssigkeit weg",
+          "Silber leitet Wärme von der Flüssigkeit weg und ins Vakuum hinein",
           "Eine blanke Oberfläche sendet und schluckt sehr wenig Strahlung",
           "Silber tötet Bakterien im Getränk",
           "Die Beschichtung macht das Glas fester",
@@ -543,7 +543,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Die Bilanz aus aufgenommenem Sonnenlicht und abgegebener Strahlung ergibt für die Erde etwa 255 K. Warum ist die Oberfläche rund 33 K wärmer?",
         choices: [
           "Wärme aus dem Erdinneren gleicht den Unterschied aus",
-          "Die Ozeane speichern Wärme aus früheren, wärmeren Zeitaltern",
+          "Wärme aus dem heißen Erdinneren strömt durch die Kruste nach oben und gleicht den Unterschied aus",
           "Die Rechnung übersieht, dass die Erde eine Kugel ist",
           "Die Atmosphäre nimmt Infrarot vom Boden auf und strahlt einen Teil nach unten zurück",
         ],

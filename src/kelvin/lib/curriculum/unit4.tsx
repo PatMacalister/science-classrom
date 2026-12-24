@@ -162,7 +162,7 @@ export const unit4: UnitModule = {
         {
           q: "What is a macrostate?",
           choices: [
-            "The exact position and velocity of every particle",
+            "The exact position and the exact velocity of every single particle in the box",
             "A state of a very large system only",
             "What can be seen from outside, such as how many particles are in each half",
             "The state with the lowest energy",
@@ -175,7 +175,7 @@ export const unit4: UnitModule = {
           choices: [
             "Because far more microstates look evenly spread than look bunched up",
             "Because the particles repel each other",
-            "Because a force pulls each particle towards empty space",
+            "Because a force pulls each particle towards the empty space until it is filled",
             "Because the particles lose energy as they spread",
           ],
           answer: 0,
@@ -184,7 +184,7 @@ export const unit4: UnitModule = {
         {
           q: "In S = k · ln W, what is W?",
           choices: [
-            "The work done by the system",
+            "The work done by the system on its surroundings in one step",
             "The number of microstates that belong to the macrostate",
             "The number of particles",
             "The volume of the container",
@@ -207,7 +207,7 @@ export const unit4: UnitModule = {
           q: "How are Boltzmann’s entropy and Shannon’s information entropy related?",
           choices: [
             "They share a name by coincidence only",
-            "Shannon’s entropy measures energy, Boltzmann’s measures temperature",
+            "Shannon’s entropy measures energy and Boltzmann’s measures temperature, so they share only the name",
             "Thermodynamic entropy measures the information missing about the microstate, in other units",
             "They are opposites: one rises when the other falls",
           ],
@@ -383,7 +383,7 @@ export const unit4: UnitModule = {
             "The heat given off raises the entropy of the colder air by more",
             "The second law does not apply to water",
             "Ice has more entropy than liquid water",
-            "Freezing is a reversible process at any temperature",
+            "Freezing is a reversible process at any temperature, so entropy does not count",
           ],
           answer: 0,
           explain: "The law concerns the total. The latent heat goes to surroundings below 0 °C, where it adds more entropy than the water lost.",
@@ -394,7 +394,7 @@ export const unit4: UnitModule = {
             "Because of friction in its bearings",
             "Because fuels always burn incompletely",
             "Because the entropy taken in with the heat has to be passed on somewhere",
-            "Because energy would otherwise not be conserved",
+            "Because energy would otherwise not be conserved over one complete cycle of the engine",
           ],
           answer: 2,
           explain: "Work carries no entropy. The entropy Q_h/T_h must leave with heat at the cold side, at least Q_c = T_c · Q_h/T_h.",
@@ -570,7 +570,7 @@ export const unit4: UnitModule = {
           q: "A process is endothermic (ΔH > 0) and raises the system’s entropy (ΔS > 0). When does it run by itself?",
           choices: [
             "Only at high enough temperature",
-            "Only at low enough temperature",
+            "Only at sufficiently low temperature",
             "At every temperature",
             "At no temperature",
           ],
@@ -582,7 +582,7 @@ export const unit4: UnitModule = {
           choices: [
             "ΔH of melting is zero there",
             "ΔG of melting is zero there: ice and water are in equilibrium",
-            "The entropy of ice and water is equal there",
+            "The entropy of ice and the entropy of water are exactly equal there",
             "ΔG has its largest value there",
           ],
           answer: 1,
@@ -592,7 +592,7 @@ export const unit4: UnitModule = {
           q: "Hydrogen and oxygen can be mixed at room temperature without reacting, although ΔG for forming water is strongly negative. Why?",
           choices: [
             "Because ΔG only applies above 100 °C",
-            "Because the mixture is already at equilibrium",
+            "Because the mixture is already at equilibrium at room temperature",
             "Because ΔG says whether a process can run, not how fast",
             "Because the reaction is endothermic",
           ],

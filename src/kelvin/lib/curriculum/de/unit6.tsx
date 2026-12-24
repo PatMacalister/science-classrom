@@ -156,7 +156,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Es verliert Wärme an die kältere Luft ringsum",
           "Es dehnt sich gegen den fallenden Druck aus und verrichtet Arbeit auf Kosten seiner inneren Energie",
-          "Es entfernt sich vom warmen Boden und erhält weniger Strahlung",
+          "Es entfernt sich vom warmen Boden und erhält deshalb immer weniger Strahlung von der Oberfläche unter ihm",
           "Sein Wasserdampf verdunstet",
         ],
         answer: 1,
@@ -167,7 +167,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         choices: [
           "Feuchte Luft ist schwerer",
           "Wolken nehmen Sonnenlicht auf",
-          "Wasserdampf leitet Wärme besser",
+          "Wasserdampf leitet die Wärme vom Boden viel besser nach oben weiter",
           "Kondensierender Dampf gibt Umwandlungswärme an das Paket ab",
         ],
         answer: 3,
@@ -188,7 +188,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Wo nimmt ein Hurrikan seine Wärme auf, und wo gibt er sie ab?",
         choices: [
           "Auf direkt von der Sonne, ab ins Meer",
-          "Auf aus der kalten Höhenluft, ab an der Meeresoberfläche",
+          "Auf aus der kalten Höhenluft, ab an der Meeresoberfläche, wo der Regen niedergeht",
           "Auf an der warmen Meeresoberfläche, ab am kalten oberen Rand der Troposphäre",
           "Auf vom Land, ab über dem Ozean",
         ],
@@ -369,7 +369,7 @@ export const unit6De: Record<string, LessonContentDe> = {
       },
       {
         q: "Welcher Weg der Wärmeabgabe funktioniert noch, wenn die Luft wärmer ist als die Haut?",
-        choices: ["Strahlung", "Konvektion", "Wärmeleitung", "Verdunstung von Schweiß"],
+        choices: ["Strahlung", "Konvektion", "Konvektion in ruhender Luft", "Verdunstung von Schweiß"],
         answer: 3,
         explain: "Die anderen drei tragen dann Wärme in den Körper hinein. Verdunstung nimmt 2,4 kJ pro Gramm mit, solange die Luft nicht gesättigt ist.",
       },
@@ -377,7 +377,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Warum braucht eine Maus pro Kilogramm Körpermasse weit mehr Nahrung als ein Elefant?",
         choices: [
           "Sie hat viel mehr Oberfläche pro Kilogramm, verliert Wärme also schneller",
-          "Ihre Nahrung enthält weniger Energie",
+          "Ihre Körpertemperatur liegt sehr viel höher als die eines ausgewachsenen Elefanten",
           "Ihre Körpertemperatur ist viel höher",
           "Sie bewegt sich langsamer",
         ],
@@ -528,7 +528,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Was folgt aus dem dritten Hauptsatz der Thermodynamik für den absoluten Nullpunkt?",
         choices: [
           "Er wurde 1995 in Laboren erreicht",
-          "Er ist die Temperatur des leeren Raums",
+          "Er wurde schon 1995 in mehreren Laboren tatsächlich erreicht",
           "Er lässt sich nicht in endlich vielen Schritten erreichen",
           "Darunter wird die Entropie negativ",
         ],

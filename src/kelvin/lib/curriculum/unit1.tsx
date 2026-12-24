@@ -162,7 +162,7 @@ export const unit1: UnitModule = {
         {
           q: "A steel railing and a wooden bench have been in the same room for hours. The steel feels colder because …",
           choices: [
-            "steel has a lower temperature than wood",
+            "steel really has a lower temperature than the wood beside it",
             "steel stores more cold than wood",
             "steel conducts heat away from the skin faster",
             "wood produces a little heat of its own",
@@ -179,7 +179,7 @@ export const unit1: UnitModule = {
         {
           q: "Why are wool, down and foam good insulators?",
           choices: [
-            "Their fibres are poor conductors and very dense",
+            "Their fibres are very dense and conduct far worse than still air",
             "They reflect heat radiation back to the body",
             "They generate warmth by friction",
             "They trap air in pockets too small for it to circulate",
@@ -336,7 +336,7 @@ export const unit1: UnitModule = {
           q: "Why does the heating element of a kettle sit at the bottom?",
           choices: [
             "So that water warmed there rises and the whole content circulates",
-            "Because heat always travels upwards, even in solids",
+            "Because heat always travels upwards, in liquids and even in solid metal",
             "So that the element is protected from the steam",
             "Because cold water conducts electricity better",
           ],
@@ -357,7 +357,7 @@ export const unit1: UnitModule = {
         {
           q: "During a sunny afternoon at the coast, which way does the wind near the ground usually blow?",
           choices: [
-            "From the land to the sea, because the land is warmer",
+            "From the land to the sea, because the land is warmer and pushes its air outwards",
             "Along the coast, parallel to the shoreline",
             "There is no regular pattern",
             "From the sea to the land, replacing the air rising over the warm land",
@@ -368,7 +368,7 @@ export const unit1: UnitModule = {
         {
           q: "Why does wind make cold air feel colder?",
           choices: [
-            "Moving air has a lower temperature than still air",
+            "Moving air always has a lower temperature than still air does",
             "It removes the insulating film of still air at the skin",
             "Wind compresses the air against the skin",
             "It increases the radiation from the skin",
@@ -381,7 +381,7 @@ export const unit1: UnitModule = {
           choices: [
             "The lid reflects heat radiation back into the water",
             "It stops evaporation, which carries away large amounts of latent heat",
-            "The lid raises the boiling point of the water considerably",
+            "The lid raises the boiling point of the water considerably, as a pressure cooker does",
             "A lid makes the pot’s base conduct better",
           ],
           answer: 1,
@@ -543,7 +543,7 @@ export const unit1: UnitModule = {
         },
         {
           q: "The absolute temperature of a glowing body is doubled. What happens to the power it radiates?",
-          choices: ["It doubles", "It rises eightfold", "It rises sixteenfold", "It rises fourfold"],
+          choices: ["It doubles", "It rises exactly eightfold", "It rises sixteenfold", "It rises fourfold"],
           answer: 2,
           explain: "Stefan–Boltzmann: P is proportional to T⁴, and 2⁴ = 16.",
         },
@@ -551,7 +551,7 @@ export const unit1: UnitModule = {
           q: "An iron bar is heated and its glow changes from dull red to orange to yellow-white. Which law describes this?",
           choices: [
             "Wien’s law: the peak moves to shorter wavelengths as the temperature rises",
-            "Fourier’s law: the bar conducts better when hot",
+            "Fourier’s law: the bar conducts heat better and better as its temperature rises",
             "Newton’s law of cooling",
             "The zeroth law of thermodynamics",
           ],
@@ -561,7 +561,7 @@ export const unit1: UnitModule = {
         {
           q: "Why are the inner walls of a thermos flask silvered?",
           choices: [
-            "Silver conducts heat away from the liquid",
+            "Silver conducts heat away from the liquid and into the vacuum",
             "A shiny surface emits and absorbs very little radiation",
             "Silver kills bacteria in the drink",
             "The coating makes the glass stronger",
@@ -572,7 +572,7 @@ export const unit1: UnitModule = {
         {
           q: "Balancing absorbed sunlight against emitted radiation gives the Earth a temperature of about 255 K. Why is the surface about 33 K warmer?",
           choices: [
-            "Heat from the Earth’s interior makes up the difference",
+            "Heat from the Earth’s hot interior flows up through the crust and makes up the difference",
             "The oceans store heat from earlier, warmer ages",
             "The calculation ignores that the Earth is a sphere",
             "The atmosphere absorbs infrared from the ground and radiates part of it back down",
