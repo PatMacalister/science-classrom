@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Select, Slider, Toggle } from "@/kelvin/components/controls";
+import { Actions, Controls, PickSlider, Readout, Readouts, Segmented, Select, Slider, Toggle, useTl } from "@/kelvin/components/controls";
 import { LabCanvas, backdrop, drawGas, heat, thermometer, useClock, type Region } from "@/kelvin/components/labs/common";
 import { makeGas, readPressure, stepGas, temperature, setTemperature, type Gas } from "@/kelvin/lib/thermo/gas";
 import { ATM, C_WATER, SOLIDS, SUBSTANCES, boilingPoint } from "@/kelvin/lib/thermo/props";
@@ -49,6 +49,7 @@ interface BoxRun {
 }
 
 export function EquilibriumLab() {
+  const tl = useTl();
   const [hot, setHot] = useState(600);
   const [cold, setCold] = useState(200);
   const [li, setLi] = useState(1);
@@ -118,7 +119,7 @@ export function EquilibriumLab() {
         <Toggle label="Wall between the boxes" value={contact} onChange={setContact} on="thin (thermal contact)" off="insulating" />
         <Slider label="Left box at the start" min={300} max={900} step={50} value={hot} onChange={setHot} fmt={(v) => `${v} K`} />
         <Slider label="Right box at the start" min={100} max={600} step={50} value={cold} onChange={setCold} fmt={(v) => `${v} K`} />
-        <PickSlider label="Particles in the left box" values={LEFT_COUNTS} index={li} onChange={setLi} fmt={(v) => `${v} (right box: 120)`} />
+        <PickSlider label="Particles in the left box" values={LEFT_COUNTS} index={li} onChange={setLi} fmt={(v) => `${v} (${tl("right box")}: 120)`} />
         <Actions label="Run" actions={[{ label: "↺ Start again", onClick: () => setRun(run + 1) }]} />
       </Controls>
       <Readouts>

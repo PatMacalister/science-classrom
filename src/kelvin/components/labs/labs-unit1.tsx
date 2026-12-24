@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Actions, Controls, Readout, Readouts, Segmented, Select, Slider, Toggle } from "@/kelvin/components/controls";
+import { Actions, Controls, Readout, Readouts, Segmented, Select, Slider, Toggle, useTl } from "@/kelvin/components/controls";
 import { LabCanvas, backdrop, heat, type Region } from "@/kelvin/components/labs/common";
 import { MATERIALS, R_SE, R_SI, SIGMA, WIEN_B, C_WATER, planckLambda } from "@/kelvin/lib/thermo/props";
 import { rng } from "@/kelvin/lib/thermo/rng";
@@ -29,6 +29,7 @@ interface Layer {
 }
 
 export function WallLab() {
+  const tl = useTl();
   const [layers, setLayers] = useState<Layer[]>([
     { mat: "brick", cm: 24 },
     { mat: "wool", cm: 12 },
@@ -91,12 +92,12 @@ export function WallLab() {
         {layers.map((l, i) => (
           <div key={i}>
             <Select
-              label={`Layer ${i + 1} (from inside)`}
+              label={`${tl("Layer")} ${i + 1} (${tl("from inside")})`}
               options={[...(i > 0 ? [{ value: "none", label: "no layer" }] : []), ...MATERIALS.map((m) => ({ value: m.id, label: m.name }))]}
               value={l.mat}
               onChange={(v) => setLayer(i, { mat: v })}
             />
-            {l.mat !== "none" ? <Slider label={`Thickness of layer ${i + 1}`} min={1} max={40} step={1} value={l.cm} onChange={(v) => setLayer(i, { cm: v })} fmt={(v) => `${v} cm`} /> : null}
+            {l.mat !== "none" ? <Slider label={`${tl("Thickness of layer")} ${i + 1}`} min={1} max={40} step={1} value={l.cm} onChange={(v) => setLayer(i, { cm: v })} fmt={(v) => `${v} cm`} /> : null}
           </div>
         ))}
         <Slider label="Inside temperature" min={15} max={25} step={1} value={ti} onChange={setTi} fmt={(v) => `${v} °C`} />
