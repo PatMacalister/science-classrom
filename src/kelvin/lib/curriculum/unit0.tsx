@@ -37,7 +37,7 @@ export const unit0: UnitModule = {
             their numbers, and so it became the <strong>zeroth law of thermodynamics</strong>.
           </p>
           <div className="formula">
-            A ~ C and B ~ C ⟹ A ~ B
+            soup ~ thermometer and tea ~ thermometer ⟹ soup ~ tea
             <span className="note">“~” means: in thermal equilibrium with</span>
           </div>
 

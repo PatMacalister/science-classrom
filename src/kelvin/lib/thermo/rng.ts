@@ -19,7 +19,7 @@ export function rng(seed: number): Rng {
   };
 }
 
-/** An independent stream for part `k` of sample `seed` (a lab, a box, a species). */
+/** An independent stream for part `k` of run `seed` (a lab, a box, a species). */
 export function stream(seed: number, k: number): Rng {
   let h = Math.imul(seed | 0, 0x85ebca6b) ^ Math.imul((k | 0) + 0x632be5ab, 0xc2b2ae35);
   h ^= h >>> 16;

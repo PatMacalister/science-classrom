@@ -479,7 +479,8 @@ export const unit1: UnitModule = {
             the area of the disc:
           </p>
           <div className="formula">
-            (1 − 0.30) · 1361 W/m² / 4 = σ · T⁴ &nbsp;⟹&nbsp; T ≈ 255 K (−18 °C)
+            (1 − 0.30) · 1361 / 4 = σ · T⁴ &nbsp;⟹&nbsp; T ≈ 255 K
+            <span className="note">1361 W/m² is the solar constant; 255 K is −18 °C</span>
           </div>
           <p>
             That is the temperature at which the Earth radiates to space, and it matches what
