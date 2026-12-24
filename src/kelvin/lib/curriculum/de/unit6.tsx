@@ -306,8 +306,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <p>
             Eine einfache stationäre Bilanz für einen Erwachsenen mit 1,8 m² Haut bei 33,5 °C: Die
             Wärme fließt durch die Kleidung und geht dann nebeneinander durch Strahlung und
-            Konvektion fort; ein Zehntel des Umsatzes geht mit dem Atem. Was übrig bleibt, muss durch
-            Verdunstung fort. Geht mehr fort, als erzeugt wird, kühlt der Körper aus.
+            Konvektion fort; ein Zehntel des Umsatzes geht mit dem Atem. Was übrig bleibt, muss durch Verdunstung fort. Das Modell nimmt an, dass die Luft trocken genug ist, um all diesen Schweiß verdunsten zu lassen; in feuchter Luft gelingt das nicht, und der Körper überhitzt früher. Geht mehr fort, als erzeugt wird, kühlt der Körper aus.
           </p>
           <ul>
             <li>Ruhe drinnen bei 22 °C: Wie teilt sich die Wärme auf die Wege auf? Wie viel Schweiß ist nötig?</li>

@@ -327,8 +327,7 @@ export const unit6: UnitModule = {
             <p>
               A simple steady-state balance for an adult with 1.8 m² of skin at 33.5 °C: heat flows
               through the clothing and then leaves by radiation and convection side by side; a
-              tenth of the turnover leaves with the breath. Whatever is left must go by
-              evaporation. If more leaves than is produced, the body cools.
+              tenth of the turnover leaves with the breath. Whatever is left must go by evaporation. The model assumes air dry enough for all that sweat to evaporate; in humid air it cannot, and the body overheats sooner. If more leaves than is produced, the body cools.
             </p>
             <ul>
               <li>Resting indoors at 22 °C: how is the heat shared between the routes? How much sweat is needed?</li>
