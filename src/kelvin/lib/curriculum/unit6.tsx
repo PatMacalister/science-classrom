@@ -110,7 +110,7 @@ export const unit6: UnitModule = {
           <h2>How good an engine is it?</h2>
           <p>
             Taken as a whole, the atmosphere is a poor engine. Of the roughly 240 W that every
-            square metre absorbs on average, only about 2 to 3 W, around one per cent, become
+            square metre absorbs on average, only a few watts, of the order of one per cent, become
             kinetic energy of winds; friction turns that back into heat as fast as it is made. Most
             of the heat is simply carried upwards and polewards and radiated away, creating
             entropy on the way. The Earth as a whole runs on the same bargain as every engine and
@@ -216,7 +216,7 @@ export const unit6: UnitModule = {
           q: "About what share of the sunlight the Earth absorbs becomes kinetic energy of winds?",
           choices: ["About 1 %", "About 33 %", "About 60 %", "About 90 %"],
           answer: 0,
-          explain: "Only 2–3 W/m² of some 240 W/m². Most heat is carried and radiated away without doing work.",
+          explain: "Only a few W/m² of some 240 W/m². Most heat is carried and radiated away without doing work.",
         },
       ],
     },

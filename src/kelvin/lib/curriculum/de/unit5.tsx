@@ -444,7 +444,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         <ul>
           <li><strong>Leistung.</strong> Isotherme Schritte verlangen, dass Wärme einströmt, während das Gas Arbeit verrichtet, über einen kleinen Temperaturunterschied: Das ist langsam. Ein Carnot-Prozess umschließt im p-V-Diagramm zudem nur einen schmalen Streifen, liefert also wenig Arbeit für seine Größe und seinen Spitzendruck. Probier es im Labor.</li>
           <li><strong>Wärmeübertragung.</strong> Brennt der Kraftstoff im Zylinder (Otto, Diesel), ist die Wärme sofort im Gas, ohne Wand dazwischen. Stirlingmotoren müssen ihre ganze Wärme durch Erhitzerrohre drücken, was sie schwer und träge macht.</li>
-          <li><strong>Werkstoffe.</strong> Das Gas in einem Benzinmotor erreicht für Millisekunden 2.500 K, während die Wände kühl bleiben. Eine Turbinenschaufel sitzt ständig im heißen Strom, was Gasturbinen selbst mit gekühlten Einkristallschaufeln auf etwa 1.700 K begrenzt.</li>
+          <li><strong>Werkstoffe.</strong> Das Gas in einem Benzinmotor erreicht für Millisekunden 2.500 K, während die Wände kühl bleiben. Eine Turbinenschaufel sitzt ständig im heißen Strom, was das Gas am Eintritt einer Kraftwerksturbine selbst mit gekühlten Einkristallschaufeln auf grob 1.700–1.900 K begrenzt.</li>
         </ul>
         <p>
           Stirlingmotoren überleben dort, wo ihre Stärken zählen: Sie laufen leise mit jeder

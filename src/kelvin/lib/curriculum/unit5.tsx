@@ -466,7 +466,7 @@ export const unit5: UnitModule = {
           <ul>
             <li><strong>Power.</strong> Isothermal steps require heat to flow in while the gas does work, across a small temperature difference: that is slow. A Carnot cycle also encloses a thin sliver on the p–V diagram, so it delivers little work for its size and peak pressure. Try it in the lab.</li>
             <li><strong>Heat transfer.</strong> Burning fuel inside the cylinder (Otto, Diesel) puts the heat into the gas at once, with no wall in between. Stirling engines must push all their heat through heater tubes, which makes them heavy and slow to respond.</li>
-            <li><strong>Materials.</strong> The gas in a petrol engine reaches 2,500 K for milliseconds, while the walls stay cool. A turbine blade sits in the hot stream continuously, which limits gas turbines to about 1,700 K even with cooled single-crystal blades.</li>
+            <li><strong>Materials.</strong> The gas in a petrol engine reaches 2,500 K for milliseconds, while the walls stay cool. A turbine blade sits in the hot stream continuously, which holds the gas entering a power-plant turbine to roughly 1,700–1,900 K even with cooled single-crystal blades.</li>
           </ul>
           <p>
             Stirling engines survive where their strengths count: they run silently on any source

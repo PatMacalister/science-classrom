@@ -94,7 +94,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <h2>Wie gut ist diese Maschine?</h2>
         <p>
           Als Ganzes ist die Atmosphäre eine schlechte Maschine. Von den rund 240 W, die jeder
-          Quadratmeter im Mittel aufnimmt, werden nur etwa 2 bis 3 W, rund ein Prozent, zu
+          Quadratmeter im Mittel aufnimmt, werden nur wenige Watt, größenordnungsmäßig ein Prozent, zu
           Bewegungsenergie der Winde; die Reibung verwandelt sie so schnell in Wärme zurück, wie sie
           entsteht. Der größte Teil der Wärme wird einfach nach oben und polwärts getragen und
           abgestrahlt und erzeugt unterwegs Entropie. Die Erde als Ganzes lebt von demselben Handel
@@ -199,7 +199,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Etwa welcher Anteil des Sonnenlichts, das die Erde aufnimmt, wird zu Bewegungsenergie der Winde?",
         choices: ["Etwa 1 %", "Etwa 33 %", "Etwa 60 %", "Etwa 90 %"],
         answer: 0,
-        explain: "Nur 2–3 W/m² von rund 240 W/m². Die meiste Wärme wird fortgetragen und abgestrahlt, ohne Arbeit zu verrichten.",
+        explain: "Nur wenige W/m² von rund 240 W/m². Die meiste Wärme wird fortgetragen und abgestrahlt, ohne Arbeit zu verrichten.",
       },
     ],
   },
