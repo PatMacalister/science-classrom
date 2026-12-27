@@ -312,6 +312,28 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 23,
     unitsTotal: 7,
   },
+  {
+    id: "kelvin",
+    name: "Kelvin Academy",
+    emoji: "🔥",
+    accent: "#ff6b4a",
+    field: { en: "Thermodynamics", de: "Thermodynamik" },
+    blurb: {
+      en: "Heat, engines and entropy, from bouncing particles to the arrow of time.",
+      de: "Wärme, Maschinen und Entropie, von hüpfenden Teilchen bis zum Zeitpfeil.",
+    },
+    group: "matter",
+    tagline: {
+      en: "Thermodynamics from the thermometer up — temperature and heat, phase changes, conduction, convection and radiation, the gas laws from bouncing particles, the four laws, heat engines, fridges and heat pumps, entropy as counting, free energy, power plants and phase diagrams, and heat at work in the atmosphere, in living cells and in the universe, with a simulation you operate in every lesson and a reference with a memory hook for every quantity, law, process and machine.",
+      de: "Thermodynamik vom Thermometer aufwärts — Temperatur und Wärme, Phasenübergänge, Wärmeleitung, Konvektion und Strahlung, die Gasgesetze aus hüpfenden Teilchen, die vier Hauptsätze, Wärmekraftmaschinen, Kühlschrank und Wärmepumpe, Entropie als Zählen, freie Enthalpie, Kraftwerke und Phasendiagramme und Wärme bei der Arbeit in der Atmosphäre, in lebenden Zellen und im Universum, mit einer Simulation, die man selbst bedient, in jeder Lektion und einem Nachschlagewerk mit einer Eselsbrücke für jede Größe, jedes Gesetz, jeden Prozess und jede Maschine.",
+    },
+    capstone: {
+      en: "Ends with a thermometer in your own kitchen: warm and cold water mixed against a prediction, and a cooling curve or a kettle's efficiency measured over time and written up.",
+      de: "Endet mit einem Thermometer in der eigenen Küche: warmes und kaltes Wasser gegen eine Vorhersage gemischt und eine Abkühlkurve oder der Wirkungsgrad eines Wasserkochers über die Zeit gemessen und aufgeschrieben.",
+    },
+    lessonsTotal: 23,
+    unitsTotal: 7,
+  },
 ];
 
 /** Suggested orders through several courses, shown on the landing page. */
@@ -356,6 +378,15 @@ export const COURSE_PATHS: {
       de: "Das Gestein unter deinen Füßen, das Wetter darüber, alles dahinter und zum Abschluss ein Rundgang durch eine Sternwarte.",
     },
     courses: ["strata", "nimbus", "orbit", "zenith"],
+  },
+  {
+    id: "energy",
+    title: { en: "From motion to weather", de: "Von der Bewegung zum Wetter" },
+    blurb: {
+      en: "Mechanics first, then heat and what limits every engine, then the atmosphere as a heat engine.",
+      de: "Erst Mechanik, dann Wärme und die Grenze jeder Maschine, dann die Atmosphäre als Wärmekraftmaschine.",
+    },
+    courses: ["vector", "kelvin", "nimbus"],
   },
 ];
 

@@ -321,6 +321,45 @@ textarea.sg-field { display: block; width: 100%; line-height: 1.4; resize: verti
   .sg-tally .sg-field { width: 3.4em; padding: 6px 4px; }
 }
 
+.theme-kelvin {
+  --accent: #ff6b4a;
+  --accent-dim: #a83a22;
+  --btn-fg: #2a0b04;
+  /* entry kinds, used by the Engine Room reference and its drill */
+  --kv-quantity: #38bdf8;
+  --kv-law: #fbbf24;
+  --kv-process: #c4b5fd;
+  --kv-machine: #86efac;
+}
+/* case carries meaning here (p and P, t and T, q and Q), so readout labels keep theirs */
+.theme-kelvin .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
+.theme-kelvin .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-kelvin .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+.theme-kelvin .codon-facts .kv-formula { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; }
+/* number entry in labs: 16 px so phones do not zoom, 40 px tall to tap */
+.kv-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+.kv-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+textarea.kv-field { display: block; width: 100%; line-height: 1.4; resize: vertical; }
+.kv-area { margin-bottom: 14px; }
+.kv-area label { display: block; }
+.kv-area label > span { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.kv-note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+.kv-say { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); font-size: 0.95rem; }
+.kv-say.warn { border-left-color: var(--bad); }
+.kv-say.good { border-left-color: var(--good); }
+
 .theme-zenith {
   --accent: #7c93ff;
   --accent-dim: #4453b8;
