@@ -162,7 +162,7 @@ export const unit4De: Record<string, LessonContentDe> = {
       {
         q: "Die zwei Enantiomere des Carvons riechen verschieden: eines nach Krauseminze, eines nach Kümmel. Warum kann die Nase sie unterscheiden?",
         choices: [
-          "Die beiden haben verschiedene Siedepunkte",
+          "Die beiden haben verschiedene Siedepunkte, und die Nase spürt, wie schnell ein Stoff verdunstet",
           "Die Geruchsrezeptoren sind selbst chiral und passen zu den zwei Formen verschieden gut",
           "Eines von ihnen enthält mehr Sauerstoff",
           "Die Nase misst polarisiertes Licht",
@@ -336,8 +336,8 @@ export const unit4De: Record<string, LessonContentDe> = {
         choices: [
           "Weil Alkohole schwere Moleküle sind",
           "Weil die O–H-Bindung sehr lang ist",
-          "Weil Sauerstoff alles Infrarotlicht absorbiert",
-          "Weil Wasserstoffbrücken jedes Molekül etwas anders halten, sodass die Bindung über einen Bereich absorbiert",
+          "Weil Sauerstoff alles Infrarotlicht absorbiert, ganz gleich, an welches Atom er im Molekül gebunden ist",
+          "Weil Wasserstoffbrücken jedes Molekül etwas anders halten, sodass es über einen Bereich absorbiert",
         ],
         answer: 3,
         explain: "In der Flüssigkeit zerren die Nachbarn an jedem O–H unterschiedlich stark. Das verschmiert die Absorption über einen weiten Bereich.",
@@ -514,8 +514,8 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Was ist der Unterschied zwischen einem Übergangszustand und einer Zwischenstufe?",
         choices: [
           "Es gibt keinen; es sind zwei Wörter für dasselbe",
-          "Ein Übergangszustand ist der Gipfel eines Bergs und lässt sich nicht isolieren; eine Zwischenstufe liegt in einem Tal und ist ein kurzlebiges echtes Teilchen",
-          "Eine Zwischenstufe hat mehr Energie als jeder Übergangszustand",
+          "Ein Übergangszustand ist der Gipfel eines Bergs; eine Zwischenstufe liegt in einem Tal und ist ein echtes, kurzlebiges Teilchen",
+          "Eine Zwischenstufe hat mehr Energie als jeder Übergangszustand auf dem Weg, und deshalb reagiert sie auch immer sofort wieder weiter",
           "Ein Übergangszustand tritt nur mit Katalysator auf",
         ],
         answer: 1,
@@ -537,7 +537,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         choices: [
           "Die Höhe des Bergs, aber weder das Anfangs- noch das Endniveau",
           "Das Endniveau, sodass mehr Energie frei wird",
-          "Das Anfangsniveau, sodass die Ausgangsstoffe weniger stabil sind",
+          "Das Anfangsniveau, sodass die Ausgangsstoffe weniger stabil sind und leichter reagieren",
           "Nichts; er erhöht nur die Temperatur",
         ],
         answer: 0,
@@ -547,9 +547,9 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Warum reagiert 2-Brom-2-methylpropan in zwei Schritten über ein Carbokation, Bromethan aber in einem?",
         choices: [
           "Weil es mehr Brom enthält",
-          "Weil seine C–Br-Bindung polar ist und die des Bromethans nicht",
+          "Weil seine C–Br-Bindung polar ist und die des Bromethans nicht, sodass nur bei ihm der Kohlenstoff überhaupt angegriffen werden kann",
           "Weil es ein Gas ist",
-          "Weil drei Methylgruppen den Zugang zum Kohlenstoff versperren und zugleich die positive Ladung stabilisieren",
+          "Weil drei Methylgruppen den Weg zum Kohlenstoff versperren und zugleich eine positive Ladung an ihm stabilisieren",
         ],
         answer: 3,
         explain: "Der verbaute Kohlenstoff lässt sich nicht von hinten angreifen, aber ein tertiäres Carbokation ist stabil genug, um sich zu bilden. Beim Bromethan ist es umgekehrt.",

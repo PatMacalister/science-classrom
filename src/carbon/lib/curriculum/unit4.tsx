@@ -179,7 +179,7 @@ export const unit4: UnitModule = {
         {
           q: "The two enantiomers of carvone smell different: one of spearmint, one of caraway. Why can the nose tell them apart?",
           choices: [
-            "The two have different boiling points",
+            "The two have different boiling points, and the nose senses how fast a substance evaporates",
             "The smell receptors are chiral themselves and fit the two forms differently",
             "One of them contains more oxygen",
             "The nose measures polarised light",
@@ -357,8 +357,8 @@ export const unit4: UnitModule = {
           choices: [
             "Because alcohols are heavy molecules",
             "Because the O–H bond is very long",
-            "Because oxygen absorbs all infrared light",
-            "Because hydrogen bonds hold each molecule slightly differently, so the bond absorbs over a range",
+            "Because oxygen absorbs all infrared light, whatever the atom it happens to be bonded to in a molecule",
+            "Because hydrogen bonds hold each molecule a little differently, so it absorbs over a range",
           ],
           answer: 3,
           explain: "In the liquid, each O–H is tugged at by its neighbours to a different degree. That smears the absorption over a wide range.",
@@ -546,8 +546,8 @@ export const unit4: UnitModule = {
           q: "What is the difference between a transition state and an intermediate?",
           choices: [
             "There is none; they are two words for the same thing",
-            "A transition state is the top of a hill and cannot be isolated; an intermediate sits in a valley and is a short-lived real particle",
-            "An intermediate has more energy than any transition state",
+            "A transition state is the top of a hill; an intermediate sits in a valley and is a real, short-lived particle",
+            "An intermediate has more energy than any transition state along the path, which is why it reacts onward at once",
             "A transition state only occurs with a catalyst",
           ],
           answer: 1,
@@ -569,7 +569,7 @@ export const unit4: UnitModule = {
           choices: [
             "The height of the hill, but neither the start nor the end level",
             "The end level, so that more energy is given off",
-            "The start level, so that the starting materials are less stable",
+            "The start level, so that the starting materials are less stable and react more readily",
             "Nothing; it only raises the temperature",
           ],
           answer: 0,
@@ -579,9 +579,9 @@ export const unit4: UnitModule = {
           q: "Why does 2-bromo-2-methylpropane react in two steps by way of a carbocation, while bromoethane reacts in one?",
           choices: [
             "Because it contains more bromine",
-            "Because its C–Br bond is polar and that of bromoethane is not",
+            "Because its C–Br bond is polar and that of bromoethane is not, so only it can be attacked at the carbon at all",
             "Because it is a gas",
-            "Because three methyl groups block the approach to the carbon and at the same time stabilise the positive charge",
+            "Because three methyl groups block the way to the carbon and also stabilise a positive charge on it",
           ],
           answer: 3,
           explain: "The crowded carbon cannot be attacked from behind, but a tertiary carbocation is stable enough to form. With bromoethane it is the other way round.",

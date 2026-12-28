@@ -154,7 +154,7 @@ export const unit0: UnitModule = {
             "Its nucleus holds four protons",
             "It has four outer electrons and shares each of them to fill its shell",
             "It always takes four electrons away from its neighbours",
-            "It gives up its four outer electrons and becomes an ion",
+            "It gives up its four outer electrons and becomes an ion with a charge of four plus",
           ],
           answer: 1,
           explain:
@@ -165,7 +165,7 @@ export const unit0: UnitModule = {
           choices: [
             "That carbon makes four bonds",
             "That urea contains no carbon",
-            "That living organisms contain a special life force",
+            "That living organisms contain a special life force which no laboratory can ever replace or imitate",
             "That a substance known from living things can be made from a salt of non-living origin",
           ],
           answer: 3,
@@ -182,7 +182,7 @@ export const unit0: UnitModule = {
           q: "Silicon also makes four bonds. Why is there no comparable “silicon chemistry” of long chains?",
           choices: [
             "Silicon is too rare on Earth",
-            "Silicon atoms cannot bond to hydrogen",
+            "Silicon atoms cannot bond to hydrogen at all, so no silicon counterpart of methane can exist",
             "Bonds between silicon atoms are much weaker and are attacked by air and water",
             "Silicon makes only double bonds",
           ],
@@ -347,7 +347,7 @@ export const unit0: UnitModule = {
       quiz: [
         {
           q: "What does a corner in a skeletal formula stand for?",
-          choices: ["A hydrogen atom", "A double bond", "A carbon atom with enough hydrogens to make four bonds", "A place where the chain can rotate"],
+          choices: ["A hydrogen atom", "A double bond", "A carbon atom with enough hydrogens to make four bonds", "A place where the chain is free to rotate about one of its single bonds"],
           answer: 2,
           explain: "Every corner and every free line end is a carbon. Its hydrogens are not drawn: there are as many as it needs for four bonds.",
         },
@@ -360,7 +360,7 @@ export const unit0: UnitModule = {
         {
           q: "Ethanol and dimethyl ether both have the formula C₂H₆O. What does that show?",
           choices: [
-            "That they are the same substance under two names",
+            "That they are one and the same substance, sold and labelled under two different names",
             "That one of the two formulas must be wrong",
             "That oxygen can make one or three bonds",
             "That a molecular formula does not say how the atoms are joined",
@@ -377,7 +377,7 @@ export const unit0: UnitModule = {
         {
           q: "Which atoms are always written out in a skeletal formula?",
           choices: [
-            "Only the carbons at the ends of the chain",
+            "Only the carbons at the two ends of the chain, because nothing else marks where it stops",
             "All hydrogens",
             "All atoms other than carbon, with the hydrogens bonded to them",
             "None: a skeletal formula has no letters",
@@ -552,7 +552,7 @@ export const unit0: UnitModule = {
           q: "Why does octane boil at a much higher temperature than methane?",
           choices: [
             "Its molecules attract each other over a larger surface",
-            "Its carbon–carbon bonds are stronger",
+            "Its carbon–carbon bonds are stronger and have to be broken before the liquid can boil",
             "It contains more double bonds",
             "Its molecules carry electric charges",
           ],
@@ -564,7 +564,7 @@ export const unit0: UnitModule = {
           choices: [
             "It dissolves in water",
             "It contains at least one double or triple bond between carbons",
-            "It has a branched chain",
+            "It has a branched chain with at least one carbon that carries three other carbons",
             "It cannot burn",
           ],
           answer: 1,
@@ -576,7 +576,7 @@ export const unit0: UnitModule = {
             "Butane, because it is the longer chain",
             "Butane, because it has more hydrogens",
             "2-Methylpropane, because the compact molecule touches its neighbours over less surface",
-            "Neither: equal formulas always mean equal boiling points",
+            "Neither: two compounds with equal molecular formulas always have exactly equal boiling points",
           ],
           answer: 2,
           explain: "The branched molecule is more nearly a ball. Less contact between molecules means weaker attraction: −12 °C against −0.5 °C.",

@@ -159,7 +159,7 @@ export const unit3: UnitModule = {
           choices: [
             "A particle that is short of electrons",
             "An atom with a positive charge",
-            "Any molecule containing a carbon chain",
+            "Any molecule containing a carbon chain that is long enough to bend back on itself",
             "A particle with an electron pair that it can use to form a new bond",
           ],
           answer: 3,
@@ -170,7 +170,7 @@ export const unit3: UnitModule = {
           choices: [
             "At the carbon bonded to bromine, because it is slightly positive",
             "At the bromine, because it is slightly negative",
-            "At the CH₃ carbon, because it has the most hydrogens",
+            "At the CH₃ carbon, because it carries the most hydrogens and so the most electrons",
             "At a hydrogen of the CH₃ group",
           ],
           answer: 0,
@@ -179,9 +179,9 @@ export const unit3: UnitModule = {
         {
           q: "Why do alkanes react with so few substances?",
           choices: [
-            "Their molecules are too large",
+            "Their molecules are too large to come close enough to another molecule for a reaction",
             "They contain no electrons",
-            "Their C–C and C–H bonds are barely polar, so they have neither an electron-rich nor an electron-poor place",
+            "Their C–C and C–H bonds are barely polar, so no place is rich or poor in electrons",
             "They are always solids",
           ],
           answer: 2,
@@ -331,7 +331,7 @@ export const unit3: UnitModule = {
             "It moves one position along the chain",
             "It becomes a triple bond",
             "It becomes a single bond, and each of its carbons gains a bromine",
-            "It stays, and bromine replaces a hydrogen",
+            "It stays where it is, and bromine replaces a hydrogen on one of the neighbouring carbons",
           ],
           answer: 2,
           explain: "Addition uses up the second bond of C=C. Both carbons get one new neighbour, and there is only one product.",
@@ -361,7 +361,7 @@ export const unit3: UnitModule = {
         {
           q: "Why does the chlorination of methane need ultraviolet light?",
           choices: [
-            "The light warms the gas mixture",
+            "The light warms the gas mixture until the molecules collide hard enough to react",
             "The light splits Cl₂ into reactive chlorine atoms that start the reaction",
             "The light makes methane polar",
             "The light removes the HCl",
@@ -519,7 +519,7 @@ export const unit3: UnitModule = {
           choices: [
             "When it gains bonds to hydrogen",
             "When it forms a longer chain",
-            "When it loses a neighbouring carbon",
+            "When it loses a neighbouring carbon and the chain becomes shorter by one",
             "When it gains bonds to oxygen or loses bonds to hydrogen",
           ],
           answer: 3,
@@ -534,7 +534,7 @@ export const unit3: UnitModule = {
         {
           q: "Why can a tertiary alcohol not be oxidised to a carbonyl compound?",
           choices: [
-            "Its OH group is too firmly bonded",
+            "Its OH group is too firmly bonded for any oxidising agent to pull it off",
             "It has too many oxygen atoms already",
             "The carbon that carries the OH has no hydrogen to give up",
             "It does not dissolve in water",

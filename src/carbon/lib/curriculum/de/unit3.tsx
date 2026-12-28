@@ -142,7 +142,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Ein Teilchen mit Elektronenmangel",
           "Ein Atom mit positiver Ladung",
-          "Jedes Molekül mit einer Kohlenstoffkette",
+          "Jedes Molekül mit einer Kohlenstoffkette, die lang genug ist, um sich zurückzubiegen",
           "Ein Teilchen mit einem Elektronenpaar, das es für eine neue Bindung einsetzen kann",
         ],
         answer: 3,
@@ -153,7 +153,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Am Kohlenstoff, der an das Brom gebunden ist, weil er leicht positiv ist",
           "Am Brom, weil es leicht negativ ist",
-          "Am CH₃-Kohlenstoff, weil er die meisten Wasserstoffe hat",
+          "Am CH₃-Kohlenstoff, weil er die meisten Wasserstoffe und damit die meisten Elektronen trägt",
           "An einem Wasserstoff der CH₃-Gruppe",
         ],
         answer: 0,
@@ -162,9 +162,9 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum reagieren Alkane mit so wenigen Stoffen?",
         choices: [
-          "Ihre Moleküle sind zu groß",
+          "Ihre Moleküle sind zu groß, um einem anderen Molekül für eine Reaktion nahe genug zu kommen",
           "Sie enthalten keine Elektronen",
-          "Ihre C–C- und C–H-Bindungen sind kaum polar, sie haben also weder eine elektronenreiche noch eine elektronenarme Stelle",
+          "Ihre C–C- und C–H-Bindungen sind kaum polar, keine Stelle ist reich oder arm an Elektronen",
           "Sie sind immer Feststoffe",
         ],
         answer: 2,
@@ -311,7 +311,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           "Sie wandert in der Kette eine Position weiter",
           "Sie wird zur Dreifachbindung",
           "Sie wird zur Einfachbindung, und jeder ihrer Kohlenstoffe bekommt ein Brom",
-          "Sie bleibt, und Brom ersetzt einen Wasserstoff",
+          "Sie bleibt, wo sie ist, und Brom ersetzt einen Wasserstoff an einem der benachbarten Kohlenstoffe",
         ],
         answer: 2,
         explain: "Die Addition verbraucht die zweite Bindung des C=C. Beide Kohlenstoffe bekommen einen neuen Nachbarn, und es gibt nur ein Produkt.",
@@ -336,7 +336,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum braucht die Chlorierung von Methan ultraviolettes Licht?",
         choices: [
-          "Das Licht erwärmt das Gasgemisch",
+          "Das Licht erwärmt das Gasgemisch, bis die Moleküle heftig genug zusammenstoßen",
           "Das Licht spaltet Cl₂ in reaktive Chloratome, die die Reaktion starten",
           "Das Licht macht Methan polar",
           "Das Licht entfernt das HCl",
@@ -485,7 +485,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         choices: [
           "Wenn es Bindungen zu Wasserstoff gewinnt",
           "Wenn es eine längere Kette bildet",
-          "Wenn es einen Kohlenstoffnachbarn verliert",
+          "Wenn es einen Kohlenstoffnachbarn verliert und die Kette um ein Glied kürzer wird",
           "Wenn es Bindungen zu Sauerstoff gewinnt oder Bindungen zu Wasserstoff verliert",
         ],
         answer: 3,
@@ -500,7 +500,7 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Warum lässt sich ein tertiärer Alkohol nicht zu einer Carbonylverbindung oxidieren?",
         choices: [
-          "Seine OH-Gruppe ist zu fest gebunden",
+          "Seine OH-Gruppe ist zu fest gebunden, als dass ein Oxidationsmittel sie ablösen könnte",
           "Er hat schon zu viele Sauerstoffatome",
           "Der Kohlenstoff, der das OH trägt, hat keinen Wasserstoff abzugeben",
           "Er löst sich nicht in Wasser",

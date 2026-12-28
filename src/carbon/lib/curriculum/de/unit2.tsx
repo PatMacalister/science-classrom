@@ -129,7 +129,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Die längste Kohlenstoffkette eines Moleküls",
           "Eine Atomgruppe, die einem Molekül seine typischen Eigenschaften und Reaktionen gibt",
-          "Ein Satz von Isomeren mit derselben Formel",
+          "Ein Satz von Isomeren, die dieselbe Summenformel haben und sich nur in der Verzweigung unterscheiden",
           "Jedes Atom, das eine Ladung trägt",
         ],
         answer: 1,
@@ -139,7 +139,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Warum siedet Ethanol rund 120 Grad höher als Propan, obwohl beide fast dieselbe Masse haben?",
         choices: [
           "Ethanolmoleküle sind viel länger",
-          "Die C–C-Bindung im Ethanol ist fester",
+          "Die C–C-Bindung im Ethanol ist fester, man braucht also mehr Wärme, um sie zu brechen",
           "Ethanol enthält mehr Wasserstoffatome",
           "Ethanolmoleküle ziehen einander über Wasserstoffbrücken an",
         ],
@@ -151,7 +151,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Er hat keinen Wasserstoff am Sauerstoff, seine Moleküle können einander also keine Wasserstoffbrücken geben",
           "Sein Sauerstoff ist nicht polar",
-          "Er ist ein viel leichteres Molekül",
+          "Er ist ein viel leichteres Molekül als Ethanol, und leichtere Moleküle sieden immer bei deutlich tieferer Temperatur",
           "Er hat eine Doppelbindung",
         ],
         answer: 0,
@@ -160,7 +160,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Wie ändert sich die Wasserlöslichkeit in der Reihe Methanol, Ethanol, Propan-1-ol, Butan-1-ol, Pentan-1-ol?",
         choices: [
-          "Sie steigt stetig",
+          "Sie steigt stetig, weil jeder weitere Kohlenstoff die Anziehung zum Wasser verstärkt",
           "Sie bleibt gleich",
           "Die ersten drei mischen sich frei, dann sinkt sie mit wachsender Kette",
           "Nur Pentan-1-ol löst sich",
@@ -318,7 +318,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was unterscheidet einen Aldehyd von einem Keton?",
         choices: [
-          "Ein Aldehyd hat eine OH-Gruppe, ein Keton nicht",
+          "Ein Aldehyd hat eine OH-Gruppe am C=O-Kohlenstoff, ein Keton dagegen zwei OH-Gruppen an diesem Kohlenstoff",
           "Ein Keton enthält Stickstoff",
           "Im Aldehyd trägt der C=O-Kohlenstoff einen Wasserstoff; im Keton sitzt er zwischen zwei Kohlenstoffen",
           "Ein Keton hat zwei C=O-Gruppen",
@@ -330,7 +330,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Warum ist der Kohlenstoff einer C=O-Gruppe eine Stelle, an der Reaktionen beginnen?",
         choices: [
           "Der Sauerstoff zieht die gemeinsamen Elektronen zu sich, der Kohlenstoff wird leicht positiv",
-          "Der Kohlenstoff trägt eine volle negative Ladung",
+          "Der Kohlenstoff trägt eine volle negative Ladung, weil er dem Sauerstoff beide Elektronenpaare wegnimmt",
           "Der Kohlenstoff hat fünf Bindungen",
           "Die Doppelbindung ist frei drehbar",
         ],
@@ -342,7 +342,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         choices: [
           "Ihre O–H-Bindung ist länger",
           "Sie enthält mehr Wasserstoff",
-          "Sie siedet bei höherer Temperatur",
+          "Sie siedet bei höherer Temperatur, und ein höherer Siedepunkt bedeutet immer auch eine stärkere Säure",
           "Die zurückbleibende negative Ladung verteilt sich auf zwei Sauerstoffe, was das Ion stabiler macht",
         ],
         answer: 3,
@@ -358,7 +358,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Propanal, Propanon und Propan-1-ol sind ähnlich groß. Welches siedet am höchsten, und warum?",
         choices: [
           "Propanal, weil sein C=O am Ende sitzt",
-          "Propanon, weil es die meisten Kohlenstoffnachbarn hat",
+          "Propanon, weil der Kohlenstoff seiner C=O-Gruppe die meisten Kohlenstoffnachbarn hat",
           "Propan-1-ol, weil nur es ein O–H hat, das Wasserstoffbrücken gibt",
           "Alle drei sieden bei derselben Temperatur",
         ],
@@ -495,7 +495,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       {
         q: "Was macht ein Amin zur Base?",
         choices: [
-          "Sein Stickstoff trägt eine negative Ladung",
+          "Sein Stickstoff trägt eine negative Ladung, die positive Ionen aus dem Wasser anzieht",
           "Es enthält eine OH-Gruppe",
           "Es gibt in Wasser H⁺ ab",
           "Das freie Elektronenpaar an seinem Stickstoff kann ein H⁺ aufnehmen",
@@ -509,7 +509,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Die Säure macht aus dem riechenden Amin ein Salz, das nicht verdunstet",
           "Der Zitronenduft ist einfach stärker",
           "Die Säure verbrennt das Amin",
-          "Zitronensaft löst das Fischöl",
+          "Zitronensaft löst das Öl des Fischs, und der Geruch wird zusammen mit ihm weggespült",
         ],
         answer: 0,
         explain: "Das Amin nimmt H⁺ auf und wird zum Ion. Ionen bleiben in der Flüssigkeit, also erreicht nichts die Nase.",
@@ -526,7 +526,7 @@ export const unit2De: Record<string, LessonContentDe> = {
           "Sein Stickstoff hat von vornherein kein freies Elektronenpaar",
           "Das freie Elektronenpaar des Stickstoffs wird mit dem benachbarten C=O geteilt und ist für ein H⁺ nicht frei",
           "Amide lösen sich nicht in Wasser",
-          "Der Stickstoff im Amid geht vier Bindungen ein",
+          "Der Stickstoff im Amid geht vier Bindungen ein und trägt deshalb bereits eine positive Ladung, wie in einem Ammonium-Ion",
         ],
         answer: 1,
         explain: "Der Carbonylkohlenstoff hat Elektronenmangel und zieht das freie Elektronenpaar zu sich. Das macht auch die C–N-Bindung starr und die Gruppe eben.",

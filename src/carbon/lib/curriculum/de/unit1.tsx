@@ -143,7 +143,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         choices: [
           "Das Molekül hat zwei OH-Gruppen",
           "Das Molekül hat zwei Kohlenstoffatome",
-          "Es ist das zweite von zwei Isomeren, das entdeckt wurde",
+          "Es ist das zweite der zwei Isomere, das entdeckt und beschrieben wurde",
           "Die OH-Gruppe sitzt am zweiten Kohlenstoff der Kette",
         ],
         answer: 3,
@@ -320,7 +320,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Was sind Konstitutionsisomere?",
         choices: [
           "Moleküle mit gleicher Struktur und verschiedenen Formeln",
-          "Zwei Zeichnungen eines Moleküls von verschiedenen Seiten",
+          "Zwei Zeichnungen ein und desselben Moleküls, von verschiedenen Seiten gesehen oder auf dem Blatt gedreht",
           "Moleküle mit gleicher Formel, deren Atome in anderer Reihenfolge verknüpft sind",
           "Atome eines Elements mit verschiedenen Neutronenzahlen",
         ],
@@ -337,7 +337,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Warum gibt es But-2-en als cis- und als trans-Form?",
         choices: [
           "Die Doppelbindung ist nicht drehbar, und jeder ihrer Kohlenstoffe trägt zwei verschiedene Gruppen",
-          "Seine Einfachbindungen sind ungewöhnlich steif",
+          "Seine Einfachbindungen sind ungewöhnlich steif, die zwei Kettenenden sind also für immer in ihrer Lage festgehalten",
           "Es enthält einen Ring",
           "Es hat zwei verschiedene Summenformeln",
         ],
@@ -348,7 +348,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         q: "Ein Kohlenwasserstoff hat die Formel C₅H₁₀. Was lässt sich sagen, ohne eine Struktur zu sehen?",
         choices: [
           "Er ist ein Alkan",
-          "Er hat zwei Doppelbindungen",
+          "Er hat zwei Doppelbindungen oder eine Dreifachbindung in der Kette",
           "Er hat keine Isomere",
           "Er hat genau einen Ring oder eine Doppelbindung",
         ],
@@ -508,7 +508,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         choices: [
           "Seine Doppelbindungen drücken die Atome aus der Ebene",
           "Es hat zu wenige Wasserstoffe",
-          "Der Ring dreht sich zu schnell, um eben zu bleiben",
+          "Der Ring dreht sich zu schnell, als dass seine sechs Kohlenstoffe längere Zeit in einer Ebene blieben",
           "Ein ebener Ring würde Kohlenstoffen, die 109,5° bevorzugen, 120° aufzwingen",
         ],
         answer: 3,
@@ -520,7 +520,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Sie sind alle gleich, mit einer Länge zwischen Einfach- und Doppelbindung",
           "Drei sind kurz und drei lang",
           "Sie sind alle so lang wie Einfachbindungen",
-          "Sie wechseln ständig zwischen kurz und lang",
+          "Sie wechseln ständig zwischen kurz und lang, so schnell, dass man nur einen Mittelwert messen kann",
         ],
         answer: 0,
         explain: "Alle sechs messen 140\u00a0pm. Die Zeichnung mit abwechselnden Bindungen ist ein Buchhaltungstrick und zeigt nicht, wo die Elektronen sind.",
@@ -542,7 +542,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           "Es addiert Brom schneller als ein Alken",
           "Es behält seinen Ring und tauscht einen Wasserstoff gegen eine andere Gruppe",
           "Es reagiert mit gar nichts",
-          "Es öffnet sich bei Raumtemperatur zur Kette",
+          "Es öffnet sich bei Raumtemperatur zur Kette und reagiert dann wie ein gewöhnliches Alken",
         ],
         answer: 1,
         explain: "Eine Addition würde den Ring delokalisierter Elektronen und die damit verbundene Stabilität zerstören. Die Substitution lässt den Ring unversehrt.",

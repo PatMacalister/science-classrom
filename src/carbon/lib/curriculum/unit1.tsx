@@ -155,7 +155,7 @@ export const unit1: UnitModule = {
           choices: [
             "The molecule has two OH groups",
             "The molecule has two carbon atoms",
-            "It is the second of two isomers to be discovered",
+            "It was the second of the two isomers to be discovered and described",
             "The OH group sits on the second carbon of the chain",
           ],
           answer: 3,
@@ -338,7 +338,7 @@ export const unit1: UnitModule = {
           q: "What are structural isomers?",
           choices: [
             "Molecules with the same structure and different formulas",
-            "Two drawings of one molecule seen from different sides",
+            "Two drawings of one and the same molecule, seen from different sides or turned on the page",
             "Molecules with the same formula whose atoms are joined in a different order",
             "Atoms of one element with different numbers of neutrons",
           ],
@@ -355,7 +355,7 @@ export const unit1: UnitModule = {
           q: "Why does but-2-ene exist as a cis and a trans form?",
           choices: [
             "The double bond cannot rotate, and each of its carbons carries two different groups",
-            "Its single bonds are unusually stiff",
+            "Its single bonds are unusually stiff, so the two ends of the chain are locked in place for good",
             "It contains a ring",
             "It has two different molecular formulas",
           ],
@@ -366,7 +366,7 @@ export const unit1: UnitModule = {
           q: "A hydrocarbon has the formula C₅H₁₀. What can you say about it without seeing a structure?",
           choices: [
             "It is an alkane",
-            "It has two double bonds",
+            "It has two double bonds or one triple bond in its chain",
             "It has no isomers",
             "It has exactly one ring or one double bond",
           ],
@@ -531,7 +531,7 @@ export const unit1: UnitModule = {
           choices: [
             "Its double bonds push the atoms out of the plane",
             "It has too few hydrogens",
-            "The ring rotates too fast to stay flat",
+            "The ring rotates too fast for its six carbons to stay in one plane for any length of time",
             "A flat ring would force angles of 120° on carbons that prefer 109.5°",
           ],
           answer: 3,
@@ -543,7 +543,7 @@ export const unit1: UnitModule = {
             "They are all equal, with a length between a single and a double bond",
             "Three are short and three are long",
             "They are all as long as single bonds",
-            "They keep switching between short and long",
+            "They keep switching between short and long, so fast that only an average can be measured",
           ],
           answer: 0,
           explain: "All six are 140 pm. The drawing with alternating bonds is a bookkeeping device and does not show where the electrons are.",
@@ -565,7 +565,7 @@ export const unit1: UnitModule = {
             "It adds bromine faster than an alkene",
             "It keeps its ring and swaps a hydrogen for another group",
             "It does not react with anything",
-            "It opens to a chain at room temperature",
+            "It opens to a chain at room temperature and then reacts like an ordinary alkene",
           ],
           answer: 1,
           explain: "Addition would destroy the ring of delocalised electrons and the stability that goes with it. Substitution keeps the ring intact.",

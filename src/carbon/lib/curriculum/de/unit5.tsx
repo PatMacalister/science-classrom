@@ -142,7 +142,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Was geschieht mit den Monomeren bei einer Additionspolymerisation?",
         choices: [
           "Ihre Doppelbindungen öffnen sich, und die Moleküle verbinden sich, ohne dass etwas abgespalten wird",
-          "Jedes Monomer verliert ein Molekül Wasser",
+          "Jedes Monomer verliert ein Molekül Wasser, und die übrig bleibenden Bruchstücke verbinden sich dann zur Kette",
           "Sie werden von der Luft oxidiert",
           "Sie lösen sich ineinander",
         ],
@@ -165,7 +165,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "HDPE enthält Chlor",
           "Die Ketten des HDPE haben kaum Verzweigungen und packen sich dicht zusammen",
-          "HDPE hat kürzere Ketten",
+          "HDPE hat viel kürzere Ketten, und kurze Ketten lassen weniger leeren Raum zwischen sich",
           "LDPE ist vernetzt",
         ],
         answer: 1,
@@ -176,7 +176,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "Seine Ketten sind zu kurz",
           "Er enthält keinen Kohlenstoff",
-          "Er wird nur von Wasserstoffbrücken zusammengehalten",
+          "Er wird nur von Wasserstoffbrücken zusammengehalten, und die lösen sich nie wieder, wenn sie einmal da sind",
           "Seine Ketten sind durch kovalente Bindungen zu einem Netz verknüpft",
         ],
         answer: 3,
@@ -355,7 +355,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Warum bauen Mikroorganismen Polyethylen kaum ab?",
         choices: [
-          "Weil es für sie giftig ist",
+          "Weil es für sie giftig ist und jeden Mikroorganismus tötet, der sich darauf ansiedelt",
           "Weil es Chlor enthält",
           "Weil es zu weich ist",
           "Weil seine Hauptkette aus C–C-Bindungen Enzymen nichts zum Angreifen bietet",
@@ -368,7 +368,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         choices: [
           "PET hat kürzere Ketten",
           "PET hat Esterbindungen in der Kette, und die lassen sich mit Wasser spalten",
-          "PET schmilzt bei niedrigerer Temperatur",
+          "PET schmilzt bei viel niedrigerer Temperatur, seine Ketten fallen also in warmem Wasser auseinander",
           "Polypropylen ist vernetzt",
         ],
         answer: 1,
@@ -388,7 +388,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Was sagt „biobasiert“ über einen Kunststoff aus?",
         choices: [
-          "Dass er im Garten verrottet",
+          "Dass er im Garten binnen weniger Wochen verrottet, wie Laub",
           "Dass er essbar ist",
           "Dass sein Rohstoff aus Pflanzen stammt, nicht aus Erdöl",
           "Dass er keinen Kohlenstoff enthält",
@@ -550,7 +550,7 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Warum ist eines der Produkte beim Cracken eines Alkans immer ein Alken?",
         choices: [
-          "Weil der Katalysator Kohlenstoff hinzufügt",
+          "Weil der Katalysator den Bruchstücken beim Entstehen eigene Kohlenstoffatome hinzufügt",
           "Weil Sauerstoff zugegen ist",
           "Weil Alkene schwerer sind",
           "Weil beim Zerschneiden der Kette zwei Wasserstoffe für zwei Alkane fehlen",
@@ -573,7 +573,7 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Warum ergibt ein Kilogramm Benzin etwa drei Kilogramm Kohlenstoffdioxid?",
         choices: [
           "Weil sich jedes Kohlenstoffatom mit zwei Sauerstoffatomen aus der Luft verbindet",
-          "Weil Benzin viel Sauerstoff enthält",
+          "Weil Benzin viel Sauerstoff enthält, der beim Verbrennen frei wird und mitgezählt wird",
           "Weil das Wasser mitgezählt wird",
           "Weil der Motor das Gas verdichtet",
         ],

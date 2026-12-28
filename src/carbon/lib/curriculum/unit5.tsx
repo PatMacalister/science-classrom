@@ -155,7 +155,7 @@ export const unit5: UnitModule = {
           q: "What happens to the monomers in an addition polymerisation?",
           choices: [
             "Their double bonds open, and the molecules join without anything being split off",
-            "Each monomer loses a molecule of water",
+            "Each monomer loses a molecule of water, and the fragments that remain link up to form the chain",
             "They are oxidised by the air",
             "They dissolve in one another",
           ],
@@ -178,7 +178,7 @@ export const unit5: UnitModule = {
           choices: [
             "HDPE contains chlorine",
             "The chains of HDPE have hardly any branches and pack closely together",
-            "HDPE has shorter chains",
+            "HDPE has much shorter chains, and short chains leave less empty space between them",
             "LDPE is cross-linked",
           ],
           answer: 1,
@@ -189,7 +189,7 @@ export const unit5: UnitModule = {
           choices: [
             "Its chains are too short",
             "It contains no carbon",
-            "It is held together by hydrogen bonds only",
+            "It is held together by hydrogen bonds only, and these never let go again once they have formed",
             "Its chains are joined to one another by covalent bonds into one network",
           ],
           answer: 3,
@@ -370,7 +370,7 @@ export const unit5: UnitModule = {
         {
           q: "Why do microorganisms hardly break down polyethylene?",
           choices: [
-            "Because it is poisonous to them",
+            "Because it is poisonous to them and kills every microorganism that settles on it",
             "Because it contains chlorine",
             "Because it is too soft",
             "Because its backbone of C–C bonds offers enzymes nothing to attack",
@@ -383,7 +383,7 @@ export const unit5: UnitModule = {
           choices: [
             "PET has shorter chains",
             "PET has ester links in its chain, and these can be split with water",
-            "PET melts at a lower temperature",
+            "PET melts at a much lower temperature, so its chains come apart in warm water",
             "Polypropylene is cross-linked",
           ],
           answer: 1,
@@ -403,7 +403,7 @@ export const unit5: UnitModule = {
         {
           q: "What does “bio-based” say about a plastic?",
           choices: [
-            "That it rots in the garden",
+            "That it rots in the garden within a few weeks, like fallen leaves",
             "That it is edible",
             "That its raw material comes from plants, not from oil",
             "That it contains no carbon",
@@ -574,7 +574,7 @@ export const unit5: UnitModule = {
         {
           q: "Why is one of the products of cracking an alkane always an alkene?",
           choices: [
-            "Because the catalyst adds carbon",
+            "Because the catalyst adds carbon atoms of its own to the fragments as they form",
             "Because oxygen is present",
             "Because alkenes are heavier",
             "Because cutting the chain leaves two hydrogens too few for two alkanes",
@@ -597,7 +597,7 @@ export const unit5: UnitModule = {
           q: "Why does one kilogram of petrol give about three kilograms of carbon dioxide?",
           choices: [
             "Because each carbon atom combines with two oxygen atoms from the air",
-            "Because petrol contains a lot of oxygen",
+            "Because petrol contains a lot of oxygen, which is set free and counted when it burns",
             "Because water is counted as well",
             "Because the engine compresses the gas",
           ],

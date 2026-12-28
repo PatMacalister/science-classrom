@@ -141,7 +141,7 @@ export const unit2: UnitModule = {
           choices: [
             "The longest carbon chain of a molecule",
             "A group of atoms that gives a molecule its typical properties and reactions",
-            "A set of isomers with the same formula",
+            "A set of isomers that share the same molecular formula and differ only in their branching",
             "Any atom that carries a charge",
           ],
           answer: 1,
@@ -151,7 +151,7 @@ export const unit2: UnitModule = {
           q: "Why does ethanol boil about 120 degrees higher than propane, although both have almost the same mass?",
           choices: [
             "Ethanol molecules are much longer",
-            "The C–C bond in ethanol is stronger",
+            "The C–C bond in ethanol is stronger, so more heat is needed to break it",
             "Ethanol contains more hydrogen atoms",
             "Ethanol molecules attract each other through hydrogen bonds",
           ],
@@ -163,7 +163,7 @@ export const unit2: UnitModule = {
           choices: [
             "It has no hydrogen on its oxygen, so its molecules cannot give each other hydrogen bonds",
             "Its oxygen is not polar",
-            "It is a much lighter molecule",
+            "It is a much lighter molecule than ethanol, and lighter molecules always boil at lower temperatures",
             "It has a double bond",
           ],
           answer: 0,
@@ -172,7 +172,7 @@ export const unit2: UnitModule = {
         {
           q: "How does solubility in water change along the series methanol, ethanol, propan-1-ol, butan-1-ol, pentan-1-ol?",
           choices: [
-            "It rises steadily",
+            "It rises steadily, because every extra carbon adds to the attraction for water",
             "It stays the same",
             "The first three mix freely, then it falls as the chain grows",
             "Only pentan-1-ol dissolves",
@@ -334,7 +334,7 @@ export const unit2: UnitModule = {
         {
           q: "What separates an aldehyde from a ketone?",
           choices: [
-            "An aldehyde has an OH group, a ketone does not",
+            "An aldehyde has an OH group on its C=O carbon, while a ketone has two OH groups on that carbon",
             "A ketone contains nitrogen",
             "In an aldehyde the C=O carbon carries a hydrogen; in a ketone it sits between two carbons",
             "A ketone has two C=O groups",
@@ -346,7 +346,7 @@ export const unit2: UnitModule = {
           q: "Why is the carbon of a C=O group a place where reactions start?",
           choices: [
             "Oxygen pulls the shared electrons towards itself, leaving the carbon slightly positive",
-            "The carbon carries a full negative charge",
+            "The carbon carries a full negative charge, because it takes both electron pairs from the oxygen",
             "The carbon has five bonds",
             "The double bond can rotate freely",
           ],
@@ -358,7 +358,7 @@ export const unit2: UnitModule = {
           choices: [
             "Its O–H bond is longer",
             "It contains more hydrogen",
-            "It boils at a higher temperature",
+            "It boils at a higher temperature, and a higher boiling point always means a stronger acid",
             "The negative charge left behind is shared by two oxygens, which makes the ion more stable",
           ],
           answer: 3,
@@ -374,7 +374,7 @@ export const unit2: UnitModule = {
           q: "Propanal, propanone and propan-1-ol are similar in size. Which boils highest, and why?",
           choices: [
             "Propanal, because its C=O is at the end",
-            "Propanone, because it has the most carbon neighbours",
+            "Propanone, because the carbon of its C=O group has the largest number of carbon neighbours",
             "Propan-1-ol, because only it has an O–H to give hydrogen bonds",
             "All three boil at the same temperature",
           ],
@@ -517,7 +517,7 @@ export const unit2: UnitModule = {
         {
           q: "What makes an amine a base?",
           choices: [
-            "Its nitrogen carries a negative charge",
+            "Its nitrogen carries a negative charge that attracts positive ions from the water",
             "It contains an OH group",
             "It gives off H⁺ in water",
             "The lone pair on its nitrogen can take up an H⁺",
@@ -531,7 +531,7 @@ export const unit2: UnitModule = {
             "The acid turns the smelly amine into a salt, which does not evaporate",
             "The lemon scent is simply stronger",
             "The acid burns the amine",
-            "Lemon juice dissolves the fish oil",
+            "Lemon juice dissolves the oil of the fish, and the smell is washed away together with it",
           ],
           answer: 0,
           explain: "The amine takes up H⁺ and becomes an ion. Ions stay in the liquid, so nothing reaches the nose.",
@@ -548,7 +548,7 @@ export const unit2: UnitModule = {
             "Its nitrogen has no lone pair to begin with",
             "The nitrogen's lone pair is shared with the neighbouring C=O and is not free for an H⁺",
             "Amides do not dissolve in water",
-            "The nitrogen in an amide makes four bonds",
+            "The nitrogen in an amide makes four bonds and already carries a positive charge, like an ammonium ion",
           ],
           answer: 1,
           explain: "The carbonyl carbon is short of electrons and draws the lone pair towards itself. This also makes the C–N bond stiff and the group flat.",

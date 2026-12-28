@@ -139,7 +139,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Sein Kern enthält vier Protonen",
           "Er hat vier Außenelektronen und teilt jedes davon, um seine Schale zu füllen",
           "Er nimmt seinen Nachbarn immer vier Elektronen weg",
-          "Er gibt seine vier Außenelektronen ab und wird zum Ion",
+          "Er gibt seine vier Außenelektronen ab und wird zu einem vierfach positiv geladenen Ion",
         ],
         answer: 1,
         explain:
@@ -150,7 +150,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Dass Kohlenstoff vier Bindungen eingeht",
           "Dass Harnstoff keinen Kohlenstoff enthält",
-          "Dass Lebewesen eine besondere Lebenskraft enthalten",
+          "Dass Lebewesen eine besondere Lebenskraft enthalten, die kein Labor je ersetzen oder nachahmen kann",
           "Dass ein Stoff aus Lebewesen aus einem Salz unbelebter Herkunft entstehen kann",
         ],
         answer: 3,
@@ -167,7 +167,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Auch Silicium geht vier Bindungen ein. Warum gibt es keine vergleichbare „Siliciumchemie“ langer Ketten?",
         choices: [
           "Silicium ist auf der Erde zu selten",
-          "Siliciumatome können sich nicht mit Wasserstoff verbinden",
+          "Siliciumatome können sich gar nicht mit Wasserstoff verbinden, ein Gegenstück zum Methan kann es also nicht geben",
           "Bindungen zwischen Siliciumatomen sind viel schwächer und werden von Luft und Wasser angegriffen",
           "Silicium bildet nur Doppelbindungen",
         ],
@@ -328,7 +328,7 @@ export const unit0De: Record<string, LessonContentDe> = {
     quiz: [
       {
         q: "Wofür steht eine Ecke in einer Skelettformel?",
-        choices: ["Für ein Wasserstoffatom", "Für eine Doppelbindung", "Für ein Kohlenstoffatom mit so vielen Wasserstoffen, dass es vier Bindungen hat", "Für eine Stelle, an der die Kette drehbar ist"],
+        choices: ["Für ein Wasserstoffatom", "Für eine Doppelbindung", "Für ein Kohlenstoffatom mit so vielen Wasserstoffen, dass es vier Bindungen hat", "Für eine Stelle, an der sich die Kette um eine ihrer Einfachbindungen frei drehen kann"],
         answer: 2,
         explain: "Jede Ecke und jedes freie Strichende ist ein Kohlenstoff. Seine Wasserstoffe werden nicht gezeichnet: Es sind so viele, wie er für vier Bindungen braucht.",
       },
@@ -341,7 +341,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Ethanol und Dimethylether haben beide die Formel C₂H₆O. Was zeigt das?",
         choices: [
-          "Dass sie derselbe Stoff unter zwei Namen sind",
+          "Dass sie ein und derselbe Stoff sind, der unter zwei verschiedenen Namen verkauft wird",
           "Dass eine der beiden Formeln falsch sein muss",
           "Dass Sauerstoff eine oder drei Bindungen eingehen kann",
           "Dass eine Summenformel nicht sagt, wie die Atome verknüpft sind",
@@ -358,7 +358,7 @@ export const unit0De: Record<string, LessonContentDe> = {
       {
         q: "Welche Atome werden in einer Skelettformel immer ausgeschrieben?",
         choices: [
-          "Nur die Kohlenstoffe an den Kettenenden",
+          "Nur die Kohlenstoffe an den zwei Kettenenden, weil sonst nichts zeigt, wo die Kette aufhört",
           "Alle Wasserstoffe",
           "Alle Atome außer Kohlenstoff, samt den an sie gebundenen Wasserstoffen",
           "Keine: Eine Skelettformel hat keine Buchstaben",
@@ -529,7 +529,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         q: "Warum siedet Octan bei viel höherer Temperatur als Methan?",
         choices: [
           "Seine Moleküle ziehen einander über eine größere Oberfläche an",
-          "Seine C–C-Bindungen sind fester",
+          "Seine C–C-Bindungen sind fester und müssen brechen, bevor die Flüssigkeit sieden kann",
           "Es enthält mehr Doppelbindungen",
           "Seine Moleküle tragen elektrische Ladungen",
         ],
@@ -541,7 +541,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         choices: [
           "Er löst sich in Wasser",
           "Er enthält mindestens eine Doppel- oder Dreifachbindung zwischen Kohlenstoffen",
-          "Er hat eine verzweigte Kette",
+          "Er hat eine verzweigte Kette mit mindestens einem Kohlenstoff, der drei weitere Kohlenstoffe trägt",
           "Er kann nicht brennen",
         ],
         answer: 1,
@@ -553,7 +553,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           "Butan, weil es die längere Kette ist",
           "Butan, weil es mehr Wasserstoffe hat",
           "2-Methylpropan, weil das kompakte Molekül seine Nachbarn auf weniger Fläche berührt",
-          "Keines: Gleiche Formeln bedeuten immer gleiche Siedepunkte",
+          "Keines: Zwei Verbindungen mit gleicher Summenformel haben immer genau gleiche Siedepunkte",
         ],
         answer: 2,
         explain: "Das verzweigte Molekül ist eher eine Kugel. Weniger Kontakt zwischen den Molekülen bedeutet schwächere Anziehung: −12\u00a0°C gegenüber −0,5\u00a0°C.",
