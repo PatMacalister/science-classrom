@@ -28,6 +28,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Organische Reaktionen sind keine Liste zum Auswendiglernen. Elektronen gehen von dort, wo viele sind, dorthin, wo wenige sind, und eine Handvoll Muster deckt das meiste ab: anlagern, tauschen, oxidieren, verknüpfen. Folge den Elektronen, sag Produkte vorher und schließ mit echten Versuchen am Küchentisch ab.",
   },
+  u4: {
+    title: "Drei Dimensionen und Belege",
+    blurb:
+      "Zwei Moleküle können dieselben Atome in derselben Reihenfolge verknüpft haben und doch so verschieden sein wie eine linke und eine rechte Hand. Lerne, warum das für deine Nase und für die Medizin zählt, wie man herausfindet, wie ein Molekül aussieht, ohne es je zu sehen, und was auf dem Weg vom Ausgangsstoff zum Produkt geschieht.",
+  },
   /*UNITS*/
 };
 
@@ -96,6 +101,21 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Projekt: Küchenchemie",
     subtitle:
       "Drei echte Versuche mit Lebensmitteln aus dem Schrank: ein Indikator, der die Farbe wechselt, eine Emulsion und ein Test, was Hefe als Zucker gelten lässt. Erst vorhersagen, dann hinsehen.",
+  },
+  chirality: {
+    title: "Chiralität: linke und rechte Moleküle",
+    subtitle:
+      "Einen Kohlenstoff mit vier verschiedenen Nachbarn gibt es in zwei spiegelbildlichen Formen, die kein Drehen gleich macht. Lebewesen können sie unterscheiden.",
+  },
+  "finding-the-structure": {
+    title: "Die Struktur ermitteln",
+    subtitle:
+      "Niemand kann ein Molekül sehen. Masse, absorbiertes Infrarotlicht und die Signale seiner Wasserstoff- und Kohlenstoffatome sind die Hinweise, aus denen eine Struktur erschlossen wird.",
+  },
+  mechanisms: {
+    title: "Mechanismen und Energieprofile",
+    subtitle:
+      "Was zwischen Anfang und Ende geschieht: Berge, Täler, kurzlebige Zwischenstufen, und warum der höchste Berg das Tempo bestimmt.",
   },
   /*LESSONS*/
 };

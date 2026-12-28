@@ -27,6 +27,7 @@ const ENTRIES: GlossEntry[] = [
   { variants: ["n"], tip: "a whole number: how many carbon atoms, or how many repeating units", de: "eine ganze Zahl: wie viele Kohlenstoffatome oder wie viele Wiederholeinheiten" },
   { variants: ["m"], tip: "the mass, in grams", de: "die Masse, in Gramm" },
   { variants: ["k"], tip: "the rate constant: how fast the reaction runs at given concentrations", de: "die Geschwindigkeitskonstante: wie schnell die Reaktion bei gegebenen Konzentrationen abläuft" },
+  { variants: ["A"], tip: "the frequency factor: how often the particles meet in a suitable orientation", de: "der Häufigkeitsfaktor: wie oft die Teilchen in geeigneter Ausrichtung zusammentreffen" },
   { variants: ["T"], tip: "the absolute temperature, in kelvin", de: "die absolute Temperatur, in Kelvin" },
 ];
 

@@ -114,3 +114,19 @@ export const ESTER_SMELL: Record<string, string> = {
   "butanoic-acid|ethanol": "pineapple",
   "butanoic-acid|pentan-1-ol": "apricot or pear",
 };
+
+/**
+ * Typical positions of infrared absorption bands, in cm⁻¹ (Wikipedia:
+ * Infrared spectroscopy correlation table). Ranges, not single values:
+ * the exact place depends on the rest of the molecule.
+ */
+export const IR_BANDS = {
+  "O–H of an alcohol": { from: 3200, to: 3550, shape: "broad" },
+  "O–H of a carboxylic acid": { from: 2500, to: 3300, shape: "very broad" },
+  "C–H": { from: 2850, to: 3000, shape: "sharp" },
+  "C=O": { from: 1680, to: 1750, shape: "strong, sharp" },
+  "C–O": { from: 1000, to: 1300, shape: "strong" },
+} as const;
+
+/** The gas constant in J/(mol·K). */
+export const GAS_R = 8.314;
