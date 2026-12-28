@@ -51,11 +51,13 @@ export const GROUP_LABEL: Record<GroupId, string> = {
   alcohol: "alcohol",
   phenol: "phenol",
   ether: "ether",
+  acetal: "hemiacetal or acetal",
   aldehyde: "aldehyde",
   ketone: "ketone",
   acid: "carboxylic acid",
   carboxylate: "carboxylate ion",
   ester: "ester",
+  acylhalide: "acid halide",
   amide: "amide",
   amine: "amine",
   ammonium: "ammonium ion",
@@ -69,7 +71,8 @@ export function useGroupText(): (mol: Mol) => string {
   const tl = useTl();
   return (mol) => {
     const ids = groupIds(mol);
-    return ids.length ? ids.map((g) => tl(GROUP_LABEL[g])).join(" · ") : tl("none: a plain hydrocarbon chain");
+    if (ids.length) return ids.map((g) => tl(GROUP_LABEL[g])).join(" · ");
+    return mol.atoms.every((a) => a.el === "C") ? tl("none: a plain hydrocarbon chain") : tl("none of the groups this course covers");
   };
 }
 

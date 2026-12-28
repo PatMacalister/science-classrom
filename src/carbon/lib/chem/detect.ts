@@ -15,11 +15,13 @@ export type GroupId =
   | "alcohol"
   | "phenol"
   | "ether"
+  | "acetal"
   | "aldehyde"
   | "ketone"
   | "acid"
   | "carboxylate"
   | "ester"
+  | "acylhalide"
   | "amide"
   | "amine"
   | "ammonium"
@@ -60,7 +62,7 @@ export function detectGroups(mol: Mol): GroupMatch[] {
   }
   mol.atoms.forEach((atom, i) => {
     const n = nbs(i);
-    if (HALOGEN.includes(atom.el) && n.length === 1 && el(n[0].j) === "C") {
+    if (HALOGEN.includes(atom.el) && n.length === 1 && el(n[0].j) === "C" && !isCarbonyl(n[0].j)) {
       out.push({ id: "haloalkane", atoms: [n[0].j, i] });
     }
     if (atom.el === "C") {
@@ -71,10 +73,12 @@ export function detectGroups(mol: Mol): GroupMatch[] {
       const ominus = single.find((x) => el(x.j) === "O" && mol.atoms[x.j].charge === -1);
       const or = single.find((x) => el(x.j) === "O" && h[x.j] === 0 && !mol.atoms[x.j].charge);
       const nn = single.find((x) => el(x.j) === "N");
+      const hal = single.find((x) => HALOGEN.includes(el(x.j)));
       if (oh) out.push({ id: "acid", atoms: [i, o, oh.j] });
       else if (ominus) out.push({ id: "carboxylate", atoms: [i, o, ominus.j] });
       else if (or) out.push({ id: "ester", atoms: [i, o, or.j] });
       else if (nn) out.push({ id: "amide", atoms: [i, o, nn.j] });
+      else if (hal) out.push({ id: "acylhalide", atoms: [i, o, hal.j] });
       else if (h[i] >= 1) out.push({ id: "aldehyde", atoms: [i, o] });
       else if (single.length === 2 && single.every((x) => el(x.j) === "C")) out.push({ id: "ketone", atoms: [i, o] });
     }
@@ -84,7 +88,9 @@ export function detectGroups(mol: Mol): GroupMatch[] {
         out.push({ id: arom[cs[0].j] ? "phenol" : "alcohol", atoms: [cs[0].j, i] });
       }
       if (h[i] === 0 && cs.length === 2 && !isCarbonyl(cs[0].j) && !isCarbonyl(cs[1].j)) {
-        out.push({ id: "ether", atoms: [cs[0].j, i, cs[1].j] });
+        // a carbon that carries a second oxygen makes the C–O–C part of a hemiacetal or acetal (the ring oxygen of glucose), not a plain ether
+        const twoO = cs.some((c) => nbs(c.j).some((x) => x.j !== i && x.order === 1 && el(x.j) === "O"));
+        out.push({ id: twoO ? "acetal" : "ether", atoms: [cs[0].j, i, cs[1].j] });
       }
     }
     if (atom.el === "N" && n.every((x) => x.order === 1) && n.length >= 1) {
@@ -93,8 +99,8 @@ export function detectGroups(mol: Mol): GroupMatch[] {
       else if (n.every((x) => el(x.j) === "C")) out.push({ id: "amine", atoms: [i] });
     }
     if (atom.el === "S" && n.every((x) => x.order === 1)) {
-      if (h[i] === 1 && n.length === 1) out.push({ id: "thiol", atoms: [n[0].j, i] });
-      if (h[i] === 0 && n.length === 2) out.push({ id: "sulfide", atoms: [n[0].j, i, n[1].j] });
+      if (h[i] === 1 && n.length === 1 && el(n[0].j) === "C") out.push({ id: "thiol", atoms: [n[0].j, i] });
+      if (h[i] === 0 && n.length === 2 && n.every((x) => el(x.j) === "C")) out.push({ id: "sulfide", atoms: [n[0].j, i, n[1].j] });
     }
   });
   return out;
@@ -102,7 +108,7 @@ export function detectGroups(mol: Mol): GroupMatch[] {
 
 /** The different groups of a molecule, each once, in a fixed order. */
 export function groupIds(mol: Mol): GroupId[] {
-  const order: GroupId[] = ["acid", "carboxylate", "ester", "amide", "aldehyde", "ketone", "nitrile", "alcohol", "phenol", "thiol", "amine", "ammonium", "ether", "sulfide", "haloalkane", "alkene", "alkyne", "arene"];
+  const order: GroupId[] = ["acid", "carboxylate", "ester", "amide", "acylhalide", "aldehyde", "ketone", "nitrile", "alcohol", "phenol", "thiol", "amine", "ammonium", "ether", "acetal", "sulfide", "haloalkane", "alkene", "alkyne", "arene"];
   const found = new Set(detectGroups(mol).map((g) => g.id));
   return order.filter((id) => found.has(id));
 }
