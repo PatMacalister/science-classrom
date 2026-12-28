@@ -23,6 +23,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Eine Kohlenstoffkette allein tut sehr wenig. Bau einen Sauerstoff oder Stickstoff ein, und das Molekül siedet hundert Grad höher, mischt sich mit Wasser, wird sauer oder riecht nach Obst. Lerne die kleinen Atomgruppen kennen, die bestimmen, was ein organisches Molekül tut, und erkenne jede von ihnen auf einen Blick.",
   },
+  u3: {
+    title: "Reaktionen",
+    blurb:
+      "Organische Reaktionen sind keine Liste zum Auswendiglernen. Elektronen gehen von dort, wo viele sind, dorthin, wo wenige sind, und eine Handvoll Muster deckt das meiste ab: anlagern, tauschen, oxidieren, verknüpfen. Folge den Elektronen, sag Produkte vorher und schließ mit echten Versuchen am Küchentisch ab.",
+  },
   /*UNITS*/
 };
 
@@ -71,6 +76,26 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Amine und Amide",
     subtitle:
       "Stickstoff in der Kohlenstoffkette: die Basen, die nach Fisch riechen, und die Gruppe neben einem C=O, die jedes Protein zusammenhält.",
+  },
+  "how-reactions-happen": {
+    title: "Wie Reaktionen ablaufen",
+    subtitle:
+      "Bindungen brechen und entstehen, weil Elektronen wandern. Finde die elektronenreiche und die elektronenarme Stelle, und du weißt, wo ein Molekül reagiert.",
+  },
+  "addition-and-substitution": {
+    title: "Addition und Substitution",
+    subtitle:
+      "Alkene lagern an, Alkane und Halogenalkane tauschen aus. Zwei Muster, ein Produkt oder zwei, und eine Regel, die sagt, welcher Kohlenstoff was bekommt.",
+  },
+  "oxidation-and-esters": {
+    title: "Oxidation und Ester",
+    subtitle:
+      "Die Leiter hinauf vom Alkohol über den Aldehyd zur Säure, und dann zur Seite: Säure plus Alkohol ergibt Ester und Wasser, und Wasser kann ihn wieder zerlegen.",
+  },
+  "project-kitchen-chemistry": {
+    title: "Projekt: Küchenchemie",
+    subtitle:
+      "Drei echte Versuche mit Lebensmitteln aus dem Schrank: ein Indikator, der die Farbe wechselt, eine Emulsion und ein Test, was Hefe als Zucker gelten lässt. Erst vorhersagen, dann hinsehen.",
   },
   /*LESSONS*/
 };

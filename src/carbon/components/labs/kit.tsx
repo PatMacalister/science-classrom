@@ -97,8 +97,11 @@ export function PickMol({
   onPick,
   label,
   dots = true,
+  tags,
 }: {
   mol: Mol;
+  /** A short mark written beside an atom (δ+, δ−). */
+  tags?: Record<number, string>;
   mode?: DrawMode;
   bond?: number;
   least?: number;
@@ -146,6 +149,13 @@ export function PickMol({
             {l.text}
           </text>
         ))}
+        {tags
+          ? Object.entries(tags).map(([i, text]) => (
+              <text key={`g${i}`} x={d.x[Number(i)] + 0.3} y={d.y[Number(i)] - 0.42} fontSize={fs * 0.9} textAnchor="middle" dominantBaseline="central" fill={text.includes("+") ? "#fbbf24" : "#4cc9f0"} fontFamily="'Segoe UI', system-ui, sans-serif">
+                {text}
+              </text>
+            ))
+          : null}
         {mol.atoms.map((a, i) =>
           sel.has(i) ? <circle key={`s${i}`} cx={d.x[i]} cy={d.y[i]} r={0.36} fill="none" stroke="var(--accent)" strokeWidth={2.4 / px} /> : null,
         )}

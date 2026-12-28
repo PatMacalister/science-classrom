@@ -5,6 +5,7 @@ import { unitMetaDe, lessonMetaDe } from "./de/meta";
 import { unit0De } from "./de/unit0";
 import { unit1De } from "./de/unit1";
 import { unit2De } from "./de/unit2";
+import { unit3De } from "./de/unit3";
 
 /**
  * Per-lesson German content overrides. Anything omitted falls back to the
@@ -27,6 +28,7 @@ const CONTENT_DE: Record<string, LessonContentDe> = {
   ...unit0De,
   ...unit1De,
   ...unit2De,
+  ...unit3De,
 };
 
 export function localizeUnit(unit: Unit, lang: Lang): Unit {
