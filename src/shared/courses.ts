@@ -353,8 +353,8 @@ export const COURSES: CourseInfo[] = [
       en: "Ends at the kitchen table: red-cabbage indicator, oil and water with washing-up liquid, and yeast fed with different sugars, each explained with structures, and a one-page portrait of an everyday molecule from a label.",
       de: "Endet am Küchentisch: Rotkohl-Indikator, Öl und Wasser mit Spülmittel und Hefe mit verschiedenen Zuckern, jeweils mit Strukturen erklärt, dazu das einseitige Porträt eines Alltagsmoleküls von einem Etikett.",
     },
-    lessonsTotal: 3,
-    unitsTotal: 1,
+    lessonsTotal: 23,
+    unitsTotal: 7,
   },
 ];
 
