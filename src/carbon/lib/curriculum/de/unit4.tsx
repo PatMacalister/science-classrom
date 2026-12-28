@@ -23,8 +23,8 @@ export const unit4De: Record<string, LessonContentDe> = {
           vier Nachbarn verschieden, gibt es genau zwei Möglichkeiten, sie im Raum anzuordnen, und
           die beiden Anordnungen sind Spiegelbilder, die sich nicht ineinander drehen lassen. Ein
           solcher Kohlenstoff ist ein <strong>Stereozentrum</strong>. Sind zwei der vier Nachbarn
-          gleich, hat das Molekül eine Spiegelebene, und das Spiegelbild ist mit dem Original
-          identisch.
+          gleich, ist dieser Kohlenstoff kein Stereozentrum: Der Tausch der zwei gleichen Nachbarn
+          ändert nichts, sein Spiegelbild ist also mit dem Original identisch.
         </p>
         <MolRow>
           <Mol smiles="CC(O)CC" highlight={[1]} label="Butan-2-ol: Der zweite Kohlenstoff trägt H, OH, eine Methylgruppe und eine Ethylgruppe" caption="Butan-2-ol: H, OH, CH₃, C₂H₅ an einem Kohlenstoff: chiral" />
@@ -215,7 +215,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         </div>
         <p>
           C₃H₆O hat (6 + 2 − 6) / 2 = 1. Das Molekül enthält eine Doppelbindung oder einen Ring. Das
-          schließt jeden Alkohol und Ether mit offener Kette aus.
+          schließt jeden gesättigten Alkohol und Ether mit offener Kette aus.
         </p>
 
         <h2>Frage 2: Welche Gruppen? Infrarotspektroskopie</h2>

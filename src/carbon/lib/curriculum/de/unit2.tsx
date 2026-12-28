@@ -263,8 +263,9 @@ export const unit2De: Record<string, LessonContentDe> = {
         </div>
         <p>
           Mit einem C=O, das Wasserstoffbrücken annimmt, und einem O–H, das sie gibt, lagern sich
-          Säuremoleküle fest zu Paaren zusammen, und ihre Siedepunkte sind die höchsten der Familie:
-          Ethansäure siedet bei 118&nbsp;°C, deutlich über Ethanol.
+          Säuremoleküle fest zu Paaren zusammen, und ihre Siedepunkte liegen über denen von
+          Alkoholen, Aldehyden, Ketonen und Estern ähnlicher Größe: Ethansäure siedet bei
+          118&nbsp;°C, deutlich über Ethanol.
         </p>
 
         <h2>Ester</h2>

@@ -448,7 +448,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           ein OH am Ring hat, hat Acetylsalicylsäure einen Ester. Die Verbindung mit dem Ester, ab
           1899 unter dem Namen Aspirin verkauft, erwies sich als verträglicher. Viel später wurde
           klar, wie sie wirkt. Das Molekül gelangt in die Tasche eines Enzyms, das Signalstoffe für
-          Schmerz und Entzündung herstellt, und übergibt dem Enzym seine kleine Estergruppe. Das
+          Schmerz und Entzündung herstellt, und übergibt dem Enzym ein kleines Stück seiner Estergruppe, den CH₃–CO-Teil. Das
           versperrt die Tasche dauerhaft. Die Änderung einer einzigen funktionellen Gruppe hatte
           geändert, wie das Molekül wirkt.
         </p>

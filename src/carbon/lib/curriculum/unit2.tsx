@@ -58,7 +58,7 @@ export const unit2: UnitModule = {
 
           <h2>Why the OH group changes everything</h2>
           <p>
-            Compare three molecules of almost the same mass: propane boils at −42&nbsp;°C, ethanol at
+            Compare two molecules of almost the same mass: propane boils at −42&nbsp;°C, ethanol at
             78&nbsp;°C. A hundred and twenty degrees for swapping a CH₃ for an OH.
           </p>
           <p>
@@ -281,8 +281,8 @@ export const unit2: UnitModule = {
           </div>
           <p>
             With both a C=O to accept hydrogen bonds and an O–H to give them, acid molecules pair up
-            firmly, and their boiling points are the highest of the family: ethanoic acid boils at
-            118&nbsp;°C, well above ethanol.
+            firmly, and their boiling points lie above those of alcohols, aldehydes, ketones and
+            esters of similar size: ethanoic acid boils at 118&nbsp;°C, well above ethanol.
           </p>
 
           <h2>Esters</h2>

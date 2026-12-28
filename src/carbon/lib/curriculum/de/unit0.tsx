@@ -51,7 +51,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <p>
           Auch andere Elemente gehen vier Bindungen ein. Silicium, das im Periodensystem direkt unter
           dem Kohlenstoff steht, tut es. Was Kohlenstoff auszeichnet, ist, wie gut er sich
-          <em> mit sich selbst</em> verbindet. Eine C–C-Bindung ist fest, etwa so fest wie eine
+          <em> mit sich selbst</em> verbindet. Eine C–C-Bindung ist fest, fast so fest wie eine
           C–H-Bindung, und wird bei Raumtemperatur weder von Wasser noch von Luft angegriffen.
           Kohlenstoffatome können sich deshalb zu Ketten beliebiger Länge aneinanderreihen, sich
           verzweigen und zu Ringen schließen, und das Ergebnis bleibt jahrelang intakt. Ketten aus

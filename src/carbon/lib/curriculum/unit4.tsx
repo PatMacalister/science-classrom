@@ -41,8 +41,9 @@ export const unit4: UnitModule = {
             A carbon with four single bonds sits at the centre of a tetrahedron. If all four
             neighbours are different, there are exactly two ways to arrange them in space, and the
             two arrangements are mirror images that cannot be turned into each other. Such a carbon
-            is a <strong>stereocentre</strong>. If two of the four neighbours are equal, the
-            molecule has a plane of symmetry, and the mirror image is identical to the original.
+            is a <strong>stereocentre</strong>. If two of the four neighbours are equal, that
+            carbon is not a stereocentre: swapping the two equal neighbours changes nothing, so
+            its mirror image is identical to the original.
           </p>
           <MolRow>
             <Mol smiles="CC(O)CC" highlight={[1]} label="Butan-2-ol: the second carbon carries H, OH, a methyl group and an ethyl group" caption="butan-2-ol: H, OH, CH₃, C₂H₅ on one carbon: chiral" />
@@ -237,7 +238,7 @@ export const unit4: UnitModule = {
           </div>
           <p>
             C₃H₆O has (6 + 2 − 6) / 2 = 1. The molecule contains one double bond or one ring. That
-            rules out every alcohol and ether with an open chain.
+            rules out every saturated alcohol and ether with an open chain.
           </p>
 
           <h2>Question 2: which groups? Infrared spectroscopy</h2>

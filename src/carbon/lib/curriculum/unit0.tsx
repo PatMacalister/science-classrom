@@ -68,7 +68,7 @@ export const unit0: UnitModule = {
           <p>
             Other elements make four bonds too. Silicon, directly below carbon in the periodic table,
             does. What sets carbon apart is how well it bonds <em>to itself</em>. A carbon–carbon bond
-            is strong, about as strong as a carbon–hydrogen bond, and it is not attacked by water or
+            is strong, nearly as strong as a carbon–hydrogen bond, and it is not attacked by water or
             air at room temperature. Carbon atoms can therefore line up in chains of any length,
             branch, and close into rings, and the result stays intact for years. Chains of silicon
             atoms are much weaker and fall apart in air and water.

@@ -475,8 +475,8 @@ export const unit6: UnitModule = {
             the ring, acetylsalicylic acid has an ester. The compound with the ester, sold from
             1899 under the name aspirin, turned out to be better tolerated. Much later it became
             clear how it works. The molecule enters the pocket of an enzyme that makes signal
-            substances for pain and inflammation, and hands its small ester group over to the
-            enzyme. This blocks the pocket for good. Changing a single functional group had changed
+            substances for pain and inflammation, and hands a small piece of its ester group, the
+            CH₃–CO part, over to the enzyme. This blocks the pocket for good. Changing a single functional group had changed
             how the molecule acts.
           </p>
           <p>

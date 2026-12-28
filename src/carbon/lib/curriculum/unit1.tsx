@@ -271,7 +271,7 @@ export const unit1: UnitModule = {
           </p>
           <MolRow>
             <Mol smiles="C/C=C\C" label="cis-But-2-ene: both methyl groups on the same side of the double bond" caption="cis-but-2-ene, boils at 3.7 °C" />
-            <Mol smiles="C/C=C/C" label="trans-But-2-ene: the methyl groups on opposite sides" caption="trans-but-2-ene, boils at 0.9 °C" />
+            <Mol smiles="C/C=C/C" label="trans-But-2-ene: the methyl groups on opposite sides" caption="trans-but-2-ene, boils at 0.8 °C" />
           </MolRow>
           <p>
             Both are but-2-ene. Every atom has the same neighbours in both. Yet they are different

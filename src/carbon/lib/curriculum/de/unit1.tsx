@@ -253,7 +253,7 @@ export const unit1De: Record<string, LessonContentDe> = {
         </p>
         <MolRow>
           <Mol smiles="C/C=C\C" label="cis-But-2-en: beide Methylgruppen auf derselben Seite der Doppelbindung" caption="cis-But-2-en, siedet bei 3,7 °C" />
-          <Mol smiles="C/C=C/C" label="trans-But-2-en: die Methylgruppen auf gegenüberliegenden Seiten" caption="trans-But-2-en, siedet bei 0,9 °C" />
+          <Mol smiles="C/C=C/C" label="trans-But-2-en: die Methylgruppen auf gegenüberliegenden Seiten" caption="trans-But-2-en, siedet bei 0,8 °C" />
         </MolRow>
         <p>
           Beide sind But-2-en. In beiden hat jedes Atom dieselben Nachbarn. Trotzdem sind es
