@@ -112,7 +112,7 @@ export const ESTER_SMELL: Record<string, string> = {
   "ethanoic-acid|octan-1-ol": "orange",
   "butanoic-acid|methanol": "apple or pineapple",
   "butanoic-acid|ethanol": "pineapple",
-  "butanoic-acid|pentan-1-ol": "apricot or pear",
+  "butanoic-acid|pentan-1-ol": "apricot",
 };
 
 /**

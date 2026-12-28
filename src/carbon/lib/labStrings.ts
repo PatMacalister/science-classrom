@@ -200,7 +200,7 @@ export const LAB_DE: Record<string, string> = {
   "orange": "Orange",
   "apple or pineapple": "Apfel oder Ananas",
   "pineapple": "Ananas",
-  "apricot or pear": "Aprikose oder Birne",
+  "apricot": "Aprikose",
   "Carboxylic acid": "Carbonsäure",
   "Alcohol": "Alkohol",
   "Amine": "Amin",
