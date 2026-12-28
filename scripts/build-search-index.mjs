@@ -466,6 +466,7 @@ const REFERENCES = {
   kernel: { file: "toolbox.ts", route: "toolbox", page: "Toolbox", pageDe: "Werkzeugkasten", idKey: "id" },
   sigma: { file: "formulas.ts", route: "formulas", page: "Formula sheet", pageDe: "Formelsammlung", idKey: "id" },
   kelvin: { file: "formulas.ts", route: "formulas", page: "Engine Room", pageDe: "Maschinenraum", idKey: "id" },
+  carbon: { file: "groups.ts", route: "groups", page: "Group Table", pageDe: "Gruppentafel", idKey: "id" },
   zenith: { file: "stations.ts", route: "floorplan", page: "Floor plan", pageDe: "Grundriss", idKey: "id" },
   saga: { file: "devices.ts", route: "devices", page: "Story Toolbox", pageDe: "Erzähl-Werkzeugkasten", idKey: "id" },
 };

@@ -334,6 +334,28 @@ export const COURSES: CourseInfo[] = [
     lessonsTotal: 23,
     unitsTotal: 7,
   },
+  {
+    id: "carbon",
+    name: "Carbon Academy",
+    emoji: "💎",
+    accent: "#d4dce8",
+    field: { en: "Organic Chemistry", de: "Organische Chemie" },
+    blurb: {
+      en: "Chains, rings and functional groups: the chemistry of everything alive and most things made.",
+      de: "Ketten, Ringe und funktionelle Gruppen: die Chemie von allem Lebendigen und dem meisten Gemachten.",
+    },
+    group: "matter",
+    tagline: {
+      en: "Organic chemistry from carbon's four bonds up — structural formulas and skeletal drawings, alkanes, alkenes and alkynes, systematic names, isomers, benzene, alcohols, carbonyl compounds, amines and amides, how reactions move electrons, addition, substitution, oxidation and esters, then chirality, structure analysis, mechanisms, polymers and plastics, fuels, sugars, fats, proteins and medicines, with a lab you operate in every lesson and a table of functional groups, reactions, concepts and molecules with a structure and a memory hook for each.",
+      de: "Organische Chemie von den vier Bindungen des Kohlenstoffs aufwärts — Strukturformeln und Skelettformeln, Alkane, Alkene und Alkine, systematische Namen, Isomere, Benzol, Alkohole, Carbonylverbindungen, Amine und Amide, wie Reaktionen Elektronen verschieben, Addition, Substitution, Oxidation und Ester, dann Chiralität, Strukturaufklärung, Mechanismen, Polymere und Kunststoffe, Kraftstoffe, Zucker, Fette, Proteine und Arzneistoffe, mit einem Labor, das man selbst bedient, in jeder Lektion und einer Tafel der funktionellen Gruppen, Reaktionen, Konzepte und Moleküle mit Struktur und Eselsbrücke für jeden Eintrag.",
+    },
+    capstone: {
+      en: "Ends at the kitchen table: red-cabbage indicator, oil and water with washing-up liquid, and yeast fed with different sugars, each explained with structures, and a one-page portrait of an everyday molecule from a label.",
+      de: "Endet am Küchentisch: Rotkohl-Indikator, Öl und Wasser mit Spülmittel und Hefe mit verschiedenen Zuckern, jeweils mit Strukturen erklärt, dazu das einseitige Porträt eines Alltagsmoleküls von einem Etikett.",
+    },
+    lessonsTotal: 3,
+    unitsTotal: 1,
+  },
 ];
 
 /** Suggested orders through several courses, shown on the landing page. */
@@ -365,10 +387,10 @@ export const COURSE_PATHS: {
     id: "living",
     title: { en: "From atoms to ecosystems", de: "Von Atomen zu Ökosystemen" },
     blurb: {
-      en: "The chemistry life runs on, then the cell, then whole populations and how they change.",
-      de: "Die Chemie, auf der Leben beruht, dann die Zelle, dann ganze Populationen und ihr Wandel.",
+      en: "The chemistry life runs on, then the carbon compounds it is built from, then the cell, then whole populations and how they change.",
+      de: "Die Chemie, auf der Leben beruht, dann die Kohlenstoffverbindungen, aus denen es gebaut ist, dann die Zelle, dann ganze Populationen und ihr Wandel.",
     },
-    courses: ["catalyst", "helix", "biome"],
+    courses: ["catalyst", "carbon", "helix", "biome"],
   },
   {
     id: "planet",

@@ -61,7 +61,7 @@ function variants(mols: Mol[], change: (m: Mol) => Mol[]): Mol[] {
 export function alkeneIsomers(n: number): Mol[] {
   return variants(alkaneIsomers(n), (m) => {
     const h = hydrogens(m);
-    return m.bonds.map((bd, k) => (h[bd.a] && h[bd.b] ? { atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b, q) => ({ ...b, order: (q === k ? 2 : 1) as 1 | 2 })) } : null)).filter((x): x is Mol => !!x);
+    return m.bonds.map((bd, k): Mol | null => (h[bd.a] && h[bd.b] ? { atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b, q) => ({ ...b, order: (q === k ? 2 : 1) as 1 | 2 })) } : null)).filter((x): x is Mol => !!x);
   });
 }
 
@@ -69,7 +69,7 @@ export function alkeneIsomers(n: number): Mol[] {
 export function alcoholIsomers(n: number): Mol[] {
   return variants(alkaneIsomers(n), (m) => {
     const h = hydrogens(m);
-    return m.atoms.map((_, i) => (h[i] ? { atoms: [...m.atoms.map((a) => ({ ...a })), { el: "O" as El }], bonds: [...m.bonds.map((b) => ({ ...b })), { a: i, b: m.atoms.length, order: 1 as const }] } : null)).filter((x): x is Mol => !!x);
+    return m.atoms.map((_, i): Mol | null => (h[i] ? { atoms: [...m.atoms.map((a) => ({ ...a })), { el: "O" as El }], bonds: [...m.bonds.map((b) => ({ ...b })), { a: i, b: m.atoms.length, order: 1 as const }] } : null)).filter((x): x is Mol => !!x);
   });
 }
 

@@ -26,7 +26,7 @@ const norm = (a: number) => {
   return v;
 };
 
-export function layout(mol: Mol): Layout {
+function layoutOne(mol: Mol): Layout {
   const n = mol.atoms.length;
   const x = new Array<number>(n).fill(0);
   const y = new Array<number>(n).fill(0);
@@ -247,6 +247,46 @@ export function layout(mol: Mol): Layout {
     });
   }
   untangle(mol, nb, x, y, allRings);
+  return { x, y };
+}
+
+/** Coordinates for a molecule; separate pieces (two molecules in one drawing) are set side by side. */
+export function layout(mol: Mol): Layout {
+  const n = mol.atoms.length;
+  const nb = neighbours(mol);
+  const piece = new Array<number>(n).fill(-1);
+  let pieces = 0;
+  for (let i = 0; i < n; i++) {
+    if (piece[i] >= 0) continue;
+    const stack = [i];
+    piece[i] = pieces;
+    while (stack.length) for (const j of nb[stack.pop() as number]) if (piece[j] < 0) {
+      piece[j] = pieces;
+      stack.push(j);
+    }
+    pieces++;
+  }
+  if (pieces <= 1) return layoutOne(mol);
+  const x = new Array<number>(n).fill(0);
+  const y = new Array<number>(n).fill(0);
+  let left = 0;
+  for (let p = 0; p < pieces; p++) {
+    const ids = mol.atoms.map((_, i) => i).filter((i) => piece[i] === p);
+    const map = new Map(ids.map((i, k) => [i, k]));
+    const sub: Mol = {
+      atoms: ids.map((i) => mol.atoms[i]),
+      bonds: mol.bonds.filter((bd) => piece[bd.a] === p).map((bd) => ({ ...bd, a: map.get(bd.a) as number, b: map.get(bd.b) as number, ...(bd.stereo ? { stereo: { x: map.get(bd.stereo.x) as number, y: map.get(bd.stereo.y) as number, cis: bd.stereo.cis } } : {}) })),
+    };
+    const l = layoutOne(sub);
+    const x0 = Math.min(...l.x);
+    const x1 = Math.max(...l.x);
+    const mid = (Math.min(...l.y) + Math.max(...l.y)) / 2;
+    ids.forEach((i, k) => {
+      x[i] = l.x[k] - x0 + left;
+      y[i] = l.y[k] - mid;
+    });
+    left += x1 - x0 + 2.2;
+  }
   return { x, y };
 }
 

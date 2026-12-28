@@ -1,0 +1,94 @@
+/**
+ * Measured properties, as given in the English Wikipedia article of each
+ * compound (its `wiki` title in library.ts) or in the article named beside
+ * a table. Nothing here is computed by a model: where a lab draws a trend
+ * line through these points, it says so.
+ *
+ * Boiling and melting points are in °C at normal pressure, densities in
+ * g/cm³ near room temperature, solubilities in grams per litre of water.
+ */
+
+export interface Props {
+  /** Boiling point in °C. */
+  bp?: number;
+  /** Melting point in °C. */
+  mp?: number;
+  /** Solubility in water in g/L near room temperature, or "miscible". */
+  sol?: number | "miscible";
+}
+
+/** Keyed by the id of the molecule in library.ts. */
+export const PROPS: Record<string, Props> = {
+  methane: { bp: -161.5, mp: -182.5 },
+  ethane: { bp: -88.6 },
+  propane: { bp: -42.1 },
+  butane: { bp: -0.5, sol: 0.061 },
+  pentane: { bp: 36.1, sol: 0.04 },
+  hexane: { bp: 68.7 },
+  heptane: { bp: 98.4, mp: -90.5 },
+  octane: { bp: 125.6 },
+  nonane: { bp: 150.7 },
+  decane: { bp: 174.1 },
+  isobutane: { bp: -11.8, mp: -159.4 },
+  isopentane: { bp: 27.9 },
+  neopentane: { bp: 9.5, mp: -16.5 },
+  isooctane: { bp: 99.3 },
+  ethene: { bp: -103.7, mp: -169.2 },
+  propene: { bp: -47.6, mp: -185.2 },
+  "but-1-ene": { bp: -6.5, mp: -185.3 },
+  "cis-but-2-ene": { bp: 3.7 },
+  "trans-but-2-ene": { bp: 0.9 },
+  "pent-1-ene": { bp: 30 },
+  "hex-1-ene": { bp: 63, mp: -139.8 },
+  propyne: { bp: -23.2, mp: -102.7 },
+  "but-1-yne": { bp: 8.1, mp: -125.7 },
+  cyclohexane: { bp: 80.7, mp: 6.5 },
+  cyclohexene: { bp: 83, mp: -103.5 },
+  benzene: { bp: 80.1, mp: 5.5 },
+  toluene: { bp: 110.6, mp: -95 },
+  chloromethane: { bp: -23.8, mp: -97.4 },
+  bromomethane: { bp: 4, mp: -93.7 },
+  chloroethane: { bp: 12.3, mp: -138.7 },
+  "1-chlorobutane": { bp: 78, mp: -123.1, sol: 0.5 },
+  methanol: { bp: 64.7, mp: -97.6, sol: "miscible" },
+  ethanol: { bp: 78.2, mp: -114.1, sol: "miscible" },
+  "propan-1-ol": { bp: 97, sol: "miscible" },
+  "propan-2-ol": { bp: 82.6, mp: -89, sol: "miscible" },
+  "butan-1-ol": { bp: 117.7, mp: -89.8, sol: 73 },
+  "tert-butanol": { bp: 82.4, sol: "miscible" },
+  "pentan-1-ol": { bp: 138, sol: 22 },
+  "ethylene-glycol": { bp: 197.3, mp: -12.9, sol: "miscible" },
+  glycerol: { bp: 290, mp: 17.8, sol: "miscible" },
+  "dimethyl-ether": { bp: -24 },
+  "diethyl-ether": { bp: 34.6, mp: -116.3, sol: 60.5 },
+  phenol: { bp: 181.7, mp: 40.5, sol: 83 },
+  methanal: { bp: -19, mp: -92 },
+  ethanal: { bp: 20.2, mp: -123.4 },
+  propanal: { bp: 48, mp: -81 },
+  butanal: { bp: 74.8, mp: -96.9, sol: 76 },
+  propanone: { bp: 56.1, mp: -94.9, sol: "miscible" },
+  butanone: { bp: 79.6, mp: -86, sol: 275 },
+  "methanoic-acid": { bp: 100.8, mp: 8.4, sol: "miscible" },
+  "ethanoic-acid": { bp: 118, sol: "miscible" },
+};
+
+/** Boiling point of a library molecule, if the table has one. */
+export const boilingPoint = (id: string): number | undefined => PROPS[id]?.bp;
+
+/** The straight-chain members of three families, by number of carbon atoms (index 0 is unused). */
+export const SERIES: Record<"alkane" | "alkene" | "alkyne" | "alcohol", Array<string | null>> = {
+  alkane: [null, "methane", "ethane", "propane", "butane", "pentane", "hexane", "heptane", "octane", "nonane", "decane"],
+  alkene: [null, null, "ethene", "propene", "but-1-ene", "pent-1-ene", "hex-1-ene"],
+  alkyne: [null, null, "ethyne", "propyne", "but-1-yne"],
+  alcohol: [null, "methanol", "ethanol", "propan-1-ol", "butan-1-ol", "pentan-1-ol"],
+};
+
+/**
+ * Typical bond lengths in picometres ("Bond length" and "Benzene" on
+ * Wikipedia). Typical means: the value varies by a few pm from molecule to
+ * molecule.
+ */
+export const BOND_PM = { single: 154, double: 134, triple: 120, benzene: 140 };
+
+/** Pauling electronegativities ("Electronegativity" on Wikipedia). */
+export const PAULING: Record<string, number> = { H: 2.2, C: 2.55, N: 3.04, O: 3.44, F: 3.98, S: 2.58, Cl: 3.16, Br: 2.96 };
