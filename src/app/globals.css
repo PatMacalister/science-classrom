@@ -361,8 +361,8 @@ textarea.kv-field { display: block; width: 100%; line-height: 1.4; resize: verti
 .kv-say.good { border-left-color: var(--good); }
 
 .theme-carbon {
-  --accent: #d4dce8;
-  --accent-dim: #7f8ea3;
+  --accent: #a8c7fa;
+  --accent-dim: #4f6d9c;
   --btn-fg: #10161f;
   /* entry kinds, used by the Group Table reference and its drill */
   --cb-group: #f472b6;

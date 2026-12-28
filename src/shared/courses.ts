@@ -338,7 +338,7 @@ export const COURSES: CourseInfo[] = [
     id: "carbon",
     name: "Carbon Academy",
     emoji: "💎",
-    accent: "#d4dce8",
+    accent: "#a8c7fa",
     field: { en: "Organic Chemistry", de: "Organische Chemie" },
     blurb: {
       en: "Chains, rings and functional groups: the chemistry of everything alive and most things made.",
