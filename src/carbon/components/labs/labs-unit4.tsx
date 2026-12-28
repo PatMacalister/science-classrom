@@ -249,6 +249,9 @@ export function SpectraLab() {
 /* 4.3  Energy profiles                                                 */
 /* ================================================================== */
 
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const sup = (e: number) => (e < 0 ? "⁻" : "") + String(Math.abs(e)).split("").map((d) => SUP[Number(d)]).join("");
+
 /** A smooth hill between two levels, peaking at `top` (cosine pieces). */
 function hill(t: number, from: number, top: number, to: number): number {
   const s = (a: number, b: number, x: number) => a + (b - a) * (0.5 - 0.5 * Math.cos(Math.PI * x));
@@ -282,7 +285,7 @@ export function ProfileLab() {
   const sci = (v: number) => {
     if (v === 0) return "0";
     const e = Math.floor(Math.log10(v));
-    return e > -3 && e < 5 ? num(v, e < 0 ? 3 : e < 2 ? 2 : 0) : `${num(v / 10 ** e, 1)} · 10^${signed(e)}`;
+    return e > -3 && e < 5 ? num(v, e < 0 ? 3 : e < 2 ? 2 : 0) : `${num(v / 10 ** e, 1)} · 10${sup(e)}`;
   };
   return (
     <>
@@ -298,8 +301,8 @@ export function ProfileLab() {
               <line x1={p.left} x2={p.right} y1={p.py(0)} y2={p.py(0)} stroke="var(--line)" strokeDasharray="3 4" />
               {cat ? <polyline fill="none" stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="5 4" points={xs.map((x) => `${p.px(x).toFixed(1)},${p.py(level(x, ea)).toFixed(1)}`).join(" ")} /> : null}
               <polyline fill="none" stroke="var(--accent)" strokeWidth={2.5} points={xs.map((x) => `${p.px(x).toFixed(1)},${p.py(level(x, eaNow)).toFixed(1)}`).join(" ")} />
-              <text x={p.px(0.02)} y={p.py(0) - 10} fill="var(--text)">{tl("start")}</text>
-              <text x={p.px(0.98)} y={p.py(dh) - 10} textAnchor="end" fill="var(--text)">{tl("products")}</text>
+              <text x={p.px(0.02)} y={p.py(0) + 15} fill="var(--text)">{tl("start")}</text>
+              <text x={p.px(0.98)} y={p.py(dh) + 15} textAnchor="end" fill="var(--text)">{tl("products")}</text>
               {steps === "two" ? <text x={p.px(0.5)} y={p.py(mid) + 16} textAnchor="middle" fill="var(--text)">{tl("intermediate")}</text> : null}
             </>
           )}

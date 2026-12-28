@@ -27,7 +27,6 @@ const TASKS = ["CC(C)CC", "CC(C)(C)C", "CCC(C)CC", "CC=CC", "CC(C)C=C", "CCC(O)C
 export function NameTrainerLab() {
   const tl = useTl();
   const { lang } = useLang();
-  const nameText = useNameText();
   const [task, setTask] = useState(0);
   const [state, setState] = useState<SketchState>(() => emptySketch(parse("CCC")));
   const [solved, setSolved] = useState<number[]>([]);
@@ -58,7 +57,13 @@ export function NameTrainerLab() {
         <Say tone="good">{tl("That is it. Your drawing and the name describe the same molecule, however the picture happens to be turned.")}</Say>
       ) : (
         <Say>
-          {tl("Your molecule is called")}: <b>{mine ? (mine.ok ? (lang === "de" ? mine.de : mine.en) : nameText(m)) : "–"}</b>. {tl("Compare stem, numbers and ending with the task.")}
+          {mine && !mine.ok ? (
+            tl("The namer has no name for this drawing. Compare its formula with the formula of the target.")
+          ) : (
+            <>
+              {tl("Your molecule is called")}: <b>{mine ? (lang === "de" ? mine.de : mine.en) : "–"}</b>. {tl("Compare stem, numbers and ending with the task.")}
+            </>
+          )}
         </Say>
       )}
       <Controls>
@@ -208,13 +213,14 @@ export function ResonanceLab() {
             const p = pt(k);
             const q = pt(k + 1);
             const mid = pt(k + 0.5, r * 0.866 + 24);
+            const side = Math.abs(p.x - q.x) < 1;
             const inner1 = pt(k + 0.12, r - 11);
             const inner2 = pt(k + 0.88, r - 11);
             return (
               <g key={k}>
                 <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="var(--text)" strokeWidth={2} strokeLinecap="round" />
                 {isDouble(k) ? <line x1={inner1.x} y1={inner1.y} x2={inner2.x} y2={inner2.y} stroke="var(--text)" strokeWidth={2} strokeLinecap="round" /> : null}
-                <text x={mid.x} y={mid.y} textAnchor="middle" dominantBaseline="central" fill={view === "real" ? "var(--good)" : isDouble(k) ? "#fbbf24" : "var(--muted)"}>
+                <text x={side ? pt(k + 0.5, r * 0.866 + 9).x : mid.x} y={mid.y} textAnchor={side ? (mid.x < p.x && mid.x < q.x ? "end" : "start") : "middle"} dominantBaseline="central" fill={view === "real" ? "var(--good)" : isDouble(k) ? "#fbbf24" : "var(--muted)"}>
                   {view === "real" ? BOND_PM.benzene : isDouble(k) ? BOND_PM.double : BOND_PM.single} pm
                 </text>
               </g>
@@ -235,13 +241,13 @@ export function ResonanceLab() {
         <Chart
           label="Heat given off when hydrogen is added: cyclohexene with one double bond, three times that value as expected for three separate double bonds, and the measured value for benzene"
           x={{ min: 0, max: 3, ticks: [], title: "" }}
-          y={{ min: 0, max: 400, ticks: [0, 100, 200, 300, 400], title: "heat given off on adding hydrogen, in kJ/mol" }}
+          y={{ min: 0, max: 400, ticks: [0, 100, 200, 300, 400], title: "heat given off in kJ/mol" }}
           height={250}
         >
           {(p) => {
             const bars = [
-              { v: HYDROGENATION.cyclohexene, text: "cyclohexene", sub: "1 C=C, measured", color: "#fbbf24" },
-              { v: expected, text: "3 × cyclohexene", sub: "expected", color: "var(--muted)" },
+              { v: HYDROGENATION.cyclohexene, text: "cyclohexene", sub: "measured", color: "#fbbf24" },
+              { v: expected, text: "3 × 120", sub: "expected", color: "var(--muted)" },
               { v: HYDROGENATION.benzene, text: "benzene", sub: "measured", color: "var(--good)" },
             ];
             const bw = Math.min(70, (p.right - p.left) / 4.2);

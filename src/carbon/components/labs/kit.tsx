@@ -5,7 +5,9 @@ import { useLang } from "@/carbon/lib/i18n";
 import { useTl } from "@/carbon/components/controls";
 import { ELEMENT_COLOR, fitBond, letterSize, useWidth } from "@/carbon/components/Mol";
 import { depict, type DrawMode } from "@/carbon/lib/chem/layout";
-import { EL_NAME, bondBetween, clone, components, formula, hydrogens, molarMass, valenceOf, without, type El, type Mol } from "@/carbon/lib/chem/mol";
+import { EL_NAME, bondBetween, clone, components, formula, hydrogens, molarMass, parse, valenceOf, without, type El, type Mol } from "@/carbon/lib/chem/mol";
+import { canonical } from "@/carbon/lib/chem/canon";
+import { LIBRARY } from "@/carbon/lib/chem/library";
 import { groupIds, type GroupId } from "@/carbon/lib/chem/detect";
 import { nameOf } from "@/carbon/lib/chem/name";
 import { apply, rotation, type Model3 } from "@/carbon/lib/chem/shape3d";
@@ -71,6 +73,23 @@ export function useGroupText(): (mol: Mol) => string {
   };
 }
 
+/** Names for molecules the namer declines: the library, and a few esters used in the labs. */
+const EXTRA_NAMES: Array<{ smiles: string; en: string; de: string }> = [
+  { smiles: "COC=O", en: "methyl methanoate", de: "Methylmethanoat" },
+  { smiles: "COC(=O)CC", en: "methyl propanoate", de: "Methylpropanoat" },
+  { smiles: "CC(=O)OC", en: "methyl ethanoate", de: "Methylethanoat" },
+];
+const BY_CANON = new Map<string, { en: string; de: string }>();
+for (const e of [...LIBRARY, ...EXTRA_NAMES]) {
+  try {
+    const key = canonical(parse(e.smiles));
+    if (!BY_CANON.has(key)) BY_CANON.set(key, { en: e.en, de: e.de });
+  } catch {
+    // an entry the parser does not take is simply not offered as a name
+  }
+}
+const knownName = (mol: Mol) => BY_CANON.get(canonical(mol));
+
 /** The systematic name in the reader's language, or a dash where the namer declines. */
 export function useNameText(): (mol: Mol) => string {
   const { lang } = useLang();
@@ -78,6 +97,8 @@ export function useNameText(): (mol: Mol) => string {
   return (mol) => {
     const n = nameOf(mol);
     if (n.ok) return lang === "de" ? n.de : n.en;
+    const known = knownName(mol);
+    if (known) return (lang === "de" ? known.de : known.en).split(" (")[0];
     const ids = groupIds(mol);
     return ids.length === 1 && ids[0] === "ether" ? tl("an ether (this namer stops before ethers)") : tl("outside what this namer covers");
   };
@@ -166,7 +187,7 @@ export function PickMol({
                 className="cb-hit"
                 cx={d.x[i]}
                 cy={d.y[i]}
-                r={0.46}
+                r={0.52}
                 fill="transparent"
                 role="button"
                 tabIndex={0}

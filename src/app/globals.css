@@ -372,7 +372,7 @@ textarea.kv-field { display: block; width: 100%; line-height: 1.4; resize: verti
 }
 /* readout labels are phrases with formulas in them (C=C, CH₃), so they keep their case and may wrap */
 .theme-carbon .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
-.theme-carbon .ro-val { overflow-wrap: anywhere; }
+.theme-carbon .ro-val { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
 .theme-carbon .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-carbon .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 /* structures: drawn in real pixels; one that is too wide scrolls inside its own box */
@@ -412,10 +412,11 @@ button.cb-card span { display: block; overflow-wrap: anywhere; }
 .cb-toolrow .seg-btn { min-height: 40px; }
 .cb-el { min-width: 44px; font-weight: 700; }
 .cb-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 14px; }
-.cb-table th, .cb-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.cb-table th, .cb-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; hyphens: auto; }
+.cb-table.tight th, .cb-table.tight td { padding: 6px 4px; white-space: nowrap; hyphens: none; font-size: 0.8rem; }
 .cb-table th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
 .cb-table td.n { font-family: var(--mono); white-space: nowrap; }
-.cb-select { width: 100%; min-height: 44px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 0.9rem; }
+.cb-select { width: 100%; min-height: 44px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 1rem; }
 .cb-scroll { max-width: 100%; overflow-x: auto; }
 .cb-eq { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: var(--mono); font-size: 0.98rem; line-height: 1.6; overflow-wrap: anywhere; }
 /* text and number entry in labs: 16 px so phones do not zoom, 40 px tall to tap */

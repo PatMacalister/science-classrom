@@ -99,7 +99,7 @@ function JoinLab({ kind }: { kind: "ester" | "amide" }) {
         <Mol mol={joined.product} bond={32} highlight={joined.link} label={`${name}. ${tl("The atoms of the new link are marked.")}`} />
       </div>
       <div className="cb-scroll">
-        <table className="cb-table">
+        <table className="cb-table tight">
           <thead>
             <tr>
               <th><T s="Atoms" /></th>
@@ -107,7 +107,7 @@ function JoinLab({ kind }: { kind: "ester" | "amide" }) {
               <th>{tl(kind === "ester" ? "alcohol" : "amine")}</th>
               <th>{tl(kind)}</th>
               <th><T s="water" /></th>
-              <th><T s="in = out?" /></th>
+              <th><T s="check" /></th>
             </tr>
           </thead>
           <tbody>
@@ -132,7 +132,6 @@ function JoinLab({ kind }: { kind: "ester" | "amide" }) {
         {tl("One molecule of water leaves for every link that forms. Atoms in the two starting molecules")}: {count(a) + count(p)}. {tl("Atoms in product plus water")}: {count(joined.product) + 3}.
       </Say>
       <Readouts>
-        <Readout label="Product" value={name} tone="amber" />
         <Readout label="Formula of the product" value={formula(joined.product)} />
         <Readout label="Molar mass of the product" value={`${num(molarMass(joined.product), 2)} g/mol`} />
         <Readout label="Molar masses: acid + partner − water" value={`${num(molarMass(a), 2)} + ${num(molarMass(p), 2)} − 18.02`} />

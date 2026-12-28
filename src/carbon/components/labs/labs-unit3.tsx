@@ -354,7 +354,7 @@ export function KitchenLab() {
                     <td>{tl(l)}</td>
                     <td>
                       <select className="cb-select" aria-label={`${tl("Colour you saw")}: ${tl(l)}`} value={seen[l] ?? ""} onChange={(e) => setSeen({ ...seen, [l]: e.target.value as Colour | "" })}>
-                        <option value="">{tl("not tested yet")}</option>
+                        <option value="">{tl("not yet")}</option>
                         <option value="red">{tl("red to pink")}</option>
                         <option value="purple">{tl("purple (unchanged)")}</option>
                         <option value="blue">{tl("blue")}</option>
