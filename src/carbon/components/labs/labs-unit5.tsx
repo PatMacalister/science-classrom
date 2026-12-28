@@ -118,7 +118,7 @@ export function ChainLab() {
 /* ================================================================== */
 
 const LIQUIDS: Array<{ label: string; density: number }> = [
-  { label: "alcohol and water mixture", density: 0.94 },
+  { label: "alcohol–water bath (sorting plant only)", density: 0.94 },
   { label: "water", density: 1.0 },
   { label: "salt water", density: 1.1 },
   { label: "saturated salt water", density: 1.2 },
@@ -186,7 +186,7 @@ export function FloatSinkLab() {
         <h4>{tl(one.code === 1 ? "Its repeating unit, with free ends" : "Its monomer")}</h4>
         <Mol smiles={one.monomer} bond={28} label={`${tl(one.code === 1 ? "Repeating unit of" : "Monomer of")} ${one.short}`} />
       </div>
-      <Note>{tl("Simplified: each plastic is given one density. Real products vary with additives, fillers and air: foamed polystyrene floats on anything. Sorting plants therefore combine float-and-sink tanks with infrared sensors that recognise each plastic by its spectrum. Do not try this with solvents at home. Water and salt water are enough to separate the two groups.")}</Note>
+      <Note>{tl("Simplified: each plastic is given one density. Real products vary with additives, fillers and air: foamed polystyrene floats on anything. Sorting plants therefore combine float-and-sink tanks with infrared sensors that recognise each plastic by its spectrum. The alcohol–water bath is a setting used in sorting plants and laboratories. Alcohol is flammable: do not use spirits or any solvent for this at home. Water and salt water are enough to separate the two groups.")}</Note>
     </>
   );
 }

@@ -45,7 +45,7 @@ export function FattyAcidLab() {
       <Readouts>
         <Readout label="Shorthand (carbons : double bonds)" value={`${one.carbons}:${one.doubles}`} />
         <Readout label="Formula" value={formula(m)} />
-        <Readout label="Melting point (measured)" value={`${signed(one.mp, 1)} °C`} tone="amber" />
+        <Readout label="Melting point (measured)" value={Number.isInteger(one.mp) ? `${tl("about")} ${signed(one.mp, 0)} °C` : `${signed(one.mp, 1)} °C`} tone="amber" />
         <Readout label="At 20 °C it is" value={one.mp > 20 ? "a solid" : "a liquid"} />
         <Readout label="Hydrogen needed to saturate one molecule" value={`${one.doubles} H₂`} />
         <Readout label="Plentiful in" value={one.found} />
