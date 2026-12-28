@@ -130,3 +130,45 @@ export const IR_BANDS = {
 
 /** The gas constant in J/(mol·K). */
 export const GAS_R = 8.314;
+
+/**
+ * The six plastics with their own recycling code. Densities from the
+ * Wikipedia article of each plastic; where the article gives a range, the
+ * value used for the float-or-sink lab is noted with the range.
+ */
+export interface Plastic {
+  code: number;
+  short: string;
+  en: string;
+  de: string;
+  /** g/cm³, the value the lab uses. */
+  density: number;
+  range: string;
+  monomer: string;
+  uses: string;
+}
+
+export const PLASTICS: Plastic[] = [
+  { code: 1, short: "PET", en: "polyethylene terephthalate", de: "Polyethylenterephthalat", density: 1.38, range: "1.37–1.46", monomer: "OC(=O)C1=CC=C(C=C1)C(=O)OCCO", uses: "drinks bottles, polyester fibres" },
+  { code: 2, short: "HDPE", en: "high-density polyethylene", de: "Polyethylen hoher Dichte", density: 0.96, range: "≈ 0.96", monomer: "C=C", uses: "milk and shampoo bottles, pipes" },
+  { code: 3, short: "PVC", en: "polyvinyl chloride", de: "Polyvinylchlorid", density: 1.4, range: "≈ 1.4", monomer: "ClC=C", uses: "window frames, pipes, cable sheathing" },
+  { code: 4, short: "LDPE", en: "low-density polyethylene", de: "Polyethylen niedriger Dichte", density: 0.92, range: "≈ 0.92", monomer: "C=C", uses: "films, carrier bags, squeeze bottles" },
+  { code: 5, short: "PP", en: "polypropylene", de: "Polypropylen", density: 0.91, range: "0.90–0.93", monomer: "CC=C", uses: "food tubs, bottle caps, car parts" },
+  { code: 6, short: "PS", en: "polystyrene", de: "Polystyrol", density: 1.05, range: "0.96–1.05", monomer: "C=CC1=CC=CC=C1", uses: "yoghurt pots, CD cases; foamed as packaging" },
+];
+
+/** Measured boiling points in °C of three longer straight-chain alkanes (their Wikipedia articles). */
+export const LONG_ALKANE_BP: Record<number, number> = { 12: 216.3, 16: 286.9, 20: 343.1 };
+
+/**
+ * Which refinery product an alkane of a given chain length mostly ends up
+ * in (Wikipedia: Petroleum, section on composition). The borders are not
+ * sharp, and refineries cut differently.
+ */
+export const FRACTIONS = [
+  { from: 1, to: 4, name: "refinery gases" },
+  { from: 5, to: 8, name: "petrol (gasoline)" },
+  { from: 9, to: 16, name: "kerosene and diesel" },
+  { from: 17, to: 24, name: "fuel oil and lubricating oil" },
+  { from: 25, to: 99, name: "wax and bitumen" },
+] as const;

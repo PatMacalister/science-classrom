@@ -33,6 +33,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Zwei Moleküle können dieselben Atome in derselben Reihenfolge verknüpft haben und doch so verschieden sein wie eine linke und eine rechte Hand. Lerne, warum das für deine Nase und für die Medizin zählt, wie man herausfindet, wie ein Molekül aussieht, ohne es je zu sehen, und was auf dem Weg vom Ausgangsstoff zum Produkt geschieht.",
   },
+  u5: {
+    title: "Große Moleküle",
+    blurb:
+      "Verknüpfe zehntausend kleine Moleküle Ende an Ende, und du erhältst einen Werkstoff: einen Beutel, eine Flasche, ein Seil, eine Antihaftpfanne. Sieh, wie Ketten wachsen, warum dasselbe Kohlenstoffgerüst, das Kunststoffe so nützlich macht, sie so schwer loszuwerden macht, und woher der Rohstoff für all das kommt.",
+  },
   /*UNITS*/
 };
 
@@ -116,6 +121,21 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Mechanismen und Energieprofile",
     subtitle:
       "Was zwischen Anfang und Ende geschieht: Berge, Täler, kurzlebige Zwischenstufen, und warum der höchste Berg das Tempo bestimmt.",
+  },
+  polymers: {
+    title: "Polymere: Ketten aus Tausenden",
+    subtitle:
+      "Zwei Wege, eine Kette wachsen zu lassen, durch Öffnen von Doppelbindungen oder durch Abspalten von Wasser, und wie Kettenlänge, Verzweigung und Vernetzung bestimmen, was der Werkstoff kann.",
+  },
+  "plastics-and-the-planet": {
+    title: "Kunststoffe und der Planet",
+    subtitle:
+      "Das stabile Kohlenstoffgerüst, das Kunststoffe nützlich macht, lässt sie auch Jahrhunderte überdauern. Was sich recyceln lässt, was nicht, und warum.",
+  },
+  "fuels-and-petrochemistry": {
+    title: "Kraftstoffe und Petrochemie",
+    subtitle:
+      "Rohöl wird nach dem Siedepunkt sortiert, durch Cracken zugeschnitten und dann größtenteils verbrannt. Folge dem Kohlenstoff von der Kolonne bis zum Auspuff.",
   },
   /*LESSONS*/
 };
