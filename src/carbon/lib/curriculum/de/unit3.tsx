@@ -208,23 +208,23 @@ export const unit3De: Record<string, LessonContentDe> = {
             Alkan geschieht nichts. Das ist der Standardnachweis für eine C=C-Doppelbindung.
           </li>
           <li>
-            <strong>Wasserstoff.</strong> Mit einem Metallkatalysator addiert H₂, und aus dem Alken
+            <strong>Wasserstoff.</strong> Mit einem Metallkatalysator wird H₂ addiert, und aus dem Alken
             wird ein Alkan. Die Lebensmittelindustrie härtet so Pflanzenöle (Lektion&nbsp;6.1).
           </li>
           <li>
-            <strong>Wasser.</strong> Mit einer Säure als Katalysator addieren H und OH, und aus dem
+            <strong>Wasser.</strong> Mit einer Säure als Katalysator werden H und OH addiert, und aus dem
             Alken wird ein Alkohol. Ethanol, das nicht aus der Gärung stammt, wird so aus Ethen und
             Wasserdampf hergestellt.
           </li>
           <li>
-            <strong>Halogenwasserstoffe.</strong> HCl und HBr addieren zu Halogenalkanen.
+            <strong>Halogenwasserstoffe.</strong> Mit HCl und HBr entstehen durch Addition Halogenalkane.
           </li>
         </ul>
 
         <h2>Welcher Kohlenstoff bekommt das H?</h2>
         <p>
           Ethen ist symmetrisch, da ist es egal. Propen ist es nicht. Die Addition von HBr könnte
-          1-Brompropan oder 2-Brompropan liefern, und praktisch entsteht fast nur das zweite.
+          1-Brompropan oder 2-Brompropan liefern, und tatsächlich entsteht fast nur das zweite.
         </p>
         <MolRow>
           <Mol smiles="CC=C" label="Propen" caption="Propen + HBr ergibt …" />
@@ -263,10 +263,10 @@ export const unit3De: Record<string, LessonContentDe> = {
           Halogenalkane reagieren durch eine ordentlichere Art der Substitution weiter, die aus der
           letzten Lektion: Ein Nukleophil greift den δ+-Kohlenstoff an, und das Halogenid geht. Mit
           OH⁻ entsteht ein Alkohol, mit Ammoniak ein Amin. Das macht Halogenalkane zu nützlichen
-          Zwischenstufen.
+          Zwischenprodukten.
         </p>
 
-        <h2>Auch Benzol substituiert</h2>
+        <h2>Auch Benzol reagiert durch Substitution</h2>
         <p>
           Benzol hat auf dem Papier drei Doppelbindungen, und doch behält Bromwasser seine Farbe,
           wenn man es damit schüttelt. Eine Addition würde den Ring aus sechs geteilten Elektronen
@@ -306,7 +306,7 @@ export const unit3De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "Was geschieht mit der Doppelbindung, wenn Brom an ein Alken addiert?",
+        q: "Was geschieht mit der Doppelbindung, wenn Brom an ein Alken addiert wird?",
         choices: [
           "Sie wandert in der Kette eine Position weiter",
           "Sie wird zur Dreifachbindung",
@@ -328,7 +328,7 @@ export const unit3De: Record<string, LessonContentDe> = {
         explain: "Alkene addieren Brom schnell, und das farbige Br₂ wird verbraucht. Alkane reagieren ohne Licht nicht.",
       },
       {
-        q: "HBr addiert an Propen, CH₃–CH=CH₂. Was ist das Hauptprodukt?",
+        q: "HBr wird an Propen, CH₃–CH=CH₂, addiert. Was ist das Hauptprodukt?",
         choices: ["1-Brompropan", "1,2-Dibrompropan", "Propan", "2-Brompropan"],
         answer: 3,
         explain: "Regel von Markownikow: Das H geht an das CH₂-Ende, das schon mehr Wasserstoffe hat. Das Br landet am mittleren Kohlenstoff.",
@@ -347,9 +347,9 @@ export const unit3De: Record<string, LessonContentDe> = {
       {
         q: "Wie unterscheidest du eine Addition von einer Substitution durch Zählen?",
         choices: [
-          "Eine Addition gibt ein Produkt, eine Substitution zwei",
-          "Eine Addition gibt zwei Produkte, eine Substitution eines",
-          "Beide geben zwei Produkte",
+          "Eine Addition ergibt ein Produkt, eine Substitution zwei",
+          "Eine Addition ergibt zwei Produkte, eine Substitution eines",
+          "Beide ergeben zwei Produkte",
           "Eine Addition braucht zwei Katalysatoren",
         ],
         answer: 0,
@@ -402,10 +402,11 @@ export const unit3De: Record<string, LessonContentDe> = {
         <h2>Ester: Säure plus Alkohol</h2>
         <p>
           Erwärmt man eine Carbonsäure mit einem Alkohol und etwas starker Säure als Katalysator,
-          verbinden sich die beiden. Die Säure verliert ihr OH, der Alkohol das H seines OH. Diese
-          gehen zusammen als Wasser, und zurück bleibt ein <strong>Ester</strong>. Eine solche
+          verbinden sich die beiden. Die Säure verliert ihr OH, der Alkohol das H seines OH. Beide
+          zusammen werden als Wasser frei, und zurück bleibt ein <strong>Ester</strong>. Eine solche
           Reaktion, bei der sich zwei Moleküle verbinden und ein kleines frei wird, ist eine{" "}
-          <strong>Kondensation</strong>.
+          <strong>Kondensation</strong>. Entsteht dabei ein Ester, spricht man von{" "}
+          <strong>Veresterung</strong>.
         </p>
         <div className="formula">
           CH₃COOH + HOCH₂CH₃ ⇌ CH₃COOCH₂CH₃ + H₂O
@@ -430,7 +431,7 @@ export const unit3De: Record<string, LessonContentDe> = {
           Menschen nutzen das seit Jahrtausenden, ohne es zu wissen. Fette sind Ester des Glycerins
           mit drei langkettigen Säuren. Mit einer Base gekocht, zerfallen sie in Glycerin und die
           Salze dieser Säuren, und solche Salze sind <strong>Seife</strong>. Der Vorgang heißt bis
-          heute Verseifung.
+          heute <strong>Verseifung</strong>.
         </p>
         <div className="callout warn">
           <span className="co-title">Kein Küchenrezept</span>
@@ -533,28 +534,28 @@ export const unit3De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Wie groß ist die molare Masse von Ethylethanoat, C₄H₈O₂? Rechne mit C = 12,01, H = 1,008, O = 16,00 g/mol.",
+        prompt: "Wie groß ist die molare Masse von Ethylethanoat, C₄H₈O₂? Rechne mit C = 12,01, H = 1,008, O = 16,00\u00a0g/mol.",
         answer: 88.1,
         unit: "g/mol",
         tolerancePct: 1,
         hint: "Vier Kohlenstoffe, acht Wasserstoffe, zwei Sauerstoffe.",
-        explain: "4 · 12,01 + 8 · 1,008 + 2 · 16,00 = 48,04 + 8,06 + 32,00 = 88,1 g/mol.",
+        explain: "4 · 12,01 + 8 · 1,008 + 2 · 16,00 = 48,04 + 8,06 + 32,00 = 88,1\u00a0g/mol.",
       },
       {
-        prompt: "60,05 g Ethansäure (1 mol) reagieren mit 1 mol Ethanol. Im Gleichgewicht sind zwei Drittel der Säure umgesetzt. Welche Masse Ethylethanoat (88,1 g/mol) ist entstanden?",
+        prompt: "60,05\u00a0g Ethansäure (1\u00a0mol) reagieren mit 1\u00a0mol Ethanol. Im Gleichgewicht sind zwei Drittel der Säure umgesetzt. Welche Masse Ethylethanoat (88,1\u00a0g/mol) ist entstanden?",
         answer: 58.7,
         unit: "g",
         tolerancePct: 2,
         hint: "Ein Mol Säure ergibt höchstens ein Mol Ester. Zwei Drittel davon sind entstanden.",
-        explain: "2/3 mol · 88,1 g/mol = 58,7 g.",
+        explain: "2/3\u00a0mol · 88,1\u00a0g/mol = 58,7\u00a0g.",
       },
       {
-        prompt: "Ethanol, C₂H₆O, wird zu Ethansäure, C₂H₄O₂, oxidiert. Um wie viel steigt die molare Masse? Rechne mit H = 1,008 und O = 16,00 g/mol.",
+        prompt: "Ethanol, C₂H₆O, wird zu Ethansäure, C₂H₄O₂, oxidiert. Um wie viel steigt die molare Masse? Rechne mit H = 1,008 und O = 16,00\u00a0g/mol.",
         answer: 13.98,
         unit: "g/mol",
         tolerancePct: 2,
         hint: "Vergleiche die Formeln: zwei Wasserstoffe weniger, ein Sauerstoff mehr.",
-        explain: "+16,00 für den Sauerstoff, −2 · 1,008 für die Wasserstoffe: 13,98 g/mol.",
+        explain: "+16,00 für den Sauerstoff, −2 · 1,008 für die Wasserstoffe: 13,98\u00a0g/mol.",
       },
     ],
   },

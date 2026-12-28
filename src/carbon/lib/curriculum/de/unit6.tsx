@@ -13,7 +13,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           einer OH-Gruppe an jedem der anderen fünf Kohlenstoffe. Damit ist sie zugleich ein Aldehyd
           und fünffach ein Alkohol, und die zwei Arten von Gruppen reagieren miteinander. Das OH am
           Kohlenstoff 5 lagert sich an das C=O des Kohlenstoffs 1 an, und die Kette schließt sich zu
-          einem Sechsring mit einem Sauerstoff darin. In Wasser liegen weit mehr als 99 % der
+          einem Sechsring mit einem Sauerstoff darin. In Wasser liegen weit mehr als 99&nbsp;% der
           Glucosemoleküle in der Ringform vor.
         </p>
         <MolRow>
@@ -128,7 +128,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           <ul>
             <li>Geh von drei Doppelbindungen auf keine, wie beim Härten eines Öls. Wie ändert sich die Zeichnung, wie der Schmelzpunkt?</li>
             <li>Welcher Schritt macht den größten Sprung: von 0 auf 1, von 1 auf 2 oder von 2 auf 3 Doppelbindungen?</li>
-            <li>Welche der Säuren mit 18 Kohlenstoffen sind bei 20 °C flüssig? Welche wären es noch im Kühlschrank bei 5 °C?</li>
+            <li>Welche der Säuren mit 18 Kohlenstoffen sind bei 20&nbsp;°C flüssig? Welche wären es noch im Kühlschrank bei 5&nbsp;°C?</li>
             <li>Um wie viel steigt in der zweiten Ansicht der Schmelzpunkt von 12 auf 18 Kohlenstoffe? Was wirkt stärker, sechs Kohlenstoffe mehr oder eine Doppelbindung?</li>
           </ul>
         </>
@@ -193,15 +193,15 @@ export const unit6De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Glucose und Fructose (je C₆H₁₂O₆, 180,16 g/mol) verbinden sich zu Saccharose, und ein Molekül Wasser (18,02 g/mol) wird abgespalten. Wie groß ist die molare Masse der Saccharose?",
+        prompt: "Glucose und Fructose (je C₆H₁₂O₆, 180,16\u00a0g/mol) verbinden sich zu Saccharose, und ein Molekül Wasser (18,02\u00a0g/mol) wird abgespalten. Wie groß ist die molare Masse der Saccharose?",
         answer: 342.3,
         unit: "g/mol",
         tolerancePct: 0.5,
         hint: "Addiere die zwei Zucker und zieh das Wasser ab.",
-        explain: "180,16 + 180,16 − 18,02 = 342,30 g/mol, das ist C₁₂H₂₂O₁₁.",
+        explain: "180,16 + 180,16 − 18,02 = 342,30\u00a0g/mol, das ist C₁₂H₂₂O₁₁.",
       },
       {
-        prompt: "Wie viele Mol H₂ braucht man, um 1 mol Linolensäure (18 Kohlenstoffe, drei C=C-Doppelbindungen) in Stearinsäure umzuwandeln?",
+        prompt: "Wie viele Mol H₂ braucht man, um 1\u00a0mol Linolensäure (18 Kohlenstoffe, drei C=C-Doppelbindungen) in Stearinsäure umzuwandeln?",
         answer: 3,
         unit: "mol",
         tolerancePct: 0,
@@ -225,7 +225,7 @@ export const unit6De: Record<string, LessonContentDe> = {
       <>
         <h2>Ein Kohlenstoff, vier Nachbarn</h2>
         <p>
-          Eine <strong>Aminosäure</strong> hat eine Amingruppe und eine Carbonsäuregruppe am selben
+          Eine <strong>Aminosäure</strong> hat eine Aminogruppe und eine Carboxygruppe am selben
           Kohlenstoff. Dieser Kohlenstoff trägt außerdem einen Wasserstoff und eine vierte Gruppe,
           die <strong>Seitenkette</strong>, geschrieben R. Proteine sind aus zwanzig verschiedenen
           Aminosäuren aufgebaut, und sie unterscheiden sich nur in R.
@@ -250,7 +250,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Zwei weitere Dinge folgen aus früheren Lektionen. Ein Amin ist eine Base und eine
-          Carbonsäure eine Säure, in Wasser gibt die Säuregruppe ihr H⁺ also an die Amingruppe
+          Carbonsäure eine Säure, in Wasser gibt die Säuregruppe ihr H⁺ also an die Aminogruppe
           desselben Moleküls ab. Die Aminosäure trägt dann zugleich eine positive und eine negative
           Ladung. Deshalb sind Aminosäuren Feststoffe, die sich in Wasser lösen und erst bei hohen
           Temperaturen schmelzen, wie Salze. Und der zentrale Kohlenstoff hat vier verschiedene
@@ -259,7 +259,7 @@ export const unit6De: Record<string, LessonContentDe> = {
 
         <h2>Die Peptidbindung</h2>
         <p>
-          Die Säuregruppe der einen Aminosäure und die Amingruppe der nächsten verbinden sich zu
+          Die Säuregruppe der einen Aminosäure und die Aminogruppe der nächsten verbinden sich zu
           einem Amid, und Wasser wird abgespalten. In diesem Zusammenhang heißt die Amidbindung{" "}
           <strong>Peptidbindung</strong>. Das Produkt hat immer noch ein freies Amin am einen und
           eine freie Säure am anderen Ende, die Kette kann also genauso weiterwachsen: ein
@@ -268,8 +268,8 @@ export const unit6De: Record<string, LessonContentDe> = {
         </p>
         <p>
           Aus Lektion&nbsp;2.3 kennst du den Charakter dieser Bindung. Sie ist eben, sie dreht sich
-          nicht, sie ist nicht basisch, sie hält, und ihr N–H und ihr C=O geben und nehmen
-          Wasserstoffbrücken. All das zählt für das, was jetzt kommt.
+          nicht, sie ist nicht basisch, sie ist haltbar, und ihr N–H gibt Wasserstoffbrücken, ihr C=O nimmt
+          sie an. All das zählt für das, was jetzt kommt.
         </p>
 
         <h2>Von der Kette zur Gestalt</h2>
@@ -321,7 +321,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         <>
           <p>
             Reih bis zu fünf Aminosäuren aneinander. Das Labor bildet die Peptidbindungen, markiert
-            sie und zählt das Wasser mit, das geht.
+            sie und zählt das Wasser mit, das dabei frei wird.
           </p>
           <ul>
             <li>Bau Gly–Ala und kehr es dann zu Ala–Gly um. Gleiche Formel? Gleiches Molekül? Welches Ende trägt das freie NH₂?</li>
@@ -337,7 +337,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Was haben die zwanzig Aminosäuren der Proteine gemeinsam?",
         choices: [
           "Dieselbe Seitenkette",
-          "Eine Amingruppe und eine Carbonsäuregruppe am selben Kohlenstoff",
+          "Eine Aminogruppe und eine Carboxygruppe am selben Kohlenstoff",
           "Einen Benzolring",
           "Zwei Säuregruppen",
         ],
@@ -348,7 +348,7 @@ export const unit6De: Record<string, LessonContentDe> = {
         q: "Was für eine Bindung ist eine Peptidbindung?",
         choices: ["Eine Esterbindung", "Eine Etherbindung", "Eine Wasserstoffbrücke", "Eine Amidbindung"],
         answer: 3,
-        explain: "Die Säuregruppe der einen Aminosäure und die Amingruppe der nächsten sind unter Wasserabspaltung verknüpft: ein Amid.",
+        explain: "Die Säuregruppe der einen Aminosäure und die Aminogruppe der nächsten sind unter Wasserabspaltung verknüpft: ein Amid.",
       },
       {
         q: "Was hält eine α-Helix in ihrer Gestalt?",
@@ -421,12 +421,12 @@ export const unit6De: Record<string, LessonContentDe> = {
 
         <h2>Drei Moleküle aus dem Arzneischrank</h2>
         <MolRow>
-          <Mol smiles="CC(=O)OC1=CC=CC=C1C(O)=O" label="Acetylsalicylsäure: ein Benzolring mit einer Carbonsäuregruppe und daneben einer Estergruppe" caption="Acetylsalicylsäure (Aspirin)" />
+          <Mol smiles="CC(=O)OC1=CC=CC=C1C(O)=O" label="Acetylsalicylsäure: ein Benzolring mit einer Carboxygruppe und daneben einer Estergruppe" caption="Acetylsalicylsäure (Aspirin)" />
           <Mol smiles="CC(=O)NC1=CC=C(O)C=C1" label="Paracetamol: ein Benzolring mit einer OH-Gruppe und gegenüber einer Amidgruppe" caption="Paracetamol" />
-          <Mol smiles="CC(C)CC1=CC=C(C=C1)C(C)C(O)=O" label="Ibuprofen: ein Benzolring mit einer verzweigten Kohlenwasserstoffgruppe auf der einen Seite und einem Kohlenstoff mit Methyl- und Carbonsäuregruppe auf der anderen" caption="Ibuprofen" />
+          <Mol smiles="CC(C)CC1=CC=C(C=C1)C(C)C(O)=O" label="Ibuprofen: ein Benzolring mit einer verzweigten Kohlenwasserstoffgruppe auf der einen Seite und einem Kohlenstoff mit Methyl- und Carboxygruppe auf der anderen" caption="Ibuprofen" />
         </MolRow>
         <p>
-          Lies sie, wie es die Chemie tut. Acetylsalicylsäure: ein Benzolring, eine Carbonsäure, ein
+          Lies sie so, wie man es in der Chemie tut. Acetylsalicylsäure: ein Benzolring, eine Carbonsäure, ein
           Ester. Paracetamol: ein Benzolring, ein OH am Ring, ein Amid. Ibuprofen: ein Benzolring,
           eine Carbonsäure, ein Kohlenwasserstoffschwanz und ein Stereozentrum. Flache Ringe als
           starrer Rahmen, ein paar polare Gruppen für Wasserstoffbrücken und etwas Kohlenwasserstoff
@@ -440,7 +440,7 @@ export const unit6De: Record<string, LessonContentDe> = {
           im neunzehnten Jahrhundert als Arznei eingesetzt, greift aber den Magen an.
         </p>
         <MolRow>
-          <Mol smiles="OC(=O)C1=CC=CC=C1O" label="Salicylsäure: ein Benzolring mit einer Carbonsäuregruppe und einer OH-Gruppe nebeneinander" caption="Salicylsäure" />
+          <Mol smiles="OC(=O)C1=CC=CC=C1O" label="Salicylsäure: ein Benzolring mit einer Carboxygruppe und einer OH-Gruppe nebeneinander" caption="Salicylsäure" />
           <Mol smiles="CC(=O)OC1=CC=CC=C1C(O)=O" label="Acetylsalicylsäure: dasselbe Molekül, die OH-Gruppe ist zu einem Ester geworden" caption="Acetylsalicylsäure" />
         </MolRow>
         <p>
@@ -448,8 +448,8 @@ export const unit6De: Record<string, LessonContentDe> = {
           ein OH am Ring hat, hat Acetylsalicylsäure einen Ester. Die Verbindung mit dem Ester, ab
           1899 unter dem Namen Aspirin verkauft, erwies sich als verträglicher. Viel später wurde
           klar, wie sie wirkt. Das Molekül gelangt in die Tasche eines Enzyms, das Signalstoffe für
-          Schmerz und Entzündung herstellt, und übergibt dem Enzym ein kleines Stück seiner Estergruppe, den CH₃–CO-Teil. Das
-          versperrt die Tasche dauerhaft. Die Änderung einer einzigen funktionellen Gruppe hatte
+          Schmerz und Entzündung herstellt, und übergibt dem Enzym ein kleines Stück seiner
+          Estergruppe, den CH₃–CO-Teil. Das versperrt die Tasche dauerhaft. Die Änderung einer einzigen funktionellen Gruppe hatte
           geändert, wie das Molekül wirkt.
         </p>
         <p>
@@ -531,7 +531,7 @@ export const unit6De: Record<string, LessonContentDe> = {
       {
         q: "Salicylsäure und Acetylsalicylsäure unterscheiden sich in einer funktionellen Gruppe. In welcher?",
         choices: [
-          "In einer von beiden fehlt die Carbonsäuregruppe",
+          "In einer von beiden fehlt die Carboxygruppe",
           "Eine OH-Gruppe am Ring der einen ist in der anderen eine Estergruppe",
           "Eine hat einen Benzolring, die andere nicht",
           "Eine enthält Stickstoff",
@@ -632,7 +632,7 @@ export const unit6De: Record<string, LessonContentDe> = {
 
         <h2>Was ein gutes Porträt enthält</h2>
         <ul>
-          <li>den Namen, die Formel, die molare Masse und eine saubere Skelettzeichnung mit markierten Gruppen,</li>
+          <li>den Namen, die Formel, die molare Masse und eine saubere Skelettformel mit markierten Gruppen,</li>
           <li>mindestens drei Vorhersagen mit Begründung, jede neben dem Messwert,</li>
           <li>einen Absatz dazu, was das Molekül im Produkt tut und welche Gruppe dafür verantwortlich ist,</li>
           <li>einen Satz dazu, woher es stammt,</li>

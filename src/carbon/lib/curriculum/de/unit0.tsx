@@ -28,7 +28,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <p>
           Ein Kohlenstoffatom hat sechs Elektronen. Zwei sitzen nah am Kern und nehmen an der Chemie
           nicht teil. Die anderen vier befinden sich in der äußeren Schale, die Platz für acht hat.
-          Kohlenstoff ist genau halb voll: zu weit von leer entfernt, um vier Elektronen abzugeben,
+          Die Schale ist also genau halb voll: zu weit von leer entfernt, um vier Elektronen abzugeben,
           zu weit von voll, um vier aufzunehmen. Also <strong>teilt</strong> er. Jedes gemeinsame
           Elektronenpaar ist eine kovalente Bindung, und vier gemeinsame Paare füllen die Schale.
         </p>
@@ -39,7 +39,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <p>
           Diese fünf Zahlen sind die Grammatik des ganzen Kurses. Eine Zeichnung, in der ein
           Kohlenstoff fünf Bindungen hat oder ein Sauerstoff drei (ohne Ladung), zeigt kein seltenes
-          Molekül. Sie ist ein Fehler. Die Labore in diesem Kurs weigern sich, so etwas zu zeichnen.
+          Molekül. Sie ist ein Fehler. Die Labore in diesem Kurs lehnen es ab, so etwas zu zeichnen.
         </p>
         <MolRow>
           <Mol smiles="C" mode="full" label="Methan: ein Kohlenstoff mit vier Wasserstoffen" caption="Methan, CH₄" />
@@ -58,7 +58,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           Siliciumatomen sind viel schwächer und zerfallen an Luft und Wasser.
         </p>
         <p>
-          Nimm zwei weitere Tatsachen hinzu, und die Zahl der möglichen Moleküle läuft davon.
+          Nimm zwei weitere Tatsachen hinzu, und die Zahl der möglichen Moleküle wächst ins Unermessliche.
           Kohlenstoff kann sich mit einem Nachbarn einfach, doppelt oder dreifach verbinden
           (Einfach-, Doppel- und Dreifachbindung). Und in jede Kette lassen sich Sauerstoff,
           Stickstoff, Schwefel oder ein Halogen einbauen. Bis heute sind viele Millionen
@@ -202,8 +202,8 @@ export const unit0De: Record<string, LessonContentDe> = {
           Atome so zu verknüpfen, dass jedes seine richtige Zahl von Bindungen hat.
         </p>
         <MolRow>
-          <Mol smiles="CCO" mode="full" label="Ethanol: zwei Kohlenstoffe hintereinander, der zweite trägt eine OH-Gruppe" caption="Ethanol: flüssig, siedet bei 78 °C" />
-          <Mol smiles="COC" mode="full" label="Dimethylether: ein Sauerstoff zwischen zwei Kohlenstoffen" caption="Dimethylether: Gas, siedet bei −24 °C" />
+          <Mol smiles="CCO" mode="full" label="Ethanol: zwei Kohlenstoffe hintereinander, der zweite trägt eine OH-Gruppe" caption="Ethanol: flüssig, siedet bei 78&nbsp;°C" />
+          <Mol smiles="COC" mode="full" label="Dimethylether: ein Sauerstoff zwischen zwei Kohlenstoffen" caption="Dimethylether: Gas, siedet bei −24&nbsp;°C" />
         </MolRow>
         <p>
           Das eine ist der Alkohol im Wein. Das andere ist ein Gas, das als Treibmittel in Spraydosen
@@ -457,7 +457,7 @@ export const unit0De: Record<string, LessonContentDe> = {
         <ul>
           <li>Sie mischen sich nicht mit Wasser. Wassermoleküle ziehen einander stark an, und ein Kohlenwasserstoff hat ihnen nichts zu bieten (ein flüssiges Alkan schwimmt obenauf, weil es eine geringere Dichte als Wasser hat).</li>
           <li>Sie mischen sich gut untereinander und mit Fetten und Ölen.</li>
-          <li>Sie brennen. Mit genug Sauerstoff entstehen nur Kohlendioxid und Wasser.</li>
+          <li>Sie brennen. Mit genug Sauerstoff entstehen nur Kohlenstoffdioxid und Wasser.</li>
         </ul>
         <div className="formula">
           CH₄ + 2 O₂ → CO₂ + 2 H₂O
@@ -485,7 +485,7 @@ export const unit0De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Geh die Alkane von einem bis zehn Kohlenstoffen durch. Um wie viel steigt der Siedepunkt pro Kohlenstoff am Anfang, um wie viel am Ende?</li>
-            <li>Welches ist das erste Alkan, das bei 20 °C flüssig ist?</li>
+            <li>Welches ist das erste Alkan, das bei 20&nbsp;°C flüssig ist?</li>
             <li>Vergleiche Propan, Propen und Propin. Wie ändert sich die Formel, und ändert sich der Siedepunkt stark?</li>
             <li>Beobachte „Wasserstoffe pro Kohlenstoff“, während die Alkankette wächst. Welchem Wert nähert sich die Zahl, und warum kann sie ihn nie erreichen?</li>
           </ul>
@@ -560,9 +560,9 @@ export const unit0De: Record<string, LessonContentDe> = {
       },
       {
         q: "Was entsteht, wenn ein Kohlenwasserstoff mit reichlich Sauerstoff verbrennt?",
-        choices: ["Kohlenstoff und Wasserstoffgas", "Kohlendioxid und Wasser", "Kohlenmonoxid und Wasserstoff", "Nur Wasser"],
+        choices: ["Kohlenstoff und Wasserstoffgas", "Kohlenstoffdioxid und Wasser", "Kohlenstoffmonoxid und Wasserstoff", "Nur Wasser"],
         answer: 1,
-        explain: "Die vollständige Verbrennung macht aus jedem Kohlenstoff CO₂ und aus den Wasserstoffen H₂O. Kohlenmonoxid und Ruß entstehen nur bei Sauerstoffmangel.",
+        explain: "Die vollständige Verbrennung macht aus jedem Kohlenstoff CO₂ und aus den Wasserstoffen H₂O. Kohlenstoffmonoxid und Ruß entstehen nur bei Sauerstoffmangel.",
       },
     ],
   },

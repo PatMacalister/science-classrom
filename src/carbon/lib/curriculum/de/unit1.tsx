@@ -196,9 +196,9 @@ export const unit1De: Record<string, LessonContentDe> = {
           </li>
         </ul>
         <MolRow>
-          <Mol smiles="CCCCC" label="Pentan" caption="Pentan, siedet bei 36 °C" />
-          <Mol smiles="CC(C)CC" label="2-Methylbutan" caption="2-Methylbutan, siedet bei 28 °C" />
-          <Mol smiles="CC(C)(C)C" label="2,2-Dimethylpropan" caption="2,2-Dimethylpropan, siedet bei 9,5 °C" />
+          <Mol smiles="CCCCC" label="Pentan" caption="Pentan, siedet bei 36&nbsp;°C" />
+          <Mol smiles="CC(C)CC" label="2-Methylbutan" caption="2-Methylbutan, siedet bei 28&nbsp;°C" />
+          <Mol smiles="CC(C)(C)C" label="2,2-Dimethylpropan" caption="2,2-Dimethylpropan, siedet bei 9,5&nbsp;°C" />
         </MolRow>
         <p>
           Die drei Pentane zeigen noch einmal die Regel aus Einheit&nbsp;0: Je kompakter das Molekül,
@@ -252,15 +252,15 @@ export const unit1De: Record<string, LessonContentDe> = {
           gegenüberliegenden Seiten (<strong>trans</strong>).
         </p>
         <MolRow>
-          <Mol smiles="C/C=C\C" label="cis-But-2-en: beide Methylgruppen auf derselben Seite der Doppelbindung" caption="cis-But-2-en, siedet bei 3,7 °C" />
-          <Mol smiles="C/C=C/C" label="trans-But-2-en: die Methylgruppen auf gegenüberliegenden Seiten" caption="trans-But-2-en, siedet bei 0,8 °C" />
+          <Mol smiles="C/C=C\C" label="cis-But-2-en: beide Methylgruppen auf derselben Seite der Doppelbindung" caption="cis-But-2-en, siedet bei 3,7&nbsp;°C" />
+          <Mol smiles="C/C=C/C" label="trans-But-2-en: die Methylgruppen auf gegenüberliegenden Seiten" caption="trans-But-2-en, siedet bei 0,8&nbsp;°C" />
         </MolRow>
         <p>
           Beide sind But-2-en. In beiden hat jedes Atom dieselben Nachbarn. Trotzdem sind es
           verschiedene Stoffe, und man kann den einen nicht in den anderen überführen, ohne die
           Doppelbindung zu lösen. Isomere dieser Art, mit gleicher Verknüpfung und anderer Anordnung
           im Raum, heißen <strong>Stereoisomere</strong>. But-1-en hat keine cis- und trans-Form:
-          Sein erster Kohlenstoff trägt zwei Wasserstoffe, und zwei gleiche Dinge zu vertauschen
+          Sein erster Kohlenstoff trägt zwei Wasserstoffe, und wer zwei gleiche Dinge vertauscht,
           ändert nichts.
         </p>
         <p>
@@ -391,7 +391,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           109,5°. Ein ebenes Sechseck würde 120° erzwingen, also faltet sich Cyclohexan zu einer
           Zickzackform, dem <strong>Sessel</strong>, in der jeder Winkel nah am Ideal liegt.
           Cyclopropan hat keinen solchen Ausweg: Drei Atome liegen immer in einer Ebene, seine Winkel
-          betragen 60°, und der gespannte Ring öffnet sich leicht. Fünfer- und Sechserringe sind die
+          betragen 60°, und der gespannte Ring öffnet sich leicht. Fünf- und Sechsringe sind die
           bequemen Größen und in der Natur mit Abstand die häufigsten.
         </p>
 
@@ -489,7 +489,7 @@ export const unit1De: Record<string, LessonContentDe> = {
           </p>
           <ul>
             <li>Welche Seiten wären in Zeichnung 1 kurz? Wechsle zu Zeichnung 2. Was ist aus ihnen geworden?</li>
-            <li>Wo liegt der gemessene Wert von 140 pm zwischen Einfach- und Doppelbindung?</li>
+            <li>Wo liegt der gemessene Wert von 140&nbsp;pm zwischen Einfach- und Doppelbindung?</li>
             <li>Lies die drei Balken ab. Um wie viel ist Benzol stabiler, als es drei getrennte Doppelbindungen wären?</li>
             <li>Der mittlere Balken ist keine Messung. Warum kann er keine sein?</li>
           </ul>

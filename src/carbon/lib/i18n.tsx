@@ -407,7 +407,7 @@ const DE: Record<keyof typeof EN, string> = {
   statsExamPassedBadge: "BESTANDEN",
   refChip: "GRUPPENTAFEL",
   refTitle: "Die Gruppentafel",
-  refLead: "Die organische Chemie kennt Millionen Verbindungen und nur ein paar Dutzend Ideen. Hier stehen sie auf einer Seite: die funktionellen Gruppen, die Reaktionen, die eine in die andere verwandeln, die Konzepte, die sie erklären, und ein Regal voller Moleküle, die man vom Sehen kennen sollte. Jeder Eintrag zeigt eine Struktur, die der kurseigene Renderer zeichnet, sagt, was die Sache ist, woran man sie erkennt und was sie typischerweise tut, und trägt eine Eselsbrücke.",
+  refLead: "Die organische Chemie kennt Millionen Verbindungen und nur ein paar Dutzend Ideen. Hier stehen sie auf einer Seite: die funktionellen Gruppen, die Reaktionen, die eine in die andere verwandeln, die Konzepte, die sie erklären, und ein Regal voller Moleküle, die man vom Sehen kennen sollte. Jeder Eintrag zeigt eine Struktur, gezeichnet von der Molekül-Engine des Kurses, sagt, was die Sache ist, woran man sie erkennt und was sie typischerweise tut, und trägt eine Eselsbrücke.",
   refGridView: "Nachschlagen",
   refListView: "Liste",
   refDrillView: "Üben",

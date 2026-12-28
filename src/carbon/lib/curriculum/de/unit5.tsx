@@ -73,7 +73,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           Lektion&nbsp;6.2 zeigen wird.
         </p>
         <p>
-          Der Unterschied zu den Polymerisaten wird später wichtig: Ein Polykondensat hat Ester-
+          Dieser Weg heißt Polykondensation. Der Unterschied zu den Polymerisaten wird später wichtig: Ein Polykondensat hat Ester-
           oder Amidbindungen in seiner Hauptkette, und die lassen sich mit Wasser wieder spalten.
           Ein Polymerisat hat eine Hauptkette aus nichts als C–C-Bindungen.
         </p>
@@ -131,7 +131,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           <ul>
             <li>Lass Polyethylen auf acht Einheiten wachsen. Wie ändert sich die Formel der Kette mit jeder Einheit? Wo sind die Doppelbindungen geblieben?</li>
             <li>Vergleiche Polypropylen und PVC. Was sitzt an jedem zweiten Kohlenstoff der Kette?</li>
-            <li>Wechsle zur Kondensation und bau PET. Wie viele Wassermoleküle gehen bei einem Paar, zwei Paaren, drei Paaren?</li>
+            <li>Wechsle zur Kondensation und bau PET. Wie viele Wassermoleküle werden bei einem Paar, zwei Paaren, drei Paaren frei?</li>
             <li>Sieh dir die zwei Enden einer Kondensationskette an. Warum kann sie weiterwachsen?</li>
           </ul>
         </>
@@ -186,20 +186,20 @@ export const unit5De: Record<string, LessonContentDe> = {
         q: "Welche Bindung hält die Einheiten des Nylons zusammen?",
         choices: ["Eine Esterbindung", "Eine C=C-Doppelbindung", "Eine Amidbindung", "Eine Etherbindung"],
         answer: 2,
-        explain: "Nylon ist ein Polyamid: Säuregruppen und Amingruppen haben sich unter Wasserabspaltung verbunden. Dieselbe Bindung hält Proteine zusammen.",
+        explain: "Nylon ist ein Polyamid: Säuregruppen und Aminogruppen haben sich unter Wasserabspaltung verbunden. Dieselbe Bindung hält Proteine zusammen.",
       },
     ],
     problems: [
       {
-        prompt: "Eine Polyethylenkette besteht aus 5.000 Etheneinheiten (C₂H₄, 28,05 g/mol). Wie groß ist ihre molare Masse?",
+        prompt: "Eine Polyethylenkette besteht aus 5.000 Etheneinheiten (C₂H₄, 28,05\u00a0g/mol). Wie groß ist ihre molare Masse?",
         answer: 140250,
         unit: "g/mol",
         tolerancePct: 1,
         hint: "Bei einem Polymerisat wird nichts abgespalten.",
-        explain: "5.000 · 28,05 g/mol = 140.250 g/mol.",
+        explain: "5.000 · 28,05\u00a0g/mol = 140.250\u00a0g/mol.",
       },
       {
-        prompt: "Eine Probe Polypropylen hat eine mittlere molare Masse von 126.240 g/mol. Die Wiederholeinheit C₃H₆ hat 42,08 g/mol. Wie groß ist der Polymerisationsgrad?",
+        prompt: "Eine Probe Polypropylen hat eine mittlere molare Masse von 126.240\u00a0g/mol. Die Wiederholeinheit C₃H₆ hat 42,08\u00a0g/mol. Wie groß ist der Polymerisationsgrad?",
         answer: 3000,
         unit: "",
         tolerancePct: 1,
@@ -477,8 +477,8 @@ export const unit5De: Record<string, LessonContentDe> = {
           Im Ottomotor soll das Gemisch aus Kraftstoff und Luft erst brennen, wenn der Funke kommt.
           Entzündet es sich unter Druck von selbst, „klopft“ der Motor und nimmt Schaden. Verzweigte
           Alkane sind viel klopffester als gerade Ketten. Das Maß dafür ist die{" "}
-          <strong>Octanzahl</strong>: Heptan, eine gerade Kette, legt 0 fest, und das verzweigte
-          2,2,4-Trimethylpentan, als Isooctan bekannt, legt 100 fest. Raffinerien cracken Ketten
+          <strong>Octanzahl</strong>: Heptan, eine gerade Kette, hat per Definition den Wert 0, das verzweigte
+          2,2,4-Trimethylpentan, als Isooctan bekannt, den Wert 100. Raffinerien cracken Ketten
           deshalb nicht nur, sie bauen gerade Ketten auch zu verzweigten und zu Ringen um.
         </p>
         <MolRow>
@@ -561,13 +561,13 @@ export const unit5De: Record<string, LessonContentDe> = {
       {
         q: "Was bedeutet eine Octanzahl von 100?",
         choices: [
-          "Der Kraftstoff besteht zu 100 % aus Octan",
-          "Der Kraftstoff siedet bei 100 °C",
+          "Der Kraftstoff besteht zu 100\u00a0% aus Octan",
+          "Der Kraftstoff siedet bei 100\u00a0°C",
           "Der Kraftstoff ist so klopffest wie 2,2,4-Trimethylpentan",
           "Der Kraftstoff hat 100 Kohlenstoffatome",
         ],
         answer: 2,
-        explain: "Die Skala vergleicht das Klopfverhalten: unverzweigtes Heptan ist 0, verzweigtes Isooctan ist 100.",
+        explain: "Die Skala vergleicht das Klopfverhalten: Unverzweigtes Heptan hat 0, verzweigtes Isooctan 100.",
       },
       {
         q: "Warum ergibt ein Kilogramm Benzin etwa drei Kilogramm Kohlenstoffdioxid?",
@@ -578,7 +578,7 @@ export const unit5De: Record<string, LessonContentDe> = {
           "Weil der Motor das Gas verdichtet",
         ],
         answer: 0,
-        explain: "Ein Kohlenstoffatom der Masse 12 geht als CO₂ der Masse 44. Die zusätzliche Masse stammt aus dem Sauerstoff der Luft.",
+        explain: "Ein Kohlenstoffatom der Masse 12 verlässt den Motor als CO₂ der Masse 44. Die zusätzliche Masse stammt aus dem Sauerstoff der Luft.",
       },
       {
         q: "Was entsteht, wenn ein Kohlenwasserstoff mit zu wenig Sauerstoff verbrennt?",
@@ -594,7 +594,7 @@ export const unit5De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Wie viele Mol O₂ braucht man, um 1 mol Propan, C₃H₈, vollständig zu verbrennen?",
+        prompt: "Wie viele Mol O₂ braucht man, um 1\u00a0mol Propan, C₃H₈, vollständig zu verbrennen?",
         answer: 5,
         unit: "mol",
         tolerancePct: 0,
@@ -602,20 +602,20 @@ export const unit5De: Record<string, LessonContentDe> = {
         explain: "3 · 2 + 4 · 1 = 10 Sauerstoffatome, das sind 5 O₂.",
       },
       {
-        prompt: "Welche Masse CO₂ entsteht, wenn 1,00 kg Octan, C₈H₁₈ (114,23 g/mol), vollständig verbrennt? CO₂ hat 44,01 g/mol.",
+        prompt: "Welche Masse CO₂ entsteht, wenn 1,00\u00a0kg Octan, C₈H₁₈ (114,23\u00a0g/mol), vollständig verbrennt? CO₂ hat 44,01\u00a0g/mol.",
         answer: 3.08,
         unit: "kg",
         tolerancePct: 2,
-        hint: "1 mol Octan ergibt 8 mol CO₂.",
-        explain: "1000 g / 114,23 g/mol = 8,754 mol Octan, mal 8 = 70,03 mol CO₂, mal 44,01 g/mol = 3082 g = 3,08 kg.",
+        hint: "1\u00a0mol Octan ergibt 8\u00a0mol CO₂.",
+        explain: "1.000\u00a0g / 114,23\u00a0g/mol = 8,754\u00a0mol Octan, mal 8 = 70,03\u00a0mol CO₂, mal 44,01\u00a0g/mol = 3.082\u00a0g = 3,08\u00a0kg.",
       },
       {
-        prompt: "Ein Liter Benzin hat eine Masse von etwa 0,75 kg. Wenn man es wie Octan behandelt: Welche Masse CO₂ ergibt die Verbrennung eines Liters?",
+        prompt: "Ein Liter Benzin hat eine Masse von etwa 0,75\u00a0kg. Wenn man es wie Octan behandelt: Welche Masse CO₂ ergibt die Verbrennung eines Liters?",
         answer: 2.31,
         unit: "kg",
         tolerancePct: 3,
-        hint: "Nimm das Ergebnis der letzten Aufgabe: 3,08 kg CO₂ pro Kilogramm.",
-        explain: "0,75 kg · 3,08 = 2,31 kg CO₂ pro Liter.",
+        hint: "Nimm das Ergebnis der letzten Aufgabe: 3,08\u00a0kg CO₂ pro Kilogramm.",
+        explain: "0,75\u00a0kg · 3,08 = 2,31\u00a0kg CO₂ pro Liter.",
       },
     ],
   },

@@ -21,7 +21,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         <p>
           Ein Kohlenstoff mit vier Einfachbindungen sitzt in der Mitte eines Tetraeders. Sind alle
           vier Nachbarn verschieden, gibt es genau zwei Möglichkeiten, sie im Raum anzuordnen, und
-          die beiden Anordnungen sind Spiegelbilder, die sich nicht ineinander drehen lassen. Ein
+          die beiden Anordnungen sind Spiegelbilder, die sich durch Drehen nicht zur Deckung bringen lassen. Ein
           solcher Kohlenstoff ist ein <strong>Stereozentrum</strong>. Sind zwei der vier Nachbarn
           gleich, ist dieser Kohlenstoff kein Stereozentrum: Der Tausch der zwei gleichen Nachbarn
           ändert nichts, sein Spiegelbild ist also mit dem Original identisch.
@@ -117,7 +117,7 @@ export const unit4De: Record<string, LessonContentDe> = {
             das eine über das andere legen und zählen, wie viele Atome auf ihrem Zwilling landen.
           </p>
           <ul>
-            <li>Beginne mit Bromchlormethan. Lässt sich das Spiegelbild ins Original drehen? Wie viele verschiedene Nachbarn hat der Kohlenstoff?</li>
+            <li>Beginne mit Bromchlormethan. Lässt sich das Spiegelbild durch Drehen mit dem Original zur Deckung bringen? Wie viele verschiedene Nachbarn hat der Kohlenstoff?</li>
             <li>Jetzt Bromchlorfluormethan. Dreh es, wie du willst. Welche Atome wollen nicht auf ihrem Zwilling landen?</li>
             <li>Sag für Butan-2-ol und 2-Chlorpropan vorher, bevor du nachsiehst: chiral oder nicht? Welcher Kohlenstoff entscheidet?</li>
             <li>Alanin ist eine Aminosäure. Welcher seiner Kohlenstoffe ist das Stereozentrum, und was sind seine vier Nachbarn?</li>
@@ -135,7 +135,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           "Wenn es am Ende einer Kette sitzt",
         ],
         answer: 2,
-        explain: "Vier verschiedene Gruppen an einem tetraedrischen Kohlenstoff lassen sich auf zwei Arten anordnen, die Spiegelbilder sind und sich nicht ineinander drehen lassen.",
+        explain: "Vier verschiedene Gruppen an einem tetraedrischen Kohlenstoff lassen sich auf zwei Arten anordnen, die Spiegelbilder sind und sich durch Drehen nicht zur Deckung bringen lassen.",
       },
       {
         q: "Was sind Enantiomere?",
@@ -256,7 +256,7 @@ export const unit4De: Record<string, LessonContentDe> = {
           Dinge:
         </p>
         <ul>
-          <li><strong>Die Zahl der Signale</strong> ist die Zahl der verschiedenen Arten von Wasserstoff. Wasserstoffe, die sich durch eine Symmetrie des Moleküls vertauschen lassen, geben zusammen ein Signal.</li>
+          <li><strong>Die Zahl der Signale</strong> ist die Zahl der verschiedenen Arten von Wasserstoff. Wasserstoffe, die sich durch eine Symmetrie des Moleküls vertauschen lassen, ergeben zusammen ein Signal.</li>
           <li><strong>Die Größe jedes Signals</strong> sagt, wie viele Wasserstoffe dieser Art es gibt.</li>
           <li><strong>Die Lage</strong> eines Signals sagt, was in der Nähe ist: Ein Wasserstoff neben Sauerstoff erscheint an anderer Stelle als einer in einer schlichten CH₃-Gruppe.</li>
           <li><strong>Die Aufspaltung</strong> eines Signals in mehrere Linien sagt, wie viele Wasserstoffe am Nachbarkohlenstoff sitzen.</li>
@@ -266,9 +266,9 @@ export const unit4De: Record<string, LessonContentDe> = {
           <Mol smiles="COC" mode="full" bond={28} label="Dimethylether mit allen Atomen gezeichnet" caption="Dimethylether: 1 Art von H, alle sechs gleich" />
         </MolRow>
         <p>
-          Ethanol und Dimethylether sind Isomere, C₂H₆O. Ethanol gibt drei Signale im Verhältnis
+          Ethanol und Dimethylether sind Isomere, C₂H₆O. Ethanol ergibt drei Signale im Verhältnis
           3&nbsp;:&nbsp;2&nbsp;:&nbsp;1, Dimethylether ein einziges. Ein Blick auf das Spektrum
-          klärt die Frage. Kohlenstoff lässt sich genauso messen (¹³C-NMR). Dort gibt jede Art von
+          klärt die Frage. Kohlenstoff lässt sich genauso messen (¹³C-NMR). Dort ergibt jede Art von
           Kohlenstoff eine Linie.
         </p>
 
@@ -315,12 +315,12 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "Das Signal des ganzen Moleküls liefert die molare Masse. Genau genug gemessen, legt sie die Summenformel fest.",
       },
       {
-        q: "Ein Infrarotspektrum zeigt eine starke, scharfe Senke bei 1715 cm⁻¹ und keine breite Bande oberhalb von 3200 cm⁻¹. Was enthält das Molekül?",
+        q: "Ein Infrarotspektrum zeigt eine starke, scharfe Senke bei 1715\u00a0cm⁻¹ und keine breite Bande oberhalb von 3200\u00a0cm⁻¹. Was enthält das Molekül?",
         choices: [
           "Eine O–H-Gruppe, aber kein C=O",
           "Weder ein C=O noch ein O–H",
           "Eine C=O-Gruppe, aber kein O–H",
-          "Eine Carbonsäuregruppe",
+          "Eine Carboxygruppe",
         ],
         answer: 2,
         explain: "Die Senke bei 1700 ist das C=O. Ohne breite O–H-Bande ist es keine Säure und kein Alkohol: ein Aldehyd, Keton oder Ester.",
@@ -329,7 +329,7 @@ export const unit4De: Record<string, LessonContentDe> = {
         q: "Wie viele Signale zeigt das ¹H-NMR-Spektrum von Propanon, CH₃–CO–CH₃?",
         choices: ["Eines", "Zwei", "Drei", "Sechs"],
         answer: 0,
-        explain: "Die zwei CH₃-Gruppen sind innerhalb des Moleküls Spiegelbilder voneinander. Alle sechs Wasserstoffe sind von einer Art und geben ein Signal.",
+        explain: "Die zwei CH₃-Gruppen sind innerhalb des Moleküls Spiegelbilder voneinander. Alle sechs Wasserstoffe sind von einer Art und ergeben ein Signal.",
       },
       {
         q: "Warum ist die O–H-Bande eines Alkohols im Infrarotspektrum so breit?",
@@ -359,12 +359,12 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "(8 + 2 − 8) / 2 = 1: zum Beispiel das C=O einer Säure oder eines Esters.",
       },
       {
-        prompt: "Wie groß ist die molare Masse von Propanon, C₃H₆O? Rechne mit C = 12,01, H = 1,008, O = 16,00 g/mol.",
+        prompt: "Wie groß ist die molare Masse von Propanon, C₃H₆O? Rechne mit C = 12,01, H = 1,008, O = 16,00\u00a0g/mol.",
         answer: 58.08,
         unit: "g/mol",
         tolerancePct: 0.5,
         hint: "Drei Kohlenstoffe, sechs Wasserstoffe, ein Sauerstoff.",
-        explain: "3 · 12,01 + 6 · 1,008 + 16,00 = 36,03 + 6,05 + 16,00 = 58,08 g/mol.",
+        explain: "3 · 12,01 + 6 · 1,008 + 16,00 = 36,03 + 6,05 + 16,00 = 58,08\u00a0g/mol.",
       },
       {
         prompt: "Wie viele Signale zeigt das ¹H-NMR-Spektrum von 2-Methylpropan-2-ol, (CH₃)₃C–OH?",
@@ -490,8 +490,8 @@ export const unit4De: Record<string, LessonContentDe> = {
             Ausgangseinstellungen verhält.
           </p>
           <ul>
-            <li>Erhöhe die Temperatur von 25 °C auf 35 °C bei einer Aktivierungsenergie von 50 kJ/mol. Um welchen Faktor ändert sich die Geschwindigkeit? Und bei 100 kJ/mol?</li>
-            <li>Ändere ΔH und lass den Berg in Ruhe. Was geschieht mit der Geschwindigkeit? Was mit dem Berg für den Rückweg?</li>
+            <li>Erhöhe die Temperatur von 25&nbsp;°C auf 35&nbsp;°C bei einer Aktivierungsenergie von 50&nbsp;kJ/mol. Um welchen Faktor ändert sich die Geschwindigkeit? Und bei 100&nbsp;kJ/mol?</li>
+            <li>Ändere ΔH und lass den Berg in Ruhe. Was geschieht mit der Geschwindigkeit? Und was mit dem Berg für den Rückweg?</li>
             <li>Schalte den Katalysator ein. Welche Niveaus bewegen sich, welche bleiben?</li>
             <li>Wechsle auf zwei Schritte. Wo ist die Zwischenstufe, und welcher Berg bestimmt das Tempo?</li>
           </ul>
@@ -500,7 +500,7 @@ export const unit4De: Record<string, LessonContentDe> = {
     },
     quiz: [
       {
-        q: "Was entscheidet die Höhe des Bergs in einem Energieprofil?",
+        q: "Worüber entscheidet die Höhe des Bergs in einem Energieprofil?",
         choices: [
           "Wie viel Energie die Reaktion insgesamt abgibt",
           "Welche Produkte entstehen",
@@ -557,15 +557,15 @@ export const unit4De: Record<string, LessonContentDe> = {
     ],
     problems: [
       {
-        prompt: "Eine Reaktion hat eine Aktivierungsenergie von 80 kJ/mol und gibt 30 kJ/mol ab (ΔH = −30 kJ/mol). Wie groß ist die Aktivierungsenergie der Rückreaktion?",
+        prompt: "Eine Reaktion hat eine Aktivierungsenergie von 80\u00a0kJ/mol und gibt 30\u00a0kJ/mol ab (ΔH = −30\u00a0kJ/mol). Wie groß ist die Aktivierungsenergie der Rückreaktion?",
         answer: 110,
         unit: "kJ/mol",
         tolerancePct: 1,
-        hint: "Skizziere das Profil. Der Rückweg beginnt 30 kJ/mol tiefer und muss denselben Gipfel erreichen.",
-        explain: "80 + 30 = 110 kJ/mol.",
+        hint: "Skizziere das Profil. Der Rückweg beginnt 30\u00a0kJ/mol tiefer und muss denselben Gipfel erreichen.",
+        explain: "80 + 30 = 110\u00a0kJ/mol.",
       },
       {
-        prompt: "Um welchen Faktor steigt die Geschwindigkeit, wenn die Temperatur von 298 K auf 308 K steigt, bei einer Aktivierungsenergie von 50 kJ/mol? Rechne mit R = 8,314 J/(mol·K).",
+        prompt: "Um welchen Faktor steigt die Geschwindigkeit, wenn die Temperatur von 298\u00a0K auf 308\u00a0K steigt, bei einer Aktivierungsenergie von 50\u00a0kJ/mol? Rechne mit R = 8,314\u00a0J/(mol·K).",
         answer: 1.93,
         unit: "",
         tolerancePct: 3,
@@ -573,11 +573,11 @@ export const unit4De: Record<string, LessonContentDe> = {
         explain: "50.000 / 8,314 · (1/298 − 1/308) = 0,655, und e^0,655 = 1,93.",
       },
       {
-        prompt: "Ein Katalysator senkt die Aktivierungsenergie bei 298 K von 75 auf 50 kJ/mol. Um welchen Faktor steigt die Geschwindigkeit? Rechne mit R = 8,314 J/(mol·K).",
+        prompt: "Ein Katalysator senkt die Aktivierungsenergie bei 298\u00a0K von 75 auf 50\u00a0kJ/mol. Um welchen Faktor steigt die Geschwindigkeit? Rechne mit R = 8,314\u00a0J/(mol·K).",
         answer: 24100,
         unit: "",
         tolerancePct: 5,
-        hint: "Faktor = e^(ΔE_a / (R · T)) mit ΔE_a = 25.000 J/mol.",
+        hint: "Faktor = e^(ΔE_a / (R · T)) mit ΔE_a = 25.000\u00a0J/mol.",
         explain: "25.000 / (8,314 · 298) = 10,09, und e^10,09 ≈ 24.100.",
       },
     ],

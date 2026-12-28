@@ -127,7 +127,7 @@ export const LIBRARY: LibEntry[] = [
   { id: "aspirin", smiles: "CC(=O)OC1=CC=CC=C1C(O)=O", en: "aspirin (acetylsalicylic acid)", de: "Aspirin (Acetylsalicylsäure)", formula: "C9H8O4", mass: 180.159, wiki: "Aspirin" },
   { id: "paracetamol", smiles: "CC(=O)NC1=CC=C(O)C=C1", en: "paracetamol", de: "Paracetamol", formula: "C8H9NO2", mass: 151.165, wiki: "Paracetamol" },
   { id: "ibuprofen", smiles: "CC(C)CC1=CC=C(C=C1)C(C)C(O)=O", en: "ibuprofen", de: "Ibuprofen", formula: "C13H18O2", mass: 206.285, wiki: "Ibuprofen" },
-  { id: "caffeine", smiles: "CN1C=NC2=C1C(=O)N(C)C(=O)N2C", en: "caffeine", de: "Koffein", formula: "C8H10N4O2", mass: 194.194, wiki: "Caffeine" },
+  { id: "caffeine", smiles: "CN1C=NC2=C1C(=O)N(C)C(=O)N2C", en: "caffeine", de: "Coffein", formula: "C8H10N4O2", mass: 194.194, wiki: "Caffeine" },
   { id: "carvone", smiles: "CC(=C)C1CC=C(C)C(=O)C1", en: "carvone", de: "Carvon", formula: "C10H14O", mass: 150.221, wiki: "Carvone" },
   { id: "limonene", smiles: "CC(=C)C1CCC(C)=CC1", en: "limonene", de: "Limonen", formula: "C10H16", mass: 136.238, wiki: "Limonene" },
   { id: "menthol", smiles: "CC(C)C1CCC(C)CC1O", en: "menthol", de: "Menthol", formula: "C10H20O", mass: 156.269, wiki: "Menthol" },

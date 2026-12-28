@@ -85,9 +85,9 @@ export const unit2De: Record<string, LessonContentDe> = {
           <span className="note">ein Ether; R und R′ sind zwei Kohlenstoffketten, gleich oder verschieden</span>
         </div>
         <MolRow>
-          <Mol smiles="COC" label="Dimethylether" caption="Dimethylether, siedet bei −24 °C" />
-          <Mol smiles="CCOCC" label="Diethylether" caption="Diethylether, siedet bei 34,6 °C" />
-          <Mol smiles="CCCCO" label="Butan-1-ol" caption="Butan-1-ol, siedet bei 117,7 °C" />
+          <Mol smiles="COC" label="Dimethylether" caption="Dimethylether, siedet bei −24&nbsp;°C" />
+          <Mol smiles="CCOCC" label="Diethylether" caption="Diethylether, siedet bei 34,6&nbsp;°C" />
+          <Mol smiles="CCCCO" label="Butan-1-ol" caption="Butan-1-ol, siedet bei 117,7&nbsp;°C" />
         </MolRow>
         <p>
           Dimethylether ist ein Isomer des Ethanols, Diethylether ein Isomer des Butan-1-ols. Jeder
@@ -184,9 +184,9 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Die Carbonylgruppe</h2>
         <p>
           Ein Kohlenstoff mit Doppelbindung zu einem Sauerstoff, C=O, ist eine{" "}
-          <strong>Carbonylgruppe</strong>. Sie ist das wichtigste Stück Funktionalität der
+          <strong>Carbonylgruppe</strong>. Sie ist die wichtigste funktionelle Gruppe der
           organischen Chemie und bringt zwei Eigenschaften mit. Sie ist <strong>eben</strong>: Der
-          Kohlenstoff hat drei Nachbarn, seine Bindungen liegen also in einer Ebene bei 120°. Und
+          Kohlenstoff hat drei Nachbarn, seine Bindungen liegen also in einer Ebene, 120° auseinander. Und
           sie ist stark <strong>polar</strong>: Der Sauerstoff zieht an den vier gemeinsamen
           Elektronen der Doppelbindung und wird δ−, der Kohlenstoff δ+. Ein Kohlenstoff mit
           Elektronenmangel ist eine Einladung für alles, was Elektronen übrig hat, und die meisten
@@ -277,14 +277,14 @@ export const unit2De: Record<string, LessonContentDe> = {
           Polyester einer Fleecejacke.
         </p>
         <MolRow>
-          <Mol smiles="CC(=O)OCC" label="Ethylethanoat" caption="Ethylethanoat (Essigsäureethylester)" />
+          <Mol smiles="CC(=O)OCC" label="Ethylethanoat" caption="Ethylethanoat (Ethansäureethylester)" />
           <Mol smiles="CCCC(=O)OCC" label="Ethylbutanoat" caption="Ethylbutanoat: Ananas" />
         </MolRow>
         <p>
           Der Name eines Esters hat zwei Teile. Der erste nennt die Kette am einfach gebundenen
           Sauerstoff (aus dem Alkohol), der zweite den Teil mit dem C=O (aus der Säure), mit der
           Endung <em>-oat</em>. Im Deutschen ist auch die Form „Säurename + Alkylrest + ester“
-          üblich: Essigsäureethylester. Lektion&nbsp;3.3 setzt Ester aus ihren zwei Hälften
+          üblich: Ethansäureethylester oder, mit dem Trivialnamen der Säure, Essigsäureethylester. Lektion&nbsp;3.3 setzt Ester aus ihren zwei Hälften
           zusammen. Amide, die fünfte Familie, sind Thema der nächsten Lektion.
         </p>
         <div className="callout note">
@@ -465,7 +465,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         <h2>Ein Amid herstellen</h2>
         <p>
           Auf dem Papier entsteht ein Amid genauso wie ein Ester: Die Säure verliert ihr OH, das
-          Amin verliert ein H von seinem Stickstoff, beide gehen zusammen als Wasser, und der
+          Amin verliert ein H von seinem Stickstoff, beide zusammen werden als Wasser frei, und der
           Carbonylkohlenstoff verbindet sich mit dem Stickstoff. Eine Reaktion, bei der sich zwei
           Moleküle verbinden und ein kleines Molekül frei wird, ist eine{" "}
           <strong>Kondensation</strong>. In der Praxis tun eine Säure und ein Amin zuerst, was Säure
@@ -479,7 +479,7 @@ export const unit2De: Record<string, LessonContentDe> = {
       intro: (
         <>
           <p>
-            Wähle eine Carbonsäure und ein Amin. Das Labor markiert das OH, das geht, und den
+            Wähle eine Carbonsäure und ein Amin. Das Labor markiert das OH, das abgespalten wird, und den
             Stickstoff, der einen Wasserstoff abgibt, verbindet die beiden Moleküle und zählt jedes
             Atom vorher und nachher.
           </p>
@@ -536,7 +536,7 @@ export const unit2De: Record<string, LessonContentDe> = {
         q: "Welche Bindung hält die Aminosäuren eines Proteins zusammen?",
         choices: ["Eine Esterbindung", "Eine Etherbindung", "Eine Amidbindung, die Peptidbindung", "Eine Wasserstoffbrücke"],
         answer: 2,
-        explain: "Die Säuregruppe der einen Aminosäure und die Amingruppe der nächsten sind als Amid verknüpft. Wasserstoffbrücken helfen dann, die Kette zu falten, halten sie aber nicht zusammen.",
+        explain: "Die Säuregruppe der einen Aminosäure und die Aminogruppe der nächsten sind als Amid verknüpft. Wasserstoffbrücken helfen dann, die Kette zu falten, halten sie aber nicht zusammen.",
       },
     ],
   },

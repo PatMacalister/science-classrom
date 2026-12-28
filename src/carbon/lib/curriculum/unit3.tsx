@@ -439,7 +439,8 @@ export const unit3: UnitModule = {
             Warm a carboxylic acid with an alcohol and a little strong acid as catalyst, and the two
             join. The acid loses its OH, the alcohol the H of its OH. These leave together as water,
             and what remains is an <strong>ester</strong>. A reaction of this kind, where two
-            molecules join and a small one is set free, is a <strong>condensation</strong>.
+            molecules join and a small one is set free, is a <strong>condensation</strong>. When
+            the product is an ester, it is also called <strong>esterification</strong>.
           </p>
           <div className="formula">
             CH₃COOH + HOCH₂CH₃ ⇌ CH₃COOCH₂CH₃ + H₂O
@@ -463,7 +464,7 @@ export const unit3: UnitModule = {
             People have used this for thousands of years without knowing it. Fats are esters of
             glycerol with three long-chain acids. Boiled with a base they split into glycerol and
             the salts of those acids, and such salts are <strong>soap</strong>. The process is still
-            called saponification, “soap-making”.
+            called <strong>saponification</strong>, “soap-making”.
           </p>
           <div className="callout warn">
             <span className="co-title">Not a kitchen recipe</span>

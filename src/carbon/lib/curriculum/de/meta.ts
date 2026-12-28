@@ -159,6 +159,6 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
   "project-molecule-portrait": {
     title: "Projekt: Ein Molekülporträt",
     subtitle:
-      "Such dir ein Molekül von einem Etikett zu Hause aus, zeichne es, lies seine Struktur wie in der Chemie, sag sein Verhalten vorher und prüf deine Vorhersagen an Messwerten.",
+      "Such dir ein Molekül von einem Etikett zu Hause aus, zeichne es, lies seine Struktur so, wie man es in der Chemie tut, sag sein Verhalten vorher und prüf deine Vorhersagen an Messwerten.",
   },
 };
