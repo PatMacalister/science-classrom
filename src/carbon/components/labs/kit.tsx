@@ -429,12 +429,20 @@ export function Ball3D({
     const nx = (-dy / len) * 3.4;
     const ny = (dx / len) * 3.4;
     const offs = bd.order === 1 ? [0] : bd.order === 2 ? [-1, 1] : [-1.7, 0, 1.7];
+    // The stick is drawn over the atom behind it, so it starts at that atom's rim and never crosses its letter.
+    const rim = (i: number, z: number) => Math.min(len * 0.45, (BALL[model.atoms[i].el] ?? BALL.C).r * scale * (1 + z * 0.035) + 2) / len;
+    const ta = p.z <= q.z ? rim(bd.a, p.z) : 0;
+    const tb = q.z < p.z ? rim(bd.b, q.z) : 0;
+    const ax = p.x + dx * ta;
+    const ay = p.y + dy * ta;
+    const bx = q.x - dx * tb;
+    const by = q.y - dy * tb;
     items.push({
       z: (p.z + q.z) / 2,
       node: (
         <g key={`b${k}`}>
           {offs.map((o, n) => (
-            <line key={n} x1={p.x + nx * o} y1={p.y + ny * o} x2={q.x + nx * o} y2={q.y + ny * o} stroke="#b9c3d1" strokeWidth={bd.order === 1 ? 5 : 3.2} strokeLinecap="round" />
+            <line key={n} x1={ax + nx * o} y1={ay + ny * o} x2={bx + nx * o} y2={by + ny * o} stroke="#b9c3d1" strokeWidth={bd.order === 1 ? 5 : 3.2} strokeLinecap="round" />
           ))}
         </g>
       ),

@@ -183,7 +183,7 @@ export function FloatSinkLab() {
         <Readout label="Typical uses" value={one.uses} />
       </Readouts>
       <div className="cb-stage">
-        <h4>{tl(one.code === 1 ? "Its repeating unit" : "Its monomer")}</h4>
+        <h4>{tl(one.code === 1 ? "Its repeating unit, with free ends" : "Its monomer")}</h4>
         <Mol smiles={one.monomer} bond={28} label={`${tl(one.code === 1 ? "Repeating unit of" : "Monomer of")} ${one.short}`} />
       </div>
       <Note>{tl("Simplified: each plastic is given one density. Real products vary with additives, fillers and air: foamed polystyrene floats on anything. Sorting plants therefore combine float-and-sink tanks with infrared sensors that recognise each plastic by its spectrum. Do not try this with solvents at home. Water and salt water are enough to separate the two groups.")}</Note>

@@ -528,7 +528,7 @@ export const LAB_DE: Record<string, string> = {
   "Its density used here": "Hier verwendete Dichte",
   "Range given for it": "Dafür angegebener Bereich",
   "Typical uses": "Typische Verwendung",
-  "Its repeating unit": "Seine Wiederholeinheit",
+  "Its repeating unit, with free ends": "Seine Wiederholeinheit, mit freien Enden",
   "Its monomer": "Sein Monomer",
   "Repeating unit of": "Wiederholeinheit von",
   "Monomer of": "Monomer von",
