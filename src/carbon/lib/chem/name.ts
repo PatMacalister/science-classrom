@@ -26,7 +26,7 @@ export type NameResult =
   | { ok: false; reason: NameFail };
 
 const STEM = ["meth", "eth", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec"];
-const MULT = ["", "", "di", "tri", "tetra", "penta", "hexa"];
+const MULT = ["", "", "di", "tri", "tetra", "penta", "hexa", "hepta", "octa", "nona", "deca"];
 const PREFIX_EN: Record<string, string> = { C1: "methyl", C2: "ethyl", C3: "propyl", Br: "bromo", Cl: "chloro", F: "fluoro" };
 const PREFIX_DE: Record<string, string> = { C1: "methyl", C2: "ethyl", C3: "propyl", Br: "brom", Cl: "chlor", F: "fluor" };
 
@@ -210,14 +210,18 @@ export function nameOf(mol: Mol): NameResult {
   }
 
   const keys = [...new Set(sides.map((s) => s.key))].sort((p, q) => PREFIX_EN[p].localeCompare(PREFIX_EN[q]));
-  const bare = len === 1 || (len === 2 && sides.length === 1);
+  // No locant where none is needed: on one carbon, or one side group on a two-carbon chain. With an OH or NH₂ on
+  // that chain the two carbons differ (1-chloroethanol is not 2-chloroethanol), so the locant stays.
+  const bare = len === 1 || (len === 2 && sides.length === 1 && kind !== "alcohol" && kind !== "amine");
+  // more equal side groups than this namer has a multiplying prefix for: decline rather than drop the prefix
+  if (keys.some((k) => sides.filter((s) => s.key === k).length >= MULT.length)) return { ok: false, reason: "many" };
   const part = (dict: Record<string, string>) =>
     keys
       .map((k) => {
         const locs = sides.filter((s) => s.key === k).map((s) => s.locant).sort((p, q) => p - q);
         return `${bare ? "" : `${locs.join(",")}-`}${MULT[locs.length] ?? ""}${dict[k]}`;
       })
-      .join("-");
+      .join(bare ? "" : "-");
   let en = part(PREFIX_EN) + parentEn;
   let de = part(PREFIX_DE) + parentDe;
 
