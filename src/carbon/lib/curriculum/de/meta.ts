@@ -38,7 +38,11 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Verknüpfe zehntausend kleine Moleküle Ende an Ende, und du erhältst einen Werkstoff: einen Beutel, eine Flasche, ein Seil, eine Antihaftpfanne. Sieh, wie Ketten wachsen, warum dasselbe Kohlenstoffgerüst, das Kunststoffe so nützlich macht, sie so schwer loszuwerden macht, und woher der Rohstoff für all das kommt.",
   },
-  /*UNITS*/
+  u6: {
+    title: "Die Chemie des Lebens",
+    blurb:
+      "Zucker, Fett, Eiweiß: Die Wörter auf jedem Lebensmitteletikett sind funktionelle Gruppen bei der Arbeit. Sieh, warum Öl flüssig ist und Butter nicht, wie zwanzig Aminosäuren jedes Protein ergeben, das es gibt, und wie die Gestalt eines kleinen Moleküls entscheidet, ob es zum Arzneistoff wird. Schließ mit dem Porträt eines Moleküls deiner Wahl ab.",
+  },
 };
 
 export const lessonMetaDe: Record<string, Partial<Lesson>> = {
@@ -137,5 +141,24 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     subtitle:
       "Rohöl wird nach dem Siedepunkt sortiert, durch Cracken zugeschnitten und dann größtenteils verbrannt. Folge dem Kohlenstoff von der Kolonne bis zum Auspuff.",
   },
-  /*LESSONS*/
+  "sugars-and-fats": {
+    title: "Zucker und Fette",
+    subtitle:
+      "Zucker sind Kohlenstoffketten voller OH-Gruppen, Fette sind Ester mit langen Kohlenwasserstoffschwänzen. Dieser Unterschied erklärt, was sich löst, was schmilzt und was die meiste Energie speichert.",
+  },
+  "amino-acids-and-proteins": {
+    title: "Aminosäuren und Proteine",
+    subtitle:
+      "Ein Amin und eine Säure am selben Kohlenstoff, zwanzig verschiedene Seitenketten und die Amidbindung, die sie zu den Molekülen aufreiht, die in einer Zelle fast alles erledigen.",
+  },
+  "medicines-and-design": {
+    title: "Arzneistoffe und Moleküldesign",
+    subtitle:
+      "Ein Arzneistoff ist ein kleines Molekül, das zu einem großen passt. Funktionelle Gruppen, Gestalt und Händigkeit entscheiden, ob es bindet, und warum der Tausch einer Gruppe alles ändern kann.",
+  },
+  "project-molecule-portrait": {
+    title: "Projekt: Ein Molekülporträt",
+    subtitle:
+      "Such dir ein Molekül von einem Etikett zu Hause aus, zeichne es, lies seine Struktur wie in der Chemie, sag sein Verhalten vorher und prüf deine Vorhersagen an Messwerten.",
+  },
 };

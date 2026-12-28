@@ -37,7 +37,7 @@ export const PROPS: Record<string, Props> = {
   propene: { bp: -47.6, mp: -185.2 },
   "but-1-ene": { bp: -6.5, mp: -185.3 },
   "cis-but-2-ene": { bp: 3.7 },
-  "trans-but-2-ene": { bp: 0.9 },
+  "trans-but-2-ene": { bp: 0.8 },
   "pent-1-ene": { bp: 30 },
   "hex-1-ene": { bp: 63, mp: -139.8 },
   propyne: { bp: -23.2, mp: -102.7 },
@@ -172,3 +172,16 @@ export const FRACTIONS = [
   { from: 17, to: 24, name: "fuel oil and lubricating oil" },
   { from: 25, to: 99, name: "wax and bitumen" },
 ] as const;
+
+/**
+ * Fatty acids: chain length, number of C=C double bonds (all cis) and
+ * measured melting point in °C (Wikipedia article of each acid).
+ */
+export const FATTY: Array<{ id: string; carbons: number; doubles: number; mp: number; found: string }> = [
+  { id: "lauric-acid", carbons: 12, doubles: 0, mp: 43.8, found: "coconut oil" },
+  { id: "palmitic-acid", carbons: 16, doubles: 0, mp: 62.9, found: "palm oil, butter, meat" },
+  { id: "stearic-acid", carbons: 18, doubles: 0, mp: 69.3, found: "cocoa butter, tallow" },
+  { id: "oleic-acid", carbons: 18, doubles: 1, mp: 13.4, found: "olive oil" },
+  { id: "linoleic-acid", carbons: 18, doubles: 2, mp: -5, found: "sunflower oil" },
+  { id: "linolenic-acid", carbons: 18, doubles: 3, mp: -11, found: "linseed oil" },
+];
