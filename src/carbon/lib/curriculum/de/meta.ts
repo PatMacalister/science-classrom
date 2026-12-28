@@ -13,6 +13,16 @@ export const unitMetaDe: Record<string, Partial<Unit>> = {
     blurb:
       "Ein einziges Element baut die Moleküle aller Lebewesen, der Kraftstoffe, Kunststoffe und Arzneistoffe. Finde heraus, was Kohlenstoff dazu befähigt, lerne die Zickzack-Zeichnungen zu lesen, mit denen die Chemie seine Verbindungen darstellt, und lerne die einfachste Familie kennen: Moleküle nur aus Kohlenstoff und Wasserstoff.",
   },
+  u1: {
+    title: "Namen und Gestalten",
+    blurb:
+      "Millionen Verbindungen brauchen Namen, die sich nicht verwechseln lassen, und dieselbe Handvoll Atome lässt sich auf mehr Arten verknüpfen, als man denkt. Lerne die Regeln, die aus einer Struktur einen Namen machen und umgekehrt, spür jedes Isomer einer Formel auf und finde heraus, warum der Ring des Benzols nicht das ist, was seine Zeichnung behauptet.",
+  },
+  u2: {
+    title: "Funktionelle Gruppen",
+    blurb:
+      "Eine Kohlenstoffkette allein tut sehr wenig. Bau einen Sauerstoff oder Stickstoff ein, und das Molekül siedet hundert Grad höher, mischt sich mit Wasser, wird sauer oder riecht nach Obst. Lerne die kleinen Atomgruppen kennen, die bestimmen, was ein organisches Molekül tut, und erkenne jede von ihnen auf einen Blick.",
+  },
   /*UNITS*/
 };
 
@@ -31,6 +41,36 @@ export const lessonMetaDe: Record<string, Partial<Lesson>> = {
     title: "Kohlenwasserstoffe: Alkane, Alkene, Alkine",
     subtitle:
       "Moleküle nur aus Kohlenstoff und Wasserstoff: drei Familien, je eine allgemeine Formel, und Siedepunkte, die mit jedem Kohlenstoff in der Kette steigen.",
+  },
+  naming: {
+    title: "Nomenklatur: Ein Name, eine Struktur",
+    subtitle:
+      "Stamm, Endung, Zahlen und Seitengruppen: die wenigen Regeln, nach denen ein systematischer Name genau ein Molekül beschreibt, und wie man einen Namen zurück in eine Zeichnung liest.",
+  },
+  isomers: {
+    title: "Isomere: Gleiche Atome, andere Moleküle",
+    subtitle:
+      "Auf wie viele Arten sich dieselben Atome verknüpfen lassen, warum die Zahl mit der Größe explodiert und was eine Doppelbindung, die sich nicht drehen lässt, mit einem Molekül macht.",
+  },
+  "rings-and-benzene": {
+    title: "Ringe und Benzol",
+    subtitle:
+      "Ketten, die sich schließen, ein Sechsring, der nicht eben ist, und einer, der es ist: warum die drei Doppelbindungen des Benzols keine Doppelbindungen sind.",
+  },
+  "alcohols-and-ethers": {
+    title: "Alkohole und Ether",
+    subtitle:
+      "Ein Sauerstoff, zwei Arten, ihn einzubauen: die OH-Gruppe, die Moleküle aneinander und an Wasser haften lässt, und die Etherbrücke, die das nicht kann.",
+  },
+  carbonyls: {
+    title: "Die Carbonylfamilie",
+    subtitle:
+      "Ein C=O, fünf Familien: Aldehyde, Ketone, Carbonsäuren, Ester und Amide unterscheiden sich nur darin, was sonst noch am Carbonylkohlenstoff sitzt.",
+  },
+  "amines-and-amides": {
+    title: "Amine und Amide",
+    subtitle:
+      "Stickstoff in der Kohlenstoffkette: die Basen, die nach Fisch riechen, und die Gruppe neben einem C=O, die jedes Protein zusammenhält.",
   },
   /*LESSONS*/
 };

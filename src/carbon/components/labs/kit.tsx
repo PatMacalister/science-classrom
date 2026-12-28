@@ -77,7 +77,9 @@ export function useNameText(): (mol: Mol) => string {
   const tl = useTl();
   return (mol) => {
     const n = nameOf(mol);
-    return n.ok ? (lang === "de" ? n.de : n.en) : tl("outside what this namer covers");
+    if (n.ok) return lang === "de" ? n.de : n.en;
+    const ids = groupIds(mol);
+    return ids.length === 1 && ids[0] === "ether" ? tl("an ether (this namer stops before ethers)") : tl("outside what this namer covers");
   };
 }
 

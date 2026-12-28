@@ -92,3 +92,25 @@ export const BOND_PM = { single: 154, double: 134, triple: 120, benzene: 140 };
 
 /** Pauling electronegativities ("Electronegativity" on Wikipedia). */
 export const PAULING: Record<string, number> = { H: 2.2, C: 2.55, N: 3.04, O: 3.44, F: 3.98, S: 2.58, Cl: 3.16, Br: 2.96 };
+
+/**
+ * Heat given off when hydrogen is added to all C=C bonds, in kJ/mol
+ * ("Resonance (chemistry)" on Wikipedia gives 28.6 kcal/mol for cyclohexene
+ * and 49.8 kcal/mol for benzene; rounded here).
+ */
+export const HYDROGENATION = { cyclohexene: 120, benzene: 208 };
+
+/**
+ * How some esters are reported to smell, keyed by "acid id|alcohol id"
+ * (from the Wikipedia article of each ester). A smell is a human report,
+ * not a measurement.
+ */
+export const ESTER_SMELL: Record<string, string> = {
+  "methanoic-acid|ethanol": "rum",
+  "ethanoic-acid|ethanol": "sweet, like nail-varnish remover or pear drops",
+  "ethanoic-acid|isoamyl-alcohol": "banana",
+  "ethanoic-acid|octan-1-ol": "orange",
+  "butanoic-acid|methanol": "apple or pineapple",
+  "butanoic-acid|ethanol": "pineapple",
+  "butanoic-acid|pentan-1-ol": "apricot or pear",
+};
