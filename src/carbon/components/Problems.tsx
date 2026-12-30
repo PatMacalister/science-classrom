@@ -150,12 +150,18 @@ export default function Problems({
 }) {
   const progress = useProgress();
   const t = useT();
+  const { lang } = useLang();
   const solved = problems.filter((_, i) => progress.getCheck(`prob:${lessonSlug}:${i}`)).length;
+  // The introduction promises the tightest tolerance of the set, and says so when counts have to be exact.
+  const tols = problems.map((p) => p.tolerancePct ?? 2);
+  const exact = tols.some((v) => v === 0);
+  const loose = tols.filter((v) => v > 0);
+  const tol = String(loose.length ? Math.min(...loose) : 0).replace(".", lang === "de" ? "," : ".");
 
   return (
     <section className="quiz-section">
       <h2>{t("probHead", { solved, total: problems.length })}</h2>
-      <p className="prob-intro">{t("probIntro", { tol: problems[0]?.tolerancePct ?? 2 })}</p>
+      <p className="prob-intro">{t(exact ? (loose.length ? "probIntroMixed" : "probIntroExact") : "probIntro", { tol })}</p>
       {problems.map((p, i) => (
         <ProblemRow key={i} lessonSlug={lessonSlug} index={i} problem={p} />
       ))}

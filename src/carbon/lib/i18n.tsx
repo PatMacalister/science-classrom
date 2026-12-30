@@ -90,6 +90,8 @@ const EN = {
   /* problems */
   probHead: "Work it by hand — {solved} / {total}",
   probIntro: "No multiple choice here: compute the value and type it. Thousands separators, decimal commas and suffixes like 4.6k or 2.5e9 are understood; answers within ±{tol}% count.",
+  probIntroExact: "No multiple choice here: work out the value and type it. The answers here are whole numbers and have to be exact.",
+  probIntroMixed: "No multiple choice here: compute the value and type it. Thousands separators, decimal commas and suffixes like 4.6k or 2.5e9 are understood. Counts have to be exact; calculated values count within ±{tol}%.",
   probPlaceholder: "answer in {unit}",
   probPlaceholderNoUnit: "answer",
   probCheck: "Check",
@@ -301,6 +303,8 @@ const DE: Record<keyof typeof EN, string> = {
   quizWrongIs: "✗ Die Antwort ist „{answer}“. ",
   probHead: "Rechne von Hand — {solved} / {total}",
   probIntro: "Kein Multiple-Choice: Berechne den Wert und tippe ihn ein. Tausendertrennzeichen, Dezimalkomma und Suffixe wie 4.6k oder 2.5e9 werden verstanden; Antworten innerhalb von ±{tol}\u00a0% zählen.",
+  probIntroExact: "Kein Multiple-Choice: Ermittle den Wert und tippe ihn ein. Die Antworten hier sind ganze Zahlen und müssen genau stimmen.",
+  probIntroMixed: "Kein Multiple-Choice: Berechne den Wert und tippe ihn ein. Tausendertrennzeichen, Dezimalkomma und Suffixe wie 4.6k oder 2.5e9 werden verstanden. Anzahlen müssen genau stimmen; berechnete Werte zählen innerhalb von ±{tol}\u00a0%.",
   probPlaceholder: "Antwort in {unit}",
   probPlaceholderNoUnit: "Antwort",
   probCheck: "Prüfen",
