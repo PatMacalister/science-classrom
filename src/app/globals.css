@@ -360,6 +360,91 @@ textarea.kv-field { display: block; width: 100%; line-height: 1.4; resize: verti
 .kv-say.warn { border-left-color: var(--bad); }
 .kv-say.good { border-left-color: var(--good); }
 
+.theme-carbon {
+  --accent: #a8c7fa;
+  --accent-dim: #4f6d9c;
+  --btn-fg: #10161f;
+  /* entry kinds, used by the Group Table reference and its drill */
+  --cb-group: #f472b6;
+  --cb-reaction: #fbbf24;
+  --cb-concept: #c4b5fd;
+  --cb-molecule: #86efac;
+}
+/* readout labels are phrases with formulas in them (C=C, CH₃), so they keep their case and may wrap */
+.theme-carbon .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
+.theme-carbon .ro-val { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+.theme-carbon .ro-val sub, .theme-carbon .cb-eq sub, .theme-carbon .formula sub { font-size: 0.72em; line-height: 0; vertical-align: -0.3em; }
+.theme-carbon .ro-val sup, .theme-carbon .cb-eq sup { font-size: 0.72em; line-height: 0; vertical-align: 0.5em; }
+.theme-carbon .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
+.theme-carbon .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
+/* structures: drawn in real pixels; one that is too wide scrolls inside its own box */
+.cb-molbox { max-width: 100%; overflow-x: auto; overflow-y: hidden; line-height: 0; }
+.cb-molbox.cb-empty { min-height: 96px; }
+.cb-mol { display: block; margin: 0 auto; }
+.cb-mol .cb-hit { cursor: pointer; outline: none; }
+.cb-mol .cb-hit:focus-visible { stroke: var(--accent); stroke-width: 0.06; stroke-dasharray: 0.12 0.08; }
+.cb-fig { margin: 14px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); min-width: 0; max-width: 100%; box-sizing: border-box; }
+.cb-fig figcaption { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+.cb-molrow { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.cb-molrow > .cb-fig { margin: 0; flex: 1 1 150px; }
+.cb-struct { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); min-width: 0; }
+.cb-struct-cap { display: block; margin-top: 4px; text-align: center; color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+.cb-drill-struct { margin: 6px 0 14px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+/* labs */
+.cb-stage { margin-bottom: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); min-width: 0; }
+.cb-stage h4 { margin: 0 0 6px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+.cb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.cb-pair > .cb-stage { margin-bottom: 0; }
+.cb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.cb-card { padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; text-align: center; font-size: 0.88rem; color: var(--muted); line-height: 1.35; }
+.cb-card b { display: block; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+button.cb-card { cursor: pointer; font: inherit; font-size: 0.88rem; color: var(--text); }
+button.cb-card.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+button.cb-card span { display: block; overflow-wrap: anywhere; }
+.cb-ballbox, .cb-chartbox { max-width: 100%; line-height: 0; }
+.cb-ball { display: block; touch-action: pan-y; cursor: grab; border-radius: 8px; }
+.cb-ball:focus-visible, .cb-mol:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cb-chart { display: block; }
+.cb-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+.cb-swatch { display: inline-block; width: 14px; height: 0; border-top-width: 3px; border-top-style: inherit; border-color: inherit; border-width: 3px 0 0; margin-right: 6px; vertical-align: middle; }
+.cb-tools { margin: 10px 0 0; }
+.cb-toolrow { margin-bottom: 10px; }
+.cb-toollabel { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
+.cb-toolrow .seg { flex-wrap: wrap; }
+.cb-toolrow .seg-btn { min-height: 40px; }
+.cb-el { min-width: 44px; font-weight: 700; }
+.cb-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 14px; }
+.cb-table th, .cb-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; hyphens: auto; }
+.cb-table.tight th, .cb-table.tight td { padding: 6px 4px; white-space: nowrap; hyphens: none; font-size: 0.8rem; }
+.cb-table th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+.cb-table td.n { font-family: var(--mono); white-space: nowrap; }
+.cb-select { width: 100%; min-height: 44px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 1rem; }
+.cb-scroll { max-width: 100%; overflow-x: auto; }
+.cb-eq { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: var(--mono); font-size: 0.98rem; line-height: 1.6; overflow-wrap: anywhere; }
+/* text and number entry in labs: 16 px so phones do not zoom, 40 px tall to tap */
+.cb-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+.cb-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+textarea.cb-field { display: block; width: 100%; line-height: 1.4; resize: vertical; }
+.cb-area { margin-bottom: 14px; }
+.cb-area label { display: block; }
+.cb-area label > span { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.cb-note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+.cb-say { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); font-size: 0.95rem; }
+.cb-say.warn { border-left-color: var(--bad); }
+.cb-say.good { border-left-color: var(--good); }
+
 .theme-zenith {
   --accent: #7c93ff;
   --accent-dim: #4453b8;

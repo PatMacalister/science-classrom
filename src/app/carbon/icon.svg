@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c1017"/>
+  <!-- a benzene ring in skeletal notation -->
+  <path d="M32 10 51 21v22L32 54 13 43V21z" fill="none" stroke="#a8c7fa" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 18.500 43.700 25.250M43.700 38.750 32 45.500M20.300 38.750v-13.500" fill="none" stroke="#a8c7fa" stroke-width="3" stroke-linecap="round"/>
+</svg>
