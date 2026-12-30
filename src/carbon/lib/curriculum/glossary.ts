@@ -56,6 +56,12 @@ function compile() {
   return compiled;
 }
 
+/* Subscripts: the monospace face has no subscript glyphs, so they are marked up instead of left to a fallback font. */
+const SUB_CHARS = "₀₁₂₃₄₅₆₇₈₉ₙ₊₋";
+const SUB_PLAIN = "0123456789n+−";
+const toSub = (html: string) => html.replace(/[₀-₉ₙ₊₋]+/g, (m) => `<sub class="fs">${[...m].map((c) => SUB_PLAIN[SUB_CHARS.indexOf(c)]).join("")}</sub>`);
+const fromSub = (html: string) => html.replace(/<sub class="fs">([^<]*)<\/sub>/g, (_, t: string) => [...t].map((c) => SUB_CHARS[SUB_PLAIN.indexOf(c)]).join(""));
+
 const UNWRAP = /<span class="fvar" data-tip="[^"]*">([\s\S]*?)<\/span>/g;
 
 /**
@@ -68,7 +74,7 @@ export function annotateFormulas(root: ParentNode, lang: Lang = "en") {
   root.querySelectorAll<HTMLElement>(".formula").forEach((el) => {
     if (el.dataset.gloss === lang) return;
     if (el.dataset.gloss) {
-      el.innerHTML = el.innerHTML.replace(UNWRAP, "$1");
+      el.innerHTML = fromSub(el.innerHTML).replace(UNWRAP, "$1");
     }
     el.dataset.gloss = lang;
     const html = el.innerHTML;
@@ -76,11 +82,13 @@ export function annotateFormulas(root: ParentNode, lang: Lang = "en") {
     const head = noteAt === -1 ? html : html.slice(0, noteAt);
     const tail = noteAt === -1 ? "" : html.slice(noteAt);
     el.innerHTML =
-      head.replace(regex, (m) => {
-        const entry = lookup.get(m);
-        if (!entry) return m;
-        const tip = lang === "de" ? entry.de : entry.tip;
-        return `<span class="fvar" data-tip="${tip}">${m}</span>`;
-      }) + tail;
+      toSub(
+        head.replace(regex, (m) => {
+          const entry = lookup.get(m);
+          if (!entry) return m;
+          const tip = lang === "de" ? entry.de : entry.tip;
+          return `<span class="fvar" data-tip="${tip}">${m}</span>`;
+        }),
+      ) + tail;
   });
 }

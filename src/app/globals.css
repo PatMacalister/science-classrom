@@ -373,6 +373,8 @@ textarea.kv-field { display: block; width: 100%; line-height: 1.4; resize: verti
 /* readout labels are phrases with formulas in them (C=C, CH₃), so they keep their case and may wrap */
 .theme-carbon .ro-label { text-transform: none; letter-spacing: 0.2px; font-size: 0.8rem; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 4 4; }
 .theme-carbon .ro-val { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+.theme-carbon .ro-val sub, .theme-carbon .cb-eq sub, .theme-carbon .formula sub { font-size: 0.72em; line-height: 0; vertical-align: -0.3em; }
+.theme-carbon .ro-val sup, .theme-carbon .cb-eq sup { font-size: 0.72em; line-height: 0; vertical-align: 0.5em; }
 .theme-carbon .codon-tile .t-codon { font-size: 0.8rem; white-space: nowrap; }
 .theme-carbon .codon-big .c-triplet { font-size: 1.15rem; white-space: nowrap; }
 /* structures: drawn in real pixels; one that is too wide scrolls inside its own box */

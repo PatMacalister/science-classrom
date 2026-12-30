@@ -16,6 +16,22 @@ export function useTl(): (s: string) => string {
   return lang === "de" ? (s: string) => LAB_DE[s] ?? deNum(s) : (s: string) => s;
 }
 
+/* ---------- formulas in monospace ---------- */
+
+const SUB_RUN = /([₀-₉ₙ₊₋]+|[⁰¹²³⁴-⁹⁺⁻]+)/;
+const SUP_CHARS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻";
+const SUP_PLAIN = "0123456789+−";
+const SUB_PLAIN: Record<string, string> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "ₙ": "n", "₊": "+", "₋": "−" };
+
+/**
+ * Subscript digits as <sub> elements. The monospace face has no subscript or superscript glyphs, so a fallback
+ * font with another letter width used to fill in and leave gaps ("C₅H₁ ₂", "10⁻ ¹ ⁴"); marked-up digits come from the face itself.
+ */
+export function subs(text: string): ReactNode {
+  if (!SUB_RUN.test(text)) return text;
+  return text.split(SUB_RUN).map((part, k) => (!(k % 2) ? part : SUP_CHARS.includes(part[0]) ? <sup key={k}>{[...part].map((c) => SUP_PLAIN[SUP_CHARS.indexOf(c)]).join("")}</sup> : <sub key={k}>{[...part].map((c) => SUB_PLAIN[c]).join("")}</sub>));
+}
+
 /* ---------- Slider over a continuous range ---------- */
 
 export function Slider({
@@ -236,7 +252,7 @@ export function Readout({
     <div className="ro">
       <div className="ro-label">{tl(label)}</div>
       <div className={`ro-val${tone ? ` ${tone}` : ""}`}>
-        {typeof value === "string" ? tl(value) : value}
+        {typeof value === "string" ? subs(tl(value)) : value}
       </div>
     </div>
   );

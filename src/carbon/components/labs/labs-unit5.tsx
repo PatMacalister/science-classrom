@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Controls, Readout, Readouts, Segmented, Select, Slider, PickSlider, useTl } from "@/carbon/components/controls";
+import { Controls, Readout, Readouts, Segmented, Select, Slider, PickSlider, subs, useTl } from "@/carbon/components/controls";
 import { useLang } from "@/carbon/lib/i18n";
 import Mol, { useWidth } from "@/carbon/components/Mol";
 import { Chart, Legend, Note, Say, num, signed } from "./kit";
@@ -198,6 +198,9 @@ export function FloatSinkLab() {
 const CHAIN_LENGTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20];
 const alkaneBp = (n: number): number => (n <= 10 ? (PROPS[SERIES.alkane[n] as string]?.bp ?? 0) : LONG_ALKANE_BP[n]);
 
+/** Short names of the shaded bands, written on the chart. */
+const BAND_LABEL = ["gases", "petrol", "kerosene, diesel", "heavy oils"];
+
 export function RefineryLab() {
   const tl = useTl();
   const [view, setView] = useState<"column" | "burn">("column");
@@ -232,6 +235,21 @@ export function RefineryLab() {
                   {FRACTIONS.slice(0, 4).map((f, k) => (
                     <rect key={f.name} x={p.px(f.from - 0.5)} y={p.top} width={p.px(Math.min(f.to, 20.5) + 0.5) - p.px(f.from - 0.5)} height={p.bottom - p.top} fill={k % 2 ? "#ffffff10" : "#ffffff05"} />
                   ))}
+                  {FRACTIONS.slice(0, 4).map((f, k) => {
+                    // each band is named on the chart, where the points leave room: at the top on the left, at the bottom on the right
+                    const text = tl(BAND_LABEL[k]);
+                    const x0 = p.px(f.from - 0.5);
+                    const x1 = p.px(Math.min(f.to, 20.5) + 0.5);
+                    const cx = (x0 + x1) / 2;
+                    const upright = text.length * 6.8 + 8 > x1 - x0;
+                    const high = k < 2;
+                    const y = high ? p.top + (upright ? 6 : 11) : p.bottom - (upright ? 6 : 11);
+                    return (
+                      <text key={`n${k}`} x={cx} y={y} fontSize={12} fill="var(--text)" textAnchor={upright ? (high ? "end" : "start") : "middle"} dominantBaseline="central" transform={upright ? `rotate(-90 ${cx} ${y})` : undefined}>
+                        {text}
+                      </text>
+                    );
+                  })}
                   {CHAIN_LENGTHS.map((c) => (
                     <circle key={c} cx={p.px(c)} cy={p.py(alkaneBp(c))} r={c === n ? 7 : 4.5} fill={c === n ? "var(--accent)" : "var(--muted)"} stroke="#0c1017" />
                   ))}
@@ -246,7 +264,6 @@ export function RefineryLab() {
             <Readout label="Boiling point (measured)" value={`${signed(bp, 1)} °C`} />
             <Readout label="At room temperature it is" value={state} />
             <Readout label="Mostly ends up in" value={fraction.name} tone="good" />
-            <Readout label="Shaded bands, left to right" value="gases · petrol · kerosene and diesel · heavy oils" />
           </Readouts>
           <Say>{tl("In the column, crude oil vapour rises and cools. Each substance turns liquid at the height where the temperature has fallen to its boiling point: long chains low down where it is hot, short chains near the top.")}</Say>
         </>
@@ -255,7 +272,7 @@ export function RefineryLab() {
           <div className="cb-stage">
             <h4>{tl("Complete combustion")}</h4>
             <p className="cb-eq">
-              C{n === 1 ? "" : sub(n)}H{sub(2 * n + 2)} + {tl(half(o2))} O₂ → {n} CO₂ + {n + 1} H₂O
+              {subs(`C${n === 1 ? "" : sub(n)}H${sub(2 * n + 2)} + ${tl(half(o2))} O₂ → ${n} CO₂ + ${n + 1} H₂O`)}
             </p>
           </div>
           <Readouts>
