@@ -40,7 +40,7 @@ export function FattyAcidLab() {
       </Controls>
       <div className="cb-stage">
         <h4>{name}</h4>
-        <Mol mol={m} bond={20} label={`${name}: ${tl("a chain of carbon atoms with a COOH group at one end")} (${one.carbons} C, ${one.doubles} C=C cis)`} />
+        <Mol mol={m} bond={20} least={15} label={`${name}: ${tl("a chain of carbon atoms with a COOH group at one end")} (${one.carbons} C, ${one.doubles} C=C cis)`} />
       </div>
       <Readouts>
         <Readout label="Shorthand (carbons : double bonds)" value={`${one.carbons}:${one.doubles}`} />

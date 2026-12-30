@@ -63,6 +63,7 @@ export default function Mol({
   mol,
   mode = "skeletal",
   bond = 30,
+  least = MIN_BOND,
   maxWidth,
   highlight,
   label,
@@ -75,6 +76,8 @@ export default function Mol({
   mode?: DrawMode;
   /** Pixels per bond length. */
   bond?: number;
+  /** Shortest bond in pixels before the drawing scrolls sideways. */
+  least?: number;
   maxWidth?: number;
   /** Atoms to mark (a functional group, a stereocentre). */
   highlight?: number[];
@@ -90,7 +93,7 @@ export default function Mol({
   const pad = 0.3;
   const w = d.box.x1 - d.box.x0 + 2 * pad;
   const h = d.box.y1 - d.box.y0 + 2 * pad;
-  const px = fitBond(bond, w, Math.min(width || Infinity, maxWidth ?? Infinity) === Infinity ? 0 : Math.min(width || Infinity, maxWidth ?? Infinity));
+  const px = fitBond(bond, w, Math.min(width || Infinity, maxWidth ?? Infinity) === Infinity ? 0 : Math.min(width || Infinity, maxWidth ?? Infinity), least);
   const marked = new Set(highlight ?? []);
   const fs = letterSize(px) / px;
   const svg = (
@@ -108,7 +111,7 @@ export default function Mol({
           <line key={k} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="var(--text)" strokeWidth={1.6 / px} strokeLinecap="round" />
         ))}
         {d.labels.map((l, k) => (
-          <text key={k} x={l.x} y={l.y} fontSize={fs} textAnchor={l.anchor} dominantBaseline="central" fill={ELEMENT_COLOR[l.el] ?? "var(--text)"} fontFamily="'Segoe UI', system-ui, sans-serif">
+          <text key={k} x={l.anchor === "middle" ? l.x : d.x[l.atom] + (l.x - d.x[l.atom]) * (fs / 0.5)} y={l.y} fontSize={fs} textAnchor={l.anchor} dominantBaseline="central" fill={ELEMENT_COLOR[l.el] ?? "var(--text)"} fontFamily="'Segoe UI', system-ui, sans-serif">
             {l.text}
           </text>
         ))}

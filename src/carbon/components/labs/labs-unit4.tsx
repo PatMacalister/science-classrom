@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Actions, Controls, Readout, Readouts, Segmented, Select, Slider, Toggle, useTl } from "@/carbon/components/controls";
 import Mol from "@/carbon/components/Mol";
-import { Ball3D, Chart, Legend, Note, Say, num, signed, useGroupText, useNameText, type Turn } from "./kit";
+import { Ball3D, Chart, Legend, Note, Say, clearTurn, num, signed, useGroupText, useNameText, type Turn } from "./kit";
 import { formula, molarMass, parse, unsaturation, type Mol as Molecule } from "@/carbon/lib/chem/mol";
 import { carbonEnvironments, hydrogenEnvironments, stereocentres } from "@/carbon/lib/chem/canon";
 import { groupIds } from "@/carbon/lib/chem/detect";
@@ -29,8 +29,15 @@ const moved = (m: Model3, r: ReturnType<typeof bestFit>["r"]): Model3 => ({ ...m
 export function MirrorLab() {
   const tl = useTl();
   const [smiles, setSmiles] = useState("C(F)(Cl)Br");
-  const [turn, setTurn] = useState<Turn>({ yaw: 0.5, pitch: 0.3 });
-  const [turn2, setTurn2] = useState<Turn>({ yaw: -0.5, pitch: 0.3 });
+  // both models open in views in which no atom hides the letter of another
+  const views = (sm: string): [Turn, Turn] => {
+    const first = build3d(parse(sm));
+    if (!first) return [{ yaw: 0.5, pitch: 0.3 }, { yaw: -0.5, pitch: 0.3 }];
+    const t = clearTurn(first, { yaw: 0.5, pitch: 0.3 });
+    return [t, clearTurn(mirror(first), { yaw: -t.yaw, pitch: t.pitch })];
+  };
+  const [turn, setTurn] = useState<Turn>(() => views("C(F)(Cl)Br")[0]);
+  const [turn2, setTurn2] = useState<Turn>(() => views("C(F)(Cl)Br")[1]);
   const [overlay, setOverlay] = useState(false);
   const m = parse(smiles);
   const model = build3d(m);
@@ -46,7 +53,7 @@ export function MirrorLab() {
   return (
     <>
       <Controls>
-        <Select label="Molecule" options={MIRRORS.map((x) => ({ value: x.smiles, label: x.name }))} value={smiles} onChange={(v) => { setSmiles(v); setOverlay(false); }} />
+        <Select label="Molecule" options={MIRRORS.map((x) => ({ value: x.smiles, label: x.name }))} value={smiles} onChange={(v) => { setSmiles(v); setOverlay(false); const [a, b] = views(v); setTurn(a); setTurn2(b); }} />
         <Toggle label="Lay the mirror image on the original (best possible fit)" value={overlay} onChange={setOverlay} />
       </Controls>
       {overlay ? (
@@ -258,6 +265,17 @@ function hill(t: number, from: number, top: number, to: number): number {
   return t < 0.5 ? s(from, top, t * 2) : s(top, to, (t - 0.5) * 2);
 }
 
+/** A vertical arrow in a chart, from one height to another. */
+function Arrow({ x, from, to, color }: { x: number; from: number; to: number; color: string }) {
+  const s = to < from ? 1 : -1;
+  return (
+    <g stroke={color} strokeWidth={1.5} fill="none" strokeLinecap="round">
+      <line x1={x} x2={x} y1={from} y2={to} />
+      <polyline points={`${x - 4},${to + 6 * s} ${x},${to} ${x + 4},${to + 6 * s}`} />
+    </g>
+  );
+}
+
 export function ProfileLab() {
   const tl = useTl();
   const [ea, setEa] = useState(75);
@@ -304,13 +322,22 @@ export function ProfileLab() {
               <text x={p.px(0.02)} y={p.py(0) + 15} fill="var(--text)">{tl("start")}</text>
               <text x={p.px(0.98)} y={p.py(dh) + 15} textAnchor="end" fill="var(--text)">{tl("products")}</text>
               {steps === "two" ? <text x={p.px(0.5)} y={p.py(mid) + 16} textAnchor="middle" fill="var(--text)">{tl("intermediate")}</text> : null}
+              {/* the two quantities the sliders set, marked on the curve itself */}
+              <Arrow x={p.px(steps === "one" ? 0.5 : 0.3)} from={p.py(0)} to={p.py(eaNow)} color="var(--amber)" />
+              <text x={p.px(steps === "one" ? 0.5 : 0.3) + 6} y={(p.py(0) + p.py(eaNow)) / 2} fill="var(--amber)" dominantBaseline="central">Eₐ</text>
+              {Math.abs(dh) >= 10 ? (
+                <>
+                  <Arrow x={p.px(0.95)} from={p.py(0)} to={p.py(dh)} color="var(--text)" />
+                  <text x={p.px(0.95) - 6} y={(p.py(0) + p.py(dh)) / 2} textAnchor="end" fill="var(--text)" dominantBaseline="central">ΔH</text>
+                </>
+              ) : null}
             </>
           )}
         </Chart>
         <Legend items={cat ? [{ color: "var(--accent)", text: "with catalyst" }, { color: "var(--muted)", text: "without catalyst", dashed: true }] : [{ color: "var(--accent)", text: "energy along the route" }]} />
       </div>
       <Controls>
-        <Slider label="Activation energy" min={30} max={120} step={5} value={ea} onChange={setEa} fmt={(v) => `${v} kJ/mol`} />
+        <Slider label="Activation energy, Eₐ" min={30} max={120} step={5} value={ea} onChange={setEa} fmt={(v) => `${v} kJ/mol`} />
         <Slider label="Energy change of the reaction, ΔH" min={-80} max={20} step={5} value={dh} onChange={setDh} fmt={(v) => `${signed(v)} kJ/mol`} />
         <Slider label="Temperature" min={0} max={100} step={5} value={temp} onChange={setTemp} fmt={(v) => `${v} °C`} />
         <Toggle label="Catalyst (lowers the hill by 25 kJ/mol)" value={cat} onChange={setCat} />
@@ -323,6 +350,7 @@ export function ProfileLab() {
         <Readout label="Share of collisions with enough energy (model)" value={sci(frac(eaNow, T))} />
         <Readout label="Rate compared with 25 °C and no catalyst (model)" value={`× ${sci(rel)}`} tone={rel > 1.001 ? "good" : rel < 0.999 ? "warn" : undefined} />
       </Readouts>
+      {steps === "one" ? <Say>{tl("The arrow Eₐ is the hill every collision has to climb. ΔH is the difference between start and end. A catalyst changes Eₐ, never ΔH.")}</Say> : null}
       {steps === "two" ? <Say>{tl("Two hills, one valley between them. The valley is an intermediate: a real particle that exists for a short time. The higher hill decides the rate of the whole reaction.")}</Say> : null}
       <Note>{tl("A model, not a measurement. The share of collisions is e^(−Ea/RT) and the rate is taken to be proportional to it (Arrhenius), with everything else unchanged. The curve between the levels is drawn freehand: only the heights of start, top and end carry meaning. The catalyst here lowers the hill by a fixed 25 kJ/mol, and real catalysts differ widely.")}</Note>
     </>

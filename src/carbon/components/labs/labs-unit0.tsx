@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Controls, Readout, Readouts, Segmented, Select, Slider, useTl } from "@/carbon/components/controls";
+import { Controls, Readout, Readouts, Segmented, Select, Slider, subs, useTl } from "@/carbon/components/controls";
 import { useLang } from "@/carbon/lib/i18n";
 import Mol from "@/carbon/components/Mol";
-import { Ball3D, Chart, Legend, Note, PickMol, Say, Sketcher, emptySketch, formulaText, massText, num, signed, useGroupText, useNameText, type SketchState, type Turn } from "./kit";
+import { Ball3D, Chart, Legend, Note, PickMol, Say, Sketcher, clearTurn, emptySketch, formulaText, massText, num, signed, useGroupText, useNameText, type SketchState, type Turn } from "./kit";
 import { composition, formula, hybrid, hydrogens, molarMass, neighbours, parse, unsaturation, type Mol as Molecule } from "@/carbon/lib/chem/mol";
 import { condensed } from "@/carbon/lib/chem/build";
 import { angleAt, build3d } from "@/carbon/lib/chem/shape3d";
@@ -29,10 +29,19 @@ export function Build3DLab() {
   const tl = useTl();
   const libName = useLibName();
   const [id, setId] = useState("methane");
-  const [turn, setTurn] = useState<Turn>({ yaw: 0.6, pitch: 0.35 });
+  // each molecule opens in a view in which no atom hides the letter of another
+  const [turn, setTurn] = useState<Turn>(() => {
+    const first = build3d(mol(LIB_BY_ID.methane.smiles));
+    return first ? clearTurn(first) : { yaw: 0.6, pitch: 0.35 };
+  });
   const [letters, setLetters] = useState("on");
   const m = mol(LIB_BY_ID[id].smiles);
   const model = build3d(m);
+  const choose = (next: string) => {
+    setId(next);
+    const nm = build3d(mol(LIB_BY_ID[next].smiles));
+    if (nm) setTurn(clearTurn(nm));
+  };
   if (!model) return null;
   // the angle at each carbon, between its first two neighbours in the model
   const carbons = m.atoms.map((a, i) => i).filter((i) => m.atoms[i].el === "C");
@@ -49,7 +58,7 @@ export function Build3DLab() {
         <Ball3D model={model} turn={turn} onTurn={setTurn} letters={letters === "on"} label={`${tl("Ball-and-stick model of")} ${libName(id)}. ${tl("Drag sideways or use the arrow keys to turn it.")}`} />
       </div>
       <Controls>
-        <Select label="Molecule" options={SHAPES.map((s) => ({ value: s, label: `${libName(s)} · ${formula(mol(LIB_BY_ID[s].smiles))}` }))} value={id} onChange={setId} />
+        <Select label="Molecule" options={SHAPES.map((s) => ({ value: s, label: `${libName(s)} · ${formula(mol(LIB_BY_ID[s].smiles))}` }))} value={id} onChange={choose} />
         <Slider label="Turn" min={-3.14} max={3.14} step={0.02} value={Math.max(-3.14, Math.min(3.14, turn.yaw))} onChange={(v) => setTurn({ ...turn, yaw: v })} fmt={(v) => `${Math.round((v * 180) / Math.PI)}°`} />
         <Slider label="Tilt" min={-1.5} max={1.5} step={0.02} value={turn.pitch} onChange={(v) => setTurn({ ...turn, pitch: v })} fmt={(v) => `${Math.round((v * 180) / Math.PI)}°`} />
         <Segmented label="Letters on the atoms" options={[{ value: "on", label: "on" }, { value: "off", label: "off" }]} value={letters} onChange={setLetters} />
@@ -101,7 +110,7 @@ export function NotationsLab() {
         </div>
       </div>
       <div className="cb-eq">
-        {tl("Condensed formula")}: {cond || tl("not used for rings")}
+        {tl("Condensed formula")}: {cond ? subs(cond) : tl("not used for rings")}
       </div>
       {at === null ? (
         <Say>{tl("Tap an atom in the skeletal formula. The lab counts the lines that meet there and works out the hydrogens nobody drew.")}</Say>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { useLang } from "@/carbon/lib/i18n";
 import { useTl } from "@/carbon/components/controls";
 import { ELEMENT_COLOR, fitBond, letterSize, useWidth } from "@/carbon/components/Mol";
@@ -109,6 +109,9 @@ export function useNameText(): (mol: Mol) => string {
 
 /* ---------- a structure drawn to fit, with atoms that can be picked ---------- */
 
+/** Smallest tap target of an atom, in pixels. */
+const MIN_TAP = 40;
+
 const ELEMENT_WORD: Record<string, string> = { C: "carbon", N: "nitrogen", O: "oxygen", S: "sulfur", F: "fluorine", Cl: "chlorine", Br: "bromine" };
 
 export function PickMol({
@@ -139,13 +142,21 @@ export function PickMol({
 }) {
   const tl = useTl();
   const [ref, width] = useWidth<HTMLDivElement>();
-  if (!mol.atoms.length) return <div className="cb-molbox cb-empty" ref={ref} />;
   const d = depict(mol, mode);
   const pad = 0.55;
   const w = d.box.x1 - d.box.x0 + 2 * pad;
   const h = Math.max(d.box.y1 - d.box.y0 + 2 * pad, 2.2);
-  const px = fitBond(bond, w, width, least);
+  // Atoms that can be tapped keep a target of at least 40 px: a drawing too wide for that scrolls inside its box.
+  const px = fitBond(bond, w, width, onPick ? Math.max(least, MIN_TAP) : least);
   const fs = letterSize(px) / px;
+  const last = selected.length ? selected[selected.length - 1] : -1;
+  const lastX = last >= 0 && last < d.x.length ? (d.x[last] - d.box.x0 + pad) * px : -1;
+  useEffect(() => {
+    // keep the atom picked last in view when the drawing is wider than its box
+    const el = ref.current;
+    if (!el || lastX < 0 || el.scrollWidth <= el.clientWidth) return;
+    if (lastX < el.scrollLeft + 30 || lastX > el.scrollLeft + el.clientWidth - 30) el.scrollLeft = Math.max(0, lastX - el.clientWidth / 2);
+  }, [ref, lastX, width]);
   const labelled = new Set(d.labels.map((l) => l.atom));
   const hs = hydrogens(mol);
   const sel = new Set(selected);
@@ -157,6 +168,7 @@ export function PickMol({
       onPick?.(i);
     }
   };
+  if (!mol.atoms.length) return <div className="cb-molbox cb-empty" ref={ref} />;
   return (
     <div className="cb-molbox" ref={ref}>
       <svg className="cb-mol" role="group" aria-label={label} viewBox={`${d.box.x0 - pad} ${cy - h / 2} ${w} ${h}`} width={Math.round(w * px)} height={Math.round(h * px)}>
@@ -168,8 +180,12 @@ export function PickMol({
           <line key={k} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="var(--text)" strokeWidth={1.7 / px} strokeLinecap="round" />
         ))}
         {dots ? mol.atoms.map((_, i) => (labelled.has(i) ? null : <circle key={`d${i}`} cx={d.x[i]} cy={d.y[i]} r={3 / px} fill="var(--muted)" />)) : null}
+        {/* the ring of a picked atom lies under the letters, which cut a gap into it where they cross */}
+        {mol.atoms.map((a, i) =>
+          sel.has(i) ? <circle key={`s${i}`} cx={d.x[i]} cy={d.y[i]} r={0.36} fill="none" stroke="var(--accent)" strokeWidth={2.4 / px} /> : null,
+        )}
         {d.labels.map((l, k) => (
-          <text key={`t${k}`} x={l.x} y={l.y} fontSize={fs} textAnchor={l.anchor} dominantBaseline="central" fill={ELEMENT_COLOR[l.el] ?? "var(--text)"} fontFamily="'Segoe UI', system-ui, sans-serif">
+          <text key={`t${k}`} stroke={sel.has(l.atom) ? "var(--bg2)" : undefined} strokeWidth={sel.has(l.atom) ? 4 / px : undefined} paintOrder="stroke" x={l.anchor === "middle" ? l.x : d.x[l.atom] + (l.x - d.x[l.atom]) * (fs / 0.5)} y={l.y} fontSize={fs} textAnchor={l.anchor} dominantBaseline="central" fill={ELEMENT_COLOR[l.el] ?? "var(--text)"} fontFamily="'Segoe UI', system-ui, sans-serif">
             {l.text}
           </text>
         ))}
@@ -180,9 +196,6 @@ export function PickMol({
               </text>
             ))
           : null}
-        {mol.atoms.map((a, i) =>
-          sel.has(i) ? <circle key={`s${i}`} cx={d.x[i]} cy={d.y[i]} r={0.36} fill="none" stroke="var(--accent)" strokeWidth={2.4 / px} /> : null,
-        )}
         {onPick
           ? mol.atoms.map((a, i) => (
               <circle
@@ -190,7 +203,7 @@ export function PickMol({
                 className="cb-hit"
                 cx={d.x[i]}
                 cy={d.y[i]}
-                r={0.52}
+                r={Math.max(0.52, MIN_TAP / 2 / px)}
                 fill="transparent"
                 role="button"
                 tabIndex={0}
@@ -380,6 +393,40 @@ export interface Turn {
   pitch: number;
 }
 
+/**
+ * How clearly a view shows every atom: the smallest distance, in ångström, by which the centre of an atom
+ * clears the rim of any ball in front of it. Below zero a letter is hidden behind another atom.
+ */
+function clearance(m: Model3, t: Turn): number {
+  const rot = rotation(t.yaw, t.pitch);
+  const v = m.atoms.map((a) => apply(rot, a.p));
+  let least = Infinity;
+  for (let i = 0; i < v.length; i++)
+    for (let j = 0; j < v.length; j++) {
+      if (i === j || v[j][2] <= v[i][2]) continue;
+      least = Math.min(least, Math.hypot(v[i][0] - v[j][0], v[i][1] - v[j][1]) - (BALL[m.atoms[j].el] ?? BALL.C).r);
+    }
+  return least;
+}
+
+/** A starting view near `start` in which no atom hides the letter of another (or the best there is). */
+export function clearTurn(m: Model3, start: Turn = { yaw: 0.6, pitch: 0.35 }): Turn {
+  let best = start;
+  let bestC = clearance(m, start);
+  if (bestC >= 0.3) return start;
+  for (const dp of [0, 0.15, -0.15, 0.3, -0.3, 0.45, -0.45])
+    for (const dy of [0, 0.15, -0.15, 0.3, -0.3, 0.45, -0.45, 0.6, -0.6, 0.75, -0.75, 0.9, -0.9]) {
+      const t = { yaw: start.yaw + dy, pitch: start.pitch + dp };
+      const c = clearance(m, t);
+      if (c >= 0.3) return t;
+      if (c > bestC) {
+        bestC = c;
+        best = t;
+      }
+    }
+  return best;
+}
+
 /** Radius of the model about its centre, in ångström, plus a margin for the balls. */
 function reach(m: Model3): { c: [number, number, number]; r: number } {
   const c: [number, number, number] = [0, 0, 0];
@@ -452,17 +499,41 @@ export function Ball3D({
     });
   });
   const mk = new Set(marked);
+  const radius = (i: number) => (BALL[model.atoms[i].el] ?? BALL.C).r * scale * (1 + pts[i].z * 0.035);
+  // A heavy atom whose letter sits behind another ball gets a small badge at the rim of that ball, drawn on top.
+  const badges: ReactNode[] = [];
   model.atoms.forEach((a, i) => {
     const b = BALL[a.el] ?? BALL.C;
     const p = pts[i];
-    const rr = b.r * scale * (1 + p.z * 0.035);
+    const rr = radius(i);
+    let cover = -1;
+    if (letters && a.el !== "H")
+      model.atoms.forEach((_, j) => {
+        if (j !== i && pts[j].z > p.z && Math.hypot(pts[j].x - p.x, pts[j].y - p.y) < radius(j) + 5 && (cover < 0 || pts[j].z > pts[cover].z)) cover = j;
+      });
+    if (cover >= 0) {
+      const q = pts[cover];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      const ux = d > 1 ? (p.x - q.x) / d : -0.7071;
+      const uy = d > 1 ? (p.y - q.y) / d : -0.7071;
+      const bx = q.x + ux * (radius(cover) + 10);
+      const by = q.y + uy * (radius(cover) + 10);
+      badges.push(
+        <g key={`l${i}`}>
+          <circle cx={bx} cy={by} r={10} fill={b.fill} stroke="#0c1017" strokeWidth={1.5} />
+          <text x={bx} y={by} fontSize={12.5} textAnchor="middle" dominantBaseline="central" fill={b.ink} fontWeight={700} fontFamily="'Segoe UI', system-ui, sans-serif">
+            {a.el}
+          </text>
+        </g>,
+      );
+    }
     items.push({
       z: p.z,
       node: (
         <g key={`a${i}`}>
           <circle cx={p.x} cy={p.y} r={rr} fill={b.fill} stroke="#0c1017" strokeWidth={1} />
           {a.el !== "H" && mk.has(a.heavy) ? <circle cx={p.x} cy={p.y} r={rr + 4} fill="none" stroke="var(--accent)" strokeWidth={2.5} /> : null}
-          {letters && rr >= 9 ? (
+          {letters && rr >= 9 && cover < 0 ? (
             <text x={p.x} y={p.y} fontSize={Math.max(12, Math.min(15, rr))} textAnchor="middle" dominantBaseline="central" fill={b.ink} fontWeight={600} fontFamily="'Segoe UI', system-ui, sans-serif">
               {a.el}
             </text>
@@ -511,6 +582,7 @@ export function Ball3D({
           ? ghost.bonds.map((bd, k) => <line key={`g${k}`} x1={gp[bd.a].x} y1={gp[bd.a].y} x2={gp[bd.b].x} y2={gp[bd.b].y} stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="5 4" strokeLinecap="round" />)
           : null}
         {items.map((it) => it.node)}
+        {badges}
         {ghost
           ? ghost.atoms.map((a, i) => <circle key={`ga${i}`} cx={gp[i].x} cy={gp[i].y} r={(BALL[a.el] ?? BALL.C).r * scale * 0.55} fill="none" stroke={(BALL[a.el] ?? BALL.C).fill} strokeWidth={2.2} strokeDasharray="3 3" />)
           : null}
